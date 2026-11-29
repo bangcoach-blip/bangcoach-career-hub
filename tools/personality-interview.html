@@ -38,6 +38,7 @@ h3 .n{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff
 .hero{background:linear-gradient(135deg,#1c60ef 0%,#3b82f6 60%,#60a5fa 100%);color:#fff;border-radius:20px;padding:34px 32px;margin-bottom:18px}
 .hero .eyebrow{color:#dbeafe}.hero p{color:#e0ecff;margin:0 0 20px}
 .hero .btn{border-color:rgba(255,255,255,.5)}.hero .btn.w{background:#fff;color:var(--blue);border-color:#fff}
+.hero.mini{padding:22px 26px}.hero.mini h1{font-size:24px;margin:4px 0 6px}.hero.mini p{margin:0}
 .hero .btn.g{background:rgba(255,255,255,.12);color:#fff}
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
 .flow div{background:rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5}
@@ -127,9 +128,11 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
 @media(max-width:760px){.flow{grid-template-columns:1fr 1fr}.areas{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.kv{grid-template-columns:1fr}.axr{grid-template-columns:90px 1fr 34px}.hero{padding:26px 20px}h1{font-size:25px}}
 @media print{.dock,.acts,.tools,.nav,.noprint,.topbar{display:none!important}body{background:#fff}.card{border:0;padding:8px 0}}
 </style>
+<link rel="stylesheet" href="/css/tool-side.css">
+<script src="/js/tool-side.js"></script>
 </head>
 <body>
-<main id="app"></main>
+<div class="shell"><aside id="side" aria-label="메뉴"><div id="sideNav"></div></aside><main id="app"></main></div>
 <div class="dock" id="dock" hidden><a class="btn s" href="#">← 목록</a><a class="btn s" href="#report">종합 리포트</a><span id="dlHost"></span></div>
 <dialog id="dlg"><div class="dlg">
   <h3>AI가 준 JSON 붙여넣기</h3>
@@ -541,7 +544,7 @@ const askArea = (a, again) => copy(reqTxt(a, again), again ? '요청 문구를 �
 function home() {
   $('#dock').hidden = true; mountDL(null);
   const isS = SRC.startsWith('sample:'), own = jget('ins3:data', null), A = allQ(), ok = A.filter(q => st().ok[q.id]).length;
-  let h = '<section class="hero"><div class="eyebrow">방코치 인성면접 연습</div><h1>내 서류로 만드는<br>인성면접 연습장</h1><p>내 AI가 영역별 질문과 내 경험으로 쓴 베스트 답변을 만들고, 이 페이지에서 꼬리물기 5WHY·답변 방향을 보며 고치고 말로 연습합니다.</p>' +
+  let h = D ? '<section class="hero mini"><div class="eyebrow">방코치 인성면접 연습</div><h1>왼쪽에서 질문을 골라 연습하세요</h1><p>질문마다 배경·5WHY·답변 방향·베스트 답변을 보고, 내 말로 고친 뒤 말로 연습하고 확정합니다.</p></section>' : '<section class="hero"><div class="eyebrow">방코치 인성면접 연습</div><h1>내 서류로 만드는<br>인성면접 연습장</h1><p>내 AI가 영역별 질문과 내 경험으로 쓴 베스트 답변을 만들고, 이 페이지에서 꼬리물기 5WHY·답변 방향을 보며 고치고 말로 연습합니다.</p>' +
     '<div class="acts"><button class="btn big w" data-act="prompt">① 프롬프트 복사</button><button class="btn big g" data-act="paste">② JSON 붙여넣기</button>' + Object.entries(SAMPLES).map(([k, s]) => '<button class="btn big g" data-act="sample" data-k="' + k + '">샘플 체험 · ' + esc(s.name) + '</button>').join('') + '</div>' +
     '<div class="flow"><div><b>STEP 1</b>프롬프트를 내 AI 새 채팅에 붙여넣기</div><div><b>STEP 2</b>기업·직무·서류를 답하고 영역 고르기</div><div><b>STEP 3</b>AI가 준 JSON을 여기에 붙여넣기</div><div><b>STEP 4</b>답변을 고치고 말해 보고 리포트 확인</div></div></section>';
   if (D) {
@@ -549,9 +552,9 @@ function home() {
     if (isS) h += '<div class="banner"><span>샘플을 보고 있습니다. 실제 연습은 내 AI로 만든 JSON을 붙여넣으세요.</span>' + (own && !AUTO ? '<button class="btn s" data-act="mine">내 연습으로 돌아가기</button>' : '') + '</div>';
     h += '<div class="card"><div class="info"><span>기업 <b>' + esc(m.company || '—') + '</b></span><span>직무 <b>' + esc(m.job || '—') + '</b></span><span>전공 <b>' + esc([m.major, m.track].filter(Boolean).join(' · ') || '—') + '</b></span><span>답변 시간 <b>' + ((m.mins || 1) * 60) + '초</b></span><span class="sp"></span><span>확정 <b>' + ok + '</b> / ' + A.length + '</span></div><div class="prog"><i style="width:' + (A.length ? ok / A.length * 100 : 0) + '%"></i></div>' +
       '<div class="acts" style="margin-top:14px"><a class="btn p" href="#report">종합 리포트 보기</a><button class="btn" data-act="paste">JSON 붙여넣기</button></div></div>';
-    h += '<div class="card"><h3>영역</h3><div class="areas">' + AREAS.map(a => { const L = D.areas[a] || []; return L.length ? '<button class="ar" data-go="' + esc(L[0].id) + '"><b>' + a + '</b><small>' + DESC[a] + '</small><span class="cnt">' + L.filter(q => st().ok[q.id]).length + ' / ' + L.length + ' 확정</span></button>' : '<div class="ar empty"><b>' + a + '</b><small>' + DESC[a] + '</small><button class="btn s" data-act="ask" data-a="' + a + '">‘' + a + ' 만들어줘’ 복사</button></div>'; }).join('') + '</div>' +
+    if (false) h += '<div class="card"><h3>영역</h3><div class="areas">' + AREAS.map(a => { const L = D.areas[a] || []; return L.length ? '<button class="ar" data-go="' + esc(L[0].id) + '"><b>' + a + '</b><small>' + DESC[a] + '</small><span class="cnt">' + L.filter(q => st().ok[q.id]).length + ' / ' + L.length + ' 확정</span></button>' : '<div class="ar empty"><b>' + a + '</b><small>' + DESC[a] + '</small><button class="btn s" data-act="ask" data-a="' + a + '">‘' + a + ' 만들어줘’ 복사</button></div>'; }).join('') + '</div>' +
       '<p class="note" style="margin:12px 0 0">빈 영역은 버튼으로 문구를 복사해 처음 쓰던 AI 채팅창에 보내고, 받은 JSON을 붙여넣으세요.</p></div>';
-    [...AREAS, '내 질문'].forEach(a => { const L = D.areas[a] || []; if (!L.length) return;
+    if (false) [...AREAS, '내 질문'].forEach(a => { const L = D.areas[a] || []; if (!L.length) return;
       h += '<div class="ahead"><b>' + a + '</b><span class="note">' + L.length + '문항</span>' + (a !== '내 질문' ? '<button class="btn s" data-act="ask2" data-a="' + a + '" style="margin-left:auto">다른 질문으로 다시 받기</button>' : '') + '</div><div class="qlist">' + L.map((q, qi) => { const s = st().ok[q.id] ? '<span class="tag ok">확정</span>' : st().ans[q.id] != null ? '<span class="tag w">고치는 중</span>' : '<span class="tag g">연습 전</span>'; return '<div class="qrow" data-go="' + esc(q.id) + '"><span class="id">' + (qi + 1) + '</span><span class="t">' + (q.surprise ? '⚡ ' : '') + esc(q.q) + '</span>' + s + '</div>'; }).join('') + '</div>'; });
     h += '<div class="card" style="margin-top:18px"><h3>내가 받은 질문 넣기</h3><p class="note">실제로 받았거나 걱정되는 질문을 적고 복사해 AI 채팅창에 보내면, 그 질문의 5WHY·베스트 답변·꼬리질문이 JSON으로 나옵니다.</p><div class="acts"><input id="myq" value="' + esc(store.get('ins3:draft:myq') || '') + '" style="flex:1;min-width:220px;font:inherit;border:1px solid #cbd5e1;border-radius:9px;padding:9px 12px" placeholder="예) 팀에 무임승차하는 사람이 있다면 어떻게 하시겠습니까?"><button class="btn p" data-act="myq">요청 문구 복사</button></div></div>';
   }
@@ -664,12 +667,37 @@ function evalReq() {
 let DL = null;
 function mountDL(name, title) { if (DL) { DL.remove(); DL = null; } if (!name || !window.BCExport) return; DL = BCExport.mount({ host: '#dlHost', target: '#app', name: '인성면접_' + name, title: title || '인성면접', exclude: '.noprint,.tools,.nav,.topbar,[data-noexport]', avoid: ['.tq', '.ans', '.box'] }); }
 
+
+/* ---------- 왼쪽 메뉴 ---------- */
+function sidebar() {
+  const cur = curId();
+  let s = SB.top('방코치 인성면접 연습', '인성면접 연습장', [['data-act="prompt"', '① 프롬프트 복사'], ['data-act="paste"', '② JSON 붙여넣기']]);
+  if (!D) {
+    s += SB.btns(Object.entries(SAMPLES).map(([k, x]) => ['data-act="sample" data-k="' + k + '"', '샘플 체험 · ' + x.name]));
+    s += SB.note('내 AI에서 받은 JSON을 붙여넣으면 이 자리에 영역별 질문 목록이 생깁니다.');
+  } else {
+    const A = allQ(), ok = A.filter(q => st().ok[q.id]).length, m = M();
+    if (SRC.startsWith('sample:')) s += SB.note('샘플을 보고 있습니다.', true) + (jget('ins3:data', null) && !AUTO ? SB.btns([['data-act="mine"', '내 연습으로 돌아가기']]) : '');
+    s += SB.link('href="#"', '🏠 ' + ([m.company, m.job].filter(Boolean).join(' · ') || '홈'), !ROUTE) + SB.prog(ok, A.length, '확정') + SB.link('href="#report"', '📊 종합 리포트', ROUTE === 'report');
+    const curArea = cur && (findQ(cur) || {})._area;
+    let first = true;
+    [...AREAS, '내 질문'].forEach(a => {
+      const L = A.filter(q => q._area === a);
+      if (!L.length) { if (a !== '내 질문') s += SB.empty(a, 'data-act="ask" data-a="' + a + '"', '만들기 요청'); return; }
+      const open = curArea ? curArea === a : first; first = false;
+      s += SB.group(a, L.filter(q => st().ok[q.id]).length + ' / ' + L.length, open, L.map((q, i) => SB.item('data-go="' + SB.esc(q.id) + '"', i + 1, (q.surprise ? '⚡ ' : '') + q.q, q.id === cur, st().ok[q.id])).join(''));
+    });
+  }
+  SB.paint(s);
+}
+
 /* ---------- 라우팅·이벤트 ---------- */
 /* 주소의 #만으로 이동하면 미리보기·임베드 화면에서 막힐 수 있어 내부 경로(ROUTE)로 화면을 바꾼다 */
 function nav(h) { ROUTE = h || ''; try { history.pushState(null, '', ROUTE ? '#' + ROUTE : location.pathname + location.search); } catch (e) {} render(); }
 function render() {
   stopAll(); const hs = ROUTE;
   if (hs.startsWith('q=') && D) qpage(decodeURIComponent(hs.slice(2))); else if (hs === 'report' && D) report(); else home();
+  sidebar();
 }
 window.addEventListener('hashchange', () => { if (location.hash.slice(1) !== ROUTE) { ROUTE = location.hash.slice(1); render(); } });
 window.addEventListener('popstate', () => { ROUTE = location.hash.slice(1); render(); });
@@ -688,7 +716,7 @@ document.addEventListener('click', async e => {
   else if (a === 'tz') { tsec = 0; st().sec[id] = 0; saveST(); $('#tm').textContent = '00:00'; }
   else if (a === 'rec') recToggle();
   else if (a === 'rst') { delete st().ans[id]; saveST(); $('#ta').value = findQ(id).best || ''; chk(); }
-  else if (a === 'ok') { st().ok[id] = !st().ok[id]; saveST(); b.textContent = st().ok[id] ? '✓ 확정됨' : '이 답변으로 확정'; toast(st().ok[id] ? '확정했습니다' : '확정을 취소했습니다'); }
+  else if (a === 'ok') { st().ok[id] = !st().ok[id]; saveST(); b.textContent = st().ok[id] ? '✓ 확정됨' : '이 답변으로 확정'; toast(st().ok[id] ? '확정했습니다' : '확정을 취소했습니다'); sidebar(); }
   else if (a === 'prev' || a === 'next') { const A = allQ(), i = A.findIndex(x => x.id === id); nav('q=' + A[i + (a === 'next' ? 1 : -1)].id); }
   else if (a === 'evreq') evalReq();
 });

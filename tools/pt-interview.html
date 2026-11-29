@@ -245,6 +245,8 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
   .dock,.toast,.acts,.req,[data-noexport]{display:none!important}
 }
 </style>
+<link rel="stylesheet" href="/css/tool-side.css">
+<script src="/js/tool-side.js"></script>
 </head>
 <body>
 <div class="dock" id="dock" hidden>
@@ -253,7 +255,7 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
   <button class="btn" id="tToggle">시작</button>
   <span id="dlHost"></span>
 </div>
-<main id="app"></main>
+<div class="shell paper"><aside id="side" aria-label="메뉴"><div id="sideNav"></div></aside><main id="app"></main></div>
 <dialog id="dlg"><div class="dlg">
   <h3>AI가 준 JSON 붙여넣기</h3>
   <p>문제 은행 JSON 또는 해설 JSON 코드 블록 전체를 붙여 넣으세요. 어떤 데이터인지 자동으로 알아봅니다. 이 브라우저에만 저장됩니다.</p>
@@ -656,7 +658,7 @@ function renderHome() {
     h('div', { class: 'doc-top' }, h('span', {}, '방코치 PT면접 연습'), h('span', {}, '문제 은행 · 시험지 · 해설')),
     h('h1', {}, 'PT면접 연습'),
     h('p', { class: 'sub' }, '내가 쓰는 AI로 영역별 PT 문제를 만들고, 골라서 풀고, 해설과 첨삭까지 받는 연습장입니다.'),
-    h('table', { class: 'steps-t' }, h('tbody', {},
+    BANK ? null : h('table', { class: 'steps-t' }, h('tbody', {},
       [['1', '아래 ‘프롬프트 복사’를 눌러 ChatGPT·Claude·Gemini 등 내 AI의 새 채팅에 붙여 넣고 보냅니다.'],
        ['2', 'AI가 묻는 대로 기업·직무·전공·계열·산업, 출제 범위, 작성·발표 시간을 답합니다.'],
        ['3', 'AI가 준 문제 은행 JSON을 ‘JSON 붙여넣기’에 넣으면 영역별 문제 목록이 나타납니다.'],
@@ -962,12 +964,42 @@ function renderExam(pid) {
   app.append(h('footer', {}, '이 시험지는 연습용입니다. 자료의 수치·사례는 면접 전 반드시 직접 확인하세요.'));
 }
 
+
+/* ---------- 왼쪽 메뉴 ---------- */
+function sidebar() {
+  const cur = (location.hash.match(/^#p=([A-Za-z0-9_-]+)/) || [])[1] || '';
+  let s = SB.top('방코치 PT면접 연습', 'PT면접 연습', [['data-sb="prompt"', '① 프롬프트 복사'], ['data-sb="paste"', '② JSON 붙여넣기']]);
+  if (!BANK) {
+    s += SB.btns(Object.entries(SAMPLES).map(([k, x]) => ['data-sb="sample" data-k="' + k + '"', '샘플 체험 · ' + x.name]));
+    s += SB.note('내 AI에서 받은 문제 은행 JSON을 붙여넣으면 이 자리에 영역별 문제 목록이 생깁니다.');
+  } else {
+    const M = BANK.meta || {}, all = BANK.areas.flatMap(a => a.problems), ok = all.filter(p => solOf(p.id)).length;
+    if (SRC.startsWith('sample:')) s += SB.note('샘플 문제 은행을 보고 있습니다.', true) + (jget('pt3:bank', null) && !AUTO ? SB.btns([['data-sb="mine"', '내 문제 은행으로 돌아가기']]) : '');
+    s += SB.link('href="#"', '🏠 ' + ([M.company, M.job].filter(Boolean).join(' · ') || '문제 은행'), !cur) + SB.prog(ok, all.length, '해설 받음');
+    let first = true;
+    BANK.areas.forEach(a => {
+      const open = cur ? a.problems.some(p => p.id === cur) : first; first = false;
+      s += SB.group(a.id + '. ' + a.name, a.problems.filter(p => solOf(p.id)).length + ' / ' + a.problems.length, open,
+        a.problems.map(p => SB.item('href="#p=' + SB.esc(p.id) + '"', p.id, p.title, p.id === cur, solOf(p.id))).join(''));
+    });
+  }
+  SB.paint(s);
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-sb]'); if (!b) return; const a = b.dataset.sb;
+  if (a === 'prompt') toast(await copyText(PROMPT) ? '프롬프트를 복사했습니다. AI 새 채팅에 붙여 넣으세요' : '복사 실패: 프롬프트 전문을 직접 복사하세요');
+  else if (a === 'paste') openDlg();
+  else if (a === 'sample') { setBank(SAMPLES[b.dataset.k].bank, 'sample:' + b.dataset.k); location.hash = ''; render(); }
+  else if (a === 'mine') { setBank(jget('pt3:bank', null), 'user'); location.hash = ''; render(); }
+});
+
 /* ---------- 화면 전환 ---------- */
 $('#toList').onclick = e => { e.preventDefault(); location.hash = ''; };
 function render() {
   const m = location.hash.match(/^#p=([A-Za-z0-9_-]+)/);
   if (m && BANK) { renderExam(m[1]); window.scrollTo(0, 0); }
   else renderHome();
+  sidebar();
 }
 window.addEventListener('hashchange', () => { render(); if (!location.hash) setTimeout(() => { const b = $('#bank'); if (b) b.scrollIntoView(); }, 30); });
 render();

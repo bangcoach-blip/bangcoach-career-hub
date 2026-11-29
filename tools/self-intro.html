@@ -108,9 +108,11 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
 @media(max-width:760px){.flow,.feat{grid-template-columns:1fr 1fr}.pk{grid-template-columns:44px 1fr}.pk span:last-child{grid-column:1/-1}.hero{padding:26px 20px}h1{font-size:25px}.speech .pr{font-size:15.5px}}
 @media print{.dock,.acts,.tools,.noprint,.addv,.vtabs{display:none!important}body{background:#fff}.card{border:0;padding:8px 0}}
 </style>
+<link rel="stylesheet" href="/css/tool-side.css">
+<script src="/js/tool-side.js"></script>
 </head>
 <body>
-<main id="app"></main>
+<div class="shell"><aside id="side" aria-label="메뉴"><div id="sideNav"></div></aside><main id="app"></main></div>
 <div class="dock" id="dock" hidden><a class="btn s" href="#">← 처음</a><span id="dlHost"></span></div>
 <dialog id="dlg"><div class="dlg">
   <h3>AI가 준 JSON 붙여넣기</h3>
@@ -532,8 +534,25 @@ function tmStop() {
 function stopAll() { if (tint) tmStop(); tsec = 0; }
 
 /* ---------- 라우팅·이벤트 ---------- */
+
+/* ---------- 왼쪽 메뉴 ---------- */
+function sidebar() {
+  let s = SB.top('방코치 1분 자기소개', '1분 자기소개', [['data-act="prompt"', '① 프롬프트 복사'], ['data-act="paste"', '② JSON 붙여넣기']]);
+  if (!AUTO) s += SB.btns(Object.entries(SAMPLES).map(([k, x]) => ['data-act="sample" data-k="' + k + '"', '샘플 · ' + x.name]));
+  const has = D && D.versions && D.versions.length;
+  if (!has) s += SB.note('내 AI에서 받은 JSON을 붙여넣으면 이 자리에 자기소개 버전 목록이 생깁니다.');
+  else {
+    const m = M(), v = V();
+    if (SRC.startsWith('sample:')) s += SB.note('샘플을 보고 있습니다.', true) + (jget('intro1:data', null) && !AUTO ? SB.btns([['data-act="mine"', '내 자기소개로 돌아가기']]) : '');
+    s += SB.link('href="#"', '📖 사용법', ROUTE === 'home');
+    s += SB.group([m.name, m.company, m.job].filter(Boolean).join(' · ') || '내 자기소개', D.versions.length + '개 버전', true,
+      D.versions.map((x, i) => SB.item('data-act="ver" data-id="' + SB.esc(x.id) + '"', i + 1, x.label, ROUTE !== 'home' && x.id === v.id, false)).join(''));
+  }
+  SB.paint(s);
+}
+
 function nav(h) { ROUTE = h || ''; render(); window.scrollTo(0, 0); }
-function render() { stopAll(); if (D && D.versions && D.versions.length && ROUTE !== 'home') view(); else home(); }
+function render() { stopAll(); if (D && D.versions && D.versions.length && ROUTE !== 'home') view(); else home(); sidebar(); }
 document.addEventListener('click', e => {
   const ln = e.target.closest('a[href="#"]'); if (ln) { e.preventDefault(); nav('home'); return; }
   const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
@@ -541,7 +560,7 @@ document.addEventListener('click', e => {
   else if (a === 'paste') openDlg();
   else if (a === 'sample') { setData(SAMPLES[b.dataset.k].data, 'sample:' + b.dataset.k); nav(''); }
   else if (a === 'mine') { const o = jget('intro1:data', null); if (o) { setData(o, 'user'); nav(''); } }
-  else if (a === 'ver') { VID = b.dataset.id; render(); }
+  else if (a === 'ver') { VID = b.dataset.id; ROUTE = ''; render(); window.scrollTo(0, 0); }
   else if (a === 'addver') copy(b.dataset.t, '요청 문구를 복사했습니다. 처음 쓰던 AI 채팅창에 보내세요');
   else if (a === 'sm') { SM = b.dataset.m; render(); }
   else if (a === 'pm') { PM = b.dataset.m; render(); }

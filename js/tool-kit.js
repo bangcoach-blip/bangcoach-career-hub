@@ -63,7 +63,8 @@
     /* 목록으로 돌아가는 버튼을 눈에 띄게 */
     '.topbar>a[href="#"],.dock>a[href="#"],#toList{display:inline-flex!important;align-items:center;gap:6px;font-size:15px!important;font-weight:800!important;padding:9px 16px!important;border-radius:10px!important;background:#1c60ef!important;color:#fff!important;border:1px solid #1c60ef!important;text-decoration:none!important;line-height:1.2}' +
     '.topbar>a[href="#"]:hover,.dock>a[href="#"]:hover,#toList:hover{background:#174fc4!important}' +
-    '#bcKit{position:fixed;left:14px;bottom:62px;z-index:45;font-family:inherit}' +
+    '#bcKit{position:fixed;left:14px;bottom:62px;z-index:45;font-family:inherit;display:flex;gap:8px}' +
+    '#bcKit>button.rs{color:#dc2626;border-color:#fecaca}#bcKit>button.rs:hover{background:#fef2f2}' +
     '#bcKit>button{font:inherit;font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer}' +
     '#bcKit .m{position:absolute;left:0;bottom:52px;width:270px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 16px 40px rgba(15,23,42,.18);padding:10px}' +
     '#bcKit .m[hidden]{display:none}' +
@@ -80,15 +81,23 @@
 
   function mount() {
     var box = document.createElement('div'); box.id = 'bcKit';
-    box.innerHTML = '<button type="button" aria-expanded="false">💾 내 기록</button><div class="m" hidden>' +
+    box.innerHTML = '<button type="button" class="tg" aria-expanded="false">💾 내 기록 ▾</button><button type="button" class="rs" title="기록 파일을 자동으로 받은 뒤 모두 지우고 처음부터 시작합니다">↺ 처음부터 다시</button><div class="m" hidden>' +
       '<button type="button" data-k="save">기록 파일로 저장<small>지금까지 만든 내용을 파일로 남깁니다. 다른 컴퓨터에서도 이어 할 수 있습니다.</small></button>' +
       '<button type="button" data-k="load">기록 불러오기<small>저장해 둔 기록 파일을 열어 이어서 합니다.</small></button>' +
       '<button type="button" data-k="reset" class="r">처음부터 다시 하기<small>기록 파일을 자동으로 받은 뒤 모두 지웁니다.</small></button>' +
       '<p>마지막 파일 저장: <b data-k="last"></b></p><input type="file" accept=".json,application/json" hidden></div>';
-    document.body.appendChild(box);
-    var tg = box.firstChild, menu = box.querySelector('.m'), file = box.querySelector('input');
+    /* 왼쪽 메뉴가 있는 화면이면 메뉴 맨 아래에 넣는다 */
+    var side = document.getElementById('side');
+    if (side) {
+      var foot = document.createElement('div'); foot.className = 'sb-foot';
+      foot.appendChild(box);
+      var back = document.querySelector('.bc-back'); if (back) foot.appendChild(back);
+      side.appendChild(foot);
+    } else document.body.appendChild(box);
+    var tg = box.querySelector('.tg'), menu = box.querySelector('.m'), file = box.querySelector('input');
     function open(v) { menu.hidden = !v; tg.setAttribute('aria-expanded', String(v)); if (v) { var s = ls(); box.querySelector('[data-k=last]').textContent = when(s && s.getItem(LAST)); } }
     tg.onclick = function () { open(menu.hidden); };
+    box.querySelector('.rs').onclick = function () { open(false); reset(); };
     document.addEventListener('click', function (e) { if (!box.contains(e.target)) open(false); });
     menu.onclick = function (e) {
       var b = e.target.closest('button[data-k]'); if (!b) return; open(false);

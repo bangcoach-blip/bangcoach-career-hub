@@ -152,9 +152,11 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
 .banner .btn.p{flex:none}
 
 </style>
+<link rel="stylesheet" href="/css/tool-side.css">
+<script src="/js/tool-side.js"></script>
 </head>
 <body>
-<main id="app"></main>
+<div class="shell"><aside id="side" aria-label="메뉴"><div id="sideNav"></div></aside><main id="app"></main></div>
 <div class="dock" id="dock" hidden><a class="btn s" href="#">← 처음</a><span id="dlHost"></span></div>
 <dialog id="dlg"><div class="dlg">
   <h3>AI가 준 JSON 붙여넣기</h3>
@@ -737,9 +739,34 @@ function ivNext() {
 }
 function stopAll() { IV = null; recStop(); clearInterval(tint); tint = null; tsec = 0; try { speechSynthesis.cancel(); } catch (e) {} ivClose(); }
 
+
+/* ---------- 왼쪽 메뉴 ---------- */
+function sidebar() {
+  const cur = ROUTE.startsWith('q:') ? ROUTE.slice(2) : '';
+  let s = SB.top('방코치 경험면접', '경험면접 연습장', [['data-act="prompt"', '① 프롬프트 복사'], ['data-act="tpl"', '② 내 정보 입력 양식'], ['data-act="paste"', '③ JSON 붙여넣기']]);
+  if (!D || !D.set) {
+    s += SB.btns(Object.entries(SAMPLES).map(([k, x]) => ['data-act="sample" data-k="' + k + '"', '샘플 · ' + x.name]));
+    if (jget('exp1:data', null)) s += SB.btns([['data-act="mine"', '내 질문 열기']]);
+    s += SB.note('내 AI에서 받은 JSON을 붙여넣으면 이 자리에 질문 목록이 생깁니다.');
+  } else {
+    const m = M(), Q = QS(), ok = Q.filter(q => D.evals[q.id]).length;
+    if (SRC.startsWith('sample:')) s += SB.note('샘플을 보고 있습니다.', true) + (jget('exp1:data', null) ? SB.btns([['data-act="mine"', '내 질문으로 돌아가기']]) : '');
+    s += SB.link('data-act="back"', '🏠 ' + ([m.company, m.job].filter(Boolean).join(' · ') || '질문 목록'), !ROUTE) + SB.prog(ok, Q.length, '평가 완료') + SB.link('data-act="report"', '📊 종합 리포트', ROUTE === 'report') + SB.link('href="#"', '📖 사용법', ROUTE === 'home');
+    const curQ = cur && Q.find(q => q.id === cur);
+    let first = true;
+    [1, 2, 3, 4, 5].forEach(c => {
+      const L = Q.filter(q => q.cat === c); if (!L.length) return;
+      const open = curQ ? curQ.cat === c : first; first = false;
+      s += SB.group(CATS[c][0] + ' ' + CATS[c][1], L.filter(q => D.evals[q.id]).length + ' / ' + L.length, open, L.map(q => SB.item('data-act="open" data-id="' + SB.esc(q.id) + '"', q.id.replace(/^q/i, ''), q.q, q.id === cur, D.evals[q.id])).join(''));
+    });
+  }
+  SB.paint(s);
+}
+
 /* ---------- 라우팅·이벤트 ---------- */
 function nav(h) { stopAll(); ROUTE = h || ''; render(); window.scrollTo(0, 0); }
-function render() { if (!D || !D.set || ROUTE === 'home') return home(); if (ROUTE.startsWith('q:')) return detail(ROUTE.slice(2)); if (ROUTE === 'report') return report(); list(); }
+function render() { draw(); sidebar(); }
+function draw() { if (!D || !D.set || ROUTE === 'home') return home(); if (ROUTE.startsWith('q:')) return detail(ROUTE.slice(2)); if (ROUTE === 'report') return report(); list(); }
 document.addEventListener('click', e => {
   const ln = e.target.closest('a[href="#"]'); if (ln) { e.preventDefault(); nav('home'); return; }
   const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
