@@ -91,6 +91,9 @@
     if (side) {
       var foot = document.createElement('div'); foot.className = 'sb-foot';
       foot.appendChild(box);
+      var slug = { '인성면접': 'insung', '경험면접': 'exp', '상황면접': 'sit', '1분자기소개': 'intro', 'PT면접': 'pt', '자기소개서': 'cover' }[NAME] || 'start';
+      var gd = document.createElement('a'); gd.className = 'sb-link'; gd.href = '/tools/guide.html#' + slug; gd.target = '_blank'; gd.rel = 'noopener';
+      gd.innerHTML = '<span>📘 사용 가이드 · 막혔을 때</span>'; foot.appendChild(gd);
       var back = document.querySelector('.bc-back'); if (back) foot.appendChild(back);
       side.appendChild(foot);
     } else document.body.appendChild(box);

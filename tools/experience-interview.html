@@ -554,6 +554,7 @@ function home() {
     '<div class="acts"><button class="btn big w" data-act="prompt">① 프롬프트 복사</button><button class="btn big g" data-act="tpl">② 내 정보 입력 양식 복사</button><button class="btn big g" data-act="paste">③ JSON 붙여넣기</button>' + Object.entries(SAMPLES).map(([k, s]) => '<button class="btn big g" data-act="sample" data-k="' + k + '">샘플 · ' + esc(s.name) + '</button>').join('') + (own ? '<button class="btn big g" data-act="mine">내 질문 열기</button>' : '') + '</div>' +
     '<div class="flow"><div><b>STEP 1</b>프롬프트를 내 AI 새 채팅에 붙여넣기</div><div><b>STEP 2</b>내 경험 정리·이력서·자소서를 먼저 알려 주고 질문 목록 JSON 받기</div><div><b>STEP 3</b>JSON을 여기에 붙여넣고 질문 고르기</div><div><b>STEP 4</b>상세 요청문을 AI에 보내 5Whys·SPARK 받기</div></div></section>' +
     '<div class="card"><h3>이 페이지에서 할 수 있는 것</h3><div class="feat"><div><b>5가지 카테고리 질문</b>인재상, 직무, 보편 경험, 감정·정서, 이력서 심층 탐색. 긍정형·부정형 쌍으로 만들어집니다.</div><div><b>5Whys 의도 분석</b>면접관이 왜 묻는지 꼬리를 물어 파고들고, 흔한 함정까지 짚어 줍니다.</div><div><b>SPARK 답변</b>두괄식 베스트 답변과 내 이력서 기반 답변. 이력서가 없으면 작성 가이드라인으로 대신합니다.</div><div><b>말하기 연습 · 면접관 모드</b>타이머를 켜고 말로 답하면 글자로 적어 줍니다. 면접관 목소리로 질문과 꼬리질문을 이어서 들으며 실전처럼 연습합니다.</div></div></div>';
+  $('#app').insertAdjacentHTML('beforeend', SB.saveCard() + SB.helpCard('exp', PROMPT));
 }
 function qStatus(id) { return D.evals[id] ? '평가 완료' : D.details[id] ? (missAns(D.details[id]).length ? '빈 칸 있음' : '상세 있음') : '상세 요청 전'; }
 function tags(q) {

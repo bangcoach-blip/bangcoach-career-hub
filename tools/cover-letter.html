@@ -65,6 +65,8 @@ dialog h3{margin:0 0 6px}dialog p{margin:0 0 10px;font-size:13.5px;color:var(--m
 #toast.on{opacity:1}
 @media(max-width:1040px){.cols{grid-template-columns:1fr}}
 @media(max-width:760px){.work{grid-template-columns:1fr}.side{position:static}}
+.reqbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid #e2e8f0}
+.exph{margin:16px 0 8px;font-size:13.5px;font-weight:800;color:#0f172a}.exph span{font-weight:500;color:#64748b;margin-left:6px;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -226,7 +228,7 @@ function buildRequest(items) {
     it.exps.forEach(e => { L.push('- ' + e.name); [['S', '상황'], ['P', '문제'], ['A', '행동'], ['R', '결과'], ['K', '배움']].forEach(k => { if (e.spark[k[0]]) L.push('  ' + k[1] + ': ' + e.spark[k[0]]); }); });
   });
   L.push('', '[출력 형식]', '설명 없이 아래 JSON만 코드 블록 하나로 출력해 주세요. 모든 항목을 위 순서대로, id를 그대로 사용합니다.',
-    '{"items":[{"id":"항목 id","title":"헤드라인","body":"본문(문단은 \\n으로 구분)","feedback":["1차 초안에서 무엇을 왜 고쳤는지","직접 확인하거나 보완할 점"]}]}');
+    '{"items":[{"id":"항목 id","name":"항목 이름","title":"헤드라인","body":"본문(문단은 \\n으로 구분)","feedback":["1차 초안에서 무엇을 왜 고쳤는지","직접 확인하거나 보완할 점"]}]}');
   return L.join('\n');
 }
 function readResult(text) {
@@ -245,14 +247,21 @@ function readResult(text) {
     cut = true;
   }
   let n = 0;
-  list.forEach(r => {
-    const it = S.items.find(i => i.id === r.id);
-    if (!it || !r.body) return;
+  /* id가 바뀐 경우(요청 뒤 경험을 다시 불러옴 등) 이름 → 마지막 요청 순서 → 화면 순서로 찾는다 */
+  const anyId = list.some(r => S.items.some(i => i.id === r.id));
+  const order = (S.lastReq || []).map(id => S.items.find(i => i.id === id)).filter(Boolean);
+  const used = new Set();
+  list.forEach((r, k) => {
+    let it = S.items.find(i => i.id === r.id);
+    if (!it && (r.name || r.item)) it = S.items.find(i => !used.has(i.id) && norm(i.name) === norm(r.name || r.item));
+    if (!it && !anyId && order.length === list.length) it = order[k];
+    if (!it || !r.body || used.has(it.id)) return;
+    used.add(it.id);
     if (it.result) it.prev = it.result;
     it.result = { title: r.title || '', body: String(r.body), feedback: arr(r.feedback) };
     n++;
   });
-  return { n, cut };
+  return { n, cut, list: list.length };
 }
 
 /* ---------- 화면 ---------- */
@@ -267,23 +276,26 @@ function render() {
     '<div class="card"><div class="row" style="align-items:flex-end"><label class="f">지원 기업<input type="text" data-top="company" value="' + esc(S.company) + '" placeholder="예: 한빛식품"></label><label class="f">지원 직무<input type="text" data-top="job" value="' + esc(S.job) + '" placeholder="예: 품질관리"></label><button class="btn" data-act="import">경험 데이터 불러오기</button><button class="btn" data-act="sample">예시 보기</button><button class="btn" data-act="upload">분석 자료 업로드</button></div>' +
     S.mats.map((m, i) => '<div class="mat"><select data-kind="' + i + '">' + ['기업', '직무', '산업'].map(k => '<option' + (m.kind === k ? ' selected' : '') + '>' + k + '</option>').join('') + '</select><span>' + esc(m.name) + '</span>' + (m.full < 50 ? '<span class="tag w">글자를 읽지 못함 · AI에 파일 직접 첨부</span>' : m.full > m.text.length ? '<span class="tag w">길어서 앞 ' + m.text.length.toLocaleString() + '자만 · AI에 파일도 첨부</span>' : '<span class="tag">' + m.text.length.toLocaleString() + '자</span>') + '<span class="sp"></span><button class="btn s" data-delmat="' + i + '">삭제</button></div>').join('') +
     (S.mats.reduce((a, m) => a + m.text.length, 0) > MAT_TOTAL ? '<div class="mat"><span class="tag w">자료 합계가 ' + MAT_TOTAL.toLocaleString() + '자를 넘어 뒷부분은 요청문에서 빠집니다. AI에 파일을 직접 첨부해 주세요.</span></div>' : '') + '</div>' +
-    '<div class="card"><div class="row"><button class="btn p" data-act="copy">전체 요청문 복사</button><button class="btn p" data-act="paste">AI 답변 붙여넣기</button>' + (done && rest ? '<button class="btn" data-act="rest">남은 ' + rest + '개 항목 이어서 요청</button>' : '') + '<span class="sp"></span><span class="tag n">' + done + ' / ' + S.items.length + ' 항목 완료</span><button class="btn" data-act="doc">Word 내려받기</button><button class="btn" data-act="txt">TXT</button></div></div>' +
+    '<div class="card"><div class="row"><span style="font-size:13.5px;color:#64748b">왼쪽에서 항목을 고르고, ②칸 아래에서 요청문 복사 → AI 답변 붙여넣기를 하세요.</span>' + (done && rest ? '<button class="btn" data-act="rest">남은 ' + rest + '개 항목 이어서 요청</button>' : '') + '<span class="sp"></span><span class="tag n">' + done + ' / ' + S.items.length + ' 항목 완료</span><button class="btn" data-act="doc">Word 내려받기</button><button class="btn" data-act="txt">TXT</button></div></div>' +
     '<div class="work"><aside class="card side"><div class="grp">기본 항목</div>' + group('basic') + '<div class="grp">기업별 항목</div>' + group('corp') + '<button class="btn" data-act="add" style="width:100%;margin-top:12px">+ 항목 추가</button></aside><main>' +
     '<div class="card"><div class="row" style="align-items:flex-end"><label class="f">항목 이름<input type="text" data-f="name" value="' + esc(it.name) + '"></label><label class="f" style="flex:0 0 170px;min-width:150px">작성 기준<select data-f="type">' + Object.keys(TYPES).map(t => '<option' + (t === it.type ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label><label class="f" style="flex:0 0 110px;min-width:100px">글자 수<input type="number" min="100" step="50" data-f="limit" value="' + it.limit + '"></label><button class="btn danger" data-act="del">항목 삭제</button></div><label class="f" style="margin-top:8px">문항 원문<textarea rows="2" data-f="question" placeholder="지원서의 문항을 그대로 붙여넣으세요">' + esc(it.question) + '</textarea></label></div>' +
     '<div class="cols"><section class="card"><h2><b>1</b>경험 정리 1차 초안</h2>' +
     (it.src.length ? '<div class="draft">' + it.src.map(p => '<p>' + esc(p.text) + (p.from ? '<span class="from">↳ ' + esc(p.from) + '</span>' : '') + '</p>').join('') + '</div>' : '<div class="empty">연결된 경험이 없습니다.<br>[경험 데이터 불러오기]를 누르거나 아래에 직접 적어 주세요.</div>') +
     (it.fromMap ? '' : '<textarea rows="5" data-f="memo" placeholder="이 항목에 쓸 경험을 직접 적어 주세요 (상황, 행동, 결과)" style="margin-top:10px">' + esc(it.src.map(p => p.text).join('\n')) + '</textarea>') +
+    (it.exps.length ? '<div class="exph">이 항목에 쓴 경험 <span>누르면 SPARK 정리가 펼쳐집니다</span></div>' : '') +
     it.exps.map(e => '<details class="exp"><summary>' + esc(e.name) + '</summary>' + [['S', '상황'], ['P', '문제'], ['A', '행동'], ['R', '결과'], ['K', '배움']].filter(k => e.spark[k[0]]).map(k => '<p><b>' + k[1] + '</b> ' + esc(e.spark[k[0]]) + '</p>').join('') + '</details>').join('') +
     '</section><section class="card"><h2><b>2</b>방코치 피드백 반영본<span class="sp"></span>' + (it.prev ? '<button class="btn s" data-act="undo">이전 글로 되돌리기</button>' : '') + '</h2>' +
-    (it.result ? '' : '<div class="empty">[전체 요청문 복사] → AI에 붙여넣기 → [AI 답변 붙여넣기]를 하면 여기에 채워집니다. 직접 써도 됩니다.</div>') +
+    (it.result ? '' : '<div class="empty">아래 [이 항목 요청문 복사] → AI에 붙여넣기 → [AI 답변 붙여넣기]를 하면 여기에 채워집니다. 직접 써도 됩니다.</div>') +
     '<input type="text" data-r="title" placeholder="헤드라인" value="' + esc(it.result ? it.result.title : '') + '" style="font-weight:800;margin-bottom:8px"><textarea id="res" data-r="body" placeholder="본문">' + esc(it.result ? it.result.body : '') + '</textarea>' + countText(it) +
     (it.result && it.result.feedback.length ? '<div class="fb"><b>방코치 피드백</b><ul>' + it.result.feedback.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul></div>' : '') +
+    '<div class="reqbar"><button class="btn p" data-act="copyone">' + (it.result ? '이 항목 다시 요청' : '이 항목 요청문 복사') + '</button><button class="btn p" data-act="paste">AI 답변 붙여넣기</button><span class="sp"></span><button class="btn" data-act="copy">전체 ' + S.items.length + '개 한 번에 요청</button></div>' +
     '</section></div></main></div>';
 }
 
 function openDlg(html) { dlg.innerHTML = html; dlg.showModal(); }
 function copy(items) {
   const text = buildRequest(items);
+  S.lastReq = items.map(i => i.id); save();
   openDlg('<h3>요청문 (' + items.length + '개 항목 · ' + text.length.toLocaleString() + '자)</h3><p>복사해서 ChatGPT·제미나이·Claude에 붙여넣고, 답변 전체를 복사해 오세요.' + (S.mats.some(m => m.full > m.text.length || m.full < 50) ? ' 일부 자료는 파일을 직접 첨부해 주세요.' : '') + '</p><textarea id="req" readonly>' + esc(text) + '</textarea><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" data-act="close">닫기</button><button class="btn p" data-act="docopy">복사하기</button></div>');
 }
 function download(ext) {
@@ -336,6 +348,7 @@ document.addEventListener('click', e => {
   const a = b.dataset.act, it = cur();
   if (a === 'close') dlg.close();
   else if (a === 'copy') copy(S.items);
+  else if (a === 'copyone') copy([it]);
   else if (a === 'rest') copy(S.items.filter(i => !i.result));
   else if (a === 'docopy') {
     const t = $('#req');
@@ -345,7 +358,7 @@ document.addEventListener('click', e => {
   else if (a === 'paste') openDlg('<h3>AI 답변 붙여넣기</h3><p>답변 전체를 붙여넣으세요. 이미 쓴 글이 있는 항목은 새 글로 바뀌며, 한 번 되돌릴 수 있습니다.</p><textarea id="in"></textarea><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" data-act="close">닫기</button><button class="btn p" data-act="apply">반영하기</button></div>');
   else if (a === 'apply') {
     const r = readResult($('#in').value);
-    if (!r.n) { toast('반영할 항목을 찾지 못했습니다. 답변의 JSON 전체를 붙여넣어 주세요.'); return; }
+    if (!r.n) { toast(r.list ? '답변은 읽었지만 맞는 항목을 찾지 못했습니다. 이 화면에서 요청문을 다시 복사해 AI에 보내 주세요.' : '답변에서 JSON을 찾지 못했습니다. AI 답변의 코드 블록 전체를 붙여넣어 주세요.'); return; }
     dlg.close(); save(); render();
     toast(r.n + '개 항목을 반영했습니다' + (r.cut ? ' · 답변이 중간에 잘렸으면 [남은 항목 이어서 요청]을 눌러 주세요' : ''));
   }
