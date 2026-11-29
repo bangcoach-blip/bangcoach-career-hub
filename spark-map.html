@@ -449,7 +449,7 @@ dialog::backdrop{background:rgba(15,23,42,.35)}
   <nav class="nav" id="nav">
     <a href="#work">작업실</a><a href="#review">종합 평가</a><a href="#map">연결 지도</a><a href="#exps">경험 카드</a><a href="#board">항목별 설계</a><a href="#final">최종 배치표</a><a href="#plan">부족한 곳</a><a href="#resume">이력서</a>
   </nav>
-  <div class="tools"><span class="aib" id="aiBadge">연결 확인 중</span><button class="btn" id="btnWipe" hidden>전체 초기화</button><button class="btn" id="btnLoad">데이터 불러오기</button><button class="btn primary" id="btnPrint" onclick="window.print()">PDF 저장</button></div>
+  <div class="tools"><span class="aib" id="aiBadge">연결 확인 중</span><button class="btn" id="btnWipe" hidden>전체 초기화</button><a class="btn" href="/samples/spark-cj-marketing.html" target="_blank" rel="noopener">완성 사례 보기</a><button class="btn" id="btnLoad">데이터 불러오기</button><button class="btn primary" id="btnPrint" onclick="window.print()">PDF 저장</button></div>
 </div></header>
 
 <main id="app" class="wrap"></main>
@@ -2561,7 +2561,7 @@ function render(){
   document.title="경험 지도 · "+((D.meta&&D.meta.name)||"SPARK");
 }
 function empty(){
-  app.innerHTML='<div class="empty"><p class="eyebrow">SPARK 경험 지도</p><h1>아직 데이터가 없습니다</h1><p class="lead">코치가 내보내기에서 준 경험 지도 데이터(JSON)를 붙여넣으면 지도가 열립니다.</p><button class="btn primary" id="emptyBtn">데이터 붙여넣기</button></div>';
+  app.innerHTML='<div class="empty"><p class="eyebrow">SPARK 경험 지도</p><h1>아직 데이터가 없습니다</h1><p class="lead">코치가 내보내기에서 준 경험 지도 데이터(JSON)를 붙여넣으면 지도가 열립니다.</p><button class="btn primary" id="emptyBtn">데이터 붙여넣기</button> <a class="btn" href="/samples/spark-cj-marketing.html" target="_blank" rel="noopener">완성 사례 보기 (CJ제일제당 마케팅)</a></div>';
   document.getElementById("emptyBtn").onclick=openDlg;
 }
 function validate(d){

@@ -154,6 +154,7 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
 </style>
 <link rel="stylesheet" href="/css/tool-side.css">
 <script src="/js/tool-side.js"></script>
+<script src="/js/case-sample.js"></script>
 </head>
 <body>
 <div class="shell"><aside id="side" aria-label="메뉴"><div id="sideNav"></div></aside><main id="app"></main></div>
@@ -744,6 +745,7 @@ function stopAll() { IV = null; recStop(); clearInterval(tint); tint = null; tse
 function sidebar() {
   const cur = ROUTE.startsWith('q:') ? ROUTE.slice(2) : '';
   let s = SB.top('방코치 경험면접', '경험면접 연습장', [['data-act="prompt"', '① 프롬프트 복사'], ['data-act="tpl"', '② 내 정보 입력 양식'], ['data-act="paste"', '③ JSON 붙여넣기']]);
+  if (window.CASE_SAMPLE) s += SB.btns([['data-act="case"', '사례로 체험 · ' + CASE_SAMPLE.name]]) + SB.note('가상 취준생의 <a href="' + CASE_SAMPLE.map + '" target="_blank" rel="noopener">완성된 경험 지도</a> 자료를 복사합니다. 프롬프트를 보낸 AI 채팅에 붙여넣으세요.');
   if (!D || !D.set) {
     s += SB.btns(Object.entries(SAMPLES).map(([k, x]) => ['data-act="sample" data-k="' + k + '"', '샘플 · ' + x.name]));
     if (jget('exp1:data', null)) s += SB.btns([['data-act="mine"', '내 질문 열기']]);
@@ -772,6 +774,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
   if (a === 'prompt') copy(PROMPT, '프롬프트를 복사했습니다. 내 AI 새 채팅에 붙여넣으세요');
   else if (a === 'paste') openDlg();
+  else if (a === 'case' && window.CASE_SAMPLE) copy(CASE_SAMPLE.exp, '사례 입력 자료를 복사했어요. 프롬프트를 보낸 AI 채팅에 붙여넣으세요');
   else if (a === 'tpl') copy(TPL, '입력 양식을 복사했습니다. 채워서 프롬프트를 붙여넣은 AI 채팅에 보내세요');
   else if (a === 'sample') { setData(dataOf('sample:' + b.dataset.k), 'sample:' + b.dataset.k); nav(''); }
   else if (a === 'mine') { const o = jget('exp1:data', null); if (o) { setData(o, 'user'); nav(''); } }
