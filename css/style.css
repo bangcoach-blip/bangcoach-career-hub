@@ -2047,6 +2047,42 @@ body.slide-lock {
   color: var(--muted-dim);
 }
 
+.footer-sns {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-sns a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  transition: color .2s, border-color .2s;
+}
+
+.footer-sns a:hover {
+  color: #1c60ef;
+  border-color: #1c60ef;
+}
+
+.footer-sns svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .privacy-note {
   color: var(--muted) !important;
   font-weight: 500;
