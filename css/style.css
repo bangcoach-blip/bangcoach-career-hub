@@ -52,6 +52,13 @@ body {
   color: var(--ink);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  /* 한글이 단어 중간에서 끊기지 않게, 줄 끝에 한 글자만 남지 않게 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+p, h1, h2, h3, h4, li, dd {
+  text-wrap: pretty;
 }
 
 a {
