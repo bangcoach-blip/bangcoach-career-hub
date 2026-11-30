@@ -21,7 +21,7 @@ async function loadHomeBlog() {
     const card = document.createElement("button");
     card.className = "home-post";
     card.innerHTML = `
-      <div class="home-post-thumb">${post.cover ? `<img src="${hEsc(post.cover)}" alt="" loading="lazy" />` : `<span>${hEsc((post.category || "BLOG").slice(0, 8))}</span>`}</div>
+      <div class="home-post-thumb">${post.cover ? `<img src="${hEsc(post.cover)}" alt="${hEsc(post.title)} 썸네일" loading="lazy" />` : `<span>${hEsc((post.category || "BLOG").slice(0, 8))}</span>`}</div>
       <div class="home-post-body">
         <span class="home-post-meta">${[post.date, post.category].filter(Boolean).map(hEsc).join(" · ")}</span>
         <h3 class="home-post-title">${hEsc(post.title)}</h3>

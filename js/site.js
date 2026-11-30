@@ -167,7 +167,7 @@ function renderBlogList() {
         <span class="blog-card-date">${meta}</span>
         ${post.notion ? `<div class="card-foot">${Likes.chip(post.id, post.likes)}</div>` : ""}
       </div>
-      ${post.cover ? `<div class="blog-card-thumb"><img src="${escHtml(post.cover)}" alt="" loading="lazy" /></div>` : ""}
+      ${post.cover ? `<div class="blog-card-thumb"><img src="${escHtml(post.cover)}" alt="${escHtml(post.title)} 썸네일" loading="lazy" /></div>` : ""}
     `;
     card.addEventListener("click", () => openBlogPost(idx));
     blogListEl.appendChild(card);
@@ -270,7 +270,7 @@ async function loadVideos() {
     const thumb = id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : "";
     // 노션에 올린 영상 파일: 1초 지점 화면을 썸네일로 사용
     const media = thumb
-      ? `<img class="video-thumb" src="${thumb}" alt="" loading="lazy" />`
+      ? `<img class="video-thumb" src="${thumb}" alt="${escHtml(v.title || "강의 영상")} 썸네일" loading="lazy" />`
       : v.uploaded
         ? `<video class="video-thumb" src="${v.url}#t=1" preload="metadata" muted playsinline></video>`
         : "";
