@@ -2104,3 +2104,11 @@ body.slide-lock {
     padding: 64px 20px 32px;
   }
 }
+
+/* 검색 엔진용 정적 링크: 푸터 사이트 안내 */
+.footer-links{max-width:960px;margin:0 auto 18px;text-align:center}
+.footer-links h2{font-size:14px;font-weight:800;margin:0 0 8px;color:inherit}
+.footer-links ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px}
+.footer-links a{color:inherit;opacity:.8;font-size:13px;text-decoration:none}
+.footer-links a:hover{opacity:1;text-decoration:underline}
+.tool-fallback{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}

@@ -1,6 +1,9 @@
 {
   "rewrites": [
     { "source": "/tool/:id", "destination": "/api/tool?id=:id" },
-    { "source": "/tool/:id/:f", "destination": "/api/tool?id=:id&f=:f" }
+    { "source": "/tool/:id/:f", "destination": "/api/tool?id=:id&f=:f" },
+    { "source": "/blog", "destination": "/api/blog-page" },
+    { "source": "/blog/:id", "destination": "/api/blog-page?id=:id" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" }
   ]
 }
