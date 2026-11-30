@@ -5,6 +5,9 @@ const BLOG = "블로그";
 const norm = (v) => String(v || "").replace(/-/g, "").toLowerCase();
 
 module.exports = async function handler(req, res) {
+  // 검색용 블로그 페이지(/blog)와 사이트맵(/sitemap.xml)도 이 함수가 맡습니다 (무료 플랜 함수 12개 제한)
+  if (req.query.view === "page") return require("./_blog-page")(req, res);
+  if (req.query.view === "sitemap") return require("./_sitemap")(req, res);
   const dbId = process.env.NOTION_CONTENT_DB_ID;
   if (!process.env.NOTION_TOKEN || !dbId) {
     res.status(200).json({ configured: false, posts: [] });
