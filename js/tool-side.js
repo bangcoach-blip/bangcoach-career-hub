@@ -35,6 +35,18 @@ window.SB = (function () {
     },
     /* 다시 그린 뒤에도 보던 탭을 유지 (같은 화면 안에서만 쓰기) */
     restoreTab: function () { var k = this._tab; if (!k) return; var b = document.querySelector('.qtabs [data-tab="' + k + '"]'); if (b && b.getAttribute('aria-selected') !== 'true') b.click(); },
+    /* 붙여넣기 실패 이유를 학생 말로 */
+    pasteErr: function (e, txt) {
+      var d = document.querySelector('dialog[open] textarea');
+      var t = String(txt != null ? txt : (d ? d.value : '')).trim(), m = String(e && e.message || '');
+      var tech = e instanceof SyntaxError || /JSON|Unexpected|position|token|property name|end of/i.test(m);
+      if (!tech) return '읽을 수 없습니다: ' + m;
+      if (!t) return '붙여넣은 내용이 없습니다. AI 답변의 코드블록 오른쪽 위 [복사] 버튼을 누른 뒤 여기에 붙여넣으세요.';
+      if (t.indexOf('{') < 0) return '코드블록(중괄호 { }로 시작하는 부분)이 없습니다. AI 답변 글이 아니라 코드블록을 복사했는지 확인하세요. 코드블록이 없다면 AI에게 "코드블록 하나로 다시 줘"라고 보내세요.';
+      var o = (t.match(/[{\[]/g) || []).length, c = (t.match(/[}\]]/g) || []).length;
+      if (o > c) return 'AI 답변이 중간에 끊긴 것 같습니다. AI 채팅에 "코드블록이 중간에 끊겼어. 처음부터 전체를 코드블록 하나로 다시 줘"라고 보낸 뒤 새 코드블록을 복사하세요.';
+      return '형식이 조금 깨져 읽지 못했습니다. AI 채팅에 "JSON 코드블록 하나로 다시 줘"라고 보내 새 코드블록을 복사하세요.';
+    },
     paint: function (html) {
       var el = document.getElementById('sideNav'); if (!el) return;
       var sc = el.scrollTop; el.innerHTML = html; el.scrollTop = sc;
@@ -65,4 +77,41 @@ document.addEventListener('click', function (e) {
     return;
   }
   document.querySelectorAll('details.more[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
+});
+
+/* 휴대폰: 메뉴를 접어서 본문이 먼저 보이게 */
+(function () {
+  function setup() {
+    var side = document.getElementById('side'); if (!side || side.querySelector('.sb-toggle')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'sb-toggle'; b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = '<span>☰ 메뉴 · 질문 목록</span><i>펼치기</i>';
+    b.onclick = function () { var o = side.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); b.querySelector('i').textContent = o ? '접기' : '펼치기'; };
+    side.insertBefore(b, side.firstChild);
+    side.addEventListener('click', function (e) { if (window.innerWidth <= 900 && e.target.closest('#sideNav .sb-q, #sideNav .sb-link') && side.classList.contains('open')) b.click(); });
+  }
+  /* 같은 버튼이 본문에 보이면 왼쪽 메뉴의 같은 버튼은 숨김 */
+  function dedupe() {
+    var app = document.getElementById('app'), nav = document.getElementById('sideNav'); if (!app || !nav) return;
+    var keys = {}; app.querySelectorAll('[data-act],[data-sb]').forEach(function (x) { if (x.offsetParent !== null || x.closest('.hero')) keys[(x.dataset.act || x.dataset.sb) + '|' + (x.dataset.k || '')] = 1; });
+    nav.querySelectorAll('.sb-acts [data-act],.sb-acts [data-sb]').forEach(function (x) { x.classList.toggle('sb-dup', !!keys[(x.dataset.act || x.dataset.sb) + '|' + (x.dataset.k || '')]); });
+    nav.querySelectorAll('.sb-acts').forEach(function (g) { g.classList.toggle('sb-alldup', !g.querySelector('.sb-btn:not(.sb-dup)')); });
+  }
+  var t; function later() { clearTimeout(t); t = setTimeout(dedupe, 30); }
+  function go() { setup(); dedupe(); var app = document.getElementById('app'), nav = document.getElementById('sideNav'); if (window.MutationObserver) { app && new MutationObserver(later).observe(app, { childList: true, subtree: true }); nav && new MutationObserver(later).observe(nav, { childList: true }); } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
+/* AI 답변 붙여넣기: 창이 열리면 클립보드에 있는 코드블록을 미리 채워 둔다 */
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('[data-act="paste"],[data-sb="paste"]')) return;
+  setTimeout(function () {
+    var d = document.querySelector('dialog[open]'), ta = d && d.querySelector('textarea'); if (!ta || ta.value.trim()) return;
+    if (!navigator.clipboard || !navigator.clipboard.readText) return;
+    navigator.clipboard.readText().then(function (s) {
+      if (!s || s.indexOf('{') < 0 || ta.value.trim()) return;
+      ta.value = s; ta.dispatchEvent(new Event('input', { bubbles: true }));
+      var n = d.querySelector('.sb-clip'); if (!n) { n = document.createElement('p'); n.className = 'sb-clip'; ta.parentNode.insertBefore(n, ta); }
+      n.textContent = '✓ 방금 복사한 AI 답변을 미리 넣어 두었습니다. [불러오기]만 누르세요.';
+    }).catch(function () {});
+  }, 60);
 });

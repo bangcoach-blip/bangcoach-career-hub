@@ -164,7 +164,7 @@ h4{margin:0}
 <div class="shell"><aside id="side" aria-label="메뉴"><div id="sideNav"></div></aside><main id="app"></main></div>
 <div class="dock" id="dock" hidden><a class="btn s" href="#">← 처음</a><span id="dlHost"></span></div>
 <dialog id="dlg"><div class="dlg">
-  <h3>AI가 준 AI 답변 붙여넣기</h3>
+  <h3>AI 답변 붙여넣기</h3>
   <p class="note">AI 답변의 코드블록 오른쪽 위 복사 버튼으로 전체를 복사해 붙여넣으세요. 질문 목록, 질문 상세, 꼬리질문, 평가 모두 여기에 넣으면 됩니다.</p>
   <textarea id="ta2" spellcheck="false" placeholder='{"kind": "sit-set", ...}'></textarea>
   <div class="row"><span class="err" id="err"></span><span><button class="btn" id="dlgClose">닫기</button> <button class="btn p" id="dlgOk">불러오기</button></span></div>
@@ -555,7 +555,7 @@ $('#dlgOk').onclick = () => {
       } else { const fo = !d.hint && !d.best && !d.guide; applyAns(d); if (fo) { st().fsrc[id] = hash((st().ans[id] || '').trim()); saveST(); } }
       saveD(); dlg.close(); toast(k === 'sit-eval' ? '평가를 불러왔습니다' : (missAns(D.details[id]).length ? '불러왔습니다 · 빈 칸이 있어 다시 요청할 수 있습니다' : '불러왔습니다')); nav('q:' + id);
     } else throw new Error('kind가 sit-set / sit-answer / sit-eval 이어야 합니다.');
-  } catch (e) { $('#err').textContent = '읽을 수 없습니다: ' + e.message; }
+  } catch (e) { $('#err').textContent = SB.pasteErr(e); }
 };
 
 /* ---------- 요청문 ---------- */

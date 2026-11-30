@@ -257,7 +257,7 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
 </div>
 <div class="shell paper"><aside id="side" aria-label="메뉴"><div id="sideNav"></div></aside><main id="app"></main></div>
 <dialog id="dlg"><div class="dlg">
-  <h3>AI가 준 AI 답변 붙여넣기</h3>
+  <h3>AI 답변 붙여넣기</h3>
   <p>문제 은행 JSON 또는 해설 JSON 코드 블록 전체를 붙여 넣으세요. 어떤 데이터인지 자동으로 알아봅니다. 이 브라우저에만 저장됩니다.</p>
   <textarea id="ta" spellcheck="false" placeholder='{"kind": "pt-bank", ...}  또는  {"kind": "pt-solution", ...}'></textarea>
   <div class="row"><span class="err" id="err"></span><span><button class="btn" id="dlgClose">닫기</button> <button class="btn primary" id="dlgOk">불러오기</button></span></div>
@@ -624,7 +624,7 @@ $('#dlgOk').onclick = () => {
       if (location.hash) location.hash = ''; else render();
       setTimeout(() => { const s = $('#bank'); if (s) s.scrollIntoView(); }, 80);
     }
-  } catch (e) { $('#err').textContent = '읽을 수 없습니다: ' + e.message; }
+  } catch (e) { $('#err').textContent = SB.pasteErr(e); }
 };
 
 /* ---------- 타이머 ---------- */
@@ -829,7 +829,7 @@ function renderExam(pid) {
     h('div', { class: 'acts', style: 'margin:0;align-items:center' }, h('button', { class: 'btn dark', onclick: () => {
       try { const d = parseLoose(ta2.value); if (!d.model) throw new Error('model(모범답안)이 없습니다.'); if (d.problemId && d.problemId !== pid) throw new Error('이 해설은 ' + d.problemId + ' 문제용입니다. 지금은 ' + pid + ' 문제입니다.');
         d.problemId = pid; jset('pt3sol:' + bkey() + ':' + pid, d); toast('해설을 열었습니다'); render();
-      } catch (e) { er2.textContent = '읽을 수 없습니다: ' + e.message; } } }, '해설 열기'), er2));
+      } catch (e) { er2.textContent = SB.pasteErr(e, ta2.value); } } }, '해설 열기'), er2));
   const reqSec = sec('request', X ? (X.feedback ? '해설 다시 받기' : '내 답안 첨삭 받기') : '베스트 답안 받기', X ? (X.feedback ? '답안을 고쳐 쓴 뒤 다시 첨삭을 받고 싶으면 같은 방법으로 요청하세요.' : '베스트 답안을 참고해 내 답안을 쓴 뒤, 첨삭을 받아 보세요.') : '답안을 쓰기 전에 AI에게 베스트 답안과 해설을 먼저 받아 볼 수 있습니다.', X && X.feedback ? h('details', {}, h('summary', { style: 'cursor:pointer;font-weight:700' }, '다시 요청하기 펼치기'), reqBox) : reqBox);
   /* 해설이 없으면 베스트 답안 받기를 먼저, 있으면 내 답안 다음에 */
   if (X) app.append(mineSec, reqSec); else app.append(reqSec, mineSec);
