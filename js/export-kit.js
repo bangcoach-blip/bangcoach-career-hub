@@ -253,7 +253,7 @@
       b.addEventListener('click', function () { wrap.classList.remove('open'); run(it[0], o); });
       menu.appendChild(b);
     });
-    btn.addEventListener('click', function (e) { e.stopPropagation(); wrap.classList.toggle('open'); });
+    btn.addEventListener('click', function (e) { e.stopPropagation(); /* 위쪽 공간이 모자라면 아래로 펼친다 */ wrap.classList.toggle('down', wrap.getBoundingClientRect().top < 280); wrap.classList.toggle('open'); });
     document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) wrap.classList.remove('open'); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') wrap.classList.remove('open'); });
     wrap.appendChild(menu); wrap.appendChild(btn);
