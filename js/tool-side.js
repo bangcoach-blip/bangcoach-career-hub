@@ -28,10 +28,41 @@ window.SB = (function () {
         (prompt ? '<details class="sb-pv" data-noexport><summary>프롬프트 전문 보기 (' + prompt.length.toLocaleString() + '자)</summary><pre>' + e(prompt) + '</pre></details>' : '') + '</div>';
     },
     note: function (t, warn) { return '<p class="sb-note' + (warn ? ' warn' : '') + '">' + t + '</p>'; },
+    /* 질문을 열면 질문 맨 위로 (휴대폰에서는 메뉴 아래 본문으로) */
+    toTop: function () {
+      var app = document.getElementById('app');
+      if (window.innerWidth <= 900 && app) app.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
+    },
+    /* 다시 그린 뒤에도 보던 탭을 유지 (같은 화면 안에서만 쓰기) */
+    restoreTab: function () { var k = this._tab; if (!k) return; var b = document.querySelector('.qtabs [data-tab="' + k + '"]'); if (b && b.getAttribute('aria-selected') !== 'true') b.click(); },
     paint: function (html) {
       var el = document.getElementById('sideNav'); if (!el) return;
       var sc = el.scrollTop; el.innerHTML = html; el.scrollTop = sc;
-      var on = el.querySelector('.sb-q.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+      /* 고른 질문이 메뉴 안에서 보이게 (페이지 전체는 움직이지 않음) */
+      var on = el.querySelector('.sb-q.on');
+      if (on) { var a = el.getBoundingClientRect(), b = on.getBoundingClientRect(); if (b.top < a.top || b.bottom > a.bottom) el.scrollTop += b.top - a.top - el.clientHeight / 2 + b.height / 2; }
     }
   };
 })();
+
+/* 질문 화면 탭(답변·해설·꼬리질문)과 ⋯ 메뉴 */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('.qtabs [data-tab]');
+  if (b) {
+    var k = b.dataset.tab, root = document.getElementById('app') || document;
+    root.querySelectorAll('.qtabs [data-tab]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+    root.querySelectorAll('.tp').forEach(function (p) { p.hidden = p.dataset.tp !== k; });
+    window.SB && (SB._tab = k);
+    return;
+  }
+  var gt = e.target.closest('[data-gotab]');
+  if (gt) { var tb = document.querySelector('.qtabs [data-tab="' + gt.dataset.gotab + '"]'); if (tb) { tb.click(); SB.toTop(); } return; }
+  var sw = e.target.closest('.swt [data-sw]');
+  if (sw) {
+    var card = sw.closest('.card') || document;
+    card.querySelectorAll('.swt [data-sw]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === sw)); });
+    card.querySelectorAll('.swp').forEach(function (p) { p.hidden = p.dataset.swp !== sw.dataset.sw; });
+    return;
+  }
+  document.querySelectorAll('details.more[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
+});

@@ -67,3 +67,32 @@
   .shell:not(.paper)>#app{padding:20px 16px 110px}
 }
 @media print{#side{display:none!important}.shell{display:block}}
+
+/* 질문 화면 공통: 답변 · 해설 · 꼬리질문 탭 */
+.qtabs{display:flex;gap:4px;margin:18px -4px -4px;border-top:1px solid #e2e8f0;padding-top:12px;flex-wrap:wrap}
+.qtabs button{font:inherit;font-size:15px;font-weight:800;padding:9px 18px;border:0;border-radius:10px;background:none;color:#64748b;cursor:pointer}
+.qtabs button:hover{background:#f1f5f9;color:#0f172a}
+.qtabs button[aria-selected="true"]{background:#1c60ef;color:#fff}
+.qtabs em{font-style:normal;font-size:12px;font-weight:800;margin-left:4px;opacity:.85}
+[hidden]{display:none!important}
+h3 small{font-size:12.5px;font-weight:600;color:#64748b;margin-left:8px}
+.lnk{font:inherit;font-size:13.5px;font-weight:700;border:0;background:none;color:#1c60ef;cursor:pointer;padding:4px 6px;border-radius:8px}
+.lnk:hover{background:#eef4ff}
+.qact{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.qact .btn.p{font-size:15.5px;padding:12px 22px}
+.more{position:relative}
+.more>summary{list-style:none;cursor:pointer;font-size:13.5px;font-weight:700;color:#334155;border:1px solid #cbd5e1;border-radius:10px;padding:9px 14px;background:#fff}
+.more>summary::-webkit-details-marker{display:none}
+.more[open]>summary{border-color:#1c60ef;color:#1c60ef}
+.more .mm{position:absolute;left:0;bottom:calc(100% + 6px);z-index:30;width:240px;display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 16px 40px rgba(15,23,42,.18);padding:10px}
+.more .mm .btn{width:100%;justify-content:flex-start;text-align:left}
+.more .mml{font-size:12.5px;color:#64748b;display:flex;align-items:center;gap:6px;padding:2px 4px}
+.more .mml select{font:inherit;font-size:12.5px;border:1px solid #cbd5e1;border-radius:8px;padding:3px 6px}
+@media print{.tp[hidden]{display:block!important}.qtabs,.more{display:none!important}}
+.topbar{display:flex;align-items:center;gap:10px}
+.topbar>*{white-space:nowrap}
+@media(max-width:560px){.topbar{gap:6px;font-size:12.5px}#app .topbar>a[href="#"]{padding:7px 11px!important;font-size:13.5px!important}.qtabs button{padding:8px 13px;font-size:14px}}
+.swt{display:inline-flex;background:#f1f5f9;border-radius:10px;padding:3px;margin:0 0 12px}
+.swt button{font:inherit;font-size:13.5px;font-weight:700;border:0;background:none;padding:6px 14px;border-radius:8px;color:#64748b;cursor:pointer}
+.swt button[aria-pressed="true"]{background:#fff;color:#1c60ef;box-shadow:0 1px 3px rgba(15,23,42,.12)}
+details.gd{margin-top:12px;border-top:1px dashed #e2e8f0;padding-top:10px}details.gd>summary{cursor:pointer;font-weight:700;color:#1c60ef;font-size:14px}

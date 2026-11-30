@@ -257,7 +257,7 @@ dialog::backdrop{background:rgba(15,23,42,.4)}
 </div>
 <div class="shell paper"><aside id="side" aria-label="메뉴"><div id="sideNav"></div></aside><main id="app"></main></div>
 <dialog id="dlg"><div class="dlg">
-  <h3>AI가 준 JSON 붙여넣기</h3>
+  <h3>AI가 준 AI 답변 붙여넣기</h3>
   <p>문제 은행 JSON 또는 해설 JSON 코드 블록 전체를 붙여 넣으세요. 어떤 데이터인지 자동으로 알아봅니다. 이 브라우저에만 저장됩니다.</p>
   <textarea id="ta" spellcheck="false" placeholder='{"kind": "pt-bank", ...}  또는  {"kind": "pt-solution", ...}'></textarea>
   <div class="row"><span class="err" id="err"></span><span><button class="btn" id="dlgClose">닫기</button> <button class="btn primary" id="dlgOk">불러오기</button></span></div>
@@ -661,13 +661,13 @@ function renderHome() {
     BANK ? null : h('table', { class: 'steps-t' }, h('tbody', {},
       [['1', '아래 ‘프롬프트 복사’를 눌러 ChatGPT·Claude·Gemini 등 내 AI의 새 채팅에 붙여 넣고 보냅니다.'],
        ['2', 'AI가 묻는 대로 기업·직무·전공·계열·산업, 출제 범위, 작성·발표 시간을 답합니다.'],
-       ['3', 'AI가 준 문제 은행 JSON을 ‘JSON 붙여넣기’에 넣으면 영역별 문제 목록이 나타납니다.'],
+       ['3', 'AI가 준 문제 은행 JSON을 ‘AI 답변 붙여넣기’에 넣으면 영역별 문제 목록이 나타납니다.'],
        ['4', '문제를 골라 시험지를 읽고, ‘베스트 답안 먼저 받기’로 모범답안·발표 대본을 먼저 봅니다.'],
        ['5', '내 말로 답안을 써 보고, ‘내 답안 첨삭 받기’로 첨삭을 받습니다.']
       ].map(([a, b]) => h('tr', {}, h('td', {}, a), h('td', {}, b))))),
     h('div', { class: 'acts' },
       h('button', { class: 'btn primary big', onclick: async () => toast(await copyText(PROMPT) ? '프롬프트를 복사했습니다. AI 새 채팅에 붙여 넣으세요' : '복사 실패: 아래 프롬프트 전문을 직접 복사하세요') }, '프롬프트 복사'),
-      h('button', { class: 'btn dark big', onclick: openDlg }, 'JSON 붙여넣기'),
+      h('button', { class: 'btn dark big', onclick: openDlg }, 'AI 답변 붙여넣기'),
       Object.entries(SAMPLES).map(([k, s]) => h('button', { class: 'btn big', onclick: () => { setBank(s.bank, 'sample:' + k); location.hash = ''; render(); setTimeout(() => $('#bank').scrollIntoView(), 60); } }, '샘플 체험 · ' + s.name)))));
 
   if (BANK) {
@@ -753,7 +753,7 @@ function renderExam(pid) {
     h('h1', {}, P.title),
     h('table', { class: 'info' }, h('tbody', {}, rows, h('tr', {}, h('th', {}, '평가 역량'), h('td', { colspan: 3 }, h('div', { class: 'abil' }, (P.abilities || []).map(x => h('span', { class: 'tag blue' }, x))))))),
     h('div', { class: 'sign-row' }, h('span', {}, '응시자'), nameIn, h('span', {}, '작성일'), h('span', {}, new Date().toLocaleDateString('ko-KR'))),
-    h('nav', { class: 'toc' }, h('b', {}, '목차'), h('ol', {}, toc.map(([id, n]) => h('li', {}, h('a', { href: '#' + id, onclick: e => { e.preventDefault(); $('#' + id).scrollIntoView(); } }, n)))))));
+    h('div', { class: 'qtabs', role: 'tablist' }, PT_TABS(X).map(([k, n], i) => h('button', { role: 'tab', 'data-tab': k, 'aria-selected': String(k === PT_DEF(X)) }, n)))));
 
   /* Ⅰ 시험지 */
   const ex = [];
@@ -783,7 +783,7 @@ function renderExam(pid) {
     ex.push(h('p', { class: 'k' }, '④ 출제 배경 (산업·기업 이슈)'));
     ex.push(h('ul', { style: 'margin:0;padding-left:18px' }, P.basis.map(b => h('li', {}, h('b', {}, b.kind + ' · '), b.text))));
   }
-  ex.push(h('div', { class: 'acts' }, h('button', { class: 'btn primary', onclick: () => { $('#mine').scrollIntoView(); if (!prepTimer.running) prepTimer.toggle(); } }, '답안 작성 시작 (' + PREP + '분 타이머) →'), X ? null : h('button', { class: 'btn', onclick: () => $('#request').scrollIntoView() }, '베스트 답안 먼저 받기 ↓')));
+  ex.push(h('div', { class: 'acts' }, h('button', { class: 'btn primary', onclick: () => { ptTab('mine'); if (!prepTimer.running) prepTimer.toggle(); } }, '답안 작성 시작 (' + PREP + '분 타이머) →'), h('button', { class: 'btn', onclick: () => ptTab('best') }, X ? '베스트 답안 보기' : '베스트 답안 먼저 받기')));
   app.append(sec('exam', '시험지', '문제를 읽고 자료를 확인하세요. 자료 하나만 보지 말고, 자료끼리 숫자를 비교하거나 곱해 보면 보이는 것이 있습니다.', ...ex));
 
   /* Ⅱ 내 답안 */
@@ -811,7 +811,7 @@ function renderExam(pid) {
   ].forEach(g => wk.push(h('div', { class: 'grp' }, h('div', { class: 'gh' }, h('span', { class: 'gn' }, g.n), h('b', {}, g.title)), h('p', { class: 'gd' }, g.desc),
     h('div', { class: g.two ? 'two2' : '' }, g.ks.map(k => field(byK(k), g.ks.length === 1))))));
   wk.push(h('p', { class: 'note' }, '작성 내용은 이 브라우저에 자동 저장됩니다. 다 쓰면 ‘내 답안 첨삭 받기’로 첨삭을 받으세요.'));
-  const mineSec = sec('mine', '내 답안', X ? '베스트 답안을 참고해 내 말로 다시 써 보세요. 발표의 본론 순서와 같습니다.' : '발표의 본론 순서와 같습니다. 막막하면 위의 ‘베스트 답안 먼저 받기’로 답을 먼저 보고 써도 됩니다.', ...wk);
+  const mineSec = sec('mine', '내 답안', X ? '베스트 답안을 참고해 내 말로 다시 써 보세요. 발표의 본론 순서와 같습니다.' : '발표의 본론 순서와 같습니다. 막막하면 ‘베스트 답안 받기’ 탭에서 답을 먼저 받아 보고 써도 됩니다.', ...wk);
 
   /* Ⅲ 해설 받기 */
   const ta2 = h('textarea', { placeholder: 'AI가 준 해설 JSON(pt-solution)을 여기에 붙여 넣으세요', 'aria-label': '해설 JSON' });
@@ -828,7 +828,7 @@ function renderExam(pid) {
     ta2,
     h('div', { class: 'acts', style: 'margin:0;align-items:center' }, h('button', { class: 'btn dark', onclick: () => {
       try { const d = parseLoose(ta2.value); if (!d.model) throw new Error('model(모범답안)이 없습니다.'); if (d.problemId && d.problemId !== pid) throw new Error('이 해설은 ' + d.problemId + ' 문제용입니다. 지금은 ' + pid + ' 문제입니다.');
-        d.problemId = pid; jset('pt3sol:' + bkey() + ':' + pid, d); toast('해설을 열었습니다'); render(); setTimeout(() => $('#intent').scrollIntoView(), 80);
+        d.problemId = pid; jset('pt3sol:' + bkey() + ':' + pid, d); toast('해설을 열었습니다'); render();
       } catch (e) { er2.textContent = '읽을 수 없습니다: ' + e.message; } } }, '해설 열기'), er2));
   const reqSec = sec('request', X ? (X.feedback ? '해설 다시 받기' : '내 답안 첨삭 받기') : '베스트 답안 받기', X ? (X.feedback ? '답안을 고쳐 쓴 뒤 다시 첨삭을 받고 싶으면 같은 방법으로 요청하세요.' : '베스트 답안을 참고해 내 답안을 쓴 뒤, 첨삭을 받아 보세요.') : '답안을 쓰기 전에 AI에게 베스트 답안과 해설을 먼저 받아 볼 수 있습니다.', X && X.feedback ? h('details', {}, h('summary', { style: 'cursor:pointer;font-weight:700' }, '다시 요청하기 펼치기'), reqBox) : reqBox);
   /* 해설이 없으면 베스트 답안 받기를 먼저, 있으면 내 답안 다음에 */
@@ -852,7 +852,7 @@ function renderExam(pid) {
   if (!X) {
     app.append(h('div', { class: 'locked', style: 'margin-top:26px' }, '베스트 답안을 붙여 넣으면 출제 의도 · 모범답안 · 답변 방향 · 발표 시나리오 · 논리 흐름 점검이 이어서 열립니다.'));
     app.append(h('footer', {}, '이 시험지는 연습용입니다. 자료의 수치·사례는 면접 전 반드시 직접 확인하세요.'));
-    return;
+    ptGroup(app, X); return;
   }
 
   /* Ⅳ 출제 의도와 첨삭 */
@@ -955,13 +955,29 @@ function renderExam(pid) {
     h('div', { class: 'seq' }, h('span', { class: 'note' }, '발표 흐름'), seq.map((p, i) => [i ? h('span', { class: 'ar' }, '→') : null, pill(p)])),
     h('table', {}, h('tbody', {}, checks.map(c => h('tr', {}, h('td', { style: 'width:70px;text-align:center' }, h('span', { class: 'status ' + (c[0] ? 's-ok' : 's-warn') }, c[0] ? '충족' : '보완')), h('td', {}, c[0] ? c[1] : c[1] + ' — ' + c[2])))))));
   app.append(h('footer', {}, '이 시험지는 연습용입니다. 자료의 수치·사례는 면접 전 반드시 직접 확인하세요.'));
+  ptGroup(app, X);
+}
+/* 시험지 탭: 해설이 있으면 베스트 답안부터, 없으면 시험지부터 */
+function PT_TABS(X) { return X ? [['exam', '시험지'], ['best', '베스트 답안'], ['mine', '내 답안'], ['fb', X.feedback ? '첨삭' : '출제 의도']] : [['exam', '시험지'], ['best', '베스트 답안 받기'], ['mine', '내 답안']]; }
+function PT_DEF(X) { return X ? 'best' : 'exam'; }
+function ptTab(k) { const b = document.querySelector('.qtabs [data-tab="' + k + '"]'); if (b) b.click(); const t = document.querySelector('.doc-head .qtabs'); if (t) t.scrollIntoView({ block: 'start' }); }
+function ptGroup(app, X) {
+  const map = X ? { exam: 'exam', compare: 'best', scenario: 'best', direction: 'best', flow: 'best', mine: 'mine', request: 'mine', intent: 'fb' } : { exam: 'exam', request: 'best', mine: 'mine' };
+  const panes = {}, def = PT_DEF(X);
+  PT_TABS(X).forEach(([k]) => { panes[k] = h('div', { class: 'tp', 'data-tp': k }); if (k !== def) panes[k].hidden = true; });
+  const head = app.querySelector('.doc-head'), foot = app.querySelector('footer'), lk = app.querySelector('.locked');
+  if (X) ['compare', 'scenario', 'direction', 'flow', 'intent'].forEach(id => { const s = document.getElementById(id); if (s) panes[map[id]].append(s); });
+  ['exam', 'mine', 'request'].forEach(id => { const s = document.getElementById(id); if (s) panes[map[id]].append(s); });
+  if (lk) panes.best.append(lk);
+  head.after(...Object.values(panes));
+  if (foot) app.append(foot);
 }
 
 
 /* ---------- 왼쪽 메뉴 ---------- */
 function sidebar() {
   const cur = (location.hash.match(/^#p=([A-Za-z0-9_-]+)/) || [])[1] || '';
-  let s = SB.top('방코치 PT면접 연습', 'PT면접 연습', [['data-sb="prompt"', '① 프롬프트 복사'], ['data-sb="paste"', '② JSON 붙여넣기']]);
+  let s = SB.top('방코치 PT면접 연습', 'PT면접 연습', [['data-sb="prompt"', '① 프롬프트 복사'], ['data-sb="paste"', '② AI 답변 붙여넣기']]);
   if (!BANK) {
     s += SB.btns(Object.entries(SAMPLES).map(([k, x]) => ['data-sb="sample" data-k="' + k + '"', '샘플 체험 · ' + x.name]));
     s += SB.note('내 AI에서 받은 문제 은행 JSON을 붙여넣으면 이 자리에 영역별 문제 목록이 생깁니다.');

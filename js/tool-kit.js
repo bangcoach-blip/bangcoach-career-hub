@@ -75,12 +75,13 @@
     '#bcKit .m p{margin:6px 12px 2px;font-size:12px;color:#64748b}' +
     '#bcKitToast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}' +
     '#bcKitToast.on{opacity:1}' +
+    '#bcKitHost #bcKit{position:relative;left:auto;bottom:auto;top:auto;right:auto}#bcKitHost #bcKit>button{box-shadow:none;padding:8px 12px;font-size:13px}#bcKitHost #bcKit .m{bottom:auto;top:46px;left:auto;right:0}' +
     '@media print{#bcKit,#bcKitToast{display:none!important}}' +
     '@media(max-width:560px){#bcKit{left:auto;right:10px;top:10px;bottom:auto}#bcKit>button{padding:8px 12px;font-size:13px}#bcKit .m{left:auto;right:0;bottom:auto;top:46px;width:min(270px,calc(100vw - 20px))}.dock{bottom:60px!important;right:10px!important}}';
   document.head.appendChild(css);
 
   function mount() {
-    var box = document.createElement('div'); box.id = 'bcKit';
+    var box = document.createElement('div'); box.id = 'bcKit'; place.box = box;
     box.innerHTML = '<button type="button" class="tg" aria-expanded="false">💾 내 기록 ▾</button><button type="button" class="rs" title="기록 파일을 자동으로 받은 뒤 모두 지우고 처음부터 시작합니다">↺ 처음부터 다시</button><div class="m" hidden>' +
       '<button type="button" data-k="save">기록 파일로 저장<small>지금까지 만든 내용을 파일로 남깁니다. 다른 컴퓨터에서도 이어 할 수 있습니다.</small></button>' +
       '<button type="button" data-k="load">기록 불러오기<small>저장해 둔 기록 파일을 열어 이어서 합니다.</small></button>' +
@@ -96,7 +97,7 @@
       gd.innerHTML = '<span>📘 사용 가이드 · 막혔을 때</span>'; foot.appendChild(gd);
       var back = document.querySelector('.bc-back'); if (back) foot.appendChild(back);
       side.appendChild(foot);
-    } else document.body.appendChild(box);
+    } else if (!place()) document.body.appendChild(box);
     var tg = box.querySelector('.tg'), menu = box.querySelector('.m'), file = box.querySelector('input');
     function open(v) { menu.hidden = !v; tg.setAttribute('aria-expanded', String(v)); if (v) { var s = ls(); box.querySelector('[data-k=last]').textContent = when(s && s.getItem(LAST)); } }
     tg.onclick = function () { open(menu.hidden); };
@@ -109,5 +110,7 @@
     file.onchange = function () { if (file.files[0]) restore(file.files[0]); file.value = ''; };
   }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
-  window.BCKit = { backup: backup, reset: reset };
+  /* 페이지가 #bcKitHost 자리를 주면 그 안에 둔다 (다시 그려도 다시 옮김) */
+  function place() { var host = document.getElementById('bcKitHost'), box = document.getElementById('bcKit') || place.box; if (!host || !box) return false; place.box = box; if (box.parentNode !== host) host.appendChild(box); return true; }
+  window.BCKit = { backup: backup, reset: reset, place: place };
 })();
