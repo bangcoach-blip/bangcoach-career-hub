@@ -167,6 +167,9 @@ mark.as{background:linear-gradient(transparent 55%,var(--as) 55%);color:inherit;
 .cmp td.ai{background:#f6f8fc;width:42%}
 .cmp td.st{width:18%;font-weight:700;font-size:13px}
 .cmp td.st .pill{margin-bottom:4px}
+.cmp td.st{display:table-cell;width:130px;min-width:120px;padding-top:12px}
+.cmp td.st>div{word-break:keep-all;line-height:1.4}
+@media(max-width:760px){.cmp,.cmp tbody,.cmp tr,.cmp td{display:block!important;width:auto!important;min-width:0!important}.cmp thead{display:none}.cmp tr{border:1px solid var(--rule);margin-bottom:12px}.cmp td{border:0!important;border-top:1px solid var(--rule)!important}.cmp td.st{display:flex!important;align-items:center;gap:8px;border-top:0!important;background:#f8fafc}.cmp td.st .pill{margin:0}.cmp td.me::before,.cmp td.ai::before{display:block;font-style:normal;font-size:11.5px;font-weight:800;color:var(--soft);margin-bottom:4px}.cmp td.me::before{content:"내 답안"}.cmp td.ai::before{content:"AI 모범답안";color:#1c60ef}}
 .hit{font-size:12.5px;font-weight:700;white-space:nowrap}
 .hit.y{color:var(--ok)}.hit.n{color:var(--warn)}
 .chk{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:10px 14px;border-bottom:1px solid var(--rule);font-size:14px;cursor:pointer}
