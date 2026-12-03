@@ -46,7 +46,7 @@
   io.observe(counts[0]);
 })();
 
-// C. 히어로 영상: 무음 루프 카드 + "영상 보기"로 본편(소리 있음)을 모달에서 재생합니다.
+// C. 히어로 영상: 전체 폭 무음 루프. 모션 줄이기·데이터 절약이면 정지 이미지.
 (() => {
   const fig = document.getElementById("heroFigure");
   if (!fig) return;
@@ -84,37 +84,5 @@
     }).observe(loop);
   }
 
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "hero-film-play";
-  btn.innerHTML = '<span class="hero-film-icon" aria-hidden="true"></span><span>영상 보기</span><small>41초</small>';
-  btn.setAttribute("aria-label", "응원 영상 보기 (41초, 소리 있음)");
-  frame.appendChild(btn);
-
-  const cap = document.createElement("figcaption");
-  cap.textContent = "새벽의 책상에서 첫 출근까지, 취업준비생을 응원하는 이야기";
-  fig.append(frame, cap);
-
-  // 모달
-  let dlg = null;
-  let film = null;
-  const open = () => {
-    if (!dlg) {
-      dlg = document.createElement("dialog");
-      dlg.className = "film-modal";
-      dlg.setAttribute("aria-label", "첫 출근 응원 영상");
-      dlg.innerHTML =
-        '<button type="button" class="film-modal-close" aria-label="영상 닫기">×</button>' +
-        '<video controls playsinline preload="auto" poster="img/first-commute-poster.webp" width="1280" height="720" src="img/first-commute.mp4"></video>';
-      document.body.appendChild(dlg);
-      film = dlg.querySelector("video");
-      dlg.querySelector(".film-modal-close").addEventListener("click", () => dlg.close());
-      dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-      dlg.addEventListener("close", () => { film.pause(); btn.focus(); });
-    }
-    film.currentTime = 0;
-    dlg.showModal();
-    film.play().catch(() => {});
-  };
-  btn.addEventListener("click", open);
+  fig.append(frame);
 })();
