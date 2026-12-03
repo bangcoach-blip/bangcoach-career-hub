@@ -2927,41 +2927,33 @@ body.has-access .lock-tag {
   .hero3-photo.has-film { max-width: 100%; justify-self: stretch; order: 0; }
 }
 
-/* 히어로 전체 폭 영상: 영상이 위, 멘트는 그 아래 */
+/* 히어로 영상: 위에 영상(16:9 전체가 보이게), 멘트는 그 아래 */
 .hero3:has(> .hero3-photo) {
-  padding-top: 0;
+  padding-top: 32px;
 }
+.hero3:has(> .hero3-photo)::before { content: none; }
 .hero3 > .hero3-photo,
 .hero3 > .hero3-photo.has-film {
-  width: 100%;
+  width: min(calc(100% - 48px), calc(50vh * 12 / 5), 1120px);
   max-width: none;
-  margin: 0 0 56px;
+  margin: 0 auto 48px;
   justify-self: auto;
   align-self: auto;
   order: 0;
+}
+.hero3 > .hero3-photo .hero-film-frame {
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px rgba(28, 40, 80, 0.08);
 }
 .hero3 > .hero3-photo > img,
 .hero3 > .hero3-photo .hero-film-frame video,
 .hero3 > .hero3-photo .hero-film-frame img {
   display: block;
   width: 100%;
-  height: min(78vh, 56.25vw);
-  min-height: 240px;
-  object-fit: cover;
-  aspect-ratio: auto;
+  height: auto;
+  aspect-ratio: 12 / 5;
 }
-.hero3 > .hero3-photo .hero-film-frame {
-  border-radius: 0;
-  box-shadow: none;
-}
-.hero3 > .hero3-photo .hero-film-play {
-  left: max(24px, calc((100vw - var(--container)) / 2 + 24px));
-  bottom: 28px;
-  padding: 12px 22px 12px 12px;
-  font-size: 17px;
-}
-.hero3 > .hero3-photo .hero-film-icon { width: 32px; height: 32px; }
-.hero3 > .hero3-photo .hero-film-icon::after { left: 12px; top: 9px; border-left-width: 11px; border-top-width: 7px; border-bottom-width: 7px; }
+.hero3 > .hero3-photo > img { border-radius: 16px; }
 .hero3:has(> .hero3-photo) .hero3-inner {
   grid-template-columns: 1fr;
 }
@@ -2969,10 +2961,8 @@ body.has-access .lock-tag {
   max-width: 820px;
 }
 @media (max-width: 900px) {
+  .hero3:has(> .hero3-photo) { padding-top: 20px; }
   .hero3 > .hero3-photo,
-  .hero3 > .hero3-photo.has-film { margin-bottom: 32px; }
-  .hero3 > .hero3-photo .hero-film-play { left: 16px; bottom: 16px; font-size: 15px; padding: 9px 16px 9px 10px; }
-  .hero3 > .hero3-photo .hero-film-icon { width: 26px; height: 26px; }
-  .hero3 > .hero3-photo .hero-film-icon::after { left: 10px; top: 7px; border-left-width: 9px; border-top-width: 6px; border-bottom-width: 6px; }
+  .hero3 > .hero3-photo.has-film { width: calc(100% - 32px); margin-bottom: 28px; }
+  .hero3 > .hero3-photo .hero-film-frame { border-radius: 12px; }
 }
-.hero3:has(> .hero3-photo)::before { content: none; }

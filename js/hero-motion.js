@@ -62,8 +62,8 @@
     const img = document.createElement("img");
     img.src = "img/hero-film-poster.webp";
     img.alt = "";
-    img.width = 1280;
-    img.height = 720;
+    img.width = 1440;
+    img.height = 600;
     frame.appendChild(img);
   } else {
     const loop = document.createElement("video");
@@ -73,8 +73,8 @@
     loop.playsInline = true;
     loop.preload = "metadata";
     loop.poster = "img/hero-film-poster.webp";
-    loop.width = 1280;
-    loop.height = 720;
+    loop.width = 1440;
+    loop.height = 600;
     loop.setAttribute("aria-hidden", "true");
     loop.src = "img/hero-film-loop.mp4";
     frame.appendChild(loop);
