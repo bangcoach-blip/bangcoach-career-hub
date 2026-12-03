@@ -42,7 +42,12 @@ async function loadHomeCopy(loader, flag, sourceSel, cardSel, target, emptyText)
   await loader();
   const cards = [...document.querySelectorAll(`${sourceSel} ${cardSel}`)].slice(0, 3);
   target.innerHTML = "";
-  if (cards.length === 0) return homeEmpty(target, emptyText);
+  // 아직 콘텐츠가 없으면 "준비 중" 문구 대신 홈에서 섹션을 숨깁니다.
+  if (cards.length === 0) {
+    const section = target.closest(".home-section");
+    if (section) return (section.hidden = true);
+    return homeEmpty(target, emptyText);
+  }
   cards.forEach((c) => target.appendChild(c.cloneNode(true)));
 }
 

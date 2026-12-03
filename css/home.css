@@ -178,6 +178,51 @@
   display: block;
 }
 
+/* 히어로 모션 영상(투명 배경). 재생 못 하는 브라우저는 사진 그대로 */
+.hero3-photo.has-video {
+  max-width: 500px;
+}
+
+.hero3-photo video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 1080;
+  display: block;
+}
+
+@media (min-width: 901px) {
+  .hero3-inner:has(.has-video),
+  .hero3-inner:has(.has-film) {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+@media (min-width: 1180px) {
+  .hero3-photo.has-video {
+    margin-right: -48px;
+  }
+}
+
+/* 두 갈래 입구 버튼: 위에 대상, 아래에 행동 */
+.cta-path {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 24px;
+  border-radius: 16px;
+  text-align: left;
+}
+
+.cta-path small {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.72;
+}
+
+.cta-path > span {
+  font-size: 15px;
+}
+
 /* ── 강의 사진 띠 (흑백 썸네일) ───────────────────────── */
 .photo-strip {
   max-width: var(--container);
@@ -2775,4 +2820,109 @@ body.has-access .lock-tag {
   .qt-text {
     font-size: 14px;
   }
+}
+
+@media (max-width: 900px) {
+  /* 모바일: 제목·버튼을 먼저 보이고 영상은 그 아래 */
+  .hero3-photo.has-video {
+    max-width: 320px;
+    order: 0;
+  }
+}
+
+/* 히어로 응원 영상 카드 + 모달 */
+.hero3-photo.has-film {
+  max-width: 560px;
+  align-self: center;
+}
+.hero-film-frame {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #f4efe6;
+  box-shadow: 0 18px 48px rgba(28, 40, 80, 0.16), 0 0 0 1px rgba(28, 40, 80, 0.08);
+}
+.hero-film-frame video,
+.hero-film-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+.hero-film-play {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px 9px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.82);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.hero-film-play small {
+  font-weight: 500;
+  opacity: 0.7;
+  font-size: 13px;
+}
+.hero-film-play:hover { background: #1c60ef; transform: translateY(-1px); }
+.hero-film-play:focus-visible { outline: 3px solid #1c60ef; outline-offset: 3px; }
+.hero-film-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  position: relative;
+}
+.hero-film-icon::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 7px;
+  border-left: 9px solid #111827;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+}
+.hero3-photo.has-film figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--text-sub, #6b7280);
+  text-align: center;
+  word-break: keep-all;
+}
+.film-modal {
+  width: min(1100px, calc(100vw - 32px));
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #000;
+  overflow: visible;
+}
+.film-modal::backdrop { background: rgba(10, 14, 28, 0.78); }
+.film-modal video { display: block; width: 100%; height: auto; border-radius: 14px; }
+.film-modal-close {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111827;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .hero3-photo.has-film { max-width: 100%; justify-self: stretch; order: 0; }
 }

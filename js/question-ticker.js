@@ -53,8 +53,9 @@
       // 불러오지 못하면 빈 상태 안내만 보입니다
     }
     if (!items.length) {
-      list.innerHTML = `<li class="qt-item qt-empty"><p class="qt-text">아직 소개할 질문이 없어요. 첫 질문을 남겨 주세요.</p></li>`;
-      win.style.setProperty("--qt-rows", 1);
+      // 소개할 질문이 생기기 전까지 홈에서 섹션을 숨깁니다.
+      const section = document.getElementById("homeQuestions");
+      if (section) section.hidden = true;
       return;
     }
     count = items.length;
