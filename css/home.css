@@ -2824,3 +2824,44 @@ body.has-access .lock-tag {
   .hero3 > .hero3-photo.has-film { width: calc(100% - 32px); margin-bottom: 28px; }
   .hero3 > .hero3-photo .hero-film-frame { border-radius: 12px; }
 }
+
+/* 히어로 정렬: 영상·문구·아래 섹션을 같은 폭(컨테이너)과 같은 왼쪽 선에 맞춤 */
+.hero3 > .hero3-photo,
+.hero3 > .hero3-photo.has-film {
+  width: 100%;
+  max-width: var(--container);
+  padding: 0 24px;
+  box-sizing: border-box;
+  margin: 0 auto 28px;
+}
+@media (min-width: 901px) {
+  .hero3:has(> .hero3-photo) .hero3-copy {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-areas:
+      "eyebrow sub"
+      "title   sub"
+      "title   actions"
+      "stats   stats"
+      "note    note";
+    column-gap: 56px;
+    align-items: start;
+  }
+  .hero3:has(> .hero3-photo) .hero3-eyebrow { grid-area: eyebrow; }
+  .hero3:has(> .hero3-photo) .hero3-title { grid-area: title; margin-bottom: 0; }
+  .hero3:has(> .hero3-photo) .hero3-sub { grid-area: sub; margin-top: 0; align-self: start; }
+  .hero3:has(> .hero3-photo) .hero3-actions { grid-area: actions; margin-top: 16px; }
+  .hero3:has(> .hero3-photo) .hero3-stats { grid-area: stats; }
+  .hero3:has(> .hero3-photo) .hero3-note { grid-area: note; }
+}
+@media (max-width: 900px) {
+  .hero3 > .hero3-photo,
+  .hero3 > .hero3-photo.has-film { padding: 0 24px; margin-bottom: 24px; }
+}
+@media (min-width: 901px) {
+  .site-nav {
+    padding-left: max(28px, calc((100% - var(--container)) / 2 + 24px));
+    padding-right: max(28px, calc((100% - var(--container)) / 2 + 24px));
+  }
+}
