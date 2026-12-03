@@ -78,9 +78,29 @@
     loop.setAttribute("aria-hidden", "true");
     loop.src = "img/hero-film-loop.mp4";
     frame.appendChild(loop);
+
+    // 멈춤/재생 버튼 (5초 넘게 움직이는 영상은 멈출 수 있어야 함)
+    const PAUSE = '<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>';
+    const PLAY = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z"/></svg>';
+    let userPaused = false;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "hero-film-toggle";
+    const sync = () => {
+      btn.innerHTML = userPaused ? PLAY : PAUSE;
+      btn.setAttribute("aria-label", userPaused ? "배경 영상 재생" : "배경 영상 멈춤");
+    };
+    btn.addEventListener("click", () => {
+      userPaused = !userPaused;
+      userPaused ? loop.pause() : loop.play().catch(() => {});
+      sync();
+    });
+    sync();
+    frame.appendChild(btn);
+
     // 화면 밖에서는 멈춰서 배터리를 아낍니다.
     new IntersectionObserver((entries) => {
-      entries.forEach((e) => (e.isIntersecting ? loop.play().catch(() => {}) : loop.pause()));
+      entries.forEach((e) => (e.isIntersecting && !userPaused ? loop.play().catch(() => {}) : loop.pause()));
     }).observe(loop);
   }
 
