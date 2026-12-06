@@ -59,6 +59,7 @@
         { label: "경험면접", href: "/tools/experience-interview.html", title: "경험면접 연습", desc: "내 경험을 파고드는 꼬리 질문에 대비합니다." },
         { label: "상황면접", href: "/tools/situational-interview.html", title: "상황면접 연습", desc: "상황형 질문에 판단과 행동으로 답하는 연습을 합니다." },
         { label: "PT면접", href: "/tools/pt-interview.html", title: "PT면접 연습", desc: "발표 과제를 풀고 해설로 점검합니다." },
+        { label: "토론·토의면접", href: "/tools/discussion-interview.html", title: "토론·토의면접 연습", desc: "AI 가상 지원자 4명과 모의 토의합니다." },
       ],
     },
   ];
