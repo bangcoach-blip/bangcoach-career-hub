@@ -462,9 +462,23 @@ function parseLoose(t) {
 
 /* ---------- 데이터: {set, details:{id}, evals:{id}} ---------- */
 let ROUTE = '';
+/* AI가 배열 항목을 문자열·객체로 줘도 읽도록 정리 */
+function _toA(v) { return Array.isArray(v) ? v : v == null || v === '' ? [] : typeof v === 'object' ? Object.values(v) : String(v).split(/\n+/).map(x => x.replace(/^[-•·\d.)\s]+/, '').trim()).filter(Boolean); }
+function _objs(v, key) { return _toA(v).map(x => typeof x === 'string' ? { [key]: x } : x).filter(x => x && typeof x === 'object'); }
+function fixDetail(d) {
+  if (!d || typeof d !== 'object') return d;
+  if (d.intent != null) d.intent = _toA(d.intent).map(String);
+  if (d.whys != null) d.whys = _objs(d.whys, 'w');
+  if (d.followups != null) d.followups = _objs(d.followups, 'q');
+  if (d.check && typeof d.check === 'object') { d.check.pos = _toA(d.check.pos); d.check.neg = _toA(d.check.neg); }
+  if (d.guide && typeof d.guide === 'object' && d.guide.types != null) d.guide.types = _toA(d.guide.types);
+  return d;
+}
+function fixEvalLoad(e) { if (e && typeof e === 'object') { if (e.improve != null) e.improve = _toA(e.improve).map(String); if (!e.scores || typeof e.scores !== 'object') e.scores = {}; } return e; }
 let SRC = store.get('exp1:src') || 'user';
 const dataOf = src => src.startsWith('sample:') ? (() => { const s = SAMPLES[src.slice(7)]; return s ? { set: s.data, details: JSON.parse(JSON.stringify(s.details)), evals: JSON.parse(JSON.stringify(s.evals)) } : null; })() : jget('exp1:data', null);
 let D = dataOf(SRC); if (!D && SRC !== 'user') { SRC = 'user'; D = dataOf('user'); }
+if (D) { Object.values(D.details || {}).forEach(fixDetail); Object.values(D.evals || {}).forEach(fixEvalLoad); }
 const M = () => (D && D.set && D.set.meta) || {};
 const skey = () => 'exp1:st:' + (SRC.startsWith('sample:') ? SRC : hash(JSON.stringify([M().company, M().job])));
 let ST = null; const st = () => (ST = ST || Object.assign({ ans: {}, fans: {}, chk: {} }, jget(skey(), {})));
@@ -502,7 +516,7 @@ function normIn(d) {
 }
 function applyAns(d) {
   if (!d || !d.id || !QF(String(d.id))) throw new Error('id');
-  d.id = String(d.id); d.followups = d.followups || [];
+  d.id = String(d.id); fixDetail(d); d.followups = d.followups || [];
   const old = D.details[d.id];
   if (!d.whys && !d.best && old) { old.followups = (old.followups || []).concat(d.followups); }
   else { if (!d.whys && !d.best) throw new Error('empty'); d.whys = d.whys || []; D.details[d.id] = d; }
@@ -534,7 +548,7 @@ $('#dlgOk').onclick = () => {
       if (SRC.startsWith('sample:') || !D) throw new Error('먼저 질문 목록(exp-set)을 붙여넣어 주세요.');
       if (!d.id || !QF(String(d.id))) throw new Error('질문 id(' + d.id + ')가 목록에 없습니다. 같은 채팅의 질문 목록을 사용했는지 확인해 주세요.');
       const id = String(d.id);
-      if (k === 'exp-eval') { if (!EVK.some(x => d.scores[x])) throw new Error('평가 점수(설득력·진정성·구체성·조직적합성)를 찾지 못했습니다.'); D.evals[id] = d; } else applyAns(d);
+      if (k === 'exp-eval') { if (!EVK.some(x => d.scores[x])) throw new Error('평가 점수(설득력·진정성·구체성·조직적합성)를 찾지 못했습니다.'); D.evals[id] = fixEvalLoad(d); } else applyAns(d);
       saveD(); dlg.close(); toast(k === 'exp-eval' ? '평가를 불러왔습니다' : (missAns(D.details[id]).length ? '상세를 불러왔습니다 · 빈 칸이 있어 다시 요청할 수 있습니다' : '상세를 불러왔습니다')); nav('q:' + id);
     } else throw new Error('kind가 exp-set / exp-answer / exp-eval 이어야 합니다.');
   } catch (e) { $('#err').textContent = SB.pasteErr(e); }

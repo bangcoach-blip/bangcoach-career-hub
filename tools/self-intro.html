@@ -418,7 +418,21 @@ function parseLoose(t) {
 let ROUTE = '';
 let SRC = AUTO ? 'sample:' + AUTO : (store.get('intro1:src') || 'user');
 const dataOf = src => src.startsWith('sample:') ? (SAMPLES[src.slice(7)] || {}).data || null : jget('intro1:data', null);
+/* AI가 배열 항목을 문자열·null로 줘도 읽도록 정리 */
+function _toA(v) { return Array.isArray(v) ? v : v == null || v === '' ? [] : typeof v === 'object' ? Object.values(v) : String(v).split(/\n+/).map(x => x.replace(/^[-•·\d.)\s]+/, '').trim()).filter(Boolean); }
+function fixIntro(d) {
+  if (!d || typeof d !== 'object') return d;
+  d.picks = _toA(d.picks).map(x => typeof x === 'string' ? { exp: x, use: true } : x).filter(x => x && typeof x === 'object');
+  if (d.versions != null) d.versions = _toA(d.versions).filter(v => v && typeof v === 'object');
+  (d.versions || []).forEach(v => {
+    v.checks = _toA(v.checks).filter(x => x != null && x !== '').map(x => typeof x === 'object' ? Object.values(x).join(' ') : String(x));
+    v.followups = _toA(v.followups).map(x => typeof x === 'string' ? { q: x } : x).filter(x => x && typeof x === 'object');
+    v.paras = _toA(v.paras).map(p => typeof p === 'string' ? { text: p } : p).filter(p => p && typeof p === 'object');
+  });
+  return d;
+}
 let D = dataOf(SRC); if (!D && SRC !== 'user') { SRC = 'user'; D = dataOf('user'); }
+if (D) fixIntro(D);
 let VID = D && D.versions && D.versions[0] ? D.versions[0].id : null;
 let SM = 'read', PM = 'full';
 const M = () => (D && D.meta) || {};
@@ -463,8 +477,10 @@ $('#dlgOk').onclick = () => {
   try {
     const d = parseLoose($('#ta2').value);
     if (!Array.isArray(d.versions) || !d.versions.length) throw new Error('"versions"(자기소개 목록)가 없습니다.');
+    fixIntro(d);
+    if (!Array.isArray(d.versions) || !d.versions.length) throw new Error('"versions"(자기소개 목록)가 없습니다.');
     d.versions.forEach((v, i) => { if (!v.id) v.id = String.fromCharCode(97 + i); if (!Array.isArray(v.paras) || !v.paras.length) throw new Error('"paras"(문단)가 없는 버전이 있습니다.'); v.paras.forEach(p => { p.text = String(p.text || ''); }); v.followups = v.followups || []; v.checks = v.checks || []; v.label = v.label || '버전 ' + v.id; });
-    d.meta = d.meta || {}; d.picks = d.picks || [];
+    d.meta = d.meta || {}; fixIntro(d); d.picks = d.picks || [];
     const key = x => [x.name, x.company, x.job].join('|');
     let out = d, last = d.versions[d.versions.length - 1].id;
     if (SRC === 'user' && D && key(D.meta) === key(d.meta)) {

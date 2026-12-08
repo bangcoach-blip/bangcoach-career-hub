@@ -143,7 +143,7 @@ try { S = JSON.parse(store.get(KEY)) || blank(); } catch (e) { S = blank(); }
 const app = document.getElementById('app'), dlg = document.getElementById('dlg');
 const $ = (s, r) => (r || document).querySelector(s);
 const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const arr = x => Array.isArray(x) ? x : [];
+const arr = x => Array.isArray(x) ? x.filter(v => v != null) : [];
 let warned = false, toastT;
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3200); }
 function save() {

@@ -470,9 +470,20 @@ function parseLoose(t) {
 
 /* ---------- 데이터: {set, details:{id}, evals:{id}} ---------- */
 let ROUTE = '';
+/* AI가 배열 항목을 문자열·객체로 줘도 읽도록 정리 */
+function fixDetail(d) {
+  if (!d || typeof d !== 'object') return d;
+  const toA = v => Array.isArray(v) ? v : v == null || v === '' ? [] : typeof v === 'object' ? Object.values(v) : String(v).split(/\n+/).map(x => x.replace(/^[-•·\d.)\s]+/, '').trim()).filter(Boolean);
+  if (d.hint && typeof d.hint === 'object') { d.hint.musts = toA(d.hint.musts); d.hint.fails = toA(d.hint.fails); }
+  if (d.best && typeof d.best === 'object') d.best.strengths = toA(d.best.strengths);
+  if (d.followups != null) d.followups = toA(d.followups).map(x => typeof x === 'string' ? { type: '', q: x } : x).filter(x => x && typeof x === 'object');
+  return d;
+}
+function fixEvalLoad(e) { if (e && typeof e === 'object') { e.focus = [].concat(e.focus || []); if (!e.elements || typeof e.elements !== 'object') e.elements = {}; if (!e.whw || typeof e.whw !== 'object') e.whw = {}; } return e; }
 let SRC = store.get('sit1:src') || 'user';
 const dataOf = src => src.startsWith('sample:') ? (() => { const s = SAMPLES[src.slice(7)]; return s ? { set: s.data, details: JSON.parse(JSON.stringify(s.details)), evals: JSON.parse(JSON.stringify(s.evals)) } : null; })() : jget('sit1:data', null);
 let D = dataOf(SRC); if (!D && SRC !== 'user') { SRC = 'user'; D = dataOf('user'); }
+if (D) { Object.values(D.details || {}).forEach(fixDetail); Object.values(D.evals || {}).forEach(fixEvalLoad); }
 const M = () => (D && D.set && D.set.meta) || {};
 const skey = () => 'sit1:st:' + (SRC.startsWith('sample:') ? SRC : hash(JSON.stringify([M().company, M().job, M().level])));
 let ST = null; const st = () => (ST = ST || Object.assign({ ans: {}, fans: {}, rev: {}, hint: {}, open: {}, fsrc: {} }, jget(skey(), {})));
@@ -523,7 +534,7 @@ function missAns(d) {
 }
 function applyAns(d) {
   if (!d || !d.id || !QF(String(d.id))) throw new Error('id');
-  d.id = String(d.id); const old = D.details[d.id];
+  d.id = String(d.id); fixDetail(d); const old = D.details[d.id];
   if (!d.hint && !d.best && !d.guide) { if (!(d.followups || []).length) throw new Error('empty'); D.details[d.id] = Object.assign(old || { kind: 'sit-answer', id: d.id }, { followups: d.followups }); }
   else { const keep = old && old.followups; if (keep && !d.followups) d.followups = keep; D.details[d.id] = d; }
 }

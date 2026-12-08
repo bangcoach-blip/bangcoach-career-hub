@@ -622,17 +622,46 @@ function parseLoose(t) {
 
 /* ---------- 데이터 상태 ---------- */
 let SRC = AUTO ? 'sample:' + AUTO : (store.get('dc1:src') || 'user');
+/* AI가 배열·객체 항목을 문자열·null로 줘도 읽도록 정리 */
+function _toA(v) { return Array.isArray(v) ? v : v == null || v === '' ? [] : typeof v === 'object' ? Object.values(v) : String(v).split(/\n+/).map(x => x.replace(/^[-•·\d.)\s]+/, '').trim()).filter(Boolean); }
+function _objs(v, key) { return _toA(v).map(x => typeof x === 'string' ? { [key]: x } : x).filter(x => x && typeof x === 'object' && !Array.isArray(x)); }
+function fixTopic(t) {
+  t.abilities = _toA(t.abilities).map(String);
+  t.panel = _objs(t.panel, 'name');
+  t.materials = _objs(t.materials, 'title').map(m => {
+    const tb = m.table && typeof m.table === 'object' && !Array.isArray(m.table) ? m.table : null;
+    m.table = tb ? { headers: _toA(tb.headers).map(String), rows: _toA(tb.rows).map(r => Array.isArray(r) ? r : r && typeof r === 'object' ? Object.values(r) : [r]).map(r => r.map(c => c == null ? '' : String(c))) } : null;
+    if (m.body != null && typeof m.body !== 'string') m.body = _toA(m.body).map(x => typeof x === 'object' ? Object.values(x).join(' ') : String(x)).join('\n');
+    return m;
+  });
+  if (t.sides && typeof t.sides !== 'object') t.sides = null;
+  return t;
+}
+function fixBankAll(d) {
+  if (!d || typeof d !== 'object') return d;
+  if (d.areas != null) d.areas = _objs(d.areas, 'name');
+  (d.areas || []).forEach(a => { if (a.topics != null) a.topics = _objs(a.topics, 'title').map(fixTopic); });
+  return d;
+}
+function fixGroups(d) {
+  if (!d || typeof d !== 'object') return d;
+  let gs = Array.isArray(d.groups) ? d.groups : d.groups && typeof d.groups === 'object' ? Object.entries(d.groups).map(([k, v]) => v && typeof v === 'object' && !Array.isArray(v) ? Object.assign({ type: k }, v) : { type: k, questions: v }) : [];
+  d.groups = gs.filter(g => g && typeof g === 'object').map((g, i) => ({ ...g, type: FU_TYPES.some(t => t[0] === g.type) ? g.type : (FU_TYPES[i] ? FU_TYPES[i][0] : g.type), questions: _objs(g.questions, 'q').filter(x => String(x.q || '').trim()) }));
+  return d;
+}
 function bankOf(src) { if (src.startsWith('sample:')) { const s = SAMPLES[src.slice(7)]; return s ? s.bank : null; } return jget('dc1:bank', null); }
 let BANK = bankOf(SRC); if (!BANK && SRC !== 'user') { SRC = 'user'; BANK = bankOf('user'); }
+if (BANK) fixBankAll(BANK);
 const bkey = () => BANK ? hash(JSON.stringify(BANK.meta) + BANK.areas.map(a => (a.topics || []).map(t => t.id + t.title).join()).join()) : '';
 const allTopics = () => BANK ? BANK.areas.flatMap(a => (a.topics || []).map(t => Object.assign({ _area: a }, t))) : [];
 const findT = id => allTopics().find(t => t.id === id);
 const K = (kind, id) => 'dc1:' + kind + ':' + bkey() + ':' + id;
 const prepOf = id => jget(K('prep', id), {});
 const fbOf = id => jget(K('fb', id), null);
-const fuOf = id => jget(K('fu', id), null);
+const fuOf = id => fixGroups(jget(K('fu', id), null));
 function setBank(b, src) { BANK = b; SRC = src; if (src === 'user') jset('dc1:bank', b); if (!AUTO) store.set('dc1:src', src); }
 function validBank(d) {
+  fixBankAll(d);
   if (!d || !Array.isArray(d.areas) || !d.areas.length) throw new Error('"areas"(영역 목록)가 없습니다.');
   d.areas.forEach(a => { if (!Array.isArray(a.topics)) throw new Error('영역 "' + (a.name || a.id) + '"에 topics(주제 목록)가 없습니다.'); });
   d.meta = d.meta || {}; return d;
@@ -671,11 +700,11 @@ function validFb(d0) {
   d.phrases = arrOf(d, ['phrases', 'frames', 'expressions']);
   d.model = d.model || pick(d, ['modelAnswer', 'model_answer', 'bestPractice']) || {};
   if (typeof d.model !== 'object' || Array.isArray(d.model)) d.model = { consensus: String(d.model) };
-  if (!Array.isArray(d.model.flow)) d.model.flow = [];
+  d.model.flow = _objs(d.model.flow, 'stage');
   d.phrases = d.phrases.filter(x => x && typeof x === 'object');
   return d;
 }
-function validFu(d) { if (!d || !Array.isArray(d.groups) || !d.groups.some(g => Array.isArray(g.questions) && g.questions.length)) throw new Error('"groups"(꼬리질문 묶음)가 없습니다.'); return d; }
+function validFu(d) { fixGroups(d); if (!d || !Array.isArray(d.groups) || !d.groups.some(g => Array.isArray(g.questions) && g.questions.length)) throw new Error('"groups"(꼬리질문 묶음)가 없습니다.'); return d; }
 function kindOf(d) {
   if (d.kind === 'dc-feedback' || (d.kind && /feedback/i.test(d.kind)) || (!d.kind && !Array.isArray(d.areas) && !Array.isArray(d.groups) && findScores(d, 0))) return 'dc-feedback';
   if (d.kind === 'dc-followup' || (!d.kind && Array.isArray(d.groups))) return 'dc-followup';
