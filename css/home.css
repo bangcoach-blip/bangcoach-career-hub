@@ -2966,3 +2966,46 @@ body.has-access .lock-tag {
   .sns-thumb { width: 84px; }
   .sns-title { font-size: 15px; }
 }
+
+/* 프롬프트 도구 탭 단계 카드: 한 줄에 한눈에, 누르면 반응 */
+#tab-prompts #toolFlow .flow-head { flex-wrap: nowrap; min-width: 0; }
+#tab-prompts #toolFlow .flow-num { flex: none; }
+#tab-prompts #toolFlow .flow-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; font-size: 13px; }
+#tab-prompts #toolFlow .flow-title { text-wrap: balance; word-break: keep-all; }
+#tab-prompts #toolFlow .flow-hint { margin: 0; font-size: 12.5px; line-height: 1.5; color: #64748b; word-break: keep-all; }
+#tab-prompts #toolFlow .flow-hint::before { content: "샘플"; display: inline-block; margin-right: 6px; padding: 1px 7px; font-size: 11.5px; font-weight: 800; color: var(--fb); background: var(--fb-tint); border-radius: 6px; }
+#tab-prompts #toolFlow .flow-like:empty { display: none; }
+#tab-prompts #toolFlow .flow-sub { display: inline-flex; align-items: center; min-height: 44px; }
+/* 주 버튼: 카드 폭을 채우는 버튼 */
+#tab-prompts #toolFlow .flow-go { flex: 1 1 100%; justify-content: center; min-height: 44px; padding: 0 14px; background: var(--fb-tint); border-radius: 12px; transition: background .2s ease, color .2s ease, transform .12s ease; touch-action: manipulation; }
+#tab-prompts #toolFlow .flow-card:hover .flow-go, #tab-prompts #toolFlow .flow-go:focus-visible { background: var(--fb); color: #fff; }
+#tab-prompts #toolFlow .flow-go:active { transform: scale(.96); }
+/* 카드 누름 반응 + 위쪽 강조선 */
+#tab-prompts #toolFlow .flow-card { position: relative; overflow: hidden; cursor: pointer; }
+#tab-prompts #toolFlow .flow-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, #1c60ef, #4f86f7); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+#tab-prompts #toolFlow .flow-card:hover::before { transform: scaleX(1); }
+#tab-prompts #toolFlow .flow-card:active { transform: translateY(-1px) scale(.98); transition-duration: .1s; }
+#tab-prompts #toolFlow .flow-card .ripple { position: absolute; border-radius: 50%; background: rgba(28,96,239,.18); transform: scale(0); animation: flowRipple .5s ease-out forwards; pointer-events: none; }
+@keyframes flowRipple { to { transform: scale(1); opacity: 0; } }
+/* 갈래 바꿀 때 카드가 차례로 떠오름 */
+#tab-prompts #toolFlow .flow-panel:not(.hidden) .flow-step { animation: flowIn .4s cubic-bezier(.2,.7,.3,1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes flowIn { from { opacity: 0; transform: translateY(10px); } }
+/* 넓은 화면: 모든 단계를 한 줄에 */
+@media (min-width: 1101px) {
+  #tab-prompts #toolFlow .flow-list[style*="--n:6"], #tab-prompts #toolFlow .flow-list[style*="--n:5"] { gap: 14px; }
+  #tab-prompts #toolFlow .flow-list[style*="--n:6"] .flow-step::after, #tab-prompts #toolFlow .flow-list[style*="--n:5"] .flow-step::after { right: -14px; width: 14px; height: 14px; font-size: 10px; }
+  #tab-prompts #toolFlow .flow-list[style*="--n:6"] .flow-card, #tab-prompts #toolFlow .flow-list[style*="--n:5"] .flow-card { padding: 18px 16px 16px; }
+  #tab-prompts #toolFlow .flow-list[style*="--n:6"] .flow-label, #tab-prompts #toolFlow .flow-list[style*="--n:5"] .flow-label { display: none; }
+  #tab-prompts #toolFlow .flow-list[style*="--n:6"] .flow-title, #tab-prompts #toolFlow .flow-list[style*="--n:5"] .flow-title { font-size: 16.5px; margin-top: 2px; }
+  #tab-prompts #toolFlow .flow-list[style*="--n:6"] .flow-desc, #tab-prompts #toolFlow .flow-list[style*="--n:5"] .flow-desc { font-size: 13.5px; }
+}
+/* 중간 화면: 3열 */
+@media (min-width: 721px) and (max-width: 1100px) {
+  #tab-prompts #toolFlow .flow-list:not([style*="--n:2"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  #tab-prompts #toolFlow .flow-list:not([style*="--n:2"]) .flow-step::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tab-prompts #toolFlow .flow-step, #tab-prompts #toolFlow .ripple { animation: none !important; }
+  #tab-prompts #toolFlow .flow-card, #tab-prompts #toolFlow .flow-card::before, #tab-prompts #toolFlow .flow-go { transition: none; }
+  #tab-prompts #toolFlow .flow-card:active, #tab-prompts #toolFlow .flow-go:active { transform: none; }
+}

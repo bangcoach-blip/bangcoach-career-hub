@@ -59,7 +59,7 @@
         { label: "경험면접", href: "/tools/experience-interview.html", title: "경험면접 연습", desc: "내 경험을 파고드는 꼬리 질문에 대비합니다." },
         { label: "상황면접", href: "/tools/situational-interview.html", title: "상황면접 연습", desc: "상황형 질문에 판단과 행동으로 답하는 연습을 합니다." },
         { label: "PT면접", href: "/tools/pt-interview.html", title: "PT면접 연습", desc: "발표 과제를 풀고 해설로 점검합니다." },
-        { label: "토론·토의면접", href: "/tools/discussion-interview.html", title: "토론·토의면접 연습", desc: "AI 가상 지원자 4명과 모의 토의합니다." },
+        { label: "토론·토의면접", href: "/tools/discussion-interview.html", title: "토론·토의면접 연습", desc: "AI 가상 지원자 4명과 모의 토의합니다.", hint: "도구 안에서 샘플로 먼저 체험할 수 있습니다." },
       ],
     },
   ];
@@ -79,7 +79,7 @@
     const claude = tool && tool.claude
       ? `<a class="flow-sub" href="${safeHref(tool.claude)}" target="_blank" rel="noopener">Claude로 하기 ↗</a>`
       : "";
-    return `<li class="flow-step">
+    return `<li class="flow-step" style="--i:${i}">
       <article class="flow-card">
         <div class="flow-head">
           <span class="flow-num">${pad(i + 1)}</span>
@@ -88,7 +88,7 @@
         <h3 class="flow-title">${esc(s.title)}</h3>
         <p class="flow-desc">${esc(s.desc)}</p>
         ${s.next ? `<p class="flow-next">${esc(s.next)}</p>` : ""}
-        ${samples}
+        ${samples || (s.hint ? `<p class="flow-hint">${esc(s.hint)}</p>` : "")}
         <div class="flow-foot">
           <a class="flow-go" href="${safeHref(s.href)}" target="_blank" rel="noopener"${lock}>시작하기<span aria-hidden="true">→</span></a>
           ${claude}
@@ -129,6 +129,20 @@
       track = b.dataset.track;
       flow.querySelectorAll(".flow-tabs button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.track === track)));
       flow.querySelectorAll("[data-panel]").forEach((x) => x.classList.toggle("hidden", x.dataset.panel !== track));
+    });
+    // 카드 아무 곳이나 눌러도 시작: 물결 반응 후 주 버튼으로 이동
+    flow.addEventListener("click", (e) => {
+      const card = e.target.closest(".flow-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      const d = Math.max(r.width, r.height) * 2;
+      const w = document.createElement("span");
+      w.className = "ripple";
+      w.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+      card.appendChild(w);
+      setTimeout(() => w.remove(), 550);
+      if (e.target.closest("a, button")) return;
+      card.querySelector(".flow-go")?.click();
     });
   }
 
