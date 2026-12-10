@@ -188,7 +188,7 @@ async function codeDelete(b) {
 // 프롬프트·자료 목록과 '코드 필요' 여부
 async function lockList(dbId) {
   const pages = await queryAll(dbId, {
-    or: ["프롬프트", "자료", "도구"].map((t) => ({ property: "유형", select: { equals: t } })),
+    or: ["프롬프트", "자료", "도구", "기업자소서"].map((t) => ({ property: "유형", select: { equals: t } })),
   });
   const items = pages
     .filter((page) => ["발행", "초안"].includes(page.properties["상태"]?.select?.name))
@@ -213,8 +213,8 @@ async function lockList(dbId) {
 async function setLock(b) {
   const page = await notion(`/pages/${encodeURIComponent(clip(b.id, 60))}`);
   const kind = page.properties["유형"]?.select?.name;
-  if (!["프롬프트", "자료", "도구"].includes(kind)) {
-    return [400, { error: "프롬프트, 자료, 도구만 바꿀 수 있습니다." }];
+  if (!["프롬프트", "자료", "도구", "기업자소서"].includes(kind)) {
+    return [400, { error: "프롬프트, 자료, 도구, 기업자소서만 바꿀 수 있습니다." }];
   }
   if (kind === "도구" && b.locked === true && !isBlob(parseFiles(rtText(page.properties["도구파일"]?.rich_text))?.main)) {
     return [400, { error: "사이트 폴더에 있는 도구는 잠글 수 없습니다. 어드민에서 파일을 올려 주세요." }];

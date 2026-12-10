@@ -703,7 +703,7 @@
 
 <!-- ===================== 프롬프트 도구 ===================== -->
 <section id="tab-prompts" class="tab-panel hidden">
-  <section class="tools-shelf" id="toolsShelf">
+  <section class="tools-shelf" id="toolsShelf" data-view="home">
     <div class="tools-shelf-inner">
       <h2 class="tools-shelf-title">순서대로 준비하는 취업 도구</h2>
       <p class="tools-shelf-sub">준비할 것을 고르고 1번부터 따라가 보세요. 평소 쓰는 ChatGPT·Claude·Gemini 어디서든 됩니다.</p>
@@ -711,14 +711,40 @@
     </div>
   </section>
 
-  <section class="demo-section">
-    <div class="demo-inner">
-      <h2 class="demo-title">실제로 이렇게 써요</h2>
-      <p class="demo-subtitle">프롬프트 안의 대괄호 [ ]에 내 정보만 채워 넣으면, AI가 바로 이런 결과를 만들어줘요. (신입 지원동기 작성 프롬프트 예시)</p>
-      <div class="demo-columns">
-        <div class="demo-col">
-          <span class="demo-step">1. 대괄호를 내 정보로 채워서 AI에게 전달</span>
-          <div class="demo-box demo-box-input">[지원 정보]
+  <section class="pt-entries" data-view="home" aria-label="더 둘러보기">
+    <div class="pt-entries-inner">
+      <button type="button" class="pt-entry" data-go="prompts">
+        <span class="pt-entry-eyebrow">프롬프트 모음</span>
+        <span class="pt-entry-title">복사해서 바로 쓰는 프롬프트</span>
+        <span class="pt-entry-desc">이력서·자기소개서·면접 상황별로, 필요한 순간 하나만 골라 복사해 써요.</span>
+        <span class="pt-entry-foot"><span class="pt-entry-count" id="entryPromptCount"></span><span class="pt-entry-go">들어가기 <span aria-hidden="true">→</span></span></span>
+      </button>
+      <button type="button" class="pt-entry" data-go="companies">
+        <span class="pt-entry-eyebrow">기업별 자기소개서</span>
+        <span class="pt-entry-title">기업별 자기소개서 가이드</span>
+        <span class="pt-entry-desc">업종별 기업의 기출 문항마다 작성 요령과 프롬프트를 한 페이지로 정리했어요.</span>
+        <span class="pt-entry-foot"><span class="pt-entry-count" id="entryCompanyCount"></span><span class="pt-entry-go">들어가기 <span aria-hidden="true">→</span></span></span>
+      </button>
+    </div>
+  </section>
+
+  <div class="pt-back" data-view="prompts companies"><button type="button" class="back-btn" id="ptBack">← 프롬프트 도구 처음으로</button></div>
+
+  <section class="lib-head" id="promptLibrary" data-view="prompts">
+    <div class="lib-head-inner">
+      <div class="lib-head-text">
+        <span class="lib-eyebrow">프롬프트 모음</span>
+        <h2 class="lib-title">복사해서 바로 쓰는 프롬프트</h2>
+        <p class="lib-sub">단계별 도구가 처음부터 순서대로 따라가는 연습이라면, 프롬프트는 필요한 순간에 하나만 골라 복사해 쓰는 명령문이에요.</p>
+      </div>
+      <details class="demo-peek">
+        <summary><span>처음이라면, 쓰는 법 먼저 보기</span><span class="demo-peek-icon" aria-hidden="true"></span></summary>
+        <div class="demo-peek-body">
+          <p class="demo-subtitle">대괄호 [ ] 안에 내 정보만 채워 넣으면 AI가 바로 이런 결과를 만들어줘요. (신입 지원동기 프롬프트 예시)</p>
+          <div class="demo-columns">
+            <div class="demo-col">
+              <span class="demo-step">1. 대괄호를 내 정보로 채워서 AI에게 전달</span>
+              <div class="demo-box demo-box-input">[지원 정보]
 - 지원 기업/기관: OO물류
 - 지원 직무: 인사 관리
 
@@ -726,25 +752,27 @@
 - 관심을 갖게 된 계기: 대학 시절 물류센터 아르바이트를 하며, 인사 담당자가 현장 직원들의 애로사항을 조율하는 모습을 보고 관심이 생김
 - 직무 관련 준비: 인사노무 실무 강의 수료, 근로기준법 스터디
 - 입사 후 배우고 싶은 것: 신규 입사자 온보딩 프로그램 개선</div>
-        </div>
-        <div class="demo-arrow">→</div>
-        <div class="demo-col">
-          <span class="demo-step">2. AI가 바로 만들어주는 결과</span>
-          <div class="demo-box demo-box-output">대학 시절 물류센터에서 아르바이트를 하며, 인사 담당자가 현장 직원들의 크고 작은 불편을 하나씩 조율해가는 모습을 가까이서 지켜봤습니다. 그때 처음으로 사람과 조직을 연결하는 일이 회사를 실제로 움직이는 힘이라는 것을 느꼈습니다.
+            </div>
+            <div class="demo-arrow">→</div>
+            <div class="demo-col">
+              <span class="demo-step">2. AI가 바로 만들어주는 결과</span>
+              <div class="demo-box demo-box-output">대학 시절 물류센터에서 아르바이트를 하며, 인사 담당자가 현장 직원들의 크고 작은 불편을 하나씩 조율해가는 모습을 가까이서 지켜봤습니다. 그때 처음으로 사람과 조직을 연결하는 일이 회사를 실제로 움직이는 힘이라는 것을 느꼈습니다.
 
 이후 인사노무 실무 강의를 수료하고 근로기준법을 따로 공부하며 이 일을 제 진로로 구체화했습니다. OO물류에 입사한다면, 신규 입사자가 현장에 빠르게 적응할 수 있도록 온보딩 프로그램을 다듬는 일부터 시작하고 싶습니다.</div>
+            </div>
+          </div>
         </div>
-      </div>
+      </details>
     </div>
   </section>
 
-  <div class="search-wrap">
+  <div class="search-wrap" data-view="prompts">
     <div class="search-inner">
       <input type="text" id="searchInput" placeholder="프롬프트 제목이나 상황을 검색해보세요 (예: 지원동기, 신입, 인성면접)" />
     </div>
   </div>
 
-  <main>
+  <main data-view="prompts">
     <div id="categoryView">
       <div class="category-groups" id="categoryGrid"></div>
     </div>
@@ -761,28 +789,22 @@
     </div>
   </main>
 
-  <section class="tools-section" id="toolsSection">
-    <div class="tools-inner">
-      <div class="tools-header">
-        <h2 class="tools-title">AI 도구 사용법</h2>
-        <p class="tools-subtitle">프롬프트 말고, 도구 자체를 다루는 법이 궁금할 때. 카드를 누르면 슬라이드로 넘겨보는 실습 가이드가 열려요.</p>
+  <section class="co-hub" id="coHub" data-view="companies">
+    <div class="co-hub-inner">
+      <div class="co-hub-head">
+        <span class="lib-eyebrow">기업별 자기소개서</span>
+        <h2 class="co-hub-title">기업별 자기소개서 가이드</h2>
+        <p class="co-hub-sub">업종을 고르고 기업을 누르면 그 기업의 기출 문항별 작성 요령과 프롬프트가 한 페이지에 정리돼 있어요. 요령을 읽고, 프롬프트를 복사해 내 AI에서 직접 써 보세요.</p>
       </div>
-      <div class="tool-grid-outer" id="toolGrid"></div>
+      <div class="co-browse" id="coBrowse">
+        <div class="co-industries" id="coIndustries" role="tablist" aria-label="업종"></div>
+        <div class="co-grid" id="coGrid" aria-live="polite"></div>
+      </div>
+      <div class="co-detail hidden" id="coDetail"></div>
     </div>
   </section>
 
-  <section class="external-link-section">
-    <a class="external-link-card" href="https://company-cover-letter-hub.vercel.app" target="_blank" rel="noopener">
-      <div class="external-link-text">
-        <span class="external-link-tag">외부 도구 · 새 창에서 열림</span>
-        <h2 class="external-link-title">기업별 자기소개서 프롬프트 허브</h2>
-        <p class="external-link-desc">삼성전자 등 지원 기업을 고르고, 기업·산업·직무 분석 자료를 먼저 확인한 뒤 항목별로 작성 → 피드백 → 윤문 프롬프트를 순서대로 복사해서 쓸 수 있어요.</p>
-      </div>
-      <span class="external-link-arrow">이동하기 →</span>
-    </a>
-  </section>
-
-  <section class="request-section">
+  <section class="request-section" data-view="home prompts">
     <div class="request-inner">
       <h2 class="request-title">필요한 프롬프트가 없나요?</h2>
       <p class="request-desc">어떤 상황에 AI 프롬프트가 있으면 좋을지 알려주세요. 검토 후 추가해드릴게요.</p>
@@ -859,7 +881,7 @@
     <li><a href="https://www.instagram.com/bangcoach.ai/" target="_blank" rel="noopener me" aria-label="인스타그램" title="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.2" fill="currentColor" stroke="none"/></svg></a></li>
     <li><a href="https://www.threads.com/@bangcoach.ai" target="_blank" rel="noopener me" aria-label="스레드" title="스레드"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M15.5 8.5v5a2.7 2.7 0 0 0 5.4 0V12A8.9 8.9 0 1 0 16.5 19.700"/></svg></a></li>
   </ul>
-  <nav class="footer-links" aria-label="사이트 안내"><h2>무료 취업 도구</h2><ul><li><a href="/spark-map.html">SPARK 경험 지도</a></li><li><a href="/tools/cover-letter.html">자기소개서 작성</a></li><li><a href="/tools/self-intro.html">1분 자기소개</a></li><li><a href="/tools/personality-interview.html">인성면접 연습</a></li><li><a href="/tools/experience-interview.html">경험면접 연습</a></li><li><a href="/tools/situational-interview.html">상황면접 연습</a></li><li><a href="/tools/pt-interview.html">PT면접 연습</a></li><li><a href="/tools/discussion-interview.html">토론·토의면접 연습</a></li><li><a href="/tools/guide.html">취업 도구 사용 가이드</a></li><li><a href="/blog">취업 준비 블로그</a></li><li><a href="https://company-cover-letter-hub.vercel.app">기업별 자기소개서 프롬프트</a></li></ul></nav>
+  <nav class="footer-links" aria-label="사이트 안내"><h2>무료 취업 도구</h2><ul><li><a href="/spark-map.html">SPARK 경험 지도</a></li><li><a href="/tools/cover-letter.html">자기소개서 작성</a></li><li><a href="/tools/self-intro.html">1분 자기소개</a></li><li><a href="/tools/personality-interview.html">인성면접 연습</a></li><li><a href="/tools/experience-interview.html">경험면접 연습</a></li><li><a href="/tools/situational-interview.html">상황면접 연습</a></li><li><a href="/tools/pt-interview.html">PT면접 연습</a></li><li><a href="/tools/discussion-interview.html">토론·토의면접 연습</a></li><li><a href="/tools/guide.html">취업 도구 사용 가이드</a></li><li><a href="/blog">취업 준비 블로그</a></li><li><a href="/#prompts" data-open-view="companies">기업별 자기소개서 가이드</a></li></ul></nav>
   <p class="footer-info"><strong>방영황(방코치)</strong> · 마이패스 AI연구소 소장</p>
   <p class="privacy-note">이 사이트는 회원가입이나 로그인을 요구하지 않고, 방문자의 정보를 수집하지 않습니다. 강의 문의 폼을 이용하실 때 입력하신 정보만 문의 응대 목적으로 수집됩니다.</p>
   <p>© 2026 방영황. All rights reserved.</p>
@@ -881,12 +903,13 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="js/likes.js"></script>
 <script src="js/access.js"></script>
-<script src="js/tools.js"></script>
 <script src="js/main.js"></script>
 <script src="js/site.js"></script>
 <script src="js/home.js"></script>
 <script src="js/sns-feed.js"></script>
 <script src="js/tools-shelf.js"></script>
+<script src="js/company-hub.js"></script>
+<script src="js/prompt-views.js"></script>
 <script src="js/lecture-ticker.js"></script>
 <script src="js/question-ticker.js"></script>
 <script src="js/prompt-request.js"></script>

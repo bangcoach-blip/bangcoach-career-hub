@@ -166,6 +166,8 @@ function getCategoryTagLabels(name, max = 4) {
 
 function renderCategoryGrid() {
   categoryGridEl.innerHTML = "";
+  const countEl = document.getElementById("entryPromptCount");
+  if (countEl && PROMPTS.length) countEl.textContent = `프롬프트 ${PROMPTS.length}개`;
 
   CATEGORY_GROUPS.forEach((groupDef) => {
     const section = document.createElement("section");

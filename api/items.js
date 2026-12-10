@@ -5,7 +5,7 @@ const { parseFiles, hrefs } = require("./_tools");
 const text = (arr = []) => arr.map((t) => t.plain_text).join("");
 
 // '공개범위'가 '코드 필요'인 프롬프트·자료는 코드를 입력한 방문자에게만 본문과 파일을 줍니다.
-const LOCKABLE = ["프롬프트", "자료", "도구"];
+const LOCKABLE = ["프롬프트", "자료", "도구", "기업자소서"];
 const isLocked = (p) => LOCKABLE.includes(p["유형"]?.select?.name) && p["공개범위"]?.select?.name === "코드 필요";
 
 module.exports = async function handler(req, res) {
@@ -29,6 +29,29 @@ module.exports = async function handler(req, res) {
         return;
       }
       const blocks = await listChildren(page.id);
+      // 기업자소서: 제목(1~3) 블록 = 문항, 그 아래 글 = 작성 가이드, 코드 블록 = 프롬프트
+      if (req.query.sections) {
+        const intro = [];
+        const groups = [];
+        let cur = null;
+        for (const b of blocks) {
+          if (/^heading_[123]$/.test(b.type)) {
+            cur = { title: text(b[b.type]?.rich_text), guide: [], prompt: [] };
+            groups.push(cur);
+            if (b.has_children) cur.guide.push(...(await listChildren(b.id)));
+          } else if (!cur) intro.push(b);
+          else if (b.type === "code") cur.prompt.push(text(b.code?.rich_text));
+          else cur.guide.push(b);
+        }
+        const sections = [];
+        for (const g of groups) {
+          // 토글 제목 안에 넣은 코드 블록도 프롬프트로 꺼냅니다
+          const prompt = [...g.prompt, ...g.guide.filter((b) => b.type === "code").map((b) => text(b.code?.rich_text))];
+          sections.push({ title: g.title, guide: await renderBlocks(g.guide.filter((b) => b.type !== "code")), prompt: prompt.join("\n\n").trim() });
+        }
+        res.status(200).json({ intro: await renderBlocks(intro), sections });
+        return;
+      }
       const body = blocks
         .map((b) => text(b[b.type]?.rich_text))
         .join("\n")
