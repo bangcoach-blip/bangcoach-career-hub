@@ -52,6 +52,19 @@ a{color:var(--blue)}
 .viewer-body .imgs img{max-width:100%;box-shadow:0 2px 10px rgba(0,0,0,.15);background:#fff}
 .viewer-body .imgs figure{margin:0;position:relative}
 .viewer-body .imgs figcaption{position:absolute;left:8px;top:8px;font-size:11.5px;font-weight:700;background:rgba(17,24,39,.75);color:#fff;padding:2px 8px;border-radius:999px}
+.viewer-body .pages{position:absolute;inset:0;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px;align-items:center;background:#e9ecf2}
+.pages-wait{margin:auto;color:var(--muted);font-size:13.5px}
+.pp{position:relative;width:100%;max-width:900px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15);flex-shrink:0}
+.pp canvas{display:block;width:100%;height:100%}
+.pp-no{position:absolute;left:8px;bottom:8px;z-index:3;font-size:11.5px;font-weight:700;background:rgba(17,24,39,.7);color:#fff;padding:2px 8px;border-radius:999px}
+.hl-layer{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hl{position:absolute;background:rgba(255,214,0,.42);mix-blend-mode:multiply;border-radius:2px;pointer-events:auto;cursor:pointer;box-shadow:0 0 0 1px rgba(234,179,8,.35)}
+.hl-no{position:absolute;pointer-events:auto;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:#f59e0b;color:#fff;font:800 11.5px/18px var(--font);text-align:center;padding:0;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.hl-no.page{width:26px;height:26px;line-height:22px;background:#ea580c}
+.hl.on{animation:hlFlash 1.4s ease 2}
+.hl-no.on{animation:noPop .5s ease 2}
+@keyframes hlFlash{50%{background:rgba(255,170,0,.85)}}
+@keyframes noPop{50%{transform:scale(1.35)}}
 .drop{position:absolute;inset:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;border:2px dashed var(--line-2);border-radius:16px;background:#fff;padding:24px;cursor:pointer;transition:border-color .15s,background .15s}
 .drop:hover,.drop.over{border-color:var(--blue);background:var(--blue-tint)}
 .drop-icon{width:56px;height:56px;border-radius:14px;background:var(--blue-tint);color:var(--blue);display:flex;align-items:center;justify-content:center}
@@ -148,7 +161,7 @@ th{background:#f6f7fa;font-weight:700;font-size:12.5px;white-space:nowrap}
 .q{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff;transition:border-color .15s,box-shadow .15s}
 .q.open{border-color:var(--blue);box-shadow:0 6px 20px rgba(28,96,239,.08)}
 .q-head{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;cursor:pointer;width:100%;border:0;background:transparent;text-align:left}
-.q-no{flex-shrink:0;width:26px;height:26px;border-radius:8px;background:var(--bg);color:var(--ink-2);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.q-no{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#f59e0b;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .q.open .q-no{background:var(--blue);color:#fff}
 .q-main{flex:1;min-width:0}
 .q-hint{display:block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--blue)}
@@ -335,40 +348,174 @@ th{background:#f6f7fa;font-weight:700;font-size:12.5px;white-space:nowrap}
     $("#vName").textContent = list.length === 1 ? list[0].name : `이미지 ${list.length}장`;
     $("#vChange").hidden = false;
     const body = $("#vBody");
-    if (isPdf) body.innerHTML = `<iframe id="pdf" title="내 포트폴리오" src="${urls[0]}#navpanes=0&view=FitH"></iframe>`;
-    else body.innerHTML = `<div class="imgs" id="imgs">${urls.map((u, i) => `<figure id="img-${i + 1}"><figcaption>${i + 1}</figcaption><img src="${u}" alt="포트폴리오 ${i + 1}쪽"></figure>`).join("")}</div>`;
+    pdfDoc = null; pageGeo = []; markKey = "";
+    if (isPdf) body.innerHTML = `<div class="pages" id="pages"><p class="pages-wait">포트폴리오를 여는 중이에요…</p></div>`;
+    else body.innerHTML = `<div class="imgs" id="imgs">${urls.map((u, i) => `<figure id="img-${i + 1}"><figcaption>${i + 1}</figcaption><img src="${u}" alt="포트폴리오 ${i + 1}쪽"><div class="hl-layer" data-page="${i + 1}"></div></figure>`).join("")}</div>`;
     pfText = null; textState = isPdf ? "reading" : "image";
     render();
-    if (isPdf) extractPdf(list[0]);
+    if (isPdf) openPdf(list[0]);
   }
 
-  // ── PDF 글자 추출: 요청문에 포트폴리오 내용을 넣기 위해 ──
-  let pfText = null, textState = "none";
-  async function extractPdf(file) {
+  // ── PDF: 직접 그려서 형광펜 표시 + 글자 추출(요청문용) ──
+  let pfText = null, textState = "none", pdfDoc = null, pageGeo = [];
+  const PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/";
+  function pdfLib() {
+    if (!pdfLib.p) pdfLib.p = import(PDFJS + "build/pdf.min.mjs").then((lib) => { lib.GlobalWorkerOptions.workerSrc = PDFJS + "build/pdf.worker.min.mjs"; return lib; });
+    return pdfLib.p;
+  }
+  async function openPdf(file) {
+    const wrap = $("#pages");
     try {
-      const lib = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");
-      lib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
-      const doc = await lib.getDocument({ data: await file.arrayBuffer(), cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/", cMapPacked: true, standardFontDataUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/standard_fonts/" }).promise;
+      const lib = await pdfLib();
+      const doc = await lib.getDocument({ data: await file.arrayBuffer(), cMapUrl: PDFJS + "cmaps/", cMapPacked: true, standardFontDataUrl: PDFJS + "standard_fonts/" }).promise;
+      pdfDoc = doc;
       const pages = [];
+      wrap.innerHTML = "";
       for (let i = 1; i <= doc.numPages; i++) {
-        const tc = await (await doc.getPage(i)).getTextContent();
+        const page = await doc.getPage(i);
+        const vp = page.getViewport({ scale: 1 });
+        const box = document.createElement("div");
+        box.className = "pp"; box.id = "pp-" + i; box.dataset.page = i;
+        box.style.aspectRatio = `${vp.width} / ${vp.height}`;
+        box.innerHTML = `<span class="pp-no">${i}</span><canvas></canvas><div class="hl-layer" data-page="${i}"></div>`;
+        wrap.appendChild(box);
+        const tc = await page.getTextContent();
         let t = "", end = null, y = null;
+        const items = [];
         for (const it of tc.items) {
-          const x = it.transform[4], yy = it.transform[5], h = Math.abs(it.transform[3]) || 10;
+          const x = it.transform[4], yy = it.transform[5], h = Math.hypot(it.transform[2], it.transform[3]) || 10;
           if (y !== null && Math.abs(yy - y) > h * 0.5) t += "\n";
           else if (end !== null && x - end > h * 0.2 && !/\s$/.test(t) && !/^\s/.test(it.str)) t += " ";
           t += it.str; end = x + (it.width || 0); y = yy;
           if (it.hasEOL) { t += "\n"; end = null; }
+          if (it.str && it.width) {
+            const r = vp.convertToViewportRectangle([x, yy - h * 0.22, x + it.width, yy + h * 0.88]);
+            items.push({ s: it.str, l: Math.min(r[0], r[2]) / vp.width, r: Math.max(r[0], r[2]) / vp.width, t: Math.min(r[1], r[3]) / vp.height, b: Math.max(r[1], r[3]) / vp.height });
+          }
         }
+        pageGeo[i] = { items };
         t = t.replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
         pages.push({ p: i, t });
       }
       pfText = pages;
       const total = pages.reduce((n, x) => n + x.t.length, 0);
       textState = total < 300 ? "thin" : "ok";
-    } catch (e) { pfText = null; textState = "fail"; }
-    render();
+      watchPages();
+    } catch (e) {
+      pfText = null; textState = "fail"; pdfDoc = null;
+      if (wrap) $("#vBody").innerHTML = `<iframe id="pdf" title="내 포트폴리오" src="${urls[0]}#navpanes=0&view=FitH"></iframe>`;
+    }
+    markKey = ""; render();
   }
+  // 화면에 보이는 쪽만 그림
+  let pageObs = null;
+  function watchPages() {
+    pageObs?.disconnect();
+    pageObs = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) drawPage(en.target); }), { root: $("#pages"), rootMargin: "600px 0px" });
+    document.querySelectorAll("#pages .pp").forEach((el) => pageObs.observe(el));
+  }
+  async function drawPage(box) {
+    const w = Math.round(box.clientWidth * (window.devicePixelRatio || 1));
+    if (!pdfDoc || !w || box.dataset.w == w) return;
+    box.dataset.w = w;
+    const page = await pdfDoc.getPage(+box.dataset.page);
+    const vp = page.getViewport({ scale: w / page.getViewport({ scale: 1 }).width });
+    const cv = box.querySelector("canvas");
+    cv.width = vp.width; cv.height = vp.height;
+    await page.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
+  }
+  let resizeT;
+  window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => document.querySelectorAll("#pages .pp").forEach((b) => { const r = b.getBoundingClientRect(); if (r.bottom > -600 && r.top < innerHeight + 600) drawPage(b); }), 250); });
+
+  // ── 형광펜: 질문의 원문 문장을 포트폴리오에서 찾아 표시 ──
+  const squash = (s) => String(s || "").toLowerCase().replace(/[\s"'“”‘’「」『』]/g, "");
+  function findQuote(quote, pageHint) {
+    const parts = String(quote || "").split(/…|\.\.\./).map(squash).filter((x) => x.length >= 4).sort((a, b) => b.length - a.length);
+    if (!parts.length) return null;
+    const order = [];
+    const ph = parseInt(pageHint, 10);
+    if (ph && pageGeo[ph]) order.push(ph, ph - 1, ph + 1);
+    for (let i = 1; i < pageGeo.length; i++) if (!order.includes(i)) order.push(i);
+    const tries = [];
+    for (const part of parts) {
+      tries.push(part);
+      if (part.length > 24) tries.push(part.slice(0, 24), part.slice(-24));
+      for (let k = 0; k + 12 <= part.length && tries.length < 40; k += 8) tries.push(part.slice(k, k + 12));
+    }
+    for (const needle of tries) {
+      for (const pno of order) {
+        const g = pageGeo[pno]; if (!g) continue;
+        if (!g.norm) {
+          let norm = ""; const map = [];
+          g.items.forEach((it, idx) => { [...it.s].forEach((ch, ci) => { const c = squash(ch); if (c) { norm += c; map.push([idx, ci]); } }); });
+          g.norm = norm; g.map = map;
+        }
+        const at = g.norm.indexOf(needle);
+        if (at < 0) continue;
+        const span = {};
+        for (let k = at; k < at + needle.length; k++) { const [idx, ci] = g.map[k]; const sp = span[idx] || (span[idx] = [ci, ci]); sp[0] = Math.min(sp[0], ci); sp[1] = Math.max(sp[1], ci); }
+        const rects = [];
+        Object.entries(span).forEach(([idx, [a, b]]) => {
+          const it = g.items[idx], n = [...it.s].length || 1, w = it.r - it.l;
+          const rc = { l: it.l + (w * a) / n, r: it.l + (w * (b + 1)) / n, t: it.t, b: it.b };
+          const same = rects.find((x) => Math.abs(x.t - rc.t) < (rc.b - rc.t) * 0.5);
+          if (same) { same.l = Math.min(same.l, rc.l); same.r = Math.max(same.r, rc.r); same.t = Math.min(same.t, rc.t); same.b = Math.max(same.b, rc.b); }
+          else rects.push(rc);
+        });
+        rects.sort((x, y) => x.t - y.t || x.l - y.l);
+        return { page: pno, rects };
+      }
+    }
+    return null;
+  }
+  let markKey = "", marks = {};
+  function drawMarks() {
+    const list = qs?.questions || [];
+    const key = (pdfDoc ? "pdf" : files.length ? "img" : "none") + "|" + files.map((f) => f.name).join() + "|" + list.map((q) => q.id + ":" + (q.source?.quote || "") + ":" + (q.source?.page || "")).join("|");
+    if (key === markKey) return;
+    markKey = key; marks = {};
+    document.querySelectorAll(".hl-layer").forEach((l) => (l.innerHTML = ""));
+    if (!files.length || !list.length) return;
+    const used = {};
+    list.forEach((q) => {
+      const src = q.source || {};
+      const hint = String(src.page ?? q.page ?? "").match(/\d+/)?.[0];
+      const hit = pdfDoc ? findQuote(src.quote, hint) : null;
+      const pno = hit ? hit.page : parseInt(hint, 10);
+      const layer = pno && document.querySelector(`.hl-layer[data-page="${pno}"]`);
+      if (!layer) return;
+      marks[q.id] = { page: pno, found: !!hit };
+      if (hit) {
+        layer.insertAdjacentHTML("beforeend", hit.rects.map((r) => `<span class="hl" data-mq="${q.id}" style="left:${r.l * 100}%;top:${r.t * 100}%;width:${(r.r - r.l) * 100}%;height:${(r.b - r.t) * 100}%"></span>`).join(""));
+        const f = hit.rects[0], k = pno + ":" + Math.round(f.t * 200);
+        const n = (used[k] = (used[k] || 0) + 1) - 1;
+        layer.insertAdjacentHTML("beforeend", `<button type="button" class="hl-no" data-mq="${q.id}" title="${q.id}번 질문 보기" style="left:calc(${f.l * 100}% - 12px + ${n * 22}px);top:calc(${f.t * 100}% - 17px)">${q.id}</button>`);
+      } else {
+        const n = (used[pno + ":page"] = (used[pno + ":page"] || 0) + 1) - 1;
+        layer.insertAdjacentHTML("beforeend", `<button type="button" class="hl-no page" data-mq="${q.id}" title="${q.id}번 질문 보기 (이 쪽 그림·도표에서 나온 질문)" style="right:${8 + n * 30}px;top:8px">${q.id}</button>`);
+      }
+    });
+  }
+  function showMark(id) {
+    const m = marks[id];
+    if (!m) return false;
+    const el = document.querySelector(`.hl-no[data-mq="${id}"]`) || document.querySelector(`.hl[data-mq="${id}"]`);
+    if ($("#viewer").classList.contains("folded")) fold(false);
+    const vp = $("#vPage"); vp.hidden = false; vp.textContent = `${id}번 질문 · ${m.page}쪽`;
+    if (window.innerWidth <= 900) $("#viewer").scrollIntoView({ behavior: "smooth" });
+    el?.scrollIntoView({ behavior: "smooth", block: "center" });
+    document.querySelectorAll(".hl.on,.hl-no.on").forEach((x) => x.classList.remove("on"));
+    document.querySelectorAll(`[data-mq="${id}"]`).forEach((x) => { x.classList.remove("on"); void x.offsetWidth; x.classList.add("on"); });
+    return true;
+  }
+  $("#vBody").addEventListener("click", (e) => {
+    const m = e.target.closest("[data-mq]");
+    if (!m || !qs) return;
+    const id = +m.dataset.mq;
+    if (step !== 3) { step = 3; jset("step", 3); }
+    openId = id; render(); showMark(id);
+    $(`#q-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   function textInfo() {
     if (!pfText) return "";
     const total = pfText.reduce((n, x) => n + x.t.length, 0);
@@ -399,17 +546,18 @@ ${body}${cut}`;
     if (textState === "fail") return `<p class="tnote warn">PDF 글자를 읽지 못했어요. <b>AI 채팅에 PDF 파일을 직접 첨부</b>하고 요청문을 보내 주세요.</p>`;
     return "";
   }
-  function goPage(n) {
+  function goPage(n, qid) {
+    if (qid && showMark(qid)) return;
     n = parseInt(n, 10);
     if (!n) return;
     const vp = $("#vPage"); vp.hidden = false; vp.textContent = `${n}쪽 보는 중`;
     if ($("#viewer").classList.contains("folded")) fold(false);
     if (window.innerWidth <= 900) $("#viewer").scrollIntoView({ behavior: "smooth" });
     if (!files.length) { toast(sample ? "샘플에는 포트폴리오 파일이 없어요" : "왼쪽에 포트폴리오를 올리면 그 쪽으로 이동해요"); return; }
-    if (isPdf) {
+    if (pdfDoc) $(`#pp-${n}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    else if (isPdf) {
       const f = $("#pdf");
-      f.src = "about:blank";
-      setTimeout(() => { f.src = `${urls[0]}#page=${n}&navpanes=0&view=FitH`; }, 30);
+      if (f) { f.src = "about:blank"; setTimeout(() => { f.src = `${urls[0]}#page=${n}&navpanes=0&view=FitH`; }, 30); }
     } else $(`#img-${n}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   function fold(on) { $("#viewer").classList.toggle("folded", on); $("#vFold").textContent = on ? "펼치기" : "접기"; }
@@ -533,7 +681,7 @@ ${ROLE}
 ⑤ "저희가" 같은 팀 성과 표현 → 본인이 직접 판단하고 만든 범위
 ⑥ 같은 포트폴리오 안에서 서로 부딪히는 서술 → 예: 최적화에 신경 썼다고 쓴 사람이 비용이 드는 선택을 한 이유
 ⑦ 근거 없이 주장만 있는 곳 → 그렇게 판단한 데이터·검증
-source.quote에는 그 문장을 포트폴리오 원문 그대로(줄임표 가능) 옮기고, source.point에는 면접관이 그 문장에서 무엇에 걸렸는지 한 문장으로 씁니다. 원문에서 찾을 수 없는 문장은 만들지 않습니다.
+source.quote에는 그 문장을 포트폴리오 원문 그대로, 줄임표나 고쳐 쓰기 없이 연속된 15~60자로 옮깁니다(사이트가 이 글자로 포트폴리오에서 위치를 찾아 형광펜을 칩니다). 그림·도표에서 나온 질문이면 그 안의 글자나 제목을 씁니다. source.point에는 면접관이 그 문장에서 무엇에 걸렸는지 한 문장으로 씁니다. 원문에서 찾을 수 없는 문장은 만들지 않습니다.
 
 [2. 질문 구성: 총 10개]
 - 프로젝트 질문 8~9개: 직무 매칭도가 높은 프로젝트에 더 많이(프로젝트당 2~4개).
@@ -543,7 +691,8 @@ source.quote에는 그 문장을 포트폴리오 원문 그대로(줄임표 가�
 
 [3. 메인 질문 문장]
 - 근거 인용 → 의문 제기 → 질문, 2~4문장.
-  예) "포트폴리오 6쪽을 보면 최근 대화는 Redis에, 기록은 MySQL에 나눠 저장하셨네요. 인덱스만 손봐도 조회는 빨라질 수 있었을 텐데, 저장소를 둘로 늘리면 데이터를 맞추는 부담이 생깁니다. 그 부담을 감수하면서까지 나누신 이유가 무엇입니까?"
+- "포트폴리오 3쪽을 보면"처럼 쪽수나 자료를 가리키는 말로 시작하지 않습니다(사이트가 포트폴리오에 형광펜과 번호로 출처를 표시합니다). 그 내용을 바로 짚어 "~하셨네요", "~라고 쓰셨는데"로 시작합니다.
+  예) "최근 대화는 Redis에, 기록은 MySQL에 나눠 저장하셨네요. 인덱스만 손봐도 조회는 빨라질 수 있었을 텐데, 저장소를 둘로 늘리면 데이터를 맞추는 부담이 생깁니다. 그 부담을 감수하면서까지 나누신 이유가 무엇입니까?"
 - 의문 제기에는 더 단순한 대안, 숨은 비용·리스크, 지원 직무 관점 중 하나를 씁니다.
 - 압박은 사실 근거로만 합니다. 인격·태도를 탓하지 않습니다. 합쇼체 면접관 말투.
 
@@ -752,7 +901,7 @@ ${(mine[q.id] || "").trim()}
     return `
       <p class="kicker">3단계 · 질문과 베스트 답변</p>
       <h1>포트폴리오 면접 질문 ${list.length}개</h1>
-      <p class="lead">질문마다 <b>포트폴리오의 어느 문장에서 나온 질문인지</b> 먼저 보여 줘요. 쪽수를 누르면 포트폴리오가 그 쪽으로 이동합니다. 질문을 누르면 베스트 답변과 이어질 꼬리질문이 나와요.</p>
+      <p class="lead">질문이 나온 문장은 <b>왼쪽 포트폴리오에 형광펜과 번호</b>로 표시돼요. 번호를 누르면 그 질문이 열리고, 질문을 누르면 포트폴리오가 그 자리로 이동합니다. 그림·도표에서 나온 질문은 그 쪽 오른쪽 위에 번호만 붙어요.</p>
       ${pr && (pr.flow || []).length ? `<details class="present"><summary>발표 흐름 제안 · ${esc(pr.minutes || "")}분 <span class="pg" style="pointer-events:none">펼치기</span></summary><ol>${pr.flow.map((f) => `<li><b>${esc(f.part)}</b> <span style="color:var(--muted)">${esc(f.time || "")}</span> ${pageChip(f.page)}<br>${esc(f.say)}</li>`).join("")}</ol></details>` : ""}
       ${list.map(qcard).join("")}
       <div class="actions" style="margin-top:24px"><button type="button" class="btn" data-act="open-paste" data-box="p3">AI 답변 붙여넣기</button><button type="button" class="btn ghost" data-act="go2">프로젝트 카드 다시 보기</button></div>
@@ -768,7 +917,7 @@ ${(mine[q.id] || "").trim()}
     const label = q.project === "지원연계" ? "지원 연계" : `${q.project || ""} · ${projName(q.project)}`;
     return `<article class="q${open ? " open" : ""}" id="q-${q.id}">
       <div class="src">
-        <div class="src-top"><span class="src-k">질문의 출발점</span><span class="src-p">${esc(label)}</span>${pno ? `<button type="button" class="pg" data-page="${pno}">p.${esc(src.page ?? q.page)} 보기</button>` : ""}</div>
+        <div class="src-top"><span class="src-k">질문의 출발점</span><span class="src-p">${esc(label)}</span>${pno ? `<button type="button" class="pg" data-page="${pno}" data-qid="${q.id}">형광펜 ${q.id} · p.${esc(src.page ?? q.page)}</button>` : ""}</div>
         ${src.quote ? `<blockquote>${esc(src.quote)}</blockquote>` : ""}
         ${src.point ? `<p class="src-pt"><b>면접관이 걸린 지점</b> ${esc(src.point)}</p>` : ""}
       </div>
@@ -809,13 +958,15 @@ ${(mine[q.id] || "").trim()}
     stepper();
     const v = $("#view");
     v.innerHTML = step === 3 && qs ? view3() : step === 2 && cards ? view2() : view1();
+    if (!qs && markKey) { markKey = ""; document.querySelectorAll(".hl-layer").forEach((l) => (l.innerHTML = "")); }
+    drawMarks();
   }
 
   // ── 이벤트 ──
   const view = $("#view");
   view.addEventListener("click", (e) => {
     const pg = e.target.closest(".pg[data-page]");
-    if (pg) { e.stopPropagation(); goPage(pg.dataset.page); return; }
+    if (pg) { e.stopPropagation(); goPage(pg.dataset.page, pg.dataset.qid ? +pg.dataset.qid : null); return; }
     const chip = e.target.closest(".chips[data-key] .chip");
     if (chip) {
       const key = chip.parentElement.dataset.key;
@@ -828,7 +979,7 @@ ${(mine[q.id] || "").trim()}
     const qh = e.target.closest(".q-head");
     if (qh) {
       const id = +qh.dataset.q; openId = openId === id ? null : id; render();
-      if (openId) { const q = qs.questions.find((x) => x.id === id); const pp = q?.source?.page ?? q?.page; if (pp) goPage(String(pp).match(/\d+/)?.[0]); $(`#q-${id}`)?.scrollIntoView({ block: "nearest" }); }
+      if (openId) { const q = qs.questions.find((x) => x.id === id); const pp = q?.source?.page ?? q?.page; goPage(pp ? String(pp).match(/\d+/)?.[0] : null, id); $(`#q-${id}`)?.scrollIntoView({ block: "nearest" }); }
       return;
     }
     const tb = e.target.closest(".tab[data-tab]");
@@ -887,7 +1038,7 @@ ${(mine[q.id] || "").trim()}
       questions: [
         { id: 1, project: "P1",
           source: { page: 6, quote: "채팅방 진입 시 최근 대화 조회가 느려, 최근 대화는 Redis에 캐싱하고 전체 기록은 MySQL에 저장하는 구조로 변경", point: "더 단순한 방법(인덱스 개선)을 두고 저장소를 둘로 늘린 근거와, 그로 인한 데이터 정합성 비용이 보이지 않음" },
-          q: "포트폴리오 6쪽을 보면 최근 대화는 Redis에, 전체 기록은 MySQL에 나눠 저장하셨네요. MySQL 인덱스만 손봐도 조회는 빨라질 수 있었을 텐데, 저장소가 둘이 되면 데이터를 맞추는 부담이 생깁니다. 그 부담을 감수하면서까지 나누신 이유가 무엇입니까?",
+          q: "최근 대화는 Redis에, 전체 기록은 MySQL에 나눠 저장하셨네요. MySQL 인덱스만 손봐도 조회는 빨라질 수 있었을 텐데, 저장소가 둘이 되면 데이터를 맞추는 부담이 생깁니다. 그 부담을 감수하면서까지 나누신 이유가 무엇입니까?",
           intent: "기술을 유행이 아니라 문제와 비용을 따져 골랐는지(트레이드오프), 느려진 원인을 어떤 순서로 찾았는지(사고 흐름)를 함께 봅니다.",
           pressure: "개선 전후 응답 속도 수치가 포트폴리오에 없어, '빨라졌다'는 말을 증명하지 못하면 근거 없는 선택으로 보입니다.",
           bad: "Redis가 메모리 기반이라 훨씬 빠르기 때문에 도입했습니다. 실제로 체감 속도가 좋아졌습니다.",
@@ -898,7 +1049,7 @@ ${(mine[q.id] || "").trim()}
           ] },
         { id: 2, project: "P1",
           source: { page: 7, quote: "같은 물건에 예약이 중복으로 잡히는 문제를 낙관적 락으로 해결", point: "락 방식을 고른 이유와 비관적 락 같은 대안이 적혀 있지 않음" },
-          q: "7쪽에 중복 예약을 낙관적 락으로 해결했다고 적으셨습니다. 예약처럼 돈이나 약속이 걸린 기능이면 아예 먼저 잠그는 방식이 더 안전해 보이는데, 충돌을 나중에 확인하는 쪽을 고르신 이유가 무엇입니까?",
+          q: "중복 예약을 낙관적 락으로 해결했다고 적으셨습니다. 예약처럼 돈이나 약속이 걸린 기능이면 아예 먼저 잠그는 방식이 더 안전해 보이는데, 충돌을 나중에 확인하는 쪽을 고르신 이유가 무엇입니까?",
           intent: "문제 원인을 어떻게 찾았는지(문제 해결 방식)와, 안전성과 사용성 사이에서 어떤 근거로 판단했는지(트레이드오프·기본 전문성)를 봅니다.",
           pressure: "충돌 빈도를 측정하지 않았다면 '충돌이 드물다'는 전제가 근거 없는 가정이 됩니다.",
           bad: "낙관적 락이 성능이 더 좋다고 알고 있어서 적용했습니다.",
@@ -909,7 +1060,7 @@ ${(mine[q.id] || "").trim()}
           ] },
         { id: 3, project: "P2",
           source: { page: 11, quote: "서버 증설 대신 대기열을 도입해 비용 없이 공정한 예약 환경을 만들었다", point: "'비용 없이'라는 주장에 대기열이 만드는 다른 비용(대기 시간, 구현·운영 부담)이 빠져 있음" },
-          q: "11쪽에 서버 증설 대신 대기열로 '비용 없이' 해결했다고 쓰셨습니다. 대기열도 사용자의 기다림이라는 비용을 만드는데, 학생 입장에서 시작한 프로젝트에서 그 기다림을 받아들이신 근거가 무엇입니까?",
+          q: "서버 증설 대신 대기열로 '비용 없이' 해결했다고 쓰셨습니다. 대기열도 사용자의 기다림이라는 비용을 만드는데, 학생 입장에서 시작한 프로젝트에서 그 기다림을 받아들이신 근거가 무엇입니까?",
           intent: "프로젝트의 목적(학생의 불편)과 선택한 해결책이 맞물리는지, 숨은 비용을 보고 있는지를 봅니다.",
           pressure: "실제 학교 적용 여부가 [확인 필요]라서, 효과를 검증하지 못한 설계로 보일 수 있습니다.",
           bad: "서버를 늘리면 돈이 들기 때문에 대기열이 더 좋은 방법이었습니다.",
@@ -920,7 +1071,7 @@ ${(mine[q.id] || "").trim()}
           ] },
         { id: 4, project: "지원연계",
           source: { page: 7, quote: "같은 물건에 예약이 중복으로 잡히는 문제를 낙관적 락으로 해결", point: "지원 직무(주문 시스템)의 재고 차감 문제와 같은 성격의 경험" },
-          q: "저희 주문 시스템은 한정 수량 상품에 주문이 몰릴 때 재고가 마이너스가 되는 문제를 늘 경계합니다. 7쪽의 중복 예약 경험을 이 상황에 그대로 적용해도 된다고 보십니까?",
+          q: "저희 주문 시스템은 한정 수량 상품에 주문이 몰릴 때 재고가 마이너스가 되는 문제를 늘 경계합니다. 앞서 말씀하신 중복 예약 경험을 이 상황에 그대로 적용해도 된다고 보십니까?",
           intent: "포트폴리오 경험을 지원 직무의 실제 문제로 옮겨 생각하는지(직무 매칭), 상황이 달라지면 판단도 바꾸는지(사고 흐름)를 봅니다.",
           pressure: "트래픽 규모가 다른데 같은 방식을 쓰겠다고 하면 확장성을 고려하지 않은 답이 됩니다.",
           bad: "네, 같은 낙관적 락으로 해결할 수 있다고 생각합니다.",
