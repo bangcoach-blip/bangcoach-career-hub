@@ -60,6 +60,7 @@
         { label: "상황면접", href: "/tools/situational-interview.html", title: "상황면접 연습", desc: "상황형 질문에 판단과 행동으로 답하는 연습을 합니다." },
         { label: "PT면접", href: "/tools/pt-interview.html", title: "PT면접 연습", desc: "발표 과제를 풀고 해설로 점검합니다." },
         { label: "토론·토의면접", href: "/tools/discussion-interview.html", title: "토론·토의면접 연습", desc: "AI 가상 지원자 4명과 모의 토의합니다.", hint: "도구 안에서 샘플로 먼저 체험할 수 있습니다." },
+        { label: "포트폴리오면접", href: "/tools/portfolio-interview.html", title: "포트폴리오 면접 연습", desc: "내 포트폴리오를 보며 그 내용에서 나온 질문과 베스트 답변으로 연습합니다.", hint: "IT·디자인·이공계용, 샘플 화면 먼저 보기" },
       ],
     },
   ];

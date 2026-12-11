@@ -13,6 +13,7 @@ const TOOLS = [
   ["/tools/experience-interview.html", "경험면접 연습"],
   ["/tools/situational-interview.html", "상황면접 연습"],
   ["/tools/pt-interview.html", "PT면접 연습"],
+  ["/tools/portfolio-interview.html", "포트폴리오 면접 연습"],
 ];
 
 function layout({ title, description, path, image, body, jsonld }) {

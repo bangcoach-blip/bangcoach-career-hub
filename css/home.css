@@ -3146,3 +3146,13 @@ body.has-access .lock-tag {
 }
 @media (prefers-reduced-motion: reduce) { .pt-entry, .pt-entry::before { transition: none; } }
 .pt-back, .pt-entries { scroll-margin-top: 120px; }
+/* 면접 준비 7단계(포트폴리오면접 추가): 한 줄에 맞춰 조금 더 촘촘하게 */
+@media (min-width: 1101px) {
+  #tab-prompts #toolFlow .flow-list[style*="--n:7"] { gap: 10px; }
+  #tab-prompts #toolFlow .flow-list[style*="--n:7"] .flow-step::after { right: -10px; width: 10px; height: 12px; font-size: 9px; }
+  #tab-prompts #toolFlow .flow-list[style*="--n:7"] .flow-card { padding: 16px 12px 14px; }
+  #tab-prompts #toolFlow .flow-list[style*="--n:7"] .flow-label { display: none; }
+  #tab-prompts #toolFlow .flow-list[style*="--n:7"] .flow-title { font-size: 15px; margin-top: 2px; }
+  #tab-prompts #toolFlow .flow-list[style*="--n:7"] .flow-desc { font-size: 13px; }
+  #tab-prompts #toolFlow .flow-list[style*="--n:7"] .flow-go { font-size: 13px; padding-left: 8px; padding-right: 8px; }
+}
