@@ -351,9 +351,11 @@ th{background:#f6f7fa;font-weight:700;font-size:12.5px;white-space:nowrap}
     pdfDoc = null; pageGeo = []; markKey = "";
     if (isPdf) body.innerHTML = `<div class="pages" id="pages"><p class="pages-wait">포트폴리오를 여는 중이에요…</p></div>`;
     else body.innerHTML = `<div class="imgs" id="imgs">${urls.map((u, i) => `<figure id="img-${i + 1}"><figcaption>${i + 1}</figcaption><img src="${u}" alt="포트폴리오 ${i + 1}쪽"><div class="hl-layer" data-page="${i + 1}"></div></figure>`).join("")}</div>`;
-    pfText = null; textState = isPdf ? "reading" : "image";
+    ocrToken = {};
+    pfText = isPdf ? null : []; textState = isPdf ? "reading" : "ocr";
     render();
     if (isPdf) openPdf(list[0]);
+    else runOcr(list.map((_, i) => i + 1).slice(0, OCR_MAX), imgCanvas);
   }
 
   // ── PDF: 직접 그려서 형광펜 표시 + 글자 추출(요청문용) ──
@@ -398,14 +400,67 @@ th{background:#f6f7fa;font-weight:700;font-size:12.5px;white-space:nowrap}
         pages.push({ p: i, t });
       }
       pfText = pages;
-      const total = pages.reduce((n, x) => n + x.t.length, 0);
-      textState = total < 300 ? "thin" : "ok";
       watchPages();
+      ocrList = pages.filter((x) => x.t.length < 80).map((x) => x.p).slice(0, OCR_MAX);
+      if (ocrList.length) textState = "ocr"; else settleText();
     } catch (e) {
       pfText = null; textState = "fail"; pdfDoc = null;
       if (wrap) $("#vBody").innerHTML = `<iframe id="pdf" title="내 포트폴리오" src="${urls[0]}#navpanes=0&view=FitH"></iframe>`;
     }
     markKey = ""; render();
+    if (textState === "ocr" && ocrList.length) runOcr(ocrList, pdfCanvas);
+  }
+
+  // ── 그림으로 된 쪽: 브라우저에서 글자 인식(OCR) ──
+  const OCR_MAX = 40;
+  let ocrList = [], ocrToken = {}, ocrProg = "";
+  function settleText() {
+    const total = (pfText || []).reduce((n, x) => n + x.t.length, 0);
+    textState = total < 60 ? "thin" : "ok";
+  }
+  function getOcr() {
+    if (!getOcr.p) getOcr.p = new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); })
+      .then(() => Tesseract.createWorker(["kor", "eng"]));
+    return getOcr.p;
+  }
+  async function pdfCanvas(n) {
+    const page = await pdfDoc.getPage(n);
+    const w1 = page.getViewport({ scale: 1 }).width;
+    const vp = page.getViewport({ scale: Math.min(3, 1700 / w1) });
+    const cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height;
+    await page.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
+    return cv;
+  }
+  async function imgCanvas(n) {
+    const bm = await createImageBitmap(files[n - 1]);
+    const k = Math.min(1, 2000 / bm.width);
+    const cv = document.createElement("canvas"); cv.width = Math.round(bm.width * k); cv.height = Math.round(bm.height * k);
+    cv.getContext("2d").drawImage(bm, 0, 0, cv.width, cv.height);
+    return cv;
+  }
+  function refreshNote() { const n = $(".tnote"); if (n) n.outerHTML = textNote(); }
+  async function runOcr(list, getCanvas) {
+    const token = ocrToken;
+    for (let k = 0; k < list.length; k++) {
+      if (token !== ocrToken) return;
+      const pno = list[k];
+      ocrProg = `${k + 1}/${list.length}`; refreshNote();
+      try {
+        const cv = await getCanvas(pno);
+        const { data } = await (await getOcr()).recognize(cv);
+        if (token !== ocrToken) return;
+        let words = data.words;
+        if (!words?.length && data.blocks) words = data.blocks.flatMap((b) => b.paragraphs.flatMap((pp) => pp.lines.flatMap((l) => l.words)));
+        words = (words || []).filter((w) => w.text.trim() && w.confidence > 30);
+        const text = (data.text || "").replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
+        const ent = pfText.find((x) => x.p === pno);
+        if (ent) { if (text.length > ent.t.length) { ent.t = text; ent.ocr = true; } } else pfText.push({ p: pno, t: text, ocr: true });
+        if (words.length) pageGeo[pno] = { items: words.map((w) => ({ s: w.text, l: w.bbox.x0 / cv.width, r: w.bbox.x1 / cv.width, t: w.bbox.y0 / cv.height, b: w.bbox.y1 / cv.height })) };
+      } catch (e) { if (k === 0 && !window.Tesseract) break; }
+    }
+    if (token !== ocrToken) return;
+    pfText.sort((a, b) => a.p - b.p);
+    settleText(); markKey = ""; render();
   }
   // 화면에 보이는 쪽만 그림
   let pageObs = null;
@@ -480,7 +535,7 @@ th{background:#f6f7fa;font-weight:700;font-size:12.5px;white-space:nowrap}
     list.forEach((q) => {
       const src = q.source || {};
       const hint = String(src.page ?? q.page ?? "").match(/\d+/)?.[0];
-      const hit = pdfDoc ? findQuote(src.quote, hint) : null;
+      const hit = pageGeo.length ? findQuote(src.quote, hint) : null;
       const pno = hit ? hit.page : parseInt(hint, 10);
       const layer = pno && document.querySelector(`.hl-layer[data-page="${pno}"]`);
       if (!layer) return;
@@ -531,17 +586,20 @@ th{background:#f6f7fa;font-weight:700;font-size:12.5px;white-space:nowrap}
     if (body.length > MAX_TEXT) { body = body.slice(0, MAX_TEXT); cut = "\n(분량이 많아 여기서 잘렸습니다. 이후 쪽은 첨부 파일이 있으면 그것으로 확인합니다.)"; }
     return `
 
-[포트폴리오 본문: 지원자가 사이트에 올린 PDF에서 쪽별로 뽑은 글자]
+[포트폴리오 본문: 지원자가 사이트에 올린 파일에서 쪽별로 뽑은 글자]
 - 이 본문을 지원자가 첨부한 포트폴리오로 보고 읽습니다. 파일 첨부가 없어도 이 본문으로 진행합니다.
 - 쪽 번호는 === p.N === 표시를 따릅니다. 원문 인용은 이 본문에서 그대로 가져옵니다.
+${pfText.some((x) => x.ocr) ? `- 그림으로 된 쪽(${pfText.filter((x) => x.ocr).map((x) => x.p).join(", ")})은 그림 속 글자를 자동 인식한 것이라 오타·순서 뒤바뀜이 있을 수 있습니다. 문맥으로 바로잡아 읽되, 인용(source.quote)은 본문 글자 그대로 씁니다.\n` : ""}- 색·레이아웃·시안 같은 시각 요소는 이 본문에 없습니다. 파일이 첨부되어 있으면 파일로 확인하고, 없으면 글자로 확인되는 범위에서만 다룹니다.
 - 그림·도표 안의 글자는 빠졌을 수 있습니다${info.thin.length ? ` (글자가 거의 없는 쪽: ${info.thin.join(", ")})` : ""}. 파일도 함께 첨부되어 있으면 그 쪽은 파일로 확인하고, 없으면 열람 결과에 "이미지 쪽 확인 불가"로 적습니다.
 ${body}${cut}`;
   }
   function textNote() {
     if (!files.length) return "";
     if (textState === "reading") return `<p class="tnote">포트폴리오 글자를 읽는 중이에요…</p>`;
+    if (textState === "ocr") return `<p class="tnote">그림으로 된 쪽의 글자를 읽는 중이에요 (${ocrProg || "준비 중"}쪽). 처음에는 글자 인식 도구를 받느라 조금 걸려요.</p>`;
+    if (textState === "ok" && pfText.some((x) => x.ocr)) { const i = textInfo(); return `<p class="tnote ok">${i.pages}쪽에서 글자 ${i.total.toLocaleString()}자를 읽었어요(그림 속 글자 ${pfText.filter((x) => x.ocr).length}쪽 자동 인식). 요청문에 내용이 함께 들어갑니다. <b>디자인 시안의 색·레이아웃까지 보게 하려면 AI 채팅에 파일도 함께 첨부</b>하면 더 정확해요.</p>`; }
     if (textState === "ok") { const i = textInfo(); return `<p class="tnote ok">PDF ${i.pages}쪽에서 글자 ${i.total.toLocaleString()}자를 읽었어요. 요청문에 포트폴리오 내용이 함께 들어가서 <b>AI에 파일을 따로 첨부하지 않아도 됩니다.</b>${i.thin.length ? ` 그림 위주 쪽(${i.thin.slice(0, 8).join(", ")}${i.thin.length > 8 ? "…" : ""})까지 보게 하려면 파일도 함께 첨부하세요.` : ""}</p>`; }
-    if (textState === "thin") return `<p class="tnote warn">이 PDF는 이미지로 되어 있어 글자를 거의 읽지 못했어요. <b>AI 채팅에 PDF 파일을 직접 첨부</b>하고 요청문을 보내 주세요.</p>`;
+    if (textState === "thin") return `<p class="tnote warn">그림 속 글자까지 읽어 봤지만 글자가 거의 없어요(사진·그림 위주). <b>AI 채팅에 파일을 직접 첨부</b>하고 요청문을 보내 주세요.</p>`;
     if (textState === "image") return `<p class="tnote warn">이미지 파일은 글자를 뽑을 수 없어요. <b>AI 채팅에 이미지 파일을 직접 첨부</b>하고 요청문을 보내 주세요.</p>`;
     if (textState === "fail") return `<p class="tnote warn">PDF 글자를 읽지 못했어요. <b>AI 채팅에 PDF 파일을 직접 첨부</b>하고 요청문을 보내 주세요.</p>`;
     return "";
@@ -988,7 +1046,7 @@ ${(mine[q.id] || "").trim()}
     if (!b) return;
     const act = b.dataset.act, q = qs?.questions?.find((x) => x.id === +b.dataset.qid);
     if (act === "copy1") {
-      if (textState === "reading") { toast("포트폴리오 글자를 읽는 중이에요. 잠시 뒤 다시 눌러 주세요"); return; }
+      if (textState === "reading" || textState === "ocr") { toast("포트폴리오 글자를 읽는 중이에요. 잠시 뒤 다시 눌러 주세요"); return; }
       if (!files.length && !S.link) toast("왼쪽에 포트폴리오를 올리거나, AI 채팅에 파일을 첨부하세요");
       else if (files.length && textState !== "ok") setTimeout(() => toast("이미지 포트폴리오는 AI 채팅에 파일을 꼭 첨부하세요"), 2000);
       copy(prompt1(), b);
