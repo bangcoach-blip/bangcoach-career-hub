@@ -58,6 +58,12 @@ if (!reduce) {
     ".hero3-actions",
     ".hero3-stats",
     ".hero3-note",
+    ".hero4-pill",
+    ".hero4-title",
+    ".hero4-sub",
+    ".hero4-actions",
+    ".hero4-stats",
+    ".hero4-show",
   ]
     .map((s) => document.querySelector(s))
     .filter(Boolean);

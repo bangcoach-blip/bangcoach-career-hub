@@ -6,6 +6,13 @@ const SITE = "https://bangcoach-ai-career-site.vercel.app";
 const STATIC = [
   ["/", "weekly", "1.0"],
   ["/blog", "weekly", "0.8"],
+  ["/about", "monthly", "0.8"],
+  ["/prompts", "weekly", "0.8"],
+  ["/videos", "weekly", "0.6"],
+  ["/materials", "weekly", "0.6"],
+  ["/contact", "monthly", "0.7"],
+  ["/privacy.html", "yearly", "0.2"],
+  ["/terms.html", "yearly", "0.2"],
   ["/spark-map.html", "monthly", "0.8"],
   ["/tools/cover-letter.html", "monthly", "0.8"],
   ["/tools/self-intro.html", "monthly", "0.7"],

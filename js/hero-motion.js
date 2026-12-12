@@ -21,7 +21,7 @@
   }
 
   // B. 숫자 올라가기 (처음 화면에 보일 때 한 번)
-  const counts = [...document.querySelectorAll(".hero3-stats .count")];
+  const counts = [...document.querySelectorAll(".hero3-stats .count, .hero4-stats .count")];
   if (!counts.length || reduce) return;
   const ease = (t) => 1 - Math.pow(1 - t, 3);
   const run = () => {

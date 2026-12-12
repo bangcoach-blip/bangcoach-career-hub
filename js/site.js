@@ -47,13 +47,33 @@ const TAB_TITLES = {
 };
 const BASE_TITLE = document.title;
 
+// 탭마다 따로 주소를 씁니다(/about, /prompts …). 블로그는 검색용 글 페이지(/blog)가 따로 있어 #blog를 씁니다.
+const PATH_TABS = ["about", "videos", "materials", "prompts", "contact"];
+const SITE_URL = "https://bangcoach-ai-career-site.vercel.app";
+const TAB_DESC = {
+  about: "취업 교육 17년, 68개 대학과 기업·공공기관에서 강의한 방영황(방코치)의 이력·강의 프로그램·출강 기관을 소개합니다.",
+  videos: "자기소개서·면접·AI 활용 취업 강의 영상을 주제별로 모았습니다.",
+  materials: "강의에서 사용한 취업·AI 교육 자료(PPT·PDF)를 무료로 내려받을 수 있습니다.",
+  prompts: "회원가입 없이 쓰는 AI 취업 도구 9종과 자기소개서·면접·이력서 프롬프트 모음.",
+  contact: "대학·공공기관·기업 맞춤 자기소개서·면접·AI 취업 강의 문의와 출강 가능한 일정을 확인하세요.",
+};
+const DESC_EL = document.querySelector('meta[name="description"]');
+const BASE_DESC = DESC_EL ? DESC_EL.content : "";
+const CANON_EL = document.querySelector('link[rel="canonical"]');
+const tabUrl = (t) => (t === "home" ? "/" : PATH_TABS.includes(t) ? `/${t}` : `/#${t}`);
+function setTabMeta(t) {
+  if (DESC_EL) DESC_EL.content = TAB_DESC[t] || BASE_DESC;
+  if (CANON_EL) CANON_EL.href = SITE_URL + (PATH_TABS.includes(t) ? `/${t}` : "/");
+}
+
 function switchTab(tabName, { push = true } = {}) {
   if (!(tabName in TAB_TITLES)) tabName = "home";
   if (push) {
-    const hash = tabName === "home" ? "" : `#${tabName}`;
-    if (location.hash !== hash) history.pushState(null, "", hash || location.pathname + location.search);
+    const url = tabUrl(tabName);
+    if (location.pathname + location.hash !== url) history.pushState(null, "", url + location.search);
   }
   document.title = TAB_TITLES[tabName] ? `${TAB_TITLES[tabName]} | ${BASE_TITLE}` : BASE_TITLE;
+  setTabMeta(tabName);
   document.body.dataset.tab = tabName; // 메뉴별 색상(css의 body[data-tab=...])
   navTabs.forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabName));
   tabPanels.forEach((panel) => panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`));
@@ -92,7 +112,12 @@ document.querySelectorAll("[data-goto]").forEach((btn) => {
 });
 
 // 주소로 들어오거나 뒤로가기를 누르면 그 탭을 연다
-const tabFromHash = () => location.hash.replace("#", "") || "home";
+const tabFromHash = () => {
+  const h = location.hash.replace("#", "");
+  if (h in TAB_TITLES) return h;
+  const p = location.pathname.replace(/^\/|\/$/g, "");
+  return PATH_TABS.includes(p) ? p : "home";
+};
 window.addEventListener("popstate", () => switchTab(tabFromHash(), { push: false }));
 document.addEventListener("DOMContentLoaded", () => {
   if (tabFromHash() !== "home") switchTab(tabFromHash(), { push: false });

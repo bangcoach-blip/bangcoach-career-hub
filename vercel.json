@@ -1,9 +1,32 @@
 {
   "rewrites": [
-    { "source": "/tool/:id", "destination": "/api/tool?id=:id" },
-    { "source": "/tool/:id/:f", "destination": "/api/tool?id=:id&f=:f" },
-    { "source": "/blog", "destination": "/api/posts?view=page" },
-    { "source": "/blog/:id", "destination": "/api/posts?view=page&id=:id" },
-    { "source": "/sitemap.xml", "destination": "/api/posts?view=sitemap" }
+    {
+      "source": "/tool/:id",
+      "destination": "/api/tool?id=:id"
+    },
+    {
+      "source": "/tool/:id/:f",
+      "destination": "/api/tool?id=:id&f=:f"
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/posts?view=page"
+    },
+    {
+      "source": "/blog/:id",
+      "destination": "/api/posts?view=page&id=:id"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/posts?view=sitemap"
+    },
+    {
+      "source": "/rss.xml",
+      "destination": "/api/posts?view=rss"
+    },
+    {
+      "source": "/(about|videos|materials|prompts|contact)",
+      "destination": "/index.html"
+    }
   ]
 }

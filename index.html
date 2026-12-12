@@ -19,6 +19,7 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
+<link rel="alternate" type="application/rss+xml" title="방영황(방코치) 취업·AI 블로그" href="/rss.xml" />
 <link rel="canonical" href="https://bangcoach-ai-career-site.vercel.app/" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png" />
@@ -27,6 +28,7 @@
 <link rel="stylesheet" href="css/style.css" />
 <link rel="stylesheet" href="css/home.css" />
 <link rel="stylesheet" href="css/prompts.css" />
+<link rel="stylesheet" href="css/green.css" />
 </head>
 <body data-tab="home">
 
@@ -39,12 +41,21 @@
     <button class="nav-tab" data-tab="videos">강의 영상</button>
     <button class="nav-tab" data-tab="materials">자료 공유</button>
     <button class="nav-tab" data-tab="prompts">프롬프트 도구</button>
+    <button class="nav-search" type="button" id="searchOpen" aria-label="사이트 검색 (Ctrl+K)" title="검색 (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>검색</span></button>
     <button class="nav-tab nav-cta" data-tab="contact">강의 문의</button>
   </nav>
 </header>
 
 <!-- ===================== 홈 ===================== -->
 <section id="tab-home" class="tab-panel">
+  <section class="hero4">
+    <div class="hero4-inner">
+      <p class="hero4-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>17년 현장 노하우 × AI 취업 교육</p>
+      <h1 class="hero4-title">새벽의 고민이 첫 출근이 되기까지, <br />현장에서 바로 쓰이는 <em>AI 취업 교육</em></h1>
+      <p class="hero4-sub">2009년부터 68개 대학과 대기업·공공기관, KDT 부트캠프에서 검증한 실전 도구. <br />교육이 끝나도 손에 남는 나만의 AI 취업 무기를 지금 무료로 경험하세요.</p>
+    </div>
+  </section>
+
   <section class="hero3">
     <figure class="hero3-photo" id="heroFigure">
       <img src="img/hero-film-poster.webp" alt="취업준비생들이 아침 거리를 지나 첫 출근하는 장면" width="1440" height="600" />
@@ -52,7 +63,7 @@
     <div class="hero3-inner">
       <div class="hero3-copy">
         <p class="hero3-eyebrow">새벽의 고민이 첫 출근이 되기까지, 17년째 곁에서 돕습니다</p>
-        <h1 class="hero3-title">취업 현장에서 바로 쓰이는 교육,<br /><span class="sr-only">대학·공공기관·기업에 맞춰 설계합니다</span><span class="hero3-accent" aria-hidden="true"><span class="rotator" id="heroRotator">대학</span>에 맞춰 설계합니다</span></h1>
+        <h2 class="hero3-title">취업 현장에서 바로 쓰이는 교육,<br /><span class="sr-only">대학·공공기관·기업에 맞춰 설계합니다</span><span class="hero3-accent" aria-hidden="true"><span class="rotator" id="heroRotator">대학</span>에 맞춰 설계합니다</span></h2>
         <p class="hero3-sub">2009년부터 68개 대학과 대기업·공공기관, KDT 부트캠프에서 자기소개서와 면접, 직무 분석을 가르쳐 왔습니다. 지금은 교육이 끝나도 도구가 남는 AI 취업 교육을 설계합니다. 올해는 50여 개 대학에서 1,335시간 동안 강의하고 상담했습니다.</p>
         <div class="hero3-actions">
           <button class="cta-primary cta-path" data-goto="prompts"><small>취업 준비 중이라면</small><span>무료 도구로 연습하기 <span aria-hidden="true">→</span></span></button>
@@ -71,75 +82,193 @@
 
   <section class="lecture-ticker hidden" id="lectureTicker" aria-label="최근 진행한 강의 일정">
     <div class="lt-head">
-      <span class="lt-title-label">최근 진행한 강의</span>
+      <span class="lt-title-label">최근 진행한 교육 현황</span>
       <span class="lt-count"></span>
     </div>
     <div class="lt-rows"></div>
   </section>
 
-  <section class="home-section home-tools hidden" id="homeTools">
-    <div class="section-head section-head-row">
-      <div>
-        <h2 class="section-title">내 AI로 해보는 도구</h2>
-        <p class="section-sub">ChatGPT·Claude·Gemini 등 평소 쓰는 AI로 직접 연습해 보세요. 경험 정리부터 면접 연습까지, 회원가입은 필요 없습니다.</p>
-      </div>
-      <button class="link-more" data-goto="prompts">도구 모두 보기 →</button>
+  <section class="home-section home-tools6" id="homeTools6">
+    <div class="section-head center">
+      <p class="section-eyebrow">AI 실전 취업 워크스페이스</p>
+      <h2 class="section-title">회원가입 없이 바로 시작하는 6가지 AI 취업 도구</h2>
+      <p class="section-sub">ChatGPT·Claude·Gemini 등 평소 쓰는 AI로 직접 연습합니다. 토론·포트폴리오 면접까지 모두 9가지예요.</p>
     </div>
-    <div class="ai-tool-grid" id="homeToolGrid"></div>
+    <div class="tool6-grid">
+      <article class="tool6">
+        <div class="tool6-ill"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="22" y="6" width="16" height="10" rx="3" fill="#1b4d38"/><path d="M30 16v8M30 24H14v8M30 24h16v8" stroke="#9fd3b4" stroke-width="2" fill="none"/><rect x="6" y="32" width="16" height="10" rx="3" fill="#2f9e66"/><rect x="38" y="32" width="16" height="10" rx="3" fill="#c9e7d4"/><path d="M14 42v6" stroke="#9fd3b4" stroke-width="2"/><rect x="8" y="48" width="12" height="7" rx="2" fill="#e4f2e9" stroke="#9fd3b4"/></svg></div>
+        <div class="tool6-body">
+          <h3>SPARK 경험 지도<span class="tool6-badge">경험 정리</span></h3>
+          <p>흩어진 경험을 정리하고 어느 자소서 항목에 쓸지 연결합니다.</p>
+          <a class="tool6-go" href="/spark-map.html">시작하기 <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="tool6">
+        <div class="tool6-ill"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="6" y="10" width="34" height="20" rx="6" fill="#fff" stroke="#9fd3b4" stroke-width="2"/><path d="M14 18h18M14 23h12" stroke="#c9e7d4" stroke-width="2.5" stroke-linecap="round"/><rect x="20" y="32" width="34" height="18" rx="6" fill="#1b4d38"/><circle cx="31" cy="41" r="2" fill="#fff"/><circle cx="37" cy="41" r="2" fill="#fff"/><circle cx="43" cy="41" r="2" fill="#fff"/></svg></div>
+        <div class="tool6-body">
+          <h3>인성면접 연습<span class="tool6-badge">합쇼체 답변</span></h3>
+          <p>자주 묻는 인성 질문에 내 경험으로 답하고 꼬리질문까지 다듬습니다.</p>
+          <a class="tool6-go" href="/tools/personality-interview.html">인성면접 시작 <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="tool6">
+        <div class="tool6-ill"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="6" y="10" width="48" height="32" rx="5" fill="#fff" stroke="#9fd3b4" stroke-width="2"/><path d="M14 34l8-9 6 5 10-12 8 8" stroke="#2f9e66" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 42v8M22 50h16" stroke="#1b4d38" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+        <div class="tool6-body">
+          <h3>PT면접 연습<span class="tool6-badge">발표 과제</span></h3>
+          <p>영역별 과제를 풀고 PREP 구조로 첨삭과 꼬리질문을 점검합니다.</p>
+          <a class="tool6-go" href="/tools/pt-interview.html">PT면접 연습하기 <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="tool6">
+        <div class="tool6-ill"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="10" y="14" width="40" height="32" rx="8" fill="#fff" stroke="#9fd3b4" stroke-width="2"/><g fill="#2f9e66"><rect x="17" y="26" width="3" height="8" rx="1.5"/><rect x="23" y="22" width="3" height="16" rx="1.5"/><rect x="29" y="19" width="3" height="22" rx="1.5"/><rect x="35" y="23" width="3" height="14" rx="1.5"/><rect x="41" y="27" width="3" height="6" rx="1.5"/></g></svg></div>
+        <div class="tool6-body">
+          <h3>1분 자기소개 메이커<span class="tool6-badge">첫 답변</span></h3>
+          <p>경험 1~3개를 골라 면접 첫 답변을 1분 분량으로 만듭니다.</p>
+          <a class="tool6-go" href="/tools/self-intro.html">1분 자기소개 만들기 <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="tool6">
+        <div class="tool6-ill"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="10" width="30" height="20" rx="6" fill="#fff" stroke="#9fd3b4" stroke-width="2"/><rect x="22" y="34" width="30" height="16" rx="6" fill="#c9e7d4"/><path d="M15 20h16" stroke="#2f9e66" stroke-width="3" stroke-linecap="round"/><path d="M30 34l-4-4" stroke="#9fd3b4" stroke-width="2"/><circle cx="46" cy="16" r="7" fill="#1b4d38"/><path d="M46 13v4M46 19.5v.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="tool6-body">
+          <h3>경험면접 연습<span class="tool6-badge">꼬리질문</span></h3>
+          <p>내 경험을 파고드는 꼬리질문에 대비해 답변 흐름을 잡습니다.</p>
+          <a class="tool6-go" href="/tools/experience-interview.html">경험면접 시작하기 <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="tool6">
+        <div class="tool6-ill"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 8 54 50H6z" fill="#fff" stroke="#9fd3b4" stroke-width="2" stroke-linejoin="round"/><path d="M30 22v14" stroke="#1b4d38" stroke-width="3.5" stroke-linecap="round"/><circle cx="30" cy="43" r="2.4" fill="#1b4d38"/></svg></div>
+        <div class="tool6-body">
+          <h3>상황면접 연습<span class="tool6-badge">판단·행동</span></h3>
+          <p>상황형 질문에 판단 기준과 행동으로 답하는 연습을 합니다.</p>
+          <a class="tool6-go" href="/tools/situational-interview.html">상황면접 시작하기 <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+    <div class="center-more"><button class="link-more" data-goto="prompts">도구 9개 모두 보기 →</button></div>
   </section>
 
-  <section class="home-section home-prompts" id="homePrompts">
-    <div class="section-head section-head-row">
-      <div>
-        <h2 class="section-title">복사해서 바로 쓰는 프롬프트</h2>
-        <p class="section-sub">자기소개서·면접·이력서에 쓰는 AI 프롬프트를 무료로 공유합니다. 복사해서 ChatGPT, Claude, Gemini에 붙여넣으세요. 회원가입은 필요 없습니다.</p>
-      </div>
-      <button class="link-more" data-goto="prompts" id="homePromptsAll">전체 보기 →</button>
+  <section class="home-section home-lectures" id="homeLectures">
+    <div class="section-head center">
+      <p class="section-eyebrow">LECTURES</p>
+      <h2 class="section-title">기관에서 가장 많이 찾는 대표 강의</h2>
+      <p class="section-sub">특강부터 한 학기 정규 과정까지, 대상과 일정에 맞춰 시간과 커리큘럼을 조정합니다.</p>
     </div>
-    <ul class="share-list" id="homePromptList"></ul>
+    <div class="lec-grid">
+      <article class="lec-card">
+        <span class="lec-num">01</span>
+        <span class="lec-meta">특강 3시간 · 정규 6차시</span>
+        <h3>AI 자기소개서</h3>
+        <p>산업·기업·직무 분석을 자동화하고, 흩어진 경험을 SPARK로 구조화해 항목별 초안까지 만듭니다.</p>
+        <ul><li>기업 이슈·직무 KPI 추출</li><li>직무 적합도 매칭</li><li>AI 티 지우기 피드백</li></ul>
+        <button type="button" class="lec-go" data-goto="contact" data-program="AI 자기소개서">이 강의 문의하기 <span aria-hidden="true">→</span></button>
+      </article>
+      <article class="lec-card">
+        <span class="lec-num">02</span>
+        <span class="lec-meta">특강 3시간 · 정규 6차시</span>
+        <h3>AI 면접</h3>
+        <p>경험 기반 답변과 꼬리질문을 AI로 만들고, 교육생마다 24시간 연습하는 면접 챗봇이 남습니다.</p>
+        <ul><li>인성·경험 면접 답변</li><li>PT·상황·토론 대응</li><li>나만의 모의면접 챗봇</li></ul>
+        <button type="button" class="lec-go" data-goto="contact" data-program="AI 면접">이 강의 문의하기 <span aria-hidden="true">→</span></button>
+      </article>
+      <article class="lec-card">
+        <span class="lec-num">03</span>
+        <span class="lec-meta">정규 13차시</span>
+        <h3>AI 진로 자동화</h3>
+        <p>진로 설계부터 지식 관리, 성장 기록, 퍼스널 브랜딩까지 한 학기 동안 나만의 진로 시스템을 완성합니다.</p>
+        <ul><li>진로 페르소나·딥리서치</li><li>NotebookLM 지식 창고</li><li>진로 대시보드</li></ul>
+        <button type="button" class="lec-go" data-goto="contact" data-program="AI 진로 자동화">이 강의 문의하기 <span aria-hidden="true">→</span></button>
+      </article>
+      <article class="lec-card">
+        <span class="lec-num">04</span>
+        <span class="lec-meta">정규 12차시</span>
+        <h3>AI 취업 자동화</h3>
+        <p>타깃 기업 전략부터 서류·포트폴리오·AI 화상 면접, 입사 후 업무 자동화까지 다룹니다.</p>
+        <ul><li>자기소개서 진단·보완</li><li>AI 화상 면접 코칭</li><li>Make·Zapier 자동화</li></ul>
+        <button type="button" class="lec-go" data-goto="contact" data-program="AI 취업 자동화">이 강의 문의하기 <span aria-hidden="true">→</span></button>
+      </article>
+    </div>
+    <div class="center-more"><button class="link-more" data-goto="about">강의 프로그램 전체 보기 →</button></div>
+  </section>
+
+  <section class="home-section home-highlights" id="homeHighlights">
+    <div class="hl-card">
+      <div class="hl-career">
+        <p class="section-eyebrow">CAREER</p>
+        <h2 class="hl-title">지금 하고 있는 일</h2>
+        <ul><li><span>現</span>마이패스 AI연구소 소장</li><li><span>現</span>잡아이디어 이사</li><li><span>現</span>에듀윌 취업 대표 강사</li><li><span>現</span>KDT(삼성·KT·SK·MS·포스코) 취업 강사</li><li><span>現</span>한국기술교육대 직업상담사 AI 교육 프로그램 운영</li><li><span>現</span>기업 AI 업무역량 강화 교육</li></ul>
+        <a class="cta-ghost" href="/files/bang-profile-2026.pdf" download="방영황_강사소개서_2026.pdf">강사 소개서 PDF <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hl-nums">
+        <p class="section-eyebrow">HIGHLIGHTS</p>
+        <h2 class="hl-title">숫자로 보는 17년</h2>
+        <dl><div><dd>20,000+</dd><dt>온·오프라인에서 만난 취업준비생</dt></div><div><dd>68곳</dd><dt>출강 대학 (2009년부터 17년)</dt></div><div><dd>500회+</dd><dt>연간 취업 분야 교육</dt></div><div><dd>1,335시간</dd><dt>2026년 강의·상담</dt></div><div><dd>523건</dd><dt>2026년 1:1 컨설팅</dt></div><div><dd>9종</dd><dt>직접 만든 무료 AI 취업 도구</dt></div><div><dd>100여 명</dd><dt>함께하는 현직자 네트워크</dt></div><div><dd>SSAFY · KT 에이블스쿨</dd><dt>MS AI School · 포스코 아카데미 취업 교육</dt></div></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-clients" id="homeClients">
+    <div class="section-head center">
+      <p class="section-eyebrow">CLIENTS</p>
+      <h2 class="section-title">102곳의 현장과 함께한 강의</h2>
+      <p class="section-sub">대학 취업지원센터부터 대기업·공공기관·KDT 부트캠프까지, 강의와 교육으로 함께한 곳입니다.</p>
+    </div>
+    <div class="cl-grid">
+      <div class="cl-group">
+        <div class="cl-head"><span class="cl-en">UNIVERSITIES</span><h3>대학</h3><strong>68<small>곳</small></strong></div>
+        <ul class="cl-chips"><li>가천대</li><li>가톨릭관동대</li><li>강남대</li><li>강릉원주대</li><li>건국대</li><li>경남대</li><li>경북대</li><li>계명대</li><li>공주대</li><li>광주대</li></ul><details class="cl-more"><summary>전체 보기 (68)</summary><ul class="cl-chips"><li>금오공대</li><li>단국대</li><li>대구대</li><li>대진대</li><li>덕성여대</li><li>동국대</li><li>동서대</li><li>동서울대</li><li>목원대</li><li>목포대</li><li>배재대</li><li>백석대</li><li>부경대</li><li>부산외대</li><li>삼육대</li><li>상명대</li><li>서울과기대</li><li>서울시립대</li><li>서원대</li><li>서일대</li><li>선문대</li><li>성균관대</li><li>성신여대</li><li>세종대</li><li>수원대</li><li>숭실대</li><li>순천대</li><li>아주대</li><li>안양대</li><li>연세대</li><li>영남대</li><li>울산대</li><li>이화여대</li><li>인제대</li><li>인천대</li><li>인하대</li><li>전남대</li><li>전북대</li><li>전주대</li><li>제주대</li><li>조선대</li><li>중앙대</li><li>청주대</li><li>충남대</li><li>충북대</li><li>한경국립대</li><li>한국교통대</li><li>한국기술교육대</li><li>한국방송통신대</li><li>한국항공대</li><li>한국해양대</li><li>한국외대</li><li>한동대</li><li>한림대</li><li>한밭대</li><li>한서대</li><li>한신대</li><li>협성대</li></ul></details>
+      </div>
+      <div class="cl-group">
+        <div class="cl-head"><span class="cl-en">CORPORATE</span><h3>기업</h3><strong>12<small>곳</small></strong></div>
+        <ul class="cl-chips"><li>삼성생명</li><li>삼성카드</li><li>삼성웰스토리</li><li>삼성멀티캠퍼스</li><li>SK</li><li>포스코</li><li>신세계아이엔씨</li><li>하만</li><li>경동나비엔</li><li>교보문고</li></ul><details class="cl-more"><summary>전체 보기 (12)</summary><ul class="cl-chips"><li>에듀윌</li><li>호산비전</li></ul></details>
+      </div>
+      <div class="cl-group">
+        <div class="cl-head"><span class="cl-en">PUBLIC</span><h3>공공기관·협회</h3><strong>16<small>곳</small></strong></div>
+        <ul class="cl-chips"><li>한국고용정보원</li><li>한국소비자원</li><li>한국전력공사</li><li>aT 한국농수산식품유통공사</li><li>한국마사회</li><li>울산항만공사</li><li>국민체육진흥공단</li><li>KIRD</li><li>한국무역협회</li><li>KAIT 한국정보통신진흥협회</li></ul><details class="cl-more"><summary>전체 보기 (16)</summary><ul class="cl-chips"><li>한국건설기술연구원</li><li>한국행정연구원</li><li>섬유산업연구원</li><li>경기도일자리재단</li><li>서울일자리카페</li><li>대전일자리센터</li></ul></details>
+      </div>
+      <div class="cl-group">
+        <div class="cl-head"><span class="cl-en">BOOTCAMP</span><h3>KDT·IT 교육</h3><strong>6<small>곳</small></strong></div>
+        <ul class="cl-chips"><li>삼성 청년 SW 아카데미(SSAFY)</li><li>KT 에이블스쿨</li><li>MS AI School</li><li>포스코 AI·빅데이터 아카데미</li><li>광주 인공지능사관학교</li><li>한국전력공사 데이터 분석 부트캠프</li></ul>
+      </div>
+    </div>
   </section>
 
   <section class="home-section home-questions" id="homeQuestions" aria-label="수강생 질문">
-    <div class="section-head section-head-row">
-      <div>
-        <h2 class="section-title">취업·AI, 이런 질문을 받았어요</h2>
-        <p class="section-sub">수강생과 방문자가 남긴 질문 중 일부를 소개합니다. 궁금한 점은 언제든 남겨 주세요.</p>
-      </div>
-      <button class="link-more" type="button" id="askQuestionBtn" data-goto="contact">질문 남기기 →</button>
+    <div class="section-head center">
+      <p class="section-eyebrow">수강생 Q&amp;A</p>
+      <h2 class="section-title">취업·AI, 이런 질문을 받았어요</h2>
+      <p class="section-sub">수강생과 방문자가 남긴 질문 중 일부를 소개합니다. 궁금한 점은 언제든 남겨 주세요.</p>
     </div>
     <div class="qt-window" id="qtWindow" aria-live="off">
       <ul class="qt-list" id="qtList"></ul>
     </div>
+    <div class="center-more"><button class="link-more" type="button" id="askQuestionBtn" data-goto="contact">질문 남기기 →</button></div>
   </section>
 
   <section class="home-section">
-    <div class="section-head section-head-row">
-      <div>
-        <h2 class="section-title">최신 블로그</h2>
-        <p class="section-sub">현장에서 본 취업 트렌드와 AI 활용법을 기록합니다.</p>
-      </div>
-      <button class="link-more" data-goto="blog">전체 보기 →</button>
+    <div class="section-head center">
+      <p class="section-eyebrow">현장 인사이트</p>
+      <h2 class="section-title">최신 블로그</h2>
+      <p class="section-sub">현장에서 본 취업 트렌드와 AI 활용법을 기록합니다.</p>
     </div>
     <div class="home-blog-grid" id="homeBlog"></div>
+    <div class="center-more"><button class="link-more" data-goto="blog">전체 보기 →</button></div>
   </section>
 
   <section class="home-section">
-    <div class="section-head section-head-row">
-      <div>
-        <h2 class="section-title">강의 영상</h2>
-        <p class="section-sub">주제별 강의 영상을 바로 보고, 필요한 부분만 골라 학습하세요.</p>
-      </div>
-      <button class="link-more" data-goto="videos">전체 보기 →</button>
+    <div class="section-head center">
+      <p class="section-eyebrow">강의 다시 보기</p>
+      <h2 class="section-title">강의 영상</h2>
+      <p class="section-sub">주제별 강의 영상을 바로 보고, 필요한 부분만 골라 학습하세요.</p>
     </div>
     <div class="video-grid home-embed" id="homeVideos"></div>
+    <div class="center-more"><button class="link-more" data-goto="videos">전체 보기 →</button></div>
   </section>
 
   <section class="home-section" id="homeSnsSection">
-    <div class="section-head section-head-row">
-      <div>
-        <h2 class="section-title">SNS에 올린 글</h2>
-        <p class="section-sub">스레드와 인스타그램에 올린 취업 콘텐츠예요. 누르면 원문으로 이동합니다.</p>
-      </div>
+    <div class="section-head center">
+      <p class="section-eyebrow">매일 올리는 취업 팁</p>
+      <h2 class="section-title">SNS에 올린 글</h2>
+      <p class="section-sub">스레드와 인스타그램에 올린 취업 콘텐츠예요. 누르면 원문으로 이동합니다.</p>
     </div>
     <div class="sns-wrap">
       <aside class="sns-profile">
@@ -156,15 +285,50 @@
     </div>
   </section>
 
-  <section class="home-section home-section-last">
-    <div class="section-head section-head-row">
-      <div>
-        <h2 class="section-title">자료 공유</h2>
-        <p class="section-sub">강의에서 쓴 PPT·PDF 자료를 누구나 내려받을 수 있습니다.</p>
-      </div>
-      <button class="link-more" data-goto="materials">전체 보기 →</button>
+  <section class="home-section">
+    <div class="section-head center">
+      <p class="section-eyebrow">무료 자료실</p>
+      <h2 class="section-title">자료 공유</h2>
+      <p class="section-sub">강의에서 쓴 PPT·PDF 자료를 누구나 내려받을 수 있습니다.</p>
     </div>
     <div class="material-list home-embed" id="homeMaterials"></div>
+    <div class="center-more"><button class="link-more" data-goto="materials">전체 보기 →</button></div>
+  </section>
+
+  <section class="home-section home-featured hidden" id="homeFeatured">
+    <div class="section-head center">
+      <p class="section-eyebrow">FEATURED VIDEO</p>
+      <h2 class="section-title">먼저 보면 좋은 대표 영상</h2>
+      <p class="section-sub">강의 분위기와 핵심 내용을 한 편으로 먼저 확인해 보세요.</p>
+    </div>
+    <div class="feat-wrap" id="featVideo"></div>
+  </section>
+
+  <section class="home-section home-bio">
+    <div class="bio-card">
+      <div class="bio-photo"><img src="img/profile-cutout.webp" alt="방영황 강사" width="682" height="1000" loading="lazy" /></div>
+      <div class="bio-text">
+        <p class="section-eyebrow">강사 소개</p>
+        <h2 class="bio-name">방영황 <small>마이패스 AI연구소 소장</small></h2>
+        <p class="bio-quote">취업을 아는 사람이 가르치는 AI, AI를 쓰는 사람이 가르치는 취업.</p>
+        <p class="bio-desc">2009년부터 68개 대학과 대기업·공공기관, KDT 부트캠프에서 자기소개서·면접·직무 분석을 가르쳐 왔습니다. 교육이 끝나도 교육생 손에 남는 AI 취업 도구를 설계합니다.</p>
+        <div class="bio-acts">
+          <a class="cta-ghost" href="/files/bang-profile-2026.pdf" download="방영황_강사소개서_2026.pdf">강사 소개서 PDF 다운로드 <span aria-hidden="true">↓</span></a>
+          <button class="link-more" data-goto="about">강사 소개 자세히 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-cta-band">
+    <div class="cta-band">
+      <h2>취업 준비의 모든 막막함,<br />검증된 AI 도구로 오늘 끝내세요.</h2>
+      <p>회원가입 없이 지금 바로 시작할 수 있습니다.</p>
+      <div class="cta-band-acts">
+        <button class="cta-ghost" data-goto="prompts">무료 AI 도구 시작하기</button>
+        <button class="cta-line" data-goto="contact">강의 및 제휴 문의하기</button>
+      </div>
+    </div>
   </section>
 </section>
 
@@ -308,6 +472,14 @@
 
 <!-- ===================== 소개 ===================== -->
 <section id="tab-about" class="tab-panel hidden">
+  <section class="page-hero" data-hero="about">
+    <div class="page-hero-text">
+      <span class="page-hero-eyebrow">강사 소개</span>
+      <h2 class="page-hero-title">새벽의 고민이<br><em>첫 출근이 되기까지</em></h2>
+      <p class="page-hero-sub">2009년부터 68개 대학과 대기업·공공기관에서 취업준비생 곁을 지켜 왔습니다. 지금은 교육이 끝나도 손에 남는 AI 취업 도구를 함께 만듭니다.</p>
+    </div>
+    <div class="page-hero-art"><img src="img/hero/about-walk.webp" alt="출근길을 걷는 사람들 그림" width="1600" height="1200" loading="lazy" onerror="this.onerror=null;this.src='img/hero/about.svg'" /></div>
+  </section>
   <section class="about-hero">
     <div class="about-photo-wrap">
       <img class="about-photo" src="img/profile-cutout.webp" alt="방영황 강사" width="682" height="1000" />
@@ -651,10 +823,14 @@
 
 <!-- ===================== 블로그 ===================== -->
 <section id="tab-blog" class="tab-panel hidden">
-  <div class="panel-header">
-    <h2 class="panel-title">취업 준비 블로그</h2>
-    <p class="panel-subtitle">현장에서 느낀 취업 트렌드와 AI 활용 노하우를 기록합니다.</p>
-  </div>
+  <section class="page-hero" data-hero="blog">
+    <div class="page-hero-text">
+      <span class="page-hero-eyebrow">취업 준비 블로그</span>
+      <h2 class="page-hero-title">현장에서 본 취업 트렌드와<br><em>AI 활용 노하우</em></h2>
+      <p class="page-hero-sub">강의실과 상담에서 실제로 받은 질문을 바탕으로, 자기소개서·면접·AI 활용법을 기록합니다.</p>
+    </div>
+    <div class="page-hero-art"><img src="img/hero/blog.webp" alt="두 사람이 대화하는 그림" width="1600" height="1200" loading="lazy" onerror="this.onerror=null;this.src='img/hero/blog.svg'" /></div>
+  </section>
 
   <div id="blogListView">
     <div class="blog-list" id="blogList"></div>
@@ -671,10 +847,14 @@
 
 <!-- ===================== 강의 영상 ===================== -->
 <section id="tab-videos" class="tab-panel hidden">
-  <div class="panel-header">
-    <h2 class="panel-title">강의 영상</h2>
-    <p class="panel-subtitle">강의 영상을 주제별로 모아뒀습니다. 영상을 누르면 설명과 함께 볼 수 있어요.</p>
-  </div>
+  <section class="page-hero" data-hero="videos">
+    <div class="page-hero-text">
+      <span class="page-hero-eyebrow">강의 영상</span>
+      <h2 class="page-hero-title">필요한 부분만 골라 보는<br><em>취업 강의 영상</em></h2>
+      <p class="page-hero-sub">주제별로 모아 둔 강의 영상입니다. 영상을 누르면 설명과 함께 볼 수 있어요.</p>
+    </div>
+    <div class="page-hero-art"><img src="img/hero/videos.webp" alt="강의 영상 그림" width="1600" height="1200" loading="lazy" onerror="this.onerror=null;this.src='img/hero/videos.svg'" /></div>
+  </section>
   <div class="video-grid" id="videoGrid"></div>
   <div id="videoDetailView" class="detail-view hidden">
     <button class="back-btn" id="videoBackBtn">← 목록으로</button>
@@ -688,10 +868,14 @@
 
 <!-- ===================== 강의안 자료 ===================== -->
 <section id="tab-materials" class="tab-panel hidden">
-  <div class="panel-header">
-    <h2 class="panel-title">자료 공유</h2>
-    <p class="panel-subtitle">강의에서 사용한 PPT·PDF 자료입니다. 자료를 누르면 설명을 보고 내려받을 수 있어요.</p>
-  </div>
+  <section class="page-hero" data-hero="materials">
+    <div class="page-hero-text">
+      <span class="page-hero-eyebrow">자료 공유</span>
+      <h2 class="page-hero-title">강의에서 쓴 자료를<br><em>누구나 내려받기</em></h2>
+      <p class="page-hero-sub">강의에서 사용한 PPT·PDF 자료입니다. 자료를 누르면 설명을 보고 내려받을 수 있어요.</p>
+    </div>
+    <div class="page-hero-art"><img src="img/hero/materials.webp" alt="강의 자료 그림" width="1600" height="1200" loading="lazy" onerror="this.onerror=null;this.src='img/hero/materials.svg'" /></div>
+  </section>
   <div class="material-list" id="materialList"></div>
   <div id="materialDetailView" class="detail-view hidden">
     <button class="back-btn" id="materialBackBtn">← 목록으로</button>
@@ -703,6 +887,14 @@
 
 <!-- ===================== 프롬프트 도구 ===================== -->
 <section id="tab-prompts" class="tab-panel hidden">
+  <section class="page-hero" data-view="home" data-hero="prompts">
+    <div class="page-hero-text">
+      <span class="page-hero-eyebrow">프롬프트 도구</span>
+      <h2 class="page-hero-title">내 AI로, 순서대로<br><em>따라 하는 취업 도구</em></h2>
+      <p class="page-hero-sub">경험 정리부터 자기소개서, 면접 연습까지. 평소 쓰는 ChatGPT·Claude·Gemini 어디서든 회원가입 없이 됩니다.</p>
+    </div>
+    <div class="page-hero-art"><img src="img/hero/prompts.webp" alt="단계별 카드 그림" width="1600" height="1200" loading="lazy" onerror="this.onerror=null;this.src='img/hero/prompts.svg'" /></div>
+  </section>
   <section class="tools-shelf" id="toolsShelf" data-view="home">
     <div class="tools-shelf-inner">
       <h2 class="tools-shelf-title">순서대로 준비하는 취업 도구</h2>
@@ -711,14 +903,18 @@
     </div>
   </section>
 
+  <section class="home-section home-prompts" data-view="home" id="homePrompts">
+    <div class="section-head center">
+      <p class="section-eyebrow">복사해서 바로 쓰는 실전 AI 프롬프트</p>
+      <h2 class="section-title">실전 AI 취업 프롬프트</h2>
+      <p class="section-sub">자소서·면접·이력서에 쓰는 프롬프트를 무료로 공유합니다. 복사해서 바로 붙여넣으세요.</p>
+    </div>
+    <ul class="share-list" id="homePromptList"></ul>
+    <div class="center-more"><button class="link-more" type="button" data-open-view="prompts" id="homePromptsAll">전체 보기 →</button></div>
+  </section>
+
   <section class="pt-entries" data-view="home" aria-label="더 둘러보기">
     <div class="pt-entries-inner">
-      <button type="button" class="pt-entry" data-go="prompts">
-        <span class="pt-entry-eyebrow">프롬프트 모음</span>
-        <span class="pt-entry-title">복사해서 바로 쓰는 프롬프트</span>
-        <span class="pt-entry-desc">이력서·자기소개서·면접 상황별로, 필요한 순간 하나만 골라 복사해 써요.</span>
-        <span class="pt-entry-foot"><span class="pt-entry-count" id="entryPromptCount"></span><span class="pt-entry-go">들어가기 <span aria-hidden="true">→</span></span></span>
-      </button>
       <button type="button" class="pt-entry" data-go="companies">
         <span class="pt-entry-eyebrow">기업별 자기소개서</span>
         <span class="pt-entry-title">기업별 자기소개서 가이드</span>
@@ -883,7 +1079,9 @@
   </ul>
   <nav class="footer-links" aria-label="사이트 안내"><h2>무료 취업 도구</h2><ul><li><a href="/spark-map.html">SPARK 경험 지도</a></li><li><a href="/tools/cover-letter.html">자기소개서 작성</a></li><li><a href="/tools/self-intro.html">1분 자기소개</a></li><li><a href="/tools/personality-interview.html">인성면접 연습</a></li><li><a href="/tools/experience-interview.html">경험면접 연습</a></li><li><a href="/tools/situational-interview.html">상황면접 연습</a></li><li><a href="/tools/pt-interview.html">PT면접 연습</a></li><li><a href="/tools/discussion-interview.html">토론·토의면접 연습</a></li><li><a href="/tools/portfolio-interview.html">포트폴리오 면접 연습</a></li><li><a href="/tools/guide.html">취업 도구 사용 가이드</a></li><li><a href="/blog">취업 준비 블로그</a></li><li><a href="/#prompts" data-open-view="companies">기업별 자기소개서 가이드</a></li></ul></nav>
   <p class="footer-info"><strong>방영황(방코치)</strong> · 마이패스 AI연구소 소장</p>
-  <p class="privacy-note">이 사이트는 회원가입이나 로그인을 요구하지 않고, 방문자의 정보를 수집하지 않습니다. 강의 문의 폼을 이용하실 때 입력하신 정보만 문의 응대 목적으로 수집됩니다.</p>
+  <p class="footer-biz">상호 마이패스 AI연구소 · 대표 방영황 · 전화 <a href="tel:01025873528">010-2587-3528</a> · 이메일 <a href="mailto:bang125@naver.com">bang125@naver.com</a></p>
+  <p class="footer-legal"><a href="/terms.html">이용약관</a><a href="/privacy.html"><strong>개인정보처리방침</strong></a><a href="/rss.xml">RSS</a><a href="/sitemap.xml">사이트맵</a></p>
+  <p class="privacy-note">이 사이트는 회원가입이나 로그인을 요구하지 않습니다. 강의 문의·질문·프롬프트 신청 양식에 직접 입력하신 정보만 해당 목적으로 수집합니다.</p>
   <p>© 2026 방영황. All rights reserved.</p>
 </footer>
 
@@ -905,6 +1103,8 @@
 <script src="js/access.js"></script>
 <script src="js/main.js"></script>
 <script src="js/site.js"></script>
+<script src="js/search.js"></script>
+<script src="js/home-extra.js"></script>
 <script src="js/home.js"></script>
 <script src="js/sns-feed.js"></script>
 <script src="js/tools-shelf.js"></script>
