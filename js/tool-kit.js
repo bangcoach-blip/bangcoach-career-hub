@@ -61,26 +61,26 @@
   var css = document.createElement('style');
   css.textContent =
     /* 목록으로 돌아가는 버튼을 눈에 띄게 */
-    '.topbar>a[href="#"],.dock>a[href="#"],#toList{display:inline-flex!important;align-items:center;gap:6px;font-size:15px!important;font-weight:800!important;padding:9px 16px!important;border-radius:10px!important;background:#1c60ef!important;color:#fff!important;border:1px solid #1c60ef!important;text-decoration:none!important;line-height:1.2}' +
-    '.topbar>a[href="#"]:hover,.dock>a[href="#"]:hover,#toList:hover{background:#174fc4!important}' +
+    '.topbar>a[href="#"],.dock>a[href="#"],#toList{display:inline-flex!important;align-items:center;gap:6px;font-size:15px!important;font-weight:800!important;padding:9px 16px!important;border-radius:10px!important;background:#1b4d38!important;color:#fff!important;border:1px solid #1b4d38!important;text-decoration:none!important;line-height:1.2}' +
+    '.topbar>a[href="#"]:hover,.dock>a[href="#"]:hover,#toList:hover{background:#143d2c!important}' +
     '#bcKit{position:fixed;left:14px;bottom:62px;z-index:45;font-family:inherit;display:flex;gap:8px}' +
     '#bcKit>button.rs{color:#dc2626;border-color:#fecaca}#bcKit>button.rs:hover{background:#fef2f2}' +
-    '#bcKit>button{font:inherit;font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;box-shadow:0 8px 24px rgba(15,23,42,.14);cursor:pointer}' +
-    '#bcKit .m{position:absolute;left:0;bottom:52px;width:270px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 16px 40px rgba(15,23,42,.18);padding:10px}' +
+    '#bcKit>button{font:inherit;font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;border:1px solid #cfdad2;background:#fff;color:#15211a;box-shadow:0 8px 24px rgba(21,33,26,.14);cursor:pointer}' +
+    '#bcKit .m{position:absolute;left:0;bottom:52px;width:270px;background:#fff;border:1px solid #e2e9e3;border-radius:14px;box-shadow:0 16px 40px rgba(21,33,26,.18);padding:10px}' +
     '#bcKit .m[hidden]{display:none}' +
-    '#bcKit .m button{font:inherit;width:100%;text-align:left;display:block;padding:10px 12px;border:0;border-radius:10px;background:none;cursor:pointer;font-size:14px;font-weight:700;color:#0f172a}' +
-    '#bcKit .m button small{display:block;font-size:12px;font-weight:500;color:#64748b;margin-top:2px}' +
-    '#bcKit .m button:hover{background:#f1f5f9}' +
+    '#bcKit .m button{font:inherit;width:100%;text-align:left;display:block;padding:10px 12px;border:0;border-radius:10px;background:none;cursor:pointer;font-size:14px;font-weight:700;color:#15211a}' +
+    '#bcKit .m button small{display:block;font-size:12px;font-weight:500;color:#55665b;margin-top:2px}' +
+    '#bcKit .m button:hover{background:#eff4f0}' +
     '#bcKit .m button.r{color:#dc2626}' +
-    '#bcKit .m p{margin:6px 12px 2px;font-size:12px;color:#64748b}' +
-    '#bcKitToast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}' +
+    '#bcKit .m p{margin:6px 12px 2px;font-size:12px;color:#55665b}' +
+    '#bcKitToast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#15211a;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}' +
     '#bcKitToast.on{opacity:1}' +
     '#bcKitHost #bcKit{position:relative;left:auto;bottom:auto;top:auto;right:auto}#bcKitHost #bcKit>button{box-shadow:none;padding:8px 12px;font-size:13px}#bcKitHost #bcKit .m{bottom:auto;top:46px;left:auto;right:0}' +
-    '.sb-link.bc-next{background:#eef4ff;color:#1c60ef;font-weight:800}' +
-    '#bcNextCard{max-width:960px;margin:24px auto 0;padding:18px 22px;border:1px solid #c7d7fe;background:#eef4ff;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;color:#0f172a}' +
-    '#bcNextCard a{background:#1c60ef;color:#fff;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:10px;white-space:nowrap}' +
-    '#bcNag{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:55;width:min(520px,calc(100vw - 32px));background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 16px 40px rgba(15,23,42,.18);padding:14px 16px;font-size:14px;color:#0f172a;display:flex;gap:10px;align-items:center;flex-wrap:wrap}' +
-    '#bcNag p{margin:0;flex:1 1 220px;line-height:1.5}#bcNag button{font:inherit;font-weight:800;font-size:14px;padding:9px 14px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;cursor:pointer}#bcNag button.p{background:#1c60ef;border-color:#1c60ef;color:#fff}' +
+    '.sb-link.bc-next{background:#eef6f1;color:#1b4d38;font-weight:800}' +
+    '#bcNextCard{max-width:960px;margin:24px auto 0;padding:18px 22px;border:1px solid #c9e7d4;background:#eef6f1;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;color:#15211a}' +
+    '#bcNextCard a{background:#1b4d38;color:#fff;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:10px;white-space:nowrap}' +
+    '#bcNag{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:55;width:min(520px,calc(100vw - 32px));background:#fff;border:1px solid #e2e9e3;border-radius:14px;box-shadow:0 16px 40px rgba(21,33,26,.18);padding:14px 16px;font-size:14px;color:#15211a;display:flex;gap:10px;align-items:center;flex-wrap:wrap}' +
+    '#bcNag p{margin:0;flex:1 1 220px;line-height:1.5}#bcNag button{font:inherit;font-weight:800;font-size:14px;padding:9px 14px;border-radius:10px;border:1px solid #cfdad2;background:#fff;cursor:pointer}#bcNag button.p{background:#1b4d38;border-color:#1b4d38;color:#fff}' +
     '@media(max-width:900px){.sb-btn,.sb-link,.btn{min-height:40px}}' +
     '@media print{#bcKit,#bcKitToast{display:none!important}}' +
     '@media(max-width:560px){#bcKit{left:auto;right:10px;top:10px;bottom:auto}#bcKit>button{padding:8px 12px;font-size:13px}#bcKit .m{left:auto;right:0;bottom:auto;top:46px;width:min(270px,calc(100vw - 20px))}.dock{bottom:60px!important;right:10px!important}}';

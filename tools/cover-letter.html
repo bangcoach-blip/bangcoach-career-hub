@@ -14,42 +14,42 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="stylesheet" href="/css/tool-side.css">
 <style>
-:root{color-scheme:light;--bg:#f4f6fb;--paper:#fff;--ink:#0f172a;--ink2:#334155;--muted:#64748b;--rule:#e2e8f0;--blue:#1c60ef;--tint:#eef4ff;--tint2:#dbe8fe;--ok:#16a34a;--bad:#dc2626;--font:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}
+:root{color-scheme:light;--bg:#f6f9f7;--paper:#fff;--ink:#15211a;--ink2:#33443a;--muted:#55665b;--rule:#e2e9e3;--blue:#1b4d38;--tint:#eef6f1;--tint2:#e4f2e9;--ok:#16a34a;--bad:#dc2626;--font:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--font);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
 #app{max-width:1280px;margin:0 auto;padding:20px 16px 80px}
-.btn{font:inherit;font-size:13.5px;font-weight:700;border:1px solid #cbd5e1;background:#fff;color:var(--ink2);padding:8px 14px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.btn{font:inherit;font-size:13.5px;font-weight:700;border:1px solid #cfdad2;background:#fff;color:var(--ink2);padding:8px 14px;border-radius:9px;cursor:pointer;white-space:nowrap}
 .btn:hover{border-color:var(--blue);color:var(--blue)}
 .btn.p{background:var(--blue);border-color:var(--blue);color:#fff}.btn.p:hover{opacity:.9}
 .btn.s{font-size:12.5px;padding:4px 10px}
 .btn.danger{color:var(--bad);border-color:#fecaca}
 .card{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:18px 20px;margin-bottom:14px}
-.hero{background:linear-gradient(135deg,#1c60ef,#60a5fa);color:#fff;border-radius:18px;padding:22px 26px;margin-bottom:14px}
+.hero{background:radial-gradient(520px 260px at 88% 0%,rgba(47,158,102,.32),transparent 60%),linear-gradient(135deg,#1b4d38,#0f3324);color:#fff;border-radius:18px;padding:22px 26px;margin-bottom:14px}
 .hero h1{margin:0;font-size:26px;letter-spacing:-.03em}
-.hero p{margin:4px 0 0;color:#e0ecff;font-size:14px}
+.hero p{margin:4px 0 0;color:#e4f2e9;font-size:14px}
 .steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:13px}
 .steps span{background:rgba(255,255,255,.16);border-radius:99px;padding:4px 12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sp{flex:1}
 label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:800;color:var(--muted);min-width:160px;flex:1}
-input[type=text],input[type=number],select,textarea{font:inherit;font-size:14px;border:1px solid #cbd5e1;border-radius:9px;padding:8px 11px;background:#fff;color:var(--ink);width:100%}
+input[type=text],input[type=number],select,textarea{font:inherit;font-size:14px;border:1px solid #cfdad2;border-radius:9px;padding:8px 11px;background:#fff;color:var(--ink);width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
 textarea{line-height:1.85;resize:vertical}
 .mat{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--rule);padding:8px 0 0;margin-top:8px;font-size:13.5px}
 .mat select{width:auto;padding:4px 8px;font-size:12.5px}
 .tag{font-size:12px;font-weight:800;border-radius:6px;padding:1px 8px;background:#dcfce7;color:#166534}
-.tag.w{background:#fef3c7;color:#92400e}.tag.n{background:#f1f5f9;color:var(--muted)}
+.tag.w{background:#fef3c7;color:#92400e}.tag.n{background:#eff4f0;color:var(--muted)}
 .work{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px;align-items:start}
 .side{position:sticky;top:12px;padding:14px}
 .grp{font-size:12px;font-weight:800;color:var(--muted);margin:10px 4px 4px}
 .it{display:flex;gap:8px;align-items:center;width:100%;text-align:left;font:inherit;font-size:14px;border:1px solid transparent;background:none;border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--ink2)}
-.it:hover{background:#f8fafc}.it.on{background:var(--tint);border-color:var(--blue);color:var(--blue);font-weight:800}
-.dot{width:9px;height:9px;border-radius:50%;background:#cbd5e1;flex:none}.dot.d{background:var(--ok)}
+.it:hover{background:#f6f8f5}.it.on{background:var(--tint);border-color:var(--blue);color:var(--blue);font-weight:800}
+.dot{width:9px;height:9px;border-radius:50%;background:#cfdad2;flex:none}.dot.d{background:var(--ok)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:start}
 .cols .card{margin:0}
 h2{font-size:17px;margin:0 0 10px;display:flex;gap:8px;align-items:center}
 h2 b{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;flex:none}
-.draft{background:#f8fafc;border-radius:12px;padding:14px 16px;font-size:14.5px;color:var(--ink2);line-height:1.85}
+.draft{background:#f6f8f5;border-radius:12px;padding:14px 16px;font-size:14.5px;color:var(--ink2);line-height:1.85}
 .draft p{margin:0 0 10px}.draft p:last-child{margin:0}
 .from{display:block;font-size:12.5px;color:var(--blue)}
 .exp{border:1px solid var(--rule);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:13.5px}
@@ -57,17 +57,17 @@ h2 b{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;
 #res{min-height:340px;font-size:15.5px}
 .count{font-size:13px;color:var(--muted);margin:6px 0}.count.over{color:var(--bad);font-weight:800}.count.good{color:var(--ok);font-weight:800}
 .fb{background:var(--tint);border-radius:12px;padding:10px 14px;font-size:13.5px;margin-top:10px}.fb ul{margin:4px 0 0;padding-left:18px}
-.empty{border:1.5px dashed #cbd5e1;border-radius:12px;padding:14px;text-align:center;color:var(--muted);font-size:13.5px;margin-bottom:10px}
-dialog{border:0;border-radius:16px;padding:22px;width:min(720px,94vw);box-shadow:0 20px 60px rgba(15,23,42,.3)}
-dialog::backdrop{background:rgba(15,23,42,.45)}
+.empty{border:1.5px dashed #cfdad2;border-radius:12px;padding:14px;text-align:center;color:var(--muted);font-size:13.5px;margin-bottom:10px}
+dialog{border:0;border-radius:16px;padding:22px;width:min(720px,94vw);box-shadow:0 20px 60px rgba(21,33,26,.3)}
+dialog::backdrop{background:rgba(21,33,26,.45)}
 dialog textarea{height:300px;font-size:13px}
 dialog h3{margin:0 0 6px}dialog p{margin:0 0 10px;font-size:13.5px;color:var(--muted)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:10px 18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;z-index:9}
 #toast.on{opacity:1}
 @media(max-width:1040px){.cols{grid-template-columns:1fr}}
 @media(max-width:760px){.work{grid-template-columns:1fr}.side{position:static}}
-.reqbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid #e2e8f0}
-.exph{margin:16px 0 8px;font-size:13.5px;font-weight:800;color:#0f172a}.exph span{font-weight:500;color:#64748b;margin-left:6px;font-size:12.5px}
+.reqbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid #e2e9e3}
+.exph{margin:16px 0 8px;font-size:13.5px;font-weight:800;color:#15211a}.exph span{font-weight:500;color:#55665b;margin-left:6px;font-size:12.5px}
 </style>
 <!-- jsonld:start -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "자기소개서 작성 도구", "url": "https://bangcoach-ai-career-site.vercel.app/tools/cover-letter.html", "description": "경험 정리의 1차 초안을 바탕으로 지원동기, 성장과정, 기업별 문항을 항목별로 다듬는 자기소개서 작성 도구입니다.", "applicationCategory": "EducationalApplication", "operatingSystem": "웹 브라우저", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Person", "name": "방영황", "alternateName": "방코치", "url": "https://bangcoach-ai-career-site.vercel.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "방코치 홈", "item": "https://bangcoach-ai-career-site.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "취업 도구", "item": "https://bangcoach-ai-career-site.vercel.app/tools/guide.html"}, {"@type": "ListItem", "position": 3, "name": "자기소개서 작성 도구", "item": "https://bangcoach-ai-career-site.vercel.app/tools/cover-letter.html"}]}]}</script>
@@ -283,7 +283,7 @@ function render() {
     '<div class="card"><div class="row" style="align-items:flex-end"><label class="f">지원 기업<input type="text" data-top="company" value="' + esc(S.company) + '" placeholder="예: 한빛식품"></label><label class="f">지원 직무<input type="text" data-top="job" value="' + esc(S.job) + '" placeholder="예: 품질관리"></label><button class="btn p" data-act="import">경험 데이터 불러오기</button><details class="more"><summary>⋯ 더보기</summary><div class="mm" style="top:calc(100% + 6px);bottom:auto;left:auto;right:0"><button class="btn" data-act="upload">기업·직무 분석 자료 올리기</button><button class="btn" data-act="sample">예시로 체험하기</button></div></details></div>' +
     S.mats.map((m, i) => '<div class="mat"><select data-kind="' + i + '">' + ['기업', '직무', '산업'].map(k => '<option' + (m.kind === k ? ' selected' : '') + '>' + k + '</option>').join('') + '</select><span>' + esc(m.name) + '</span>' + (m.full < 50 ? '<span class="tag w">글자를 읽지 못함 · AI에 파일 직접 첨부</span>' : m.full > m.text.length ? '<span class="tag w">길어서 앞 ' + m.text.length.toLocaleString() + '자만 · AI에 파일도 첨부</span>' : '<span class="tag">' + m.text.length.toLocaleString() + '자</span>') + '<span class="sp"></span><button class="btn s" data-delmat="' + i + '">삭제</button></div>').join('') +
     (S.mats.reduce((a, m) => a + m.text.length, 0) > MAT_TOTAL ? '<div class="mat"><span class="tag w">자료 합계가 ' + MAT_TOTAL.toLocaleString() + '자를 넘어 뒷부분은 요청문에서 빠집니다. AI에 파일을 직접 첨부해 주세요.</span></div>' : '') + '</div>' +
-    '<div class="card"><div class="row"><span style="font-size:13.5px;color:#64748b">왼쪽에서 항목을 고르고, ②칸 아래에서 요청문 복사 → AI 답변 붙여넣기를 하세요.</span>' + (done && rest ? '<button class="btn" data-act="rest">남은 ' + rest + '개 항목 이어서 요청</button>' : '') + '<span class="sp"></span><span class="tag n">' + done + ' / ' + S.items.length + ' 항목 완료</span><details class="more"><summary>다운로드 ▾</summary><div class="mm" style="top:calc(100% + 6px);bottom:auto;left:auto;right:0"><button class="btn" data-act="doc">Word (.doc)</button><button class="btn" data-act="txt">텍스트 (.txt)</button></div></details><span id="bcKitHost"></span></div></div>' +
+    '<div class="card"><div class="row"><span style="font-size:13.5px;color:#55665b">왼쪽에서 항목을 고르고, ②칸 아래에서 요청문 복사 → AI 답변 붙여넣기를 하세요.</span>' + (done && rest ? '<button class="btn" data-act="rest">남은 ' + rest + '개 항목 이어서 요청</button>' : '') + '<span class="sp"></span><span class="tag n">' + done + ' / ' + S.items.length + ' 항목 완료</span><details class="more"><summary>다운로드 ▾</summary><div class="mm" style="top:calc(100% + 6px);bottom:auto;left:auto;right:0"><button class="btn" data-act="doc">Word (.doc)</button><button class="btn" data-act="txt">텍스트 (.txt)</button></div></details><span id="bcKitHost"></span></div></div>' +
     '<div class="work"><aside class="card side"><div class="grp">기본 항목</div>' + group('basic') + '<div class="grp">기업별 항목</div>' + group('corp') + '<button class="btn" data-act="add" style="width:100%;margin-top:12px">+ 항목 추가</button></aside><main>' +
     '<div class="card"><div class="row" style="align-items:flex-end"><label class="f">항목 이름<input type="text" data-f="name" value="' + esc(it.name) + '"></label><label class="f" style="flex:0 0 170px;min-width:150px">작성 기준<select data-f="type">' + Object.keys(TYPES).map(t => '<option' + (t === it.type ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label><label class="f" style="flex:0 0 110px;min-width:100px">글자 수<input type="number" min="100" step="50" data-f="limit" value="' + it.limit + '"></label><button class="btn danger" data-act="del">항목 삭제</button></div><label class="f" style="margin-top:8px">문항 원문<textarea rows="2" data-f="question" placeholder="지원서의 문항을 그대로 붙여넣으세요">' + esc(it.question) + '</textarea></label></div>' +
     '<div class="cols"><section class="card"><h2><b>1</b>경험 정리 1차 초안</h2>' +
@@ -421,7 +421,7 @@ window.addEventListener('storage', e => { if (e.key === HANDOFF) takeHandoff(); 
 </script>
 <script src="/js/tool-kit.js" data-prefix="cover1:" data-name="자기소개서"></script>
 <!-- seo-about:start -->
-<style>.seo-about{max-width:960px;margin:48px auto 32px;padding:28px 24px;border-top:1px solid #e2e8f0;font-family:inherit;color:#334155;font-size:15px;line-height:1.7}.seo-about h2{font-size:20px;color:#0f172a;margin:0 0 8px}.seo-about h3{font-size:16px;color:#0f172a;margin:20px 0 6px}.seo-about ol,.seo-about ul{margin:0;padding-left:20px}.seo-about nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}.seo-about nav a{display:inline-block;padding:6px 12px;border:1px solid #cbd5e1;border-radius:999px;color:#1c60ef;text-decoration:none;font-size:14px}.seo-about nav a[aria-current]{background:#1c60ef;color:#fff;border-color:#1c60ef}@media print{.seo-about{display:none}}</style>
+<style>.seo-about{max-width:960px;margin:48px auto 32px;padding:28px 24px;border-top:1px solid #e2e9e3;font-family:inherit;color:#33443a;font-size:15px;line-height:1.7}.seo-about h2{font-size:20px;color:#15211a;margin:0 0 8px}.seo-about h3{font-size:16px;color:#15211a;margin:20px 0 6px}.seo-about ol,.seo-about ul{margin:0;padding-left:20px}.seo-about nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}.seo-about nav a{display:inline-block;padding:6px 12px;border:1px solid #cfdad2;border-radius:999px;color:#1b4d38;text-decoration:none;font-size:14px}.seo-about nav a[aria-current]{background:#1b4d38;color:#fff;border-color:#1b4d38}@media print{.seo-about{display:none}}</style>
 <section class="seo-about" aria-labelledby="seo-about-h"><h2 id="seo-about-h">자기소개서 작성 도구로 항목별 초안 다듬기</h2><p>경험 정리에서 만든 1차 초안을 바탕으로 지원동기·성장과정·직무 역량·입사 후 포부와 기업별 문항을 항목별로 다듬는 무료 자기소개서 작성 도구입니다. 기업·직무 분석 자료(PDF·Word·TXT)를 올려 함께 반영할 수 있습니다.</p><h3>이렇게 씁니다</h3><ol><li>경험 지도에서 넘어오거나 경험 데이터 불러오기로 경험을 채웁니다.</li><li>+ 항목 추가로 기업별 문항과 글자 수를 넣고, 분석 자료를 올립니다.</li><li>항목별 요청문을 복사해 내 AI에 보내고, AI 답변을 붙여넣습니다.</li><li>방코치 기준으로 다듬어진 글을 직접 고친 뒤 Word·TXT로 내려받습니다.</li></ol><h3>알아 두세요</h3><ul><li>회원가입·로그인 없이 무료로 씁니다. 평소 쓰는 ChatGPT·Claude·Gemini 어디서든 됩니다.</li><li>입력한 내용은 서버가 아니라 지금 쓰는 브라우저에 저장됩니다. 다른 기기에서 이어 하려면 💾 내 기록 → 기록 파일로 저장을 쓰세요.</li></ul><h3>방코치 취업 도구</h3><nav aria-label="취업 도구 목록"><ul><li><a href="/spark-map.html">SPARK 경험 지도</a></li><li><a href="/tools/cover-letter.html" aria-current="page">자기소개서 작성</a></li><li><a href="/tools/self-intro.html">1분 자기소개</a></li><li><a href="/tools/personality-interview.html">인성면접</a></li><li><a href="/tools/experience-interview.html">경험면접</a></li><li><a href="/tools/situational-interview.html">상황면접</a></li><li><a href="/tools/pt-interview.html">PT면접</a></li><li><a href="/tools/discussion-interview.html">토론·토의면접</a></li><li><a href="/tools/guide.html">사용 가이드</a></li><li><a href="/">방코치 홈</a></li></ul></nav></section>
 <!-- seo-about:end -->
 </body>
