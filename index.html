@@ -34,7 +34,9 @@
 
 <header class="site-nav">
   <span class="nav-brand">bangcoach.ai</span>
-  <nav class="nav-tabs">
+  <button class="nav-tab nav-cta nav-cta-m" data-tab="contact">강의 문의</button>
+  <button class="nav-menu" type="button" id="navMenu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navTabs"><i aria-hidden="true"></i></button>
+  <nav class="nav-tabs" id="navTabs">
     <button class="nav-tab active" data-tab="home">홈</button>
     <button class="nav-tab" data-tab="about">소개</button>
     <button class="nav-tab" data-tab="blog">블로그</button>
@@ -53,7 +55,22 @@
       <p class="hero4-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>17년 현장 노하우 × AI 취업 교육</p>
       <h1 class="hero4-title">새벽의 고민이 첫 출근이 되기까지, <br />현장에서 바로 쓰이는 <em>AI 취업 교육</em></h1>
       <p class="hero4-sub">2009년부터 68개 대학과 대기업·공공기관, KDT 부트캠프에서 검증한 실전 도구. <br />교육이 끝나도 손에 남는 나만의 AI 취업 무기를 지금 무료로 경험하세요.</p>
+      <div class="hero4-actions">
+        <button class="cta-primary cta-path" data-goto="prompts"><small>취업 준비 중이라면</small><span>무료 도구로 연습하기 <span aria-hidden="true">→</span></span></button>
+        <button class="cta-ghost cta-path" data-goto="contact"><small>교육 담당자라면</small><span>강의·교육 문의하기</span></button>
+      </div>
     </div>
+  </section>
+
+  <section class="trust-band" aria-label="강의 실적">
+    <dl class="trust-nums">
+      <div><dd>17년</dd><dt>2009년부터 취업 교육</dt></div>
+      <div><dd>102곳</dd><dt>함께한 대학·기업·기관</dt></div>
+      <div><dd>20,000+</dd><dt>만난 취업준비생</dt></div>
+      <div><dd>9종</dd><dt>직접 만든 무료 AI 도구</dt></div>
+    </dl>
+    <div class="trust-marquee" aria-hidden="true"><ul><li>가천대</li><li>가톨릭관동대</li><li>삼성생명</li><li>강남대</li><li>강릉원주대</li><li>삼성카드</li><li>건국대</li><li>경남대</li><li>삼성웰스토리</li><li>경북대</li><li>계명대</li><li>삼성멀티캠퍼스</li><li>공주대</li><li>광주대</li><li>SK</li><li>금오공대</li><li>단국대</li><li>포스코</li><li>대구대</li><li>대진대</li><li>신세계아이엔씨</li><li>덕성여대</li><li>동국대</li><li>하만</li><li>동서대</li><li>동서울대</li><li>경동나비엔</li><li>목원대</li><li>목포대</li><li>교보문고</li><li>배재대</li><li>백석대</li><li>에듀윌</li><li>부경대</li><li>부산외대</li><li>호산비전</li><li>삼육대</li><li>상명대</li><li>한국고용정보원</li><li>서울과기대</li><li>서울시립대</li><li>한국소비자원</li><li>서원대</li><li>서일대</li><li>한국전력공사</li></ul><ul><li>가천대</li><li>가톨릭관동대</li><li>삼성생명</li><li>강남대</li><li>강릉원주대</li><li>삼성카드</li><li>건국대</li><li>경남대</li><li>삼성웰스토리</li><li>경북대</li><li>계명대</li><li>삼성멀티캠퍼스</li><li>공주대</li><li>광주대</li><li>SK</li><li>금오공대</li><li>단국대</li><li>포스코</li><li>대구대</li><li>대진대</li><li>신세계아이엔씨</li><li>덕성여대</li><li>동국대</li><li>하만</li><li>동서대</li><li>동서울대</li><li>경동나비엔</li><li>목원대</li><li>목포대</li><li>교보문고</li><li>배재대</li><li>백석대</li><li>에듀윌</li><li>부경대</li><li>부산외대</li><li>호산비전</li><li>삼육대</li><li>상명대</li><li>한국고용정보원</li><li>서울과기대</li><li>서울시립대</li><li>한국소비자원</li><li>서원대</li><li>서일대</li><li>한국전력공사</li></ul></div>
+    <button class="trust-more" type="button" data-goto="about">함께한 곳 전체와 이력 보기 <span aria-hidden="true">→</span></button>
   </section>
 
   <section class="hero3">
@@ -86,6 +103,49 @@
       <span class="lt-count"></span>
     </div>
     <div class="lt-rows"></div>
+  </section>
+
+  <section class="home-section home-lectures" id="homeLectures">
+    <div class="section-head center">
+      <p class="section-eyebrow">LECTURES</p>
+      <h2 class="section-title">기관에서 가장 많이 찾는 대표 강의</h2>
+      <p class="section-sub">특강부터 한 학기 정규 과정까지, 대상과 일정에 맞춰 시간과 커리큘럼을 조정합니다.</p>
+    </div>
+    <div class="lec-grid">
+      <article class="lec-card">
+        <span class="lec-num">01</span>
+        <span class="lec-meta">특강 3시간 · 정규 6차시</span>
+        <h3>AI 자기소개서</h3>
+        <p>산업·기업·직무 분석을 자동화하고, 흩어진 경험을 SPARK로 구조화해 항목별 초안까지 만듭니다.</p>
+        <ul><li>기업 이슈·직무 KPI 추출</li><li>직무 적합도 매칭</li><li>AI 티 지우기 피드백</li></ul>
+        <button type="button" class="lec-go" data-goto="contact" data-program="AI 자기소개서">이 강의 문의하기 <span aria-hidden="true">→</span></button>
+      </article>
+      <article class="lec-card">
+        <span class="lec-num">02</span>
+        <span class="lec-meta">특강 3시간 · 정규 6차시</span>
+        <h3>AI 면접</h3>
+        <p>경험 기반 답변과 꼬리질문을 AI로 만들고, 교육생마다 24시간 연습하는 면접 챗봇이 남습니다.</p>
+        <ul><li>인성·경험 면접 답변</li><li>PT·상황·토론 대응</li><li>나만의 모의면접 챗봇</li></ul>
+        <button type="button" class="lec-go" data-goto="contact" data-program="AI 면접">이 강의 문의하기 <span aria-hidden="true">→</span></button>
+      </article>
+      <article class="lec-card">
+        <span class="lec-num">03</span>
+        <span class="lec-meta">정규 13차시</span>
+        <h3>AI 진로 자동화</h3>
+        <p>진로 설계부터 지식 관리, 성장 기록, 퍼스널 브랜딩까지 한 학기 동안 나만의 진로 시스템을 완성합니다.</p>
+        <ul><li>진로 페르소나·딥리서치</li><li>NotebookLM 지식 창고</li><li>진로 대시보드</li></ul>
+        <button type="button" class="lec-go" data-goto="contact" data-program="AI 진로 자동화">이 강의 문의하기 <span aria-hidden="true">→</span></button>
+      </article>
+      <article class="lec-card">
+        <span class="lec-num">04</span>
+        <span class="lec-meta">정규 12차시</span>
+        <h3>AI 취업 자동화</h3>
+        <p>타깃 기업 전략부터 서류·포트폴리오·AI 화상 면접, 입사 후 업무 자동화까지 다룹니다.</p>
+        <ul><li>자기소개서 진단·보완</li><li>AI 화상 면접 코칭</li><li>Make·Zapier 자동화</li></ul>
+        <button type="button" class="lec-go" data-goto="contact" data-program="AI 취업 자동화">이 강의 문의하기 <span aria-hidden="true">→</span></button>
+      </article>
+    </div>
+    <div class="center-more"><button class="link-more" data-goto="about">강의 프로그램 전체 보기 →</button></div>
   </section>
 
   <section class="home-section home-tools6" id="homeTools6">
@@ -147,90 +207,11 @@
     <div class="center-more"><button class="link-more" data-goto="prompts">도구 9개 모두 보기 →</button></div>
   </section>
 
-  <section class="home-section home-lectures" id="homeLectures">
-    <div class="section-head center">
-      <p class="section-eyebrow">LECTURES</p>
-      <h2 class="section-title">기관에서 가장 많이 찾는 대표 강의</h2>
-      <p class="section-sub">특강부터 한 학기 정규 과정까지, 대상과 일정에 맞춰 시간과 커리큘럼을 조정합니다.</p>
-    </div>
-    <div class="lec-grid">
-      <article class="lec-card">
-        <span class="lec-num">01</span>
-        <span class="lec-meta">특강 3시간 · 정규 6차시</span>
-        <h3>AI 자기소개서</h3>
-        <p>산업·기업·직무 분석을 자동화하고, 흩어진 경험을 SPARK로 구조화해 항목별 초안까지 만듭니다.</p>
-        <ul><li>기업 이슈·직무 KPI 추출</li><li>직무 적합도 매칭</li><li>AI 티 지우기 피드백</li></ul>
-        <button type="button" class="lec-go" data-goto="contact" data-program="AI 자기소개서">이 강의 문의하기 <span aria-hidden="true">→</span></button>
-      </article>
-      <article class="lec-card">
-        <span class="lec-num">02</span>
-        <span class="lec-meta">특강 3시간 · 정규 6차시</span>
-        <h3>AI 면접</h3>
-        <p>경험 기반 답변과 꼬리질문을 AI로 만들고, 교육생마다 24시간 연습하는 면접 챗봇이 남습니다.</p>
-        <ul><li>인성·경험 면접 답변</li><li>PT·상황·토론 대응</li><li>나만의 모의면접 챗봇</li></ul>
-        <button type="button" class="lec-go" data-goto="contact" data-program="AI 면접">이 강의 문의하기 <span aria-hidden="true">→</span></button>
-      </article>
-      <article class="lec-card">
-        <span class="lec-num">03</span>
-        <span class="lec-meta">정규 13차시</span>
-        <h3>AI 진로 자동화</h3>
-        <p>진로 설계부터 지식 관리, 성장 기록, 퍼스널 브랜딩까지 한 학기 동안 나만의 진로 시스템을 완성합니다.</p>
-        <ul><li>진로 페르소나·딥리서치</li><li>NotebookLM 지식 창고</li><li>진로 대시보드</li></ul>
-        <button type="button" class="lec-go" data-goto="contact" data-program="AI 진로 자동화">이 강의 문의하기 <span aria-hidden="true">→</span></button>
-      </article>
-      <article class="lec-card">
-        <span class="lec-num">04</span>
-        <span class="lec-meta">정규 12차시</span>
-        <h3>AI 취업 자동화</h3>
-        <p>타깃 기업 전략부터 서류·포트폴리오·AI 화상 면접, 입사 후 업무 자동화까지 다룹니다.</p>
-        <ul><li>자기소개서 진단·보완</li><li>AI 화상 면접 코칭</li><li>Make·Zapier 자동화</li></ul>
-        <button type="button" class="lec-go" data-goto="contact" data-program="AI 취업 자동화">이 강의 문의하기 <span aria-hidden="true">→</span></button>
-      </article>
-    </div>
-    <div class="center-more"><button class="link-more" data-goto="about">강의 프로그램 전체 보기 →</button></div>
-  </section>
+  
 
-  <section class="home-section home-highlights" id="homeHighlights">
-    <div class="hl-card">
-      <div class="hl-career">
-        <p class="section-eyebrow">CAREER</p>
-        <h2 class="hl-title">지금 하고 있는 일</h2>
-        <ul><li><span>現</span>마이패스 AI연구소 소장</li><li><span>現</span>잡아이디어 이사</li><li><span>現</span>에듀윌 취업 대표 강사</li><li><span>現</span>KDT(삼성·KT·SK·MS·포스코) 취업 강사</li><li><span>現</span>한국기술교육대 직업상담사 AI 교육 프로그램 운영</li><li><span>現</span>기업 AI 업무역량 강화 교육</li></ul>
-        <a class="cta-ghost" href="/files/bang-profile-2026.pdf" download="방영황_강사소개서_2026.pdf">강사 소개서 PDF <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hl-nums">
-        <p class="section-eyebrow">HIGHLIGHTS</p>
-        <h2 class="hl-title">숫자로 보는 17년</h2>
-        <dl><div><dd>20,000+</dd><dt>온·오프라인에서 만난 취업준비생</dt></div><div><dd>68곳</dd><dt>출강 대학 (2009년부터 17년)</dt></div><div><dd>500회+</dd><dt>연간 취업 분야 교육</dt></div><div><dd>1,335시간</dd><dt>2026년 강의·상담</dt></div><div><dd>523건</dd><dt>2026년 1:1 컨설팅</dt></div><div><dd>9종</dd><dt>직접 만든 무료 AI 취업 도구</dt></div><div><dd>100여 명</dd><dt>함께하는 현직자 네트워크</dt></div><div><dd>SSAFY · KT 에이블스쿨</dd><dt>MS AI School · 포스코 아카데미 취업 교육</dt></div></dl>
-      </div>
-    </div>
-  </section>
+  
 
-  <section class="home-section home-clients" id="homeClients">
-    <div class="section-head center">
-      <p class="section-eyebrow">CLIENTS</p>
-      <h2 class="section-title">102곳의 현장과 함께한 강의</h2>
-      <p class="section-sub">대학 취업지원센터부터 대기업·공공기관·KDT 부트캠프까지, 강의와 교육으로 함께한 곳입니다.</p>
-    </div>
-    <div class="cl-grid">
-      <div class="cl-group">
-        <div class="cl-head"><span class="cl-en">UNIVERSITIES</span><h3>대학</h3><strong>68<small>곳</small></strong></div>
-        <ul class="cl-chips"><li>가천대</li><li>가톨릭관동대</li><li>강남대</li><li>강릉원주대</li><li>건국대</li><li>경남대</li><li>경북대</li><li>계명대</li><li>공주대</li><li>광주대</li></ul><details class="cl-more"><summary>전체 보기 (68)</summary><ul class="cl-chips"><li>금오공대</li><li>단국대</li><li>대구대</li><li>대진대</li><li>덕성여대</li><li>동국대</li><li>동서대</li><li>동서울대</li><li>목원대</li><li>목포대</li><li>배재대</li><li>백석대</li><li>부경대</li><li>부산외대</li><li>삼육대</li><li>상명대</li><li>서울과기대</li><li>서울시립대</li><li>서원대</li><li>서일대</li><li>선문대</li><li>성균관대</li><li>성신여대</li><li>세종대</li><li>수원대</li><li>숭실대</li><li>순천대</li><li>아주대</li><li>안양대</li><li>연세대</li><li>영남대</li><li>울산대</li><li>이화여대</li><li>인제대</li><li>인천대</li><li>인하대</li><li>전남대</li><li>전북대</li><li>전주대</li><li>제주대</li><li>조선대</li><li>중앙대</li><li>청주대</li><li>충남대</li><li>충북대</li><li>한경국립대</li><li>한국교통대</li><li>한국기술교육대</li><li>한국방송통신대</li><li>한국항공대</li><li>한국해양대</li><li>한국외대</li><li>한동대</li><li>한림대</li><li>한밭대</li><li>한서대</li><li>한신대</li><li>협성대</li></ul></details>
-      </div>
-      <div class="cl-group">
-        <div class="cl-head"><span class="cl-en">CORPORATE</span><h3>기업</h3><strong>12<small>곳</small></strong></div>
-        <ul class="cl-chips"><li>삼성생명</li><li>삼성카드</li><li>삼성웰스토리</li><li>삼성멀티캠퍼스</li><li>SK</li><li>포스코</li><li>신세계아이엔씨</li><li>하만</li><li>경동나비엔</li><li>교보문고</li></ul><details class="cl-more"><summary>전체 보기 (12)</summary><ul class="cl-chips"><li>에듀윌</li><li>호산비전</li></ul></details>
-      </div>
-      <div class="cl-group">
-        <div class="cl-head"><span class="cl-en">PUBLIC</span><h3>공공기관·협회</h3><strong>16<small>곳</small></strong></div>
-        <ul class="cl-chips"><li>한국고용정보원</li><li>한국소비자원</li><li>한국전력공사</li><li>aT 한국농수산식품유통공사</li><li>한국마사회</li><li>울산항만공사</li><li>국민체육진흥공단</li><li>KIRD</li><li>한국무역협회</li><li>KAIT 한국정보통신진흥협회</li></ul><details class="cl-more"><summary>전체 보기 (16)</summary><ul class="cl-chips"><li>한국건설기술연구원</li><li>한국행정연구원</li><li>섬유산업연구원</li><li>경기도일자리재단</li><li>서울일자리카페</li><li>대전일자리센터</li></ul></details>
-      </div>
-      <div class="cl-group">
-        <div class="cl-head"><span class="cl-en">BOOTCAMP</span><h3>KDT·IT 교육</h3><strong>6<small>곳</small></strong></div>
-        <ul class="cl-chips"><li>삼성 청년 SW 아카데미(SSAFY)</li><li>KT 에이블스쿨</li><li>MS AI School</li><li>포스코 AI·빅데이터 아카데미</li><li>광주 인공지능사관학교</li><li>한국전력공사 데이터 분석 부트캠프</li></ul>
-      </div>
-    </div>
-  </section>
+  
 
   <section class="home-section home-questions" id="homeQuestions" aria-label="수강생 질문">
     <div class="section-head center">

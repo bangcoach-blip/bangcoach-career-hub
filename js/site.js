@@ -531,3 +531,20 @@ document.getElementById("materialBackBtn").addEventListener("click", () => {
   materialDetailViewEl.classList.add("hidden");
   materialListEl.classList.remove("hidden");
 });
+
+// 모바일 메뉴: 한 줄 메뉴 + ☰ 버튼으로 펼치기
+(() => {
+  const nav = document.querySelector(".site-nav");
+  const btn = document.getElementById("navMenu");
+  if (!nav || !btn) return;
+  const set = (open) => {
+    nav.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+  };
+  btn.addEventListener("click", () => set(!nav.classList.contains("menu-open")));
+  nav.addEventListener("click", (e) => { if (e.target.closest(".nav-tabs button")) set(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+  document.addEventListener("click", (e) => { if (!nav.contains(e.target)) set(false); });
+  addEventListener("resize", () => { if (innerWidth > 860) set(false); });
+})();
