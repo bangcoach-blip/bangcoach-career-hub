@@ -484,3 +484,114 @@ body.search-on { overflow: hidden; }
   .hl-nums dd { font-size: 21px; }
 }
 .search-field input::-webkit-search-cancel-button { display: none; }
+
+/* ═══════════ 프롬프트 탭: 순서대로 따라가는 큰 도구 카드 ═══════════ */
+#toolFlow .fx-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 760px; margin: 0 auto 40px; padding: 6px;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-sm);
+  position: sticky; top: 84px; z-index: 5;
+}
+#toolFlow .fx-tabs button {
+  min-height: 50px; border: 0; border-radius: 12px; background: none; cursor: pointer; font: inherit; font-size: 16px; font-weight: 700; color: var(--muted);
+  transition: background .2s, color .2s;
+}
+#toolFlow .fx-tabs button small { font-size: 14px; font-weight: 600; opacity: .8; }
+#toolFlow .fx-tabs button:hover { color: var(--g800); background: var(--g50); }
+#toolFlow .fx-tabs button[aria-pressed="true"] { background: var(--g800); color: #fff; box-shadow: 0 8px 20px -10px rgba(20, 61, 44, .6); }
+#toolFlow .fx-panel.hidden { display: none; }
+#toolFlow .fx-list { list-style: none; margin: 0 auto; padding: 0; max-width: 1080px; }
+
+#toolFlow .fx-card {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 44px; align-items: center;
+  padding: 28px 44px 28px 28px; background: #fff; border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--shadow-md); cursor: pointer;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s, border-color .35s;
+}
+#toolFlow .fx-card:hover { transform: translateY(-4px); border-color: var(--g200); box-shadow: 0 30px 60px -30px rgba(20, 61, 44, .38); }
+#toolFlow .fx-shot {
+  position: relative; border-radius: 18px; overflow: hidden; background: var(--g50); border: 1px solid var(--g100);
+  aspect-ratio: 960 / 615; box-shadow: inset 0 0 0 6px var(--g50);
+}
+#toolFlow .fx-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+#toolFlow .fx-card:hover .fx-shot img { transform: scale(1.04); }
+#toolFlow .fx-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+#toolFlow .fx-num { display: inline-grid; place-items: center; min-width: 38px; height: 30px; padding: 0 8px; border-radius: 9px; background: var(--g800); color: #fff; font-size: 14px; font-weight: 800; }
+#toolFlow .fx-label { font-size: 15px; font-weight: 700; color: var(--g600); }
+#toolFlow .fx-title { margin: 14px 0 12px; font-size: 32px; font-weight: 800; letter-spacing: -.035em; line-height: 1.25; color: var(--ink); }
+#toolFlow .fx-desc { margin: 0; font-size: 17px; line-height: 1.7; color: var(--muted); }
+#toolFlow .fx-next, #toolFlow .fx-hint { margin: 12px 0 0; font-size: 14.5px; color: var(--g700); background: var(--g50); border: 1px solid var(--g100); border-radius: 10px; padding: 8px 12px; }
+#toolFlow .fx-samples { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14px; }
+#toolFlow .fx-samples span { font-weight: 800; color: var(--g700); margin-right: 2px; }
+#toolFlow .fx-samples a { padding: 5px 11px; border-radius: 999px; background: var(--g50); border: 1px solid var(--g100); color: var(--ink); text-decoration: none; }
+#toolFlow .fx-samples a:hover { border-color: var(--g300); }
+#toolFlow .fx-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+#toolFlow .fx-go {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 24px; border-radius: 14px;
+  background: var(--g800); color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; transition: background .2s;
+}
+#toolFlow .fx-go span { transition: transform .25s; }
+#toolFlow .fx-card:hover .fx-go { background: var(--g900); }
+#toolFlow .fx-card:hover .fx-go span { transform: translateX(4px); }
+#toolFlow .fx-sub { display: inline-flex; align-items: center; min-height: 50px; padding: 0 18px; border-radius: 14px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; }
+#toolFlow .fx-sub:hover { border-color: var(--g300); }
+#toolFlow .fx-like { margin-left: auto; }
+#toolFlow .fx-card .ripple { position: absolute; border-radius: 50%; background: rgba(47, 158, 102, .12); transform: scale(0); animation: fxRipple .55s ease-out forwards; pointer-events: none; }
+@keyframes fxRipple { to { transform: scale(1); opacity: 0; } }
+
+/* 카드 사이 순서 화살표 */
+#toolFlow .fx-link { display: flex; flex-direction: column; align-items: center; padding: 6px 0; }
+#toolFlow .fx-link i { width: 2px; height: 26px; background: linear-gradient(var(--g200), var(--g300)); transform-origin: top; }
+#toolFlow .fx-link span {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: #fff; border: 1px solid var(--g200);
+  font-size: 15px; font-weight: 800; color: var(--g800); box-shadow: var(--shadow-sm);
+}
+#toolFlow .fx-link span b { color: var(--g500); font-weight: 800; }
+#toolFlow .fx-link em { font-style: normal; color: var(--g300); font-size: 18px; line-height: 1; margin-top: -4px; }
+
+#toolFlow .fx-jump {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 1080px; margin: 28px auto 0; padding: 26px 32px;
+  border: 0; border-radius: 24px; cursor: pointer; font: inherit; text-align: left; color: #fff;
+  background: radial-gradient(520px 220px at 90% 0%, rgba(47, 158, 102, .35), transparent 60%), linear-gradient(135deg, var(--g800), var(--g950));
+}
+#toolFlow .fx-jump span { display: flex; flex-direction: column; gap: 4px; font-size: 22px; font-weight: 800; }
+#toolFlow .fx-jump small { font-size: 14px; font-weight: 600; opacity: .8; }
+#toolFlow .fx-jump i { font-style: normal; font-size: 26px; transition: transform .25s; }
+#toolFlow .fx-jump:hover i { transform: translateX(6px); }
+
+/* 스크롤하면 나타나기 */
+#toolFlow .fx-step .fx-card, #toolFlow .fx-jump { opacity: 0; transform: translateY(56px) scale(.97); transition: opacity .7s ease, transform .8s cubic-bezier(.2, .8, .2, 1), box-shadow .35s, border-color .35s; }
+#toolFlow .fx-step .fx-shot { clip-path: inset(0 100% 0 0 round 18px); transition: clip-path 1s cubic-bezier(.65, 0, .35, 1) .2s; }
+#toolFlow .fx-step .fx-body > * { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .8, .2, 1); }
+#toolFlow .fx-step .fx-link > * { opacity: 0; transition: opacity .5s ease .5s; }
+#toolFlow .fx-step .fx-link i { transform: scaleY(0); transition: transform .5s ease .45s, opacity .3s .45s; }
+#toolFlow .fx-step.in .fx-card, #toolFlow .fx-jump.in { opacity: 1; transform: none; }
+#toolFlow .fx-step.in .fx-card:hover { transform: translateY(-4px); }
+#toolFlow .fx-step.in .fx-shot { clip-path: inset(0 0 0 0 round 18px); }
+#toolFlow .fx-step.in .fx-body > * { opacity: 1; transform: none; }
+#toolFlow .fx-step.in .fx-body > :nth-child(1) { transition-delay: .25s; }
+#toolFlow .fx-step.in .fx-body > :nth-child(2) { transition-delay: .33s; }
+#toolFlow .fx-step.in .fx-body > :nth-child(3) { transition-delay: .41s; }
+#toolFlow .fx-step.in .fx-body > :nth-child(4) { transition-delay: .49s; }
+#toolFlow .fx-step.in .fx-body > :nth-child(5) { transition-delay: .57s; }
+#toolFlow .fx-step.in .fx-link > * { opacity: 1; }
+#toolFlow .fx-step.in .fx-link i { transform: scaleY(1); }
+#toolFlow .fx-step:nth-child(even) .fx-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); padding: 28px 28px 28px 44px; }
+#toolFlow .fx-step:nth-child(even) .fx-shot { order: 2; clip-path: inset(0 0 0 100% round 18px); }
+#toolFlow .fx-step.in:nth-child(even) .fx-shot { clip-path: inset(0 0 0 0 round 18px); }
+@media (prefers-reduced-motion: reduce) {
+  #toolFlow .fx-step .fx-card, #toolFlow .fx-jump, #toolFlow .fx-step .fx-body > *, #toolFlow .fx-step .fx-link > * { opacity: 1; transform: none; transition: none; }
+  #toolFlow .fx-step .fx-shot { clip-path: none; transition: none; }
+  #toolFlow .fx-step .fx-link i { transform: none; }
+}
+@media (max-width: 860px) {
+  #toolFlow .fx-tabs { top: 70px; }
+  #toolFlow .fx-card, #toolFlow .fx-step:nth-child(even) .fx-card { grid-template-columns: 1fr; gap: 22px; padding: 16px 16px 24px; border-radius: 22px; }
+  #toolFlow .fx-step:nth-child(even) .fx-shot { order: 0; }
+  #toolFlow .fx-body { padding: 0 6px; }
+  #toolFlow .fx-title { font-size: 25px; }
+  #toolFlow .fx-desc { font-size: 15.5px; }
+  #toolFlow .fx-tabs button { font-size: 14.5px; }
+  #toolFlow .fx-jump { padding: 22px; }
+  #toolFlow .fx-jump span { font-size: 18px; }
+}
+#tab-prompts .tools-shelf-title, #tab-prompts .tools-shelf-sub { text-align: center; }
+#tab-prompts .tools-shelf-title { font-size: clamp(28px, 3.4vw, 40px); }
