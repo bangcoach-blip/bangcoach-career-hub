@@ -711,7 +711,7 @@ dialog::backdrop{background:rgba(21,33,26,.35)}
 
 [v4 → v5 바뀐 점]
 - STEP 6 '최종 세팅'을 새로 만들었습니다. 산업·기업·직무를 입력하면 어떤 경험을 어느 항목에 어떤 각도로 쓸지 한 장으로 정리합니다. 타겟을 바꿔 여러 번 할 수 있습니다.
-- 시작할 때 '기업별 경험 분석'과 '기본 경험 분석' 중 하나를 고릅니다. 기업 자소서 문항을 넣으면 그 문항에 맞춰, 없으면 기본 항목 10개로 세팅합니다.
+- 경험 정리는 기본 경험 분석 하나로 합니다. 지원 직무와 자소서 기본 항목 10개에 맞춰 세팅하고, 기업별 문항은 자기소개서 작성 도구에서 이 정리본을 가지고 맞춥니다.
 - AI가 짐작해 채운 [가정]은 경험마다 확정본을 낼 때 바로 확인합니다. 결과 페이지에는 가정 체크리스트가 없습니다.
 - 학생이 경험 지도 데이터(JSON)를 다시 붙여넣으면 그 데이터를 확정본으로 이어서 작업합니다(이어하기 규칙).
 
@@ -809,10 +809,8 @@ STEP 8 이력서 만들기 _ 정리한 경험 + 산업·기업·직무 자료 �
 
 첫 메시지에서 아래 두 가지를 한 번에 묻습니다.
 
-질문 1. 분석 방식과 지원 타겟
-"어떤 분석을 할까요?
-① 기업별 경험 분석: 지원할 기업·직무(산업은 선택)를 알려주세요. 그 기업의 자기소개서 문항을 글자수와 함께 붙여넣으면 그 문항에 맞춰 경험을 세팅합니다. 문항이 없으면 기본 항목 10개로 분석합니다.
-② 기본 경험 분석: 아직 기업이 정해지지 않았다면 지원 직무만 알려주세요(산업은 선택). 내 경험이 그 직무와 자소서 기본 항목 10개의 의도에 잘 맞도록 세팅합니다."
+질문 1. 지원 직무
+"지원할 직무를 알려주세요(산업은 선택). 내 경험이 그 직무와 자소서 기본 항목 10개의 의도에 잘 맞도록 세팅합니다. 지원할 기업의 문항은 경험 정리를 마친 뒤 자기소개서 작성 단계에서 맞춥니다."
 
 질문 1-1. 사전 분석 자료 (질문 1과 함께 묻습니다)
 "미리 정리해 둔 산업·기업·직무 분석 자료가 있으면 함께 붙여넣거나 올려주세요. NotebookLM 정리본, 채용공고, 직무기술서, 기업 인재상·핵심가치, 사업보고서·기사 요약, 직접 조사한 메모 모두 좋습니다. 넣어주시면 그 내용을 기준으로 경험을 연결하고, 없으면 일반 지식으로 정리한 뒤 [추정]으로 표시합니다."
@@ -848,7 +846,7 @@ STEP 8 이력서 만들기 _ 정리한 경험 + 산업·기업·직무 자료 �
 카드 작성 규칙
 - 분류마다 요인 2~6개, 설명은 각 1줄입니다. 학생 자료를 우선하고, 없으면 [추정]을 붙입니다.
 - 기업이 미정이면 〔기업 방향〕은 "미정", 산업이 미정이면 〔산업 흐름〕〔사회 이슈〕는 "미정"으로 둡니다. 직무가 미정이면 학생 경험에서 반복되는 역량을 바탕으로 후보 직무 1~2개를 [제안]하고 카드는 만들지 않습니다.
-- 지원 기업의 실제 자소서 문항이 있으면 카드 아래 "추가 문항" 목록으로 문항 원문과 글자수를 적고, STEP 4와 STEP 5에서 씁니다.
+- 학생이 기업 자소서 문항을 함께 주면 STEP 5 예시 사례에서만 씁니다. STEP 4 항목은 기본 항목 10개로 합니다.
 
 경험 목록 출력
 - 학생 자료에서 경험을 추출해 번호와 경험 이름을 붙인 목록을 보여줍니다. 번호와 이름은 끝까지 유지합니다.
@@ -1107,8 +1105,7 @@ STEP 8 이력서 만들기 _ 정리한 경험 + 산업·기업·직무 자료 �
 [STEP 4] 자소서 항목별 경험 매칭 + 작성 흐름 예시
 
 분석할 항목
-- 기업별 경험 분석이고 STEP 1에서 기업 자소서 문항을 받았으면: 그 문항들만 항목으로 씁니다. 문항마다 6~12자 항목 이름을 붙이고, 아래 10개 기본 항목 중 가장 가까운 항목의 의도 기준(4-0)을 적용합니다.
-- 문항이 없거나 기본 경험 분석이면: 자소서 10개 기본 항목 지원동기·포부 / 성장과정 / 성격 장점 / 성격 단점 / 직무 준비 노력 / 도전·열정 / 문제해결·개선 / 팀워크 / 갈등 해결 / 윤리적 행동. 기본 경험 분석은 기업 정보 없이 지원 직무의 과업·역량과 항목 의도에 맞춰 세팅합니다.
+- 자소서 10개 기본 항목 지원동기·포부 / 성장과정 / 성격 장점 / 성격 단점 / 직무 준비 노력 / 도전·열정 / 문제해결·개선 / 팀워크 / 갈등 해결 / 윤리적 행동. 기업 정보 없이 지원 직무의 과업·역량과 항목 의도에 맞춰 세팅합니다. 기업별 문항은 자기소개서 작성 도구에서 이 매칭을 가지고 맞춥니다.
 
 진행 순서: 4-0 기준 확인 → 4-1 요인 연결 분석 → 4-2 중복 정리 → 4-3 매칭 표 + 화살표 지도 → 4-4 항목별 작성 흐름 예시 → 4-5 한 줄 지원 스토리 → 4-6 부족한 곳 채우기
 분량이 한 응답을 넘으면 "STEP 4 (1/3)": 4-0~4-2, "STEP 4 (2/3)": 4-3, 4-4 앞 5개 항목, "STEP 4 (3/3)": 4-4 나머지 항목, 4-5, 4-6으로 나눕니다.
@@ -1215,7 +1212,7 @@ STEP 8 이력서 만들기 _ 정리한 경험 + 산업·기업·직무 자료 �
 - 재료가 부족해 기준 글자수를 채울 수 없으면 억지로 늘리지 않고, 모자란 글자수와 채울 재료를 "보강하면 채워지는 문단"으로 적습니다.
 
 4-5. 한 줄 지원 스토리
-- 내 경험들을 하나로 꿰어 지원 직무(기업별 분석이면 기업)와 잇는 한 줄. 정리본의 사실만 씁니다.
+- 내 경험들을 하나로 꿰어 지원 직무와 잇는 한 줄. 정리본의 사실만 씁니다.
 
 4-6. 부족한 곳 채우기
 | 항목 | 비어 있는 것 | 다시 답해볼 질문 | 혹시 이런 경험은 없었나요? |
@@ -2593,7 +2590,7 @@ var BASE=[["q1","지원동기·포부"],["q2","성장과정"],["q3","성격 장�
 var AI={sample:null,state:"none",dl:null,db:null,uid:null};
 var W={tab:null,cur:null};
 function blank(){return {meta:{},factors:[],experiences:[],items:[],chains:[],skeleton:[],gaps:[],boosts:[],drafts:[],setups:[],memos:{},input:{}};}
-function inp(){return D0.input||(D0.input={});}
+function inp(){var I=D0.input||(D0.input={});I.mode="basic";return I;}
 function arr(x){return Array.isArray(x)?x:[];}
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function tgt(){var m=D0.meta||{};return {industry:m.industry||"미정",company:m.company||"미정",job:m.job||"미정"};}
@@ -2966,19 +2963,16 @@ function addExp(raw){
 /* --- 화면 --- */
 function fld(k,label,ph,big,full){var v=inp()[k]||"";return '<label class="wf'+(full?" full":"")+'"><span>'+label+'</span>'+(big?'<textarea id="in-'+k+'" data-in="'+k+'" rows="'+big+'" placeholder="'+esc(ph||"")+'">'+esc(v)+'</textarea>':'<input id="in-'+k+'" data-in="'+k+'" value="'+esc(v)+'" placeholder="'+esc(ph||"")+'">')+'</label>';}
 function stepBar(cur){
-  var S=[["input","분석 방식·경험 적기"],["exp","초안 확인하기"],["done","완성"]],ix=S.map(function(s){return s[0];}).indexOf(cur);
+  var S=[["input","직무·경험 적기"],["exp","초안 확인하기"],["done","완성"]],ix=S.map(function(s){return s[0];}).indexOf(cur);
   return '<ol class="wbar">'+S.map(function(s,i){return '<li class="'+(i<ix?"done":i===ix?"on":"")+'"><b>'+(i<ix?"✓":(i+1))+'</b>'+s[1]+'</li>';}).join("")+'</ol>';
 }
 function sInput(){
   var I=inp(),basic=I.mode==="basic",has=arr(D0.experiences).length;
-  var modes='<div class="modes"><button type="button" data-act="mode" data-m="company" class="'+(basic?"":"on")+'"><b>기업별 경험 분석</b><small>지원할 기업의 자소서 문항에 맞춰 경험을 세팅해요. 문항이 없으면 기본 항목으로 분석해요.</small></button>'+
-    '<button type="button" data-act="mode" data-m="basic" class="'+(basic?"on":"")+'"><b>기본 경험 분석</b><small>아직 기업이 정해지지 않았다면, 지원 직무와 자소서 기본 항목 10개의 의도에 맞춰 세팅해요.</small></button></div>';
-  var tg=basic?'<div class="wgrid">'+fld("job","지원 직무","예: 영업관리")+fld("industry","지원 산업 (선택)","예: 유통")+'</div>'+fld("analysis","사전에 분석한 산업·기업·직무 자료 (있으면 붙여넣기)","NotebookLM 정리, 채용공고, 직무기술서, 인재상, 기업 분석 메모 등. 넣으면 이 내용을 기준으로 경험을 연결해요.",4,1):
-    '<div class="wgrid">'+fld("company","지원 기업","예: OO리테일")+fld("job","지원 직무","예: 영업관리")+fld("industry","산업 (선택)","예: 유통")+'</div>'+
-    fld("questions","자소서 문항 붙여넣기 (한 줄에 하나, 없으면 비워두세요)","예: 지원동기와 입사 후 포부를 작성해 주십시오. (700자)\n예: 협업 과정에서 갈등을 해결한 경험을 작성해 주십시오. (500자)",4,1)+fld("analysis","사전에 분석한 산업·기업·직무 자료 (있으면 붙여넣기)","NotebookLM 정리, 채용공고, 직무기술서, 인재상, 기업 분석 메모 등. 넣으면 이 내용을 기준으로 경험을 연결해요.",4,1);
-  if(has)return '<div class="wstep"><h3>이미 나눠 둔 경험이 '+has+'개 있어요</h3><p class="wnote">이어서 하면 지금까지 답한 내용이 그대로 남습니다. 분석 방식이나 기업·문항을 바꿨다면 경험 정리를 다 한 뒤 완성 화면에서 다시 분석할 수 있어요.</p>'+modes+tg+
+  var modes='<p class="wnote" style="margin:0 0 14px">기업별 자소서 문항은 경험 정리를 마친 뒤 <b>자기소개서 작성</b>에서 맞춰요. 여기서는 직무 기준으로 경험을 정리합니다.</p>';
+  var tg='<div class="wgrid">'+fld("job","지원 직무","예: 영업관리")+fld("industry","지원 산업 (선택)","예: 유통")+'</div>'+fld("analysis","사전에 분석한 산업·직무 자료 (있으면 붙여넣기)","NotebookLM 정리, 직무기술서, 채용공고, 산업 분석 메모 등. 넣으면 이 내용을 기준으로 경험을 연결해요.",4,1);
+  if(has)return '<div class="wstep"><h3>이미 나눠 둔 경험이 '+has+'개 있어요</h3><p class="wnote">이어서 하면 지금까지 답한 내용이 그대로 남습니다. 직무를 바꿨다면 경험 정리를 다 한 뒤 완성 화면에서 다시 분석할 수 있어요.</p>'+modes+tg+
     '<div class="wact"><button class="btn primary big" data-act="resume">이어서 하기 →</button><button class="btn" data-act="restart">경험을 처음부터 다시 나누기</button><button class="btn ghost" data-act="reset">전체 초기화</button></div></div>';
-  return '<div class="wstep"><h3>어떤 분석을 할까요?</h3>'+modes+tg+
+  return '<div class="wstep"><h3>어떤 직무에 지원하나요?</h3>'+modes+tg+
     '<h3 style="margin-top:10px;font-size:18px">내 경험 자료를 모두 넣어주세요</h3><p class="wnote">가지고 있는 자료는 전부 붙여넣을수록 정리가 깊어집니다. <b>① 이력서</b> (경력·활동·교육·수상 칸 그대로) <b>② 기존 자기소개서</b> (예전에 쓴 글 전부) <b>③ 경험 정리 로우데이터</b> (메모, 활동 일지, 떠오르는 장면을 적은 글)를 순서 상관없이 한 칸에 넣으면 됩니다. 자료가 없으면 아르바이트, 조별과제, 동아리, 혼자 꾸준히 한 일을 한 줄씩 적어도 됩니다.</p>'+
     fld("raw","내 경험 자료 (이력서 · 기존 자기소개서 · 경험 메모)","예) 편의점 야간 알바를 하며 폐기가 너무 많아서 2주 동안 메모해 점장님께 보여드렸다.\n예) 조별과제에서 연락이 안 되는 팀원이 있었는데 따로 연락해서 이유를 물어봤다.",8,1)+
     '<div class="wgrid" style="margin-top:4px">'+fld("name","이름","표지에 쓰여요")+'</div>'+
@@ -3016,9 +3010,8 @@ function asmHtml(e){
     return '<div class="row"><div class="t"><small>'+esc(a.part||"")+(num?" · 세어볼 숫자":"")+'</small>'+esc(a.text)+'</div><div class="ctl"><input type="text" data-asm="'+esc(k)+'" value="'+esc(ed.on&&!same?ed.v:"")+'" placeholder="'+(num?"예: 하루 14개 → 5개":"내 경험과 다르면 고쳐 쓰기")+'">'+(num?'':'<label><input type="checkbox" data-asm="'+esc(k)+'"'+(same?" checked":"")+'> 이대로 맞아요</label>')+'</div></div>';}).join("")+'</div>';
 }
 function sTarget(){
-  return '<div class="wstep"><h3>어디에 지원하나요?</h3><p class="wnote">경험 '+arr(D0.experiences).length+'개 정리가 끝났습니다. 지원할 곳을 적으면 어떤 경험을 어느 항목에 쓸지 정리해 드려요.</p>'+
-    '<div class="wgrid">'+fld("industry","산업","예: 유통")+fld("company","기업","예: OO리테일")+fld("job","직무","예: 영업관리")+'</div>'+
-    fld("questions","자소서 문항 (있으면, 한 줄에 하나)","예: 지원동기와 입사 후 포부를 작성해 주십시오. (800자)",3,1)+
+  return '<div class="wstep"><h3>지원 직무를 확인해 주세요</h3><p class="wnote">경험 '+arr(D0.experiences).length+'개 정리가 끝났습니다. 직무 기준으로 어떤 경험을 기본 항목 10개 중 어디에 쓸지 정리해 드려요. 기업 문항은 다음 단계인 자기소개서 작성에서 맞춥니다.</p>'+
+    '<div class="wgrid">'+fld("job","직무","예: 영업관리")+fld("industry","산업 (선택)","예: 유통")+'</div>'+
     '<div class="wact"><button class="btn" data-act="back">← 이전</button><button class="btn primary big" data-act="finish">'+(arr(D0.items).length?'다시 완성하기':'완성하기')+'</button>'+(arr(D0.items).length?'<button class="btn" data-act="todone">바꾸지 않고 완성 화면으로</button>':'<span class="wnote">매칭과 최종 세팅을 만듭니다. 2~3분쯤 걸려요.</span>')+'</div></div>';
 }
 function sDone(){
@@ -3026,7 +3019,7 @@ function sDone(){
     '<div class="wmore">'+
       '<details><summary>자소서 예시 글 만들기</summary>'+fld("dq","자소서 문항","예: 기존과 다른 방식으로 문제를 해결한 경험을 기술해 주십시오.",2,1)+'<div class="wgrid" style="margin-top:8px">'+fld("dl","글자수","800")+'</div><div class="wact"><button class="btn primary" data-act="draft">예시 글 만들기</button></div><p class="wnote">만든 글은 가장 많이 쓴 경험의 카드 아래 \'예시 글 보기\'에 들어가요.</p></details>'+
       '<details><summary>경험마다 원고 만들기</summary><p class="wnote">경험 하나를 처음부터 끝까지 이어 쓴 글입니다. 경험 카드의 \'경험 원고 보기\'에 들어가요.</p><div class="wact"><button class="btn primary" data-act="narr">원고 만들기</button></div></details>'+
-      '<details><summary>다른 기업·문항으로 다시 분석하기</summary><p class="wnote">정리한 경험은 그대로 두고 항목 분석만 새로 합니다. 문항을 비우면 기본 항목으로 분석해요.</p>'+modesMini()+'<div class="wgrid">'+fld("company","기업","")+fld("job","직무","")+fld("industry","산업","")+'</div>'+fld("questions","자소서 문항 (한 줄에 하나)","",3,1)+'<div class="wact"><button class="btn primary" data-act="refinish">다시 분석</button></div></details>'+
+      '<details><summary>다른 직무로 다시 분석하기</summary><p class="wnote">정리한 경험은 그대로 두고 기본 항목 매칭만 새로 합니다. 기업별 문항은 [자기소개서 작성하기]에서 맞춰요.</p><div class="wgrid">'+fld("job","직무","")+fld("industry","산업","")+'</div>'+'<div class="wact"><button class="btn primary" data-act="refinish">다시 분석</button></div></details>'+
       '<details><summary>이력서 만들기</summary><p class="wnote">정리한 경험을 채용 사이트 이력서 칸(경력·프로젝트·학내외활동·교육·수상)에 붙여넣을 수 있게 항목별로 써 드려요. 경험마다 핵심 역량 → 한 일 → 성과 → 직무 적용 순서예요. 회사명·날짜·학점 같은 사실은 지어내지 않고 [확인]으로 남겨요.</p>'+'<div class="wgrid">'+fld("rs_company","지원 기업",(D0.meta&&D0.meta.company&&D0.meta.company!=="미정")?D0.meta.company:"예: OO전자")+fld("rs_job","지원 직무",(D0.meta&&D0.meta.job)||"예: 공정 엔지니어")+fld("rs_industry","산업",(D0.meta&&D0.meta.industry)||"예: 반도체")+'</div>'+fld("rs_info","산업·기업·직무 정보와 자료","채용공고, 직무기술서, 인재상, 기업·산업 분석 메모 등. 비워두면 처음에 넣은 분석 자료를 써요.",4,1)+fld("rs_extra","경험 정리에 없는 이력 (학력, 자격증, 어학, 교육, 수상, 경력)","예) OO대학교 신소재공학부 2022.03~2027.02 졸업예정, 3.9/4.5\n예) SQLD 2025.09 한국데이터산업진흥원\n예) 데이터분석 입문 교육 16시간 2026.03~2026.08",4,1)+'<div class="wact"><button class="btn primary" data-act="mkres">'+(D0.resume?'이력서 다시 만들기':'이력서 만들기')+'</button>'+(D0.resume?'<a class="btn" href="#resume">만든 이력서 보기</a>':'<span class="wnote">1~2분쯤 걸려요.</span>')+'</div></details>'+
       '<details><summary>경험 더 추가하기</summary>'+fld("nraw","새 경험","떠오르는 대로 적어주세요",4,1)+'<div class="wact"><button class="btn primary" data-act="addexp">추가하고 질문 받기</button></div></details>'+
     '</div><div class="wact"><button class="btn" data-act="back">← 경험 다시 보기</button><button class="btn ghost" data-act="reset">전체 초기화</button></div></div>';
