@@ -48,7 +48,7 @@ module.exports = async function pageGate(req, res) {
   let pass = !enabled(); // 설정 전에는 잠그지 않음
   if (!pass) {
     const mine = readGrants(req)[group];
-    pass = Boolean(mine && (await stillOk(mine.id, group)));
+    pass = Boolean(mine && (mine.id === "admin" || (await stillOk(mine.id, group)))); // admin 쿠키는 관리자 로그인으로만 발급
   }
   if (!pass) {
     res.setHeader("Location", `/apply.html?g=${group}&t=${slug}`);

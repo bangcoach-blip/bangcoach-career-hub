@@ -1,10 +1,13 @@
 // 도구 사용 신청·승인 창구 (api/access.js가 /api/grant 요청을 이 파일로 넘깁니다)
 //   GET  /api/grant                → 지금 열린 묶음 { groups: { resume: { until } } }
 //   GET  /api/grant?g=&c=          → 메일의 [도구 열기] 링크: 코드 확인 후 쿠키를 주고 도구로 이동
+//   GET  /api/grant?open=resume|interview → 관리자 로그인 상태면 쿠키를 주고 바로 도구로 이동
 //   GET  /api/grant?sweep=1        → 노션에서 '승인'으로 바뀐 신청에 코드 메일 발송(주기 실행용, 여러 번 불려도 안전)
 //   POST /api/grant {action:"apply", name, email, org, purpose, group}
 //   POST /api/grant {action:"code", code, group?}
 const { GROUPS, enabled, apply, sweep, findByCode, cookieFor, readGrants } = require("./_grant");
+const { isAdmin } = require("./_admin-auth");
+const ADMIN_DAYS = 30; // 관리자(방코치)는 신청 없이 모든 도구를 씀: 관리자 로그인 상태면 두 묶음 쿠키를 자동 발급
 
 const hits = new Map(); // 같은 주소에서 몰아서 보내는 신청 막기
 function tooMany(req, limit) {
@@ -38,6 +41,13 @@ module.exports = async function handler(req, res) {
         return;
       }
       const grants = readGrants(req);
+      if (isAdmin(req)) {
+        const until = Date.now() + ADMIN_DAYS * 864e5;
+        const set = Object.keys(GROUPS).filter((g) => !grants[g] || grants[g].until - Date.now() < 7 * 864e5);
+        if (set.length) res.setHeader("Set-Cookie", set.map((g) => cookieFor("admin", g, until)));
+        for (const g of set) grants[g] = { id: "admin", until };
+        if (req.query.open && GROUPS[req.query.open]) return res.redirect(302, GROUPS[req.query.open].start);
+      }
       sweep(false).catch(() => {}); // 방문이 있을 때마다 승인 대기 메일도 확인
       const groups = {};
       for (const [g, v] of Object.entries(grants)) groups[g] = { until: v.until };

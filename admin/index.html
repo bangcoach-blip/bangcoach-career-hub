@@ -77,6 +77,8 @@
     <h1>관리자</h1>
     <div>
       <a class="ghost" href="/" style="text-decoration:none;color:inherit">사이트 보기</a>
+      <a class="ghost hidden" id="toolResume" href="/api/grant?open=resume" style="text-decoration:none;color:inherit" title="신청 없이 바로 열립니다">경험·자소서 도구 열기</a>
+      <a class="ghost hidden" id="toolInterview" href="/api/grant?open=interview" style="text-decoration:none;color:inherit" title="신청 없이 바로 열립니다">면접 도구 열기</a>
       <button class="ghost hidden" id="logoutBtn" type="button">로그아웃</button>
     </div>
   </header>
@@ -479,6 +481,7 @@
     show($("lockCard"));
     show($("listCard"));
     show($("logoutBtn"));
+    show($("toolResume")); show($("toolInterview")); fetch("/api/grant").catch(() => {}); // 관리자 도구 쿠키 미리 발급
     await Promise.all([renderList(), renderTools(), renderCodes(), renderLocks()]);
   }
 
