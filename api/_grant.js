@@ -1,0 +1,253 @@
+// 도구 사용 신청·승인
+// 흐름: 신청(노션 '신청' 행, 상태 '대기') → 방코치가 노션에서 상태를 '승인'으로 바꿈
+//      → 확인 작업(sweep)이 코드·만료일(기본 30일)을 채우고 신청자에게 메일 발송
+//      → 신청자가 메일의 링크를 누르거나 코드를 넣으면 그 묶음의 도구가 열림(쿠키)
+// 묶음: 경험·자소서(경험 지도 승인 = 자소서 도구도 승인), 면접(면접 도구 전부)
+// 노션에서 상태를 '중지'로 바꾸면 1분 안에 막힙니다(middleware.js가 확인).
+const crypto = require("crypto");
+const { notion } = require("./_notion");
+
+const SITE = "https://bangcoach-ai-career-site.vercel.app";
+const DAYS = 30;
+const GROUPS = {
+  resume: {
+    name: "경험·자소서",
+    start: "/spark-map.html",
+    tools: [
+      { href: "/spark-map.html", title: "SPARK 경험 지도" },
+      { href: "/tools/cover-letter.html", title: "자기소개서 작성 도구" },
+    ],
+  },
+  interview: {
+    name: "면접",
+    start: "/tools/self-intro.html",
+    tools: [
+      { href: "/tools/self-intro.html", title: "1분 자기소개" },
+      { href: "/tools/personality-interview.html", title: "인성면접 연습" },
+      { href: "/tools/experience-interview.html", title: "경험면접 연습" },
+      { href: "/tools/situational-interview.html", title: "상황면접 연습" },
+      { href: "/tools/pt-interview.html", title: "PT면접 연습" },
+      { href: "/tools/discussion-interview.html", title: "토론·토의면접 연습" },
+      { href: "/tools/portfolio-interview.html", title: "포트폴리오면접 연습" },
+    ],
+  },
+};
+const groupByName = (n) => Object.keys(GROUPS).find((k) => GROUPS[k].name === n) || null;
+
+const secret = () => process.env.ACCESS_SECRET || process.env.ADMIN_PASSWORD || "";
+const enabled = () => secret().length >= 10 && Boolean(process.env.NOTION_TOKEN && process.env.NOTION_CONTENT_DB_ID);
+const sign = (payload) => crypto.createHmac("sha256", `tool:${secret()}`).update(payload).digest("hex");
+const cookieName = (g) => `bc_tg_${g}`;
+
+const rt = (s) => [{ type: "text", text: { content: String(s).slice(0, 1900) } }];
+const rtText = (arr = []) => arr.map((t) => t.plain_text).join("");
+const normCode = (c) => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+const fmtCode = (c) => (c.length === 8 ? `${c.slice(0, 4)}-${c.slice(4)}` : c);
+const escHtml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+function newCode() {
+  const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 헷갈리는 0·O·1·I 제외
+  const b = crypto.randomBytes(8);
+  return Array.from(b, (x) => A[x % A.length]).join("");
+}
+
+// 만료일(YYYY-MM-DD)의 한국 시간 23:59:59
+function expiryMs(page) {
+  const s = page.properties["만료일"]?.date?.start;
+  if (!s) return null;
+  const t = Date.parse(`${s.slice(0, 10)}T23:59:59+09:00`);
+  return Number.isFinite(t) ? t : null;
+}
+const kstDate = (ms) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10);
+
+// 승인된 신청 행인지
+function grantOf(page) {
+  if (!page || page.archived || page.in_trash) return null;
+  const p = page.properties;
+  if (p["유형"]?.select?.name !== "신청" || p["상태"]?.select?.name !== "승인") return null;
+  const g = groupByName(p["승인도구"]?.select?.name);
+  const exp = expiryMs(page);
+  if (!g || !exp || exp <= Date.now()) return null;
+  return { group: g, until: exp };
+}
+
+// ---------- 노션 칸 준비(처음 한 번) ----------
+let schemaReady = null;
+async function ensureSchema() {
+  if (schemaReady) return schemaReady;
+  const dbId = process.env.NOTION_CONTENT_DB_ID;
+  const db = await notion(`/databases/${dbId}`);
+  const props = db.properties || {};
+  const add = {};
+  if (!props["이메일"]) add["이메일"] = { email: {} };
+  if (!props["승인도구"]) add["승인도구"] = { select: { options: Object.values(GROUPS).map((g) => ({ name: g.name })) } };
+  if (!props["발송일"]) add["발송일"] = { date: {} };
+  if (!props["만료일"]) add["만료일"] = { date: {} };
+  if (!props["접근코드"]) add["접근코드"] = { rich_text: {} };
+  if (Object.keys(add).length) await notion(`/databases/${dbId}`, { method: "PATCH", body: JSON.stringify({ properties: add }) });
+  const title = Object.keys(props).find((k) => props[k].type === "title") || "이름";
+  schemaReady = { title, hasDesc: props["설명"]?.type === "rich_text" };
+  return schemaReady;
+}
+
+// ---------- 메일 ----------
+async function mail(to, subject, html) {
+  const key = process.env.RESEND_API_KEY;
+  if (!key || !to) return false;
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: process.env.TOOL_MAIL_FROM || process.env.NOTIFY_FROM || "방코치 <onboarding@resend.dev>",
+      to: [to],
+      subject,
+      html,
+    }),
+  });
+  if (!r.ok) console.error("grant mail", r.status, (await r.text()).slice(0, 200));
+  return r.ok;
+}
+
+function grantMailHtml(name, group, code, until) {
+  const g = GROUPS[group];
+  const link = `${SITE}/api/grant?g=${group}&c=${code}`;
+  return `<div style="font-family:sans-serif;line-height:1.75;color:#15211a;max-width:520px">
+    <h2 style="margin:0 0 10px">${escHtml(name)}님, ${g.name} 도구 사용이 승인됐어요</h2>
+    <p>아래 버튼을 누르면 바로 열립니다. ${kstDate(until)}까지 쓸 수 있어요.</p>
+    <p><a href="${link}" style="display:inline-block;background:#1b4d38;color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:700">도구 열기</a></p>
+    <p>다른 기기에서는 신청 화면의 [코드 입력]에 이 코드를 넣어 주세요.<br><b style="font-size:20px;letter-spacing:2px">${fmtCode(code)}</b></p>
+    <p style="color:#55665b;font-size:14px">열리는 도구: ${g.tools.map((t) => escHtml(t.title)).join(", ")}</p>
+    <p style="color:#8a9a8f;font-size:13px">코드는 본인만 써 주세요. 여러 사람이 함께 쓰면 사용이 중지될 수 있어요.</p>
+  </div>`;
+}
+
+// ---------- 신청 ----------
+async function apply({ name, email, org, purpose, group }) {
+  const s = await ensureSchema();
+  const dbId = process.env.NOTION_CONTENT_DB_ID;
+  const gname = GROUPS[group].name;
+  // 같은 이메일·같은 묶음으로 대기 중이거나 승인된 신청이 있으면 새로 만들지 않습니다
+  const dup = await notion(`/databases/${dbId}/query`, {
+    method: "POST",
+    body: JSON.stringify({
+      page_size: 5,
+      filter: {
+        and: [
+          { property: "유형", select: { equals: "신청" } },
+          { property: "이메일", email: { equals: email } },
+          { property: "승인도구", select: { equals: gname } },
+        ],
+      },
+    }),
+  });
+  const live = dup.results.find((p) => ["대기", "승인"].includes(p.properties["상태"]?.select?.name) && !(expiryMs(p) && expiryMs(p) <= Date.now()));
+  if (live) return { already: live.properties["상태"]?.select?.name };
+  const props = {
+    [s.title]: { title: rt(`${name}${org ? ` (${org})` : ""} · ${gname}`) },
+    유형: { select: { name: "신청" } },
+    상태: { select: { name: "대기" } },
+    이메일: { email },
+    승인도구: { select: { name: gname } },
+  };
+  if (s.hasDesc) props["설명"] = { rich_text: rt([org && `소속: ${org}`, purpose && `목적: ${purpose}`].filter(Boolean).join("\n")) };
+  const page = await notion("/pages", { method: "POST", body: JSON.stringify({ parent: { database_id: dbId }, properties: props }) });
+  const to = process.env.NOTIFY_EMAIL;
+  if (to)
+    mail(
+      to,
+      `[도구 신청] ${gname} · ${name}`,
+      `<div style="font-family:sans-serif;line-height:1.7"><p><b>${escHtml(name)}</b>${org ? ` (${escHtml(org)})` : ""} 님이 <b>${gname}</b> 도구 사용을 신청했어요.</p>
+       <p>이메일: ${escHtml(email)}${purpose ? `<br>목적: ${escHtml(purpose)}` : ""}</p>
+       <p>노션에서 상태를 <b>승인</b>으로 바꾸면 ${DAYS}일 사용 코드가 자동으로 메일로 나갑니다.</p>
+       <p><a href="${page.url}">노션에서 신청 보기</a></p></div>`
+    ).catch(() => {});
+  return { created: true };
+}
+
+// ---------- 승인 처리(대기 → 승인으로 바뀐 행에 코드 메일 발송) ----------
+let lastSweep = 0;
+async function sweep(force) {
+  if (!force && Date.now() - lastSweep < 30e3) return { skipped: true };
+  lastSweep = Date.now();
+  await ensureSchema();
+  const dbId = process.env.NOTION_CONTENT_DB_ID;
+  const data = await notion(`/databases/${dbId}/query`, {
+    method: "POST",
+    body: JSON.stringify({
+      page_size: 20,
+      filter: {
+        and: [
+          { property: "유형", select: { equals: "신청" } },
+          { property: "상태", select: { equals: "승인" } },
+          { property: "발송일", date: { is_empty: true } },
+        ],
+      },
+    }),
+  });
+  let sent = 0;
+  for (const page of data.results) {
+    const p = page.properties;
+    const group = groupByName(p["승인도구"]?.select?.name);
+    const email = p["이메일"]?.email;
+    if (!group || !email) continue;
+    const code = normCode(rtText(p["접근코드"]?.rich_text)) || newCode();
+    const until = expiryMs(page) || Date.parse(`${kstDate(Date.now() + DAYS * 864e5)}T23:59:59+09:00`);
+    const titleKey = Object.keys(p).find((k) => p[k].type === "title");
+    const name = rtText(p[titleKey]?.title).split(/[ (·]/)[0] || "신청자";
+    await notion(`/pages/${page.id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ properties: { 접근코드: { rich_text: rt(code) }, 만료일: { date: { start: kstDate(until) } } } }),
+    });
+    if (await mail(email, `[방코치] ${GROUPS[group].name} 도구 사용이 승인됐어요`, grantMailHtml(name, group, code, until))) {
+      await notion(`/pages/${page.id}`, { method: "PATCH", body: JSON.stringify({ properties: { 발송일: { date: { start: new Date().toISOString() } } } }) });
+      sent++;
+    }
+  }
+  return { checked: data.results.length, sent };
+}
+
+// ---------- 코드 확인·쿠키 ----------
+async function findByCode(code, group) {
+  const c = normCode(code);
+  if (c.length < 6) return null;
+  const data = await notion(`/databases/${process.env.NOTION_CONTENT_DB_ID}/query`, {
+    method: "POST",
+    body: JSON.stringify({
+      page_size: 5,
+      filter: {
+        and: [
+          { property: "유형", select: { equals: "신청" } },
+          { property: "접근코드", rich_text: { equals: c } },
+        ],
+      },
+    }),
+  });
+  for (const page of data.results) {
+    const g = grantOf(page);
+    if (g && (!group || g.group === group)) return { page, ...g };
+  }
+  return null;
+}
+
+function cookieFor(id, group, until) {
+  const exp = Math.floor(until / 1000);
+  const payload = `${group}.${id}.${exp}`;
+  const maxAge = Math.max(1, exp - Math.floor(Date.now() / 1000));
+  return `${cookieName(group)}=${id}.${exp}.${sign(payload)}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
+}
+
+function readGrants(req) {
+  const out = {};
+  const ck = req.headers.cookie || "";
+  for (const g of Object.keys(GROUPS)) {
+    const m = ck.match(new RegExp(`(?:^|;\\s*)${cookieName(g)}=([^;]+)`));
+    if (!m) continue;
+    const [id, exp, sig] = m[1].split(".");
+    if (!id || !exp || !sig || Number(exp) * 1000 <= Date.now()) continue;
+    const want = sign(`${g}.${id}.${exp}`);
+    if (want.length === sig.length && crypto.timingSafeEqual(Buffer.from(want), Buffer.from(sig))) out[g] = { id, until: Number(exp) * 1000 };
+  }
+  return out;
+}
+
+module.exports = { GROUPS, DAYS, enabled, apply, sweep, findByCode, cookieFor, readGrants, grantOf, normCode };

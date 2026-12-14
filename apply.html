@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>도구 예시 보기·사용 신청 · 방코치</title>
+<meta name="description" content="방코치 AI 취업 도구가 만들어 주는 결과물을 예시로 먼저 보고, 사용을 신청하세요. 승인되면 30일 동안 쓸 수 있습니다." />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<style>
+:root{--g:#1b4d38;--g2:#2f6b50;--tint:#eef6f1;--ink:#15211a;--ink2:#33443a;--mut:#55665b;--soft:#8a9a8f;--rule:#e2e9e3;--bg:#f8faf9}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px}
+.top b{font-weight:800}.top a.home{margin-left:auto;font-size:14px;color:var(--mut);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+.hero{background:linear-gradient(135deg,#123828,#1b4d38 55%,#2f6b50);color:#fff;border-radius:22px;padding:30px 28px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%)}
+.hero .eb{font-size:13px;font-weight:700;letter-spacing:.06em;opacity:.8}
+.hero h1{margin:6px 0 8px;font-size:clamp(24px,4vw,34px);letter-spacing:-.03em;line-height:1.3}
+.hero p{margin:0;opacity:.9;max-width:620px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.steps span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600}
+.steps span i{font-style:normal;opacity:.7;margin-right:6px}
+.tabs{display:flex;gap:8px;margin:26px 0 6px}
+.tabs button{font:inherit;font-weight:700;font-size:15px;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:9px 18px;cursor:pointer;color:var(--mut)}
+.tabs button.on{background:var(--g);border-color:var(--g);color:#fff}
+.tabs .note{align-self:center;font-size:13px;color:var(--soft);margin-left:4px}
+h2{font-size:21px;letter-spacing:-.02em;margin:26px 0 4px}
+.lead{margin:0 0 16px;color:var(--mut);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.ex{background:#fff;border:1px solid var(--rule);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.ex:hover{box-shadow:0 14px 30px -18px rgba(21,33,26,.35);transform:translateY(-2px)}
+.ex.pick{outline:3px solid #f59e0b;outline-offset:-3px}
+.shot{position:relative;aspect-ratio:1200/769;background:#eef2ef;overflow:hidden;cursor:zoom-in}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.shot em{position:absolute;left:12px;top:12px;font-style:normal;font-size:12px;font-weight:800;background:#fff;color:var(--g);border-radius:999px;padding:4px 10px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.ex .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ex h3{margin:0;font-size:18px;letter-spacing:-.02em}
+.ex .get{margin:0;font-size:14px;color:var(--ink2)}
+.ex ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--mut)}
+.ex .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:6px}
+.btn{font:inherit;font-weight:700;font-size:14px;border-radius:10px;padding:10px 15px;text-decoration:none;cursor:pointer;border:1.5px solid var(--g);display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:var(--g);color:#fff}.btn.p:hover{background:#123828}
+.btn.o{background:#fff;color:var(--g)}.btn.o:hover{background:var(--tint)}
+.btn.ok{background:#059669;border-color:#059669;color:#fff}
+.panel{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:30px}
+.box{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:22px}
+.box h2{margin:0 0 4px}
+label{display:block;font-size:13.5px;font-weight:700;margin:12px 0 5px;color:var(--ink2)}
+label small{font-weight:500;color:var(--soft)}
+input,textarea,select{width:100%;font:inherit;font-size:15px;border:1.5px solid var(--rule);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--g)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.agree{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mut);margin:14px 0 4px;font-weight:500}
+.agree input{width:auto;margin-top:4px}
+.msg{margin:12px 0 0;font-size:14px;border-radius:10px;padding:10px 12px;display:none}
+.msg.on{display:block}.msg.good{background:#ecfdf5;color:#065f46}.msg.bad{background:#fff1f2;color:#9f1239}
+.hp{position:absolute;left:-9999px}
+.granted{background:#ecfdf5;border:1.5px solid #a7f3d0;border-radius:14px;padding:14px 16px;margin-top:16px;display:none}
+.granted.on{display:block}
+.zoom{position:fixed;inset:0;background:rgba(10,20,14,.8);display:none;align-items:center;justify-content:center;z-index:20;padding:20px;cursor:zoom-out}
+.zoom.on{display:flex}.zoom img{max-width:min(1200px,96vw);max-height:92vh;border-radius:12px}
+@media (max-width:760px){.panel{grid-template-columns:1fr}.row{grid-template-columns:1fr}.hero{padding:24px 20px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><b>방코치 AI 취업 도구</b><a class="home" href="/prompts">← 도구 모음으로</a></div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eb">예시 먼저 보기 · 승인 후 사용</div>
+    <h1 id="hTitle">이 도구로 이런 결과를 얻어요</h1>
+    <p>도구는 신청 후 방코치가 승인하면 <b>30일 동안</b> 쓸 수 있어요. 승인 전에는 아래 예시 결과로 어떤 결과물이 나오는지 먼저 확인해 보세요.</p>
+    <div class="steps"><span><i>1</i>예시 보기</span><span><i>2</i>사용 신청</span><span><i>3</i>승인 메일 받기</span><span><i>4</i>30일 사용</span></div>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button type="button" data-g="resume">경험·자소서</button>
+    <button type="button" data-g="interview">면접</button>
+    <span class="note" id="gNote"></span>
+  </div>
+  <div class="granted" id="granted"></div>
+
+  <h2>예시 결과</h2>
+  <p class="lead" id="gLead"></p>
+  <div class="grid" id="grid"></div>
+
+  <div class="panel" id="apply">
+    <form class="box" id="fApply" autocomplete="on">
+      <h2>사용 신청</h2>
+      <p class="lead" style="margin:0" id="fLead"></p>
+      <div class="row">
+        <div><label for="name">이름</label><input id="name" name="name" maxlength="30" required /></div>
+        <div><label for="email">이메일 <small>승인 코드를 보내 드려요</small></label><input id="email" name="email" type="email" maxlength="120" required /></div>
+      </div>
+      <label for="org">소속 <small>학교·기관·수강 강의 (선택)</small></label><input id="org" name="org" maxlength="60" placeholder="예: OO대 취업캠프" />
+      <label for="purpose">쓰려는 곳 <small>(선택)</small></label><textarea id="purpose" name="purpose" rows="2" maxlength="300" placeholder="예: 하반기 식품 마케팅 지원 자소서"></textarea>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <label class="agree"><input type="checkbox" id="agree" required /><span>사용 승인과 코드 발송을 위해 이름·이메일·소속을 수집하며, 사용 기간이 끝나면 1년 안에 지웁니다. 자세한 내용은 <a href="/privacy.html" target="_blank">개인정보처리방침</a>을 따릅니다.</span></label>
+      <button class="btn p" type="submit" style="margin-top:8px">신청하기</button>
+      <p class="msg" id="mApply"></p>
+    </form>
+    <form class="box" id="fCode">
+      <h2>코드 입력</h2>
+      <p class="lead" style="margin:0">승인 메일에 있는 코드를 넣으면 바로 열려요. 메일의 [도구 열기] 버튼을 눌러도 됩니다.</p>
+      <label for="code">사용 코드</label><input id="code" maxlength="12" placeholder="ABCD-2345" autocomplete="one-time-code" style="text-transform:uppercase;letter-spacing:2px" />
+      <button class="btn o" type="submit" style="margin-top:12px">도구 열기</button>
+      <p class="msg" id="mCode"></p>
+    </form>
+  </div>
+</main>
+<div class="zoom" id="zoom"><img alt="" /></div>
+<script>
+(() => {
+  const G = {
+    resume: {
+      name: "경험·자소서",
+      lead: "경험 지도를 승인받으면 자기소개서 작성 도구도 함께 열려요.",
+      tools: [
+        { slug: "spark-map", title: "SPARK 경험 지도", img: "spark", get: "흩어진 경험이 자소서에 바로 쓰는 경험 카드와 항목별 연결 지도로 정리돼요.", does: ["경험마다 상황·문제·행동·결과·배운 점 정리", "경험별 800자 원고", "자소서 항목마다 쓸 경험 연결"], ex: [{ name: "CJ제일제당 마케팅 완성 사례", href: "/samples/spark-cj-marketing.html" }] },
+        { slug: "cover-letter", title: "자기소개서 작성 도구", img: "cover", get: "기업 문항마다 맞는 경험을 연결하고, 방코치 기준 밑줄 첨삭이 들어간 자소서를 받아요.", does: ["기업 문항 찾기와 경험 매칭", "글자 수에 맞춘 초안", "AI 티·흐름·근거 밑줄 첨삭"], ex: [{ name: "CJ제일제당 예시 결과", href: "/tools/samples/cover-letter-cj.html" }] },
+      ],
+    },
+    interview: {
+      name: "면접",
+      lead: "면접 도구는 한 번 승인으로 7개를 모두 쓸 수 있어요.",
+      tools: [
+        { slug: "self-intro", title: "1분 자기소개", img: "intro", get: "경험 1~3개를 이어 말하기 좋은 1분 자기소개 원고가 나와요.", does: ["경험 골라 연결 멘트로 잇기", "격식 문체로 고쳐 쓰기", "1분 타이머 연습"], ex: [{ name: "마케팅 예시", href: "/tools/samples/self-intro-marketing.html" }] },
+        { slug: "personality-interview", title: "인성면접 연습", img: "insung", get: "영역별 인성 질문과 질문 의도, 베스트 답변이 담긴 시험지가 나와요.", does: ["영역별 인성 질문", "5WHY 의도 분석", "베스트 답변과 리포트"], ex: [{ name: "유통영업 예시", href: "/tools/samples/personality-interview-retail-sales.html" }] },
+        { slug: "experience-interview", title: "경험면접 연습", img: "exp", get: "내 경험을 파고드는 질문과 꼬리질문, SPARK 답변을 받아요.", does: ["카테고리별 경험 질문", "의도 분석과 SPARK 답변", "면접관 모드 꼬리질문"], ex: [] },
+        { slug: "situational-interview", title: "상황면접 연습", img: "sit", get: "상황형 질문에 판단과 행동으로 답하는 답변 틀과 평가를 받아요.", does: ["6가지 상황 유형", "3단계 답변 틀", "꼬리질문과 30점 평가"], ex: [] },
+        { slug: "pt-interview", title: "PT면접 연습", img: "pt", get: "실전형 PT 문제와 PREP 첨삭, 해설이 담긴 시험지가 나와요.", does: ["영역별 PT 문제", "답안 쓰기", "PREP 첨삭과 해설"], ex: [{ name: "상황형 예시", href: "/tools/samples/pt-situational-hanbit-food.html" }, { name: "문제풀이형 예시", href: "/tools/samples/pt-problem-solving-process-quality.html" }] },
+        { slug: "discussion-interview", title: "토론·토의면접 연습", img: "disc", get: "AI 가상 지원자 4명과 모의 토의를 하고 피드백을 받아요.", does: ["토론·토의 3가지 유형", "가상 지원자 4명과 토의", "피드백과 꼬리질문"], ex: [] },
+        { slug: "portfolio-interview", title: "포트폴리오면접 연습", img: "port", get: "내 포트폴리오 문장에서 나온 질문 10개와 베스트 답변을 받아요.", does: ["포트폴리오 파일 올리기", "근거 문장과 질문 10개", "베스트 답변과 꼬리질문"], ex: [] },
+      ],
+    },
+  };
+  const q = new URLSearchParams(location.search);
+  let g = G[q.get("g")] ? q.get("g") : "resume";
+  const pick = q.get("t") || "";
+  let granted = {};
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const day = (ms) => { const d = new Date(ms); return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`; };
+
+  function render() {
+    const k = G[g];
+    document.querySelectorAll(".tabs button").forEach((b) => { b.classList.toggle("on", b.dataset.g === g); b.setAttribute("aria-selected", b.dataset.g === g); });
+    const t0 = k.tools.find((t) => t.slug === pick);
+    $("hTitle").textContent = t0 ? `${t0.title}, 이런 결과를 얻어요` : `${k.name} 도구로 이런 결과를 얻어요`;
+    $("gLead").textContent = k.lead + " 사진을 누르면 크게 볼 수 있어요.";
+    $("gNote").textContent = granted[g] ? `승인됨 · ${day(granted[g].until)}까지` : "";
+    $("fLead").textContent = `${k.name} 도구 ${k.tools.length}개를 신청합니다. 승인되면 메일로 30일 사용 코드가 가요.`;
+    const gr = $("granted");
+    gr.classList.toggle("on", Boolean(granted[g]));
+    gr.innerHTML = granted[g] ? `<b>이미 승인됐어요.</b> ${day(granted[g].until)}까지 쓸 수 있어요. 아래 카드의 [도구 열기]를 누르세요.` : "";
+    $("grid").innerHTML = k.tools.map((t) => {
+      const open = granted[g];
+      const href = t.slug === "spark-map" ? "/spark-map.html" : `/tools/${t.slug}.html`;
+      const ex = t.ex.map((x, i) => `<a class="btn ${i === 0 && !open ? "p" : "o"}" href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.name)} 보기 ↗</a>`).join("");
+      const main = open ? `<a class="btn ok" href="${href}">도구 열기 →</a>` : `<a class="btn o" href="#apply">사용 신청</a>`;
+      return `<article class="ex${t.slug === pick ? " pick" : ""}" id="t-${t.slug}">
+        <div class="shot" data-zoom="/img/tools/${t.img}.webp"><img src="/img/tools/${t.img}.webp" alt="${esc(t.title)} 결과 화면" loading="lazy" width="1200" height="769" /><em>${t.ex.length ? "예시 결과 있음" : "화면 미리보기"}</em></div>
+        <div class="bd"><h3>${esc(t.title)}</h3><p class="get">${esc(t.get)}</p><ul>${t.does.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
+        <div class="acts">${ex}${main}</div></div></article>`;
+    }).join("");
+    if (pick) { const el = $("t-" + pick); if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "center" }), 300); }
+  }
+
+  document.querySelector(".tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-g]");
+    if (!b) return;
+    g = b.dataset.g;
+    history.replaceState(null, "", `?g=${g}`);
+    render();
+  });
+  document.addEventListener("click", (e) => {
+    const s = e.target.closest("[data-zoom]");
+    const z = $("zoom");
+    if (s) { z.querySelector("img").src = s.dataset.zoom; z.classList.add("on"); return; }
+    if (e.target.closest("#zoom")) z.classList.remove("on");
+  });
+
+  const say = (el, ok, text) => { el.className = "msg on " + (ok ? "good" : "bad"); el.textContent = text; };
+  async function post(body) {
+    const r = await fetch("/api/grant", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    return { ok: r.ok, ...j };
+  }
+  $("fApply").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target, btn = f.querySelector("button[type=submit]");
+    btn.disabled = true;
+    try {
+      const r = await post({ action: "apply", group: g, name: f.name.value, email: f.email.value, org: f.org.value, purpose: f.purpose.value, agree: $("agree").checked, website: f.website.value });
+      say($("mApply"), r.ok, r.message || r.error || "신청하지 못했어요. 잠시 후 다시 시도해 주세요.");
+      if (r.ok && !r.already) f.reset();
+    } catch (err) { say($("mApply"), false, "연결이 원활하지 않아요. 잠시 후 다시 시도해 주세요."); }
+    btn.disabled = false;
+  });
+  $("fCode").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const r = await post({ action: "code", code: $("code").value }).catch(() => ({ ok: false }));
+    if (r.ok) { say($("mCode"), true, "열렸어요. 도구로 이동합니다."); location.href = r.start; }
+    else say($("mCode"), false, r.error || "코드를 확인하지 못했어요.");
+  });
+  if (q.get("err") === "code") setTimeout(() => say($("mCode"), false, "링크의 코드가 맞지 않거나 사용 기간이 끝났어요. 다시 신청해 주세요."), 0);
+
+  render();
+  fetch("/api/grant").then((r) => r.json()).then((j) => { granted = j.groups || {}; render(); }).catch(() => {});
+})();
+</script>
+</body>
+</html>

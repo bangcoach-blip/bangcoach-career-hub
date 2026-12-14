@@ -1,0 +1,12 @@
+# 노션에서 '승인'으로 바꾼 도구 신청에 사용 코드 메일을 보냅니다(10분마다).
+# 엔드포인트는 이미 승인된 행에만 한 번씩 메일을 보내므로 여러 번 불려도 안전합니다.
+name: tool-grant-sweep
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS "https://bangcoach-ai-career-site.vercel.app/api/grant?sweep=1" || true

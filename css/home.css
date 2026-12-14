@@ -2182,6 +2182,14 @@ body.has-access .lock-tag {
   display: none;
 }
 
+/* 승인제 도구 표시: 공용 코드를 넣어도 보입니다 */
+.lock-tag.gate-tag,
+body.has-access .lock-tag.gate-tag {
+  display: inline-flex;
+  background: #fff7ed;
+  color: #c2410c;
+}
+
 .access-overlay {
   position: fixed;
   inset: 0;

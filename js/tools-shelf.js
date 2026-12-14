@@ -4,30 +4,54 @@
     String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const safeHref = (u) => (/^(\/(?!\/)|https:\/\/)/.test(u) ? esc(u) : "#");
 
+  // 승인제 도구: 승인 전에는 예시 결과와 사용 신청만 보여 줍니다(잠금은 middleware.js, 신청은 /apply.html)
+  const GATE = {
+    "/spark-map.html": ["resume", "spark-map", "/samples/spark-cj-marketing.html"],
+    "/tools/cover-letter.html": ["resume", "cover-letter", "/tools/samples/cover-letter-cj.html"],
+    "/tools/self-intro.html": ["interview", "self-intro", "/tools/samples/self-intro-marketing.html"],
+    "/tools/personality-interview.html": ["interview", "personality-interview", "/tools/samples/personality-interview-retail-sales.html"],
+    "/tools/experience-interview.html": ["interview", "experience-interview", ""],
+    "/tools/situational-interview.html": ["interview", "situational-interview", ""],
+    "/tools/pt-interview.html": ["interview", "pt-interview", "/tools/samples/pt-situational-hanbit-food.html"],
+    "/tools/discussion-interview.html": ["interview", "discussion-interview", ""],
+    "/tools/portfolio-interview.html": ["interview", "portfolio-interview", ""],
+  };
+  let GRANT = {};
+  const LOCK_TAG = '<span class="lock-tag gate-tag">승인 후 사용</span>';
+  // 승인 전이면 { example, apply } 를, 승인됐거나 승인제가 아니면 null
+  function gate(href) {
+    const g = GATE[href];
+    if (!g || GRANT[g[0]]) return null;
+    const apply = `/apply.html?g=${g[0]}&t=${g[1]}`;
+    return { apply, example: g[2] || apply };
+  }
+
   const clean = (v) => String(v || "").replace(/\s*시험지\s*메이커/g, " 연습").trim();
 
   function card(t) {
     const tool = t.tool;
-    const lock = t.locked ? ' data-lock="1"' : "";
+    const gt = gate(tool.href);
+    const lock = t.locked && !gt ? ' data-lock="1"' : "";
     const samples = tool.samples.length
       ? `<p class="ai-tool-samples"><span>샘플 보기</span>${tool.samples
           .map((s) => `<a href="${safeHref(s.href)}" target="_blank" rel="noopener"${lock}>${esc(s.name)}</a>`)
           .join("")}</p>`
       : "";
-    const claude = tool.claude
+    const claude = tool.claude && !GATE[tool.href]
       ? `<a class="ai-tool-btn" href="${safeHref(tool.claude)}" target="_blank" rel="noopener">Claude로 하기 ↗</a>`
       : "";
     return `<article class="ai-tool-card">
       <div class="ai-tool-card-head">
-        <span class="ai-tool-cat">${esc(t.subCategory || "AI 도구")}</span>${Access.lockTag(t.locked)}
+        <span class="ai-tool-cat">${esc(t.subCategory || "AI 도구")}</span>${gt ? LOCK_TAG : Access.lockTag(t.locked)}
         <span class="ai-tool-like">${Likes.button(t.id, "item", t.likes)}</span>
       </div>
       <h3 class="ai-tool-title">${esc(clean(t.title))}</h3>
       <p class="ai-tool-desc">${esc(t.description || "")}</p>
       ${samples}
       <div class="ai-tool-actions">
-        <a class="ai-tool-btn ai-tool-btn--primary" href="${safeHref(tool.href)}" target="_blank" rel="noopener"${lock}>시작하기 →</a>
-        ${claude}
+        ${gt
+          ? `<a class="ai-tool-btn ai-tool-btn--primary" href="${safeHref(gt.example)}" target="_blank" rel="noopener">예시 결과 보기 →</a><a class="ai-tool-btn" href="${safeHref(gt.apply)}">사용 신청</a>`
+          : `<a class="ai-tool-btn ai-tool-btn--primary" href="${safeHref(tool.href)}" target="_blank" rel="noopener"${lock}>시작하기 →</a>${claude}`}
       </div>
     </article>`;
   }
@@ -71,13 +95,14 @@
 
   function step(s, t, i, n) {
     const tool = t && t.tool;
-    const lock = t && t.locked ? ' data-lock="1"' : "";
+    const gt = gate(s.href);
+    const lock = t && t.locked && !gt ? ' data-lock="1"' : "";
     const samples = tool && tool.samples.length
       ? `<p class="fx-samples"><span>샘플</span>${tool.samples
           .map((x) => `<a href="${safeHref(x.href)}" target="_blank" rel="noopener"${lock}>${esc(x.name)}</a>`)
           .join("")}</p>`
       : "";
-    const claude = tool && tool.claude
+    const claude = tool && tool.claude && !GATE[s.href]
       ? `<a class="fx-sub" href="${safeHref(tool.claude)}" target="_blank" rel="noopener">Claude로 하기 ↗</a>`
       : "";
     const link = i < n - 1
@@ -87,15 +112,16 @@
       <article class="fx-card">
         <div class="fx-shot"><img src="/img/tools/${s.img}.webp" alt="${esc(s.title)} 화면" width="1200" height="769" loading="lazy" />${s.chip ? `<span class="fx-chip">${esc(s.chip)}</span>` : ""}</div>
         <div class="fx-body">
-          <div class="fx-head"><span class="fx-num">${pad(i + 1)}</span><span class="fx-label">${esc(s.label)}</span>${t ? Access.lockTag(t.locked) : ""}</div>
+          <div class="fx-head"><span class="fx-num">${pad(i + 1)}</span><span class="fx-label">${esc(s.label)}</span>${gt ? LOCK_TAG : t ? Access.lockTag(t.locked) : ""}</div>
           <h3 class="fx-title">${esc(s.title)}</h3>
           <p class="fx-desc">${esc(s.desc)}</p>
           ${s.does ? `<ul class="fx-does">${s.does.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
           ${s.next ? `<p class="fx-next">${esc(s.next)}</p>` : ""}
           ${samples || (s.hint ? `<p class="fx-hint">${esc(s.hint)}</p>` : "")}
           <div class="fx-foot">
-            <a class="fx-go" href="${safeHref(s.href)}" target="_blank" rel="noopener"${lock}>도구 시작하기<span aria-hidden="true">→</span></a>
-            ${claude}
+            ${gt
+              ? `<a class="fx-go" href="${safeHref(gt.example)}" target="_blank" rel="noopener">예시 결과 보기<span aria-hidden="true">→</span></a><a class="fx-sub" href="${safeHref(gt.apply)}">사용 신청</a>`
+              : `<a class="fx-go" href="${safeHref(s.href)}" target="_blank" rel="noopener"${lock}>도구 시작하기<span aria-hidden="true">→</span></a>${claude}`}
             <span class="fx-like">${t ? Likes.button(t.id, "item", t.likes) : ""}</span>
           </div>
         </div>
@@ -216,6 +242,9 @@
     const targets = [document.getElementById("homeToolGrid")].filter(Boolean);
     const sections = [document.getElementById("homeTools")].filter(Boolean);
     renderFlow();
+    try {
+      GRANT = (await (await fetch("/api/grant", { cache: "no-store" })).json()).groups || {};
+    } catch (e) {}
     try {
       const res = await fetch("/api/items?type=" + encodeURIComponent("도구"), { cache: "no-store" });
       const data = await res.json();
