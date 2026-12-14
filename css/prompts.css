@@ -467,13 +467,13 @@
 /* 단계가 많으면 좁은 화면에서 세로 타임라인으로 */
 @media (max-width: 1100px) {
   #tab-prompts .flow-list:not([style*="--n:2"]) { grid-template-columns: 1fr; gap: 14px; }
-  #tab-prompts .flow-list:not([style*="--n:2"]) .flow-step::after { top: auto; bottom: -15px; right: auto; left: 30px; content: "↓"; }
+  #tab-prompts .flow-list:not([style*="--n:2"]) .flow-step:not(:last-child)::after { top: auto; bottom: -15px; right: auto; left: 30px; content: "↓"; }
 }
 @media (max-width: 720px) {
   #tab-prompts .flow-tabs { display: flex; }
   #tab-prompts .flow-tabs button { flex: 1; justify-content: center; padding: 10px 12px; }
   #tab-prompts .flow-list { grid-template-columns: 1fr; gap: 14px; }
-  #tab-prompts .flow-step::after { top: auto !important; bottom: -15px; right: auto !important; left: 30px; content: "↓" !important; }
+  #tab-prompts .flow-step:not(:last-child)::after { top: auto !important; bottom: -15px; right: auto !important; left: 30px; content: "↓" !important; }
   #tab-prompts .flow-card { padding: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
