@@ -35,7 +35,7 @@ h2{font-size:21px;letter-spacing:-.02em;margin:26px 0 4px}
 .ex:hover{box-shadow:0 14px 30px -18px rgba(21,33,26,.35);transform:translateY(-2px)}
 .ex.pick{outline:3px solid #f59e0b;outline-offset:-3px}
 .shot{position:relative;aspect-ratio:1200/769;background:#eef2ef;overflow:hidden;cursor:zoom-in}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.shot img,.shot video{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .shot em{position:absolute;left:12px;top:12px;font-style:normal;font-size:12px;font-weight:800;background:#fff;color:var(--g);border-radius:999px;padding:4px 10px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .ex .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .ex h3{margin:0;font-size:18px;letter-spacing:-.02em}
@@ -62,7 +62,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--g)}
 .granted{background:#ecfdf5;border:1.5px solid #a7f3d0;border-radius:14px;padding:14px 16px;margin-top:16px;display:none}
 .granted.on{display:block}
 .zoom{position:fixed;inset:0;background:rgba(10,20,14,.8);display:none;align-items:center;justify-content:center;z-index:20;padding:20px;cursor:zoom-out}
-.zoom.on{display:flex}.zoom img{max-width:min(1200px,96vw);max-height:92vh;border-radius:12px}
+.zoom.on{display:flex}.zoom video{max-width:min(1200px,96vw);max-height:92vh;border-radius:12px;background:#fff}
 @media (max-width:760px){.panel{grid-template-columns:1fr}.row{grid-template-columns:1fr}.hero{padding:24px 20px}}
 </style>
 </head>
@@ -111,7 +111,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--g)}
     </form>
   </div>
 </main>
-<div class="zoom" id="zoom"><img alt="" /></div>
+<div class="zoom" id="zoom"><video muted loop playsinline controls></video></div>
 <script>
 (() => {
   const G = {
@@ -162,7 +162,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--g)}
       const ex = t.ex.map((x, i) => `<a class="btn ${i === 0 && !open ? "p" : "o"}" href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.name)} 보기 ↗</a>`).join("");
       const main = open ? `<a class="btn ok" href="${href}">도구 열기 →</a>` : `<a class="btn o" href="#apply">사용 신청</a>`;
       return `<article class="ex${t.slug === pick ? " pick" : ""}" id="t-${t.slug}">
-        <div class="shot" data-zoom="/img/tools/${t.img}.webp"><img src="/img/tools/${t.img}.webp" alt="${esc(t.title)} 결과 화면" loading="lazy" width="1200" height="769" /><em>${t.ex.length ? "예시 결과 있음" : "화면 미리보기"}</em></div>
+        <div class="shot" data-zoom="/img/tools/${t.img}.mp4"><video class="mshot" data-src="/img/tools/${t.img}.mp4" poster="/img/tools/${t.img}.webp" muted loop playsinline preload="none" aria-label="${esc(t.title)} 실행 화면" width="1200" height="769"></video><em>${t.ex.length ? "▶ 실행 화면 · 예시 결과 있음" : "▶ 실행 화면"}</em></div>
         <div class="bd"><h3>${esc(t.title)}</h3><p class="get">${esc(t.get)}</p><ul>${t.does.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
         <div class="acts">${ex}${main}</div></div></article>`;
     }).join("");
@@ -179,8 +179,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--g)}
   document.addEventListener("click", (e) => {
     const s = e.target.closest("[data-zoom]");
     const z = $("zoom");
-    if (s) { z.querySelector("img").src = s.dataset.zoom; z.classList.add("on"); return; }
-    if (e.target.closest("#zoom")) z.classList.remove("on");
+    const zv = z.querySelector("video");
+    if (s) { zv.src = s.dataset.zoom; z.classList.add("on"); zv.play().catch(() => {}); return; }
+    if (e.target.closest("#zoom") && e.target !== zv) { zv.pause(); z.classList.remove("on"); }
   });
 
   const say = (el, ok, text) => { el.className = "msg on " + (ok ? "good" : "bad"); el.textContent = text; };
@@ -212,5 +213,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--g)}
   fetch("/api/grant").then((r) => r.json()).then((j) => { granted = j.groups || {}; render(); }).catch(() => {});
 })();
 </script>
+<script src="/js/motion-shot.js" defer></script>
 </body>
 </html>

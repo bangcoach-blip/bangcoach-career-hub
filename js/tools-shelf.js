@@ -1,4 +1,5 @@
 // 내 AI로 해보는 도구: 어드민에 등록된 도구(노션 '도구' 유형)를 홈과 프롬프트 도구 탭 위쪽에 보여줍니다.
+if (!document.querySelector('script[src="/js/motion-shot.js"]')) { const m = document.createElement("script"); m.src = "/js/motion-shot.js"; document.head.appendChild(m); } // 도구 화면 움직임
 (() => {
   const esc = (v) =>
     String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -110,7 +111,7 @@
       : "";
     return `<li class="fx-step" data-i="${i}">
       <article class="fx-card">
-        <div class="fx-shot"><img src="/img/tools/${s.img}.webp" alt="${esc(s.title)} 화면" width="1200" height="769" loading="lazy" />${s.chip ? `<span class="fx-chip">${esc(s.chip)}</span>` : ""}</div>
+        <div class="fx-shot"><video class="mshot" data-src="/img/tools/${s.img}.mp4" poster="/img/tools/${s.img}.webp" muted loop playsinline preload="none" aria-label="${esc(s.title)} 실행 화면" width="1200" height="769"></video>${s.chip ? `<span class="fx-chip">${esc(s.chip)}</span>` : ""}</div>
         <div class="fx-body">
           <div class="fx-head"><span class="fx-num">${pad(i + 1)}</span><span class="fx-label">${esc(s.label)}</span>${gt ? LOCK_TAG : t ? Access.lockTag(t.locked) : ""}</div>
           <h3 class="fx-title">${esc(s.title)}</h3>
