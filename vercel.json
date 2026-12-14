@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/grant",
+      "destination": "/api/access?mode=grant"
+    },
+    {
       "source": "/tool/:id",
       "destination": "/api/tool?id=:id"
     },

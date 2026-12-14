@@ -1,0 +1,151 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>상황면접 연습 예시 결과 · 방코치</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{color-scheme:light;--bg:#f6f9f7;--paper:#fff;--ink:#15211a;--ink2:#33443a;--muted:#55665b;--soft:#8a9a8f;--rule:#e2e9e3;--blue:#1b4d38;--tint:#eef6f1;--tint2:#e4f2e9;--ok:#16a34a;--bad:#dc2626;--amb:#f59e0b;--font:"Pretendard Variable",Pretendard,"Malgun Gothic",-apple-system,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--font);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font-family:inherit}
+#app{max-width:920px;margin:0 auto;padding:28px 16px 110px}
+.btn{font:inherit;font-size:13.5px;font-weight:700;border:1px solid #cfdad2;background:#fff;color:var(--ink2);padding:8px 14px;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}.btn.p:hover{color:#fff;opacity:.92}
+.btn.big{font-size:15px;padding:11px 20px;border-radius:11px}
+.btn.s{font-size:12.5px;padding:5px 10px}
+.btn.on{background:var(--tint);border-color:var(--blue);color:var(--blue)}
+.btn.rec{background:var(--bad);border-color:var(--bad);color:#fff}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:22px 24px;margin-bottom:16px}
+.muted{color:var(--muted)}.note{font-size:13px;color:var(--muted)}
+h1{font-size:30px;letter-spacing:-.03em;line-height:1.3;margin:6px 0 8px}
+h2{font-size:22px;letter-spacing:-.02em;line-height:1.4;margin:0}
+h3{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+h3 .n{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+h3 .sp{flex:1}
+.eyebrow{font-size:12.5px;font-weight:800;color:var(--blue);letter-spacing:.06em}
+.hero{background:radial-gradient(520px 260px at 88% 0%,rgba(47,158,102,.32),transparent 60%),linear-gradient(135deg,#1b4d38,#0f3324);color:#fff;border-radius:20px;padding:34px 32px;margin-bottom:18px}
+.hero .eyebrow{color:#e4f2e9}.hero p{color:#e4f2e9;margin:0 0 20px;max-width:640px}
+.hero .btn{border-color:rgba(255,255,255,.5)}.hero .btn.w{background:#fff;color:var(--blue);border-color:#fff}
+.hero .btn.g{background:rgba(255,255,255,.12);color:#fff}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.flow div{background:rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5}
+.flow b{display:block;font-size:12px;color:#c9e7d4;margin-bottom:2px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.info{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2)}
+.info b{color:var(--ink)}.info .sp{flex:1}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.feat div{border:1px solid var(--rule);border-radius:14px;padding:14px;font-size:13.5px;color:var(--ink2);line-height:1.55}
+.feat b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:4px}
+.banner{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;font-size:13.5px;margin-bottom:16px}
+.vtabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.addv{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
+.pk{display:grid;grid-template-columns:48px 190px 1fr;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--rule);font-size:14px}
+.pk:first-of-type{border-top:0}
+.pk .dot{font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 0;text-align:center;background:#dcfce7;color:#166534}
+.pk.off .dot{background:#eff4f0;color:var(--muted)}.pk.off{color:var(--muted)}
+.pk span:last-child{color:var(--ink2)}.pk.off span:last-child{color:var(--muted)}
+.angle{margin-top:12px;background:var(--tint);border-radius:10px;padding:10px 14px;font-size:14px}
+.angle b{color:var(--blue)}
+.seg{display:inline-flex;border:1px solid #cfdad2;border-radius:9px;overflow:hidden}
+.seg button{font:inherit;font-size:12.5px;font-weight:700;border:0;background:#fff;color:var(--muted);padding:5px 12px;cursor:pointer}
+.seg button.on{background:var(--blue);color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:2px 0 14px;align-items:center}
+.stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+.good{color:var(--ok);font-weight:800}.over{color:var(--bad);font-weight:800}.low{color:#b45309;font-weight:800}
+.speech .pr{margin:0 0 14px;font-size:16.5px;line-height:1.95;letter-spacing:-.01em}
+.speech .pr:last-child{margin-bottom:0}
+.pd{border-left:3px solid var(--tint2);padding:2px 0 2px 16px;margin-bottom:16px}
+.pd .pr{margin:6px 0 8px;font-size:16px;line-height:1.9}
+.role{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 9px;background:var(--tint);color:var(--blue)}
+.role.k{background:#fef3c7;color:#92400e;margin-left:6px}
+.nb{font-size:13px;color:var(--ink2);background:#f6f8f5;border-radius:8px;padding:7px 12px}
+textarea{width:100%;font:inherit;font-size:15px;line-height:1.85;border:1px solid #cfdad2;border-radius:12px;padding:14px;resize:vertical;background:#fff;color:var(--ink)}
+textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+#ta{min-height:300px}
+input[type=text]{font:inherit;font-size:14px;border:1px solid #cfdad2;border-radius:9px;padding:8px 12px;min-width:240px;flex:1}
+input[type=text]:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.lint{display:flex;flex-wrap:wrap;gap:4px 0;margin-top:10px;font-size:13px}
+.lint span{display:inline-block;font-size:12.5px;border-radius:6px;padding:2px 9px;margin:2px 6px 2px 0}
+.lint .r{background:#fee2e2;color:#991b1b}.lint .a{background:#fef3c7;color:#92400e}.lint .d{background:#e4f2e9;color:#143d2c}.lint .w{background:#eff4f0;color:var(--ink2)}
+.lint .okm{background:#dcfce7;color:#166534}
+.legend{font-size:12px;color:var(--muted);margin-top:6px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}
+.sp{flex:1}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;color:var(--ink);background:var(--tint);border-radius:10px;padding:4px 14px}
+.timer.over{color:var(--bad);background:#fee2e2}
+.tbar{height:8px;background:#ecf5ef;border-radius:99px;overflow:hidden;margin-top:12px}.tbar i{display:block;height:100%;width:0;background:var(--blue);transition:width .4s linear}.tbar.over i{background:var(--bad)}
+.pz{margin-top:16px;background:#f6f8f5;border-radius:12px;padding:16px 18px}
+.pz .pr{margin:0 0 10px;font-size:16px;line-height:1.9}
+.kws{display:flex;flex-wrap:wrap;gap:10px}
+.kwc{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--tint2);border-radius:12px;padding:12px 18px;font-size:17px;font-weight:800;color:var(--blue)}
+.kwc i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center}
+.tq{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.tq .q{font-weight:700;font-size:15px;margin:0 0 6px}
+.tq textarea{min-height:90px;font-size:14.5px;margin-top:8px}
+.tq summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue)}
+.tq .dir{font-size:13.5px;background:#f6f8f5;border-radius:8px;padding:8px 12px;margin-top:6px;color:var(--ink2)}
+.chk li{font-size:14px;color:#92400e;margin:2px 0}
+.dock{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:12px;box-shadow:0 8px 24px rgba(21,33,26,.14);padding:8px 10px}
+.dock[hidden]{display:none}
+dialog{border:0;border-radius:16px;padding:0;width:min(720px,94vw);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(21,33,26,.5)}
+.dlg{padding:22px}.dlg textarea{min-height:260px;font-size:13px;font-family:ui-monospace,Consolas,monospace;line-height:1.5}
+.dlg .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}.err{color:var(--bad);font-size:13px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#15211a;color:#fff;padding:10px 18px;border-radius:99px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.toast.on{opacity:1}
+@media(max-width:760px){.flow,.feat{grid-template-columns:1fr 1fr}.pk{grid-template-columns:44px 1fr}.pk span:last-child{grid-column:1/-1}.hero{padding:26px 20px}h1{font-size:25px}.speech .pr{font-size:15.5px}}
+@media print{.dock,.acts,.tools,.noprint,.addv,.vtabs{display:none!important}body{background:#fff}.card{border:0;padding:8px 0}}
+.cat{margin:22px 0 8px;font-size:15px;font-weight:800;display:flex;gap:8px;align-items:center}
+.cat small{font-weight:600;color:var(--muted);font-size:12.5px}
+.qrow{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.qrow:hover{border-color:var(--blue)}
+.qrow .qn{flex:none;font-size:12px;font-weight:800;color:var(--blue);background:var(--tint);border-radius:6px;padding:2px 8px;margin-top:2px}
+.qrow .qt{flex:1;font-size:15px;color:var(--ink);font-weight:600}
+.qrow .qs{flex:none;font-size:12px;color:var(--muted);white-space:nowrap}
+.qrow.done .qs{color:var(--ok);font-weight:800}
+.tg{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 8px;margin-right:4px}
+.tg.pos{background:#dcfce7;color:#166534}.tg.neg{background:#fee2e2;color:#991b1b}.tg.tr{background:#fef3c7;color:#92400e}.tg.vr{background:#eff4f0;color:var(--ink2)}
+.tl{position:relative;margin:4px 0 0 8px;padding-left:22px;border-left:2px solid var(--tint2)}
+.tl .st{position:relative;margin-bottom:14px}
+.tl .st:before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--blue);border:2px solid #fff}
+.tl .st b{display:block;font-size:14.5px}.tl .st span{font-size:14px;color:var(--ink2)}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;font-size:14px;color:#92400e}
+.sp5{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;font-size:14.5px}
+.sp5 .l{font-weight:800;color:var(--blue)}.sp5 .l i{font-style:normal;color:var(--muted);font-weight:600;font-size:12px;display:block}
+.sp5 p{margin:0 0 8px}
+.one{background:var(--tint);border-radius:10px;padding:10px 14px;font-weight:700;margin-bottom:12px;font-size:15px}
+.ev{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ev>div{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;font-size:13.5px}
+.ev b{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.ev .n{color:var(--blue)}
+.bar{height:6px;background:#ecf5ef;border-radius:99px;margin:4px 0 8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.nav2{display:flex;justify-content:space-between;gap:8px;margin-top:6px}
+.qbig{font-size:21px;line-height:1.5;margin:8px 0 10px}
+@media(max-width:760px){.sp5{grid-template-columns:1fr}.ev{grid-template-columns:1fr}.qrow{flex-wrap:wrap}}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:6px 10px;border-radius:8px;margin-bottom:4px;cursor:pointer}.ck.p{background:#f0fdf4}.ck.n{background:#eef6f1}.ck input{margin-top:5px;flex:none}
+.pbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.sel{font:inherit;font-size:12.5px;border:1px solid #cfdad2;border-radius:8px;padding:5px 8px;background:#fff;color:var(--ink2)}
+.btn.rec{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.s.p{color:#fff}
+.ivp{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);width:min(640px,calc(100vw - 32px));z-index:70;background:#15211a;color:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 16px 40px rgba(21,33,26,.35)}
+.ivp[hidden]{display:none}
+.ivh{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#cfdad2}.ivh b{color:#fff}
+.ivq{font-size:17px;font-weight:700;line-height:1.5;margin:8px 0}
+.ivs{font-size:13.5px;color:#e2e9e3;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ivs .timer{background:#1f2e25;color:#fff}
+.ivb{display:flex;gap:6px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.ivb .btn{background:#1f2e25;border-color:#33443a;color:#fff}.ivb .btn.p{background:var(--blue);border-color:var(--blue)}
+.dot{width:10px;height:10px;border-radius:50%;background:#ef4444;display:inline-block;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.banner .btn.p{flex:none}
+
+
+table.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
+table.cmp th,table.cmp td{border:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:top}
+table.cmp th{background:#eef9f4;font-weight:800}
+h4{margin:0}
+</style>
+<link rel="stylesheet" href="/css/tool-side.css">
+<style>.topbar>a[href="#"],.dock>a[href="#"],#toList{display:inline-flex!important;align-items:center;gap:6px;font-size:15px!important;font-weight:800!important;padding:9px 16px!important;border-radius:10px!important;background:#1b4d38!important;color:#fff!important;border:1px solid #1b4d38!important;text-decoration:none!important;line-height:1.2}.topbar>a[href="#"]:hover,.dock>a[href="#"]:hover,#toList:hover{background:#143d2c!important}#bcKit{position:fixed;left:14px;bottom:62px;z-index:45;font-family:inherit;display:flex;gap:8px}#bcKit>button.rs{color:#dc2626;border-color:#fecaca}#bcKit>button.rs:hover{background:#fef2f2}#bcKit>button{font:inherit;font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;border:1px solid #cfdad2;background:#fff;color:#15211a;box-shadow:0 8px 24px rgba(21,33,26,.14);cursor:pointer}#bcKit .m{position:absolute;left:0;bottom:52px;width:270px;background:#fff;border:1px solid #e2e9e3;border-radius:14px;box-shadow:0 16px 40px rgba(21,33,26,.18);padding:10px}#bcKit .m[hidden]{display:none}#bcKit .m button{font:inherit;width:100%;text-align:left;display:block;padding:10px 12px;border:0;border-radius:10px;background:none;cursor:pointer;font-size:14px;font-weight:700;color:#15211a}#bcKit .m button small{display:block;font-size:12px;font-weight:500;color:#55665b;margin-top:2px}#bcKit .m button:hover{background:#eff4f0}#bcKit .m button.r{color:#dc2626}#bcKit .m p{margin:6px 12px 2px;font-size:12px;color:#55665b}#bcKitToast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#15211a;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}#bcKitToast.on{opacity:1}#bcKitHost #bcKit{position:relative;left:auto;bottom:auto;top:auto;right:auto}#bcKitHost #bcKit>button{box-shadow:none;padding:8px 12px;font-size:13px}#bcKitHost #bcKit .m{bottom:auto;top:46px;left:auto;right:0}.sb-link.bc-next{background:#eef6f1;color:#1b4d38;font-weight:800}#bcNextCard{max-width:960px;margin:24px auto 0;padding:18px 22px;border:1px solid #c9e7d4;background:#eef6f1;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;color:#15211a}#bcNextCard a{background:#1b4d38;color:#fff;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:10px;white-space:nowrap}#bcNag{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:55;width:min(520px,calc(100vw - 32px));background:#fff;border:1px solid #e2e9e3;border-radius:14px;box-shadow:0 16px 40px rgba(21,33,26,.18);padding:14px 16px;font-size:14px;color:#15211a;display:flex;gap:10px;align-items:center;flex-wrap:wrap}#bcNag p{margin:0;flex:1 1 220px;line-height:1.5}#bcNag button{font:inherit;font-weight:800;font-size:14px;padding:9px 14px;border-radius:10px;border:1px solid #cfdad2;background:#fff;cursor:pointer}#bcNag button.p{background:#1b4d38;border-color:#1b4d38;color:#fff}@media(max-width:900px){.sb-btn,.sb-link,.btn{min-height:40px}}@media print{#bcKit,#bcKitToast{display:none!important}}@media(max-width:560px){#bcKit{left:auto;right:10px;top:10px;bottom:auto}#bcKit>button{padding:8px 12px;font-size:13px}#bcKit .m{left:auto;right:0;bottom:auto;top:46px;width:min(270px,calc(100vw - 20px))}.dock{bottom:60px!important;right:10px!important}}</style>
+<style id="bcx-style">.bcx-wrap{position:relative;display:inline-block;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}.bcx-float{position:fixed;right:18px;bottom:18px;z-index:2147482000}.bcx-btn{font:inherit;font-size:13px;font-weight:700;border:1px solid #1b4d38;background:#1b4d38;color:#fff;padding:7px 13px;border-radius:6px;cursor:pointer;white-space:nowrap}.bcx-btn:hover{opacity:.92}.bcx-menu{position:absolute;right:0;bottom:calc(100% + 6px);min-width:250px;background:#fff;border:1px solid #cfdad2;border-radius:10px;box-shadow:0 12px 32px rgba(21,33,26,.18);padding:6px;display:none;z-index:2147482001;text-align:left}.bcx-wrap.down .bcx-menu{bottom:auto;top:calc(100% + 6px)}.bcx-wrap.open .bcx-menu{display:block}.bcx-menu p{margin:4px 8px 6px;font-size:12px;color:#55665b;font-weight:600}.bcx-menu button{display:flex;width:100%;gap:10px;align-items:center;border:0;background:none;padding:9px 10px;border-radius:7px;cursor:pointer;font:inherit;text-align:left;color:#15211a}.bcx-menu button:hover{background:#eef6f1}.bcx-menu b{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:24px;border-radius:5px;font-size:11.5px;color:#fff}.bcx-menu span{display:flex;flex-direction:column;font-size:13.5px;font-weight:700}.bcx-menu small{font-size:12px;color:#55665b;font-weight:500}.bcx-busy{position:fixed;inset:0;background:rgba(21,33,26,.35);z-index:2147482500;display:flex;align-items:center;justify-content:center;font:600 14px/1.5 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:#15211a}.bcx-busy div{background:#fff;border-radius:12px;padding:18px 22px;box-shadow:0 20px 50px rgba(0,0,0,.25)}.bcx-answer{border:1px solid #9aa1ab;padding:8px 10px;white-space:pre-wrap;margin:4px 0 8px;min-height:36px;background:#fff}.bcx-input{border-bottom:1px solid #111;padding:0 6px}@media print{.bcx-wrap,.bcx-float{display:none!important}}</style>
+<style>.ex-top{position:sticky;top:0;z-index:50;background:#15211a;color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:600 14px/1.5 "Pretendard Variable",Pretendard,sans-serif}.ex-top b{font-weight:800}.ex-top span{opacity:.8}.ex-top a{margin-left:auto;background:#fff;color:#15211a;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:800}.ex-top a+a{margin-left:0;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}.ex-sec{margin:28px 0 12px;font-size:20px;padding-left:10px;border-left:5px solid #f59e0b}.ex-tab{margin:18px 0 8px;font-size:16px;color:#1b4d38}.ex-part{pointer-events:none}</style></head><body><div class="ex-top"><b>예시 결과</b><span>상황면접 연습로 만든 샘플 화면이에요. 실제 도구는 사용 승인 후 내 정보로 만들 수 있어요.</span><a href="/apply.html?g=interview&t=situational-interview">사용 신청</a><a href="/prompts">도구 모음</a></div><div class="shell"><main id="app"><h2 class="ex-sec">질문 목록</h2><div class="ex-part"><div class="card"><div class="eyebrow">상황면접 질문</div><h2>OO기업 · 마케팅</h2><div class="info" style="margin-top:8px"><span>기업 <b>OO기업</b></span><span>직무 <b>마케팅</b></span><span>경력 수준 <b>신입</b></span><span>훈련 영역 <b>전체 랜덤</b></span><span>기출 확인 <b>미확인</b></span></div><p class="note" style="margin:8px 0 0">일반 출제 경향 기반 (기출 미확인) · 샘플 데이터입니다</p><div class="stats" style="margin-top:12px"><span>질문 <b>6</b>개</span><span>상세 <b>1</b>개</span><span>평가 <b>1</b>개</span></div></div><div class="card"><h3>기업 인재상 요약</h3><ul style="margin:0;padding-left:18px"><li>고객 데이터로 판단하는 사람</li><li>팀과 함께 성과를 만드는 사람</li><li>원칙을 지키며 책임지는 사람</li></ul></div><div class="cat">🤝 조직 내 갈등·협업 <small>1문항</small></div><div class="qrow done"><span class="qn">Q1</span><span class="qt">캠페인 방향을 두고 선배와 의견이 갈린다면<span style="display:block;margin-top:4px"><span class="tg tr" style="background:#e4f2e9;color:#143d2c">★★☆</span><span class="tg neg">원칙 vs 관계</span><span class="tg vr">데이터 기반 판단 · 협업</span></span></span><span class="qs">20/30점</span></div><div class="cat">⏱ 업무 위기·마감 압박 <small>1문항</small></div><div class="qrow"><span class="qn">Q2</span><span class="qt">마감 하루 전 자료 오류를 발견한다면<span style="display:block;margin-top:4px"><span class="tg tr" style="background:#e4f2e9;color:#143d2c">★★☆</span><span class="tg neg">속도 vs 품질</span><span class="tg vr">책임감 · 정확성</span></span></span><span class="qs">상세 요청 전</span></div><div class="cat">⚖️ 윤리·판단 딜레마 <small>1문항</small></div><div class="qrow"><span class="qn">Q3</span><span class="qt">경쟁사 정보가 담긴 자료를 받았다면<span style="display:block;margin-top:4px"><span class="tg tr" style="background:#e4f2e9;color:#143d2c">★★★</span><span class="tg neg">단기 성과 vs 장기 신뢰</span><span class="tg vr">윤리의식 · 신뢰</span></span></span><span class="qs">상세 요청 전</span></div><div class="cat">🙋 고객·이해관계자 대응 <small>1문항</small></div><div class="qrow"><span class="qn">Q4</span><span class="qt">이벤트 당첨자 항의를 받는다면<span style="display:block;margin-top:4px"><span class="tg tr" style="background:#e4f2e9;color:#143d2c">★★☆</span><span class="tg neg">고객 만족 vs 규정 준수</span><span class="tg vr">고객 지향</span></span></span><span class="qs">상세 요청 전</span></div><div class="cat">💡 창의적 문제해결 <small>1문항</small></div><div class="qrow"><span class="qn">Q5</span><span class="qt">예산이 반으로 줄어든 캠페인<span style="display:block;margin-top:4px"><span class="tg tr" style="background:#e4f2e9;color:#143d2c">★★★</span><span class="tg neg">효율 vs 도달 범위</span><span class="tg vr">창의성 · 실행력</span></span></span><span class="qs">상세 요청 전</span></div><div class="cat">🧭 리더십·팔로워십 <small>1문항</small></div><div class="qrow"><span class="qn">Q6</span><span class="qt">성과가 낮은 동기를 도와야 한다면<span style="display:block;margin-top:4px"><span class="tg tr" style="background:#e4f2e9;color:#143d2c">★☆☆</span><span class="tg neg">동료 신뢰 vs 팀 성과</span><span class="tg vr">협력 · 책임감</span></span></span><span class="qs">상세 요청 전</span></div></div><h2 class="ex-sec">질문 하나를 펼치면</h2><div class="ex-part"><div class="card qhead"><div class="eyebrow">🤝 조직 내 갈등·협업</div><h2 style="margin-top:4px">캠페인 방향을 두고 선배와 의견이 갈린다면</h2><div style="margin-top:8px"><span class="tg tr" style="background:#e4f2e9;color:#143d2c">★★☆</span><span class="tg neg">원칙 vs 관계</span><span class="tg vr">데이터 기반 판단 · 협업</span></div><div class="pz"><div class="note" style="margin-bottom:4px">상황</div><p class="pr">신제품 SNS 캠페인 회의에서 팀 선배가 기존 방식대로 인플루언서 협찬을 제안합니다. 당신은 최근 반응 데이터를 보고 숏폼 콘텐츠가 더 효과적이라고 판단합니다. 선배는 일정이 촉박하다며 빠른 결정을 요구합니다.</p></div><p class="qbig">🟣 “이 상황에서 당신은 어떻게 대응하시겠습니까?”</p><div class="angle"><b>면접관이 보려는 것</b> 신입이 선배와 의견이 다를 때 근거를 갖고 조율하는지, 관계를 해치지 않으면서 판단을 말할 수 있는지 봅니다.</div></div><div class="tp" data-tp="ans"><h3 class="ex-tab">답변</h3><div class="card"><h3>모범 답변 <small>상황 인식 → 상황 판단 → 행동 의도</small></h3><div class="swp" data-swp="best"><div class="speech"><p class="pr">먼저 선배님이 인플루언서 협찬을 제안하신 이유를 여쭙고, 일정 부담이 가장 큰 걱정인지 확인하겠습니다. 그다음 최근 캠페인의 숏폼 반응 데이터를 한 장으로 정리해 공유드리고, 두 방식을 소규모로 먼저 시험해 보자고 제안하겠습니다. 시간이 부족하더라도 결정은 선배님과 팀장님께 맡기되, 제 근거는 분명히 전달하겠습니다. 관계를 생각해 말씀드리지 않는 것이 편하지만, 근거를 공유하는 것이 장기적으로 팀의 신뢰를 높인다고 판단합니다. 이렇게 하면 일정을 지키면서도 데이터로 판단하는 팀 문화에 기여할 수 있습니다.</p></div><div class="angle"><b>핵심 강점</b><ul style="margin:6px 0 0;padding-left:18px"><li>상대 의견 확인으로 시작해 관계를 지킴</li><li>근거 공유와 작은 시험이라는 구체적 행동</li><li>딜레마를 인정하고 선택 이유를 말함</li></ul></div></div></div><div class="card"><h3>내 답변 <small>미래형으로: “~하겠습니다”</small></h3><div class="stats" id="cnt" style="margin-top:8px"><span>공백 제외 <b class="">0</b>자 · 권장 250~350자</span></div></div><div class="card"><h3>수정 답변 <small>보완: 상황 판단, 행동 의도의 기대 효과</small></h3></div></div><div class="tp" data-tp="why"><h3 class="ex-tab">구조 잡기</h3><div class="card"><h3><span class="n">1</span>상황 인식 → 상황 판단 → 행동 의도</h3><div class="sp5"><div class="l">상황 인식</div><div><ul style="margin:0 0 4px;padding-left:18px;font-size:13.5px;color:var(--muted)"><li>현재 상황을 어떻게 이해했는가?</li><li>현재 상황에 어떤 문제가 있는가?</li><li>이러한 상황이 발생한 이유는 무엇인가?</li></ul><p style="margin:0 0 10px">의견 차이의 본질(방식·근거·일정)과 이 상황이 생긴 이유(선배의 경험, 촉박한 일정)를 짚으세요.</p></div><div class="l">상황 판단</div><div><ul style="margin:0 0 4px;padding-left:18px;font-size:13.5px;color:var(--muted)"><li>가장 우선적으로 할 일은 무엇인가?</li><li>가장 중요하게 고려한 요소는 무엇인가?</li><li>어떤 영향을 미칠 것이라고 생각하는가?</li></ul><p style="margin:0 0 10px">가장 먼저 할 일은 선배의 이유 확인이고, 가장 중요한 고려 요소는 근거와 팀 일정이며, 결정이 팀 관계와 성과에 미칠 영향을 말하세요.</p></div><div class="l">행동 의도</div><div><ul style="margin:0 0 4px;padding-left:18px;font-size:13.5px;color:var(--muted)"><li>어떻게 대처하는가?</li><li>그렇게 대처한 이유는 무엇인가?</li><li>이를 통해 기대하는 바는 무엇인가?</li></ul><p style="margin:0 0 10px">확인 → 데이터 공유 → 작은 범위 시험 제안 → 최종 결정 존중의 순서로 대처하고, 그렇게 하는 이유와 기대 효과를 말하세요.</p></div></div></div><div class="card"><h3><span class="n">2</span>답변 속에 이 세 가지가 들어 있는지 점검</h3><div class="sp5"><div class="l">Why<i>목적·기대</i></div><p>상황에서 추구해야 할 목적, 목표, 지향점<br><b>이 질문에서는</b> 목적은 캠페인 성과를 높이면서 선배와의 신뢰를 지키는 것입니다.</p><div class="l">What<i>추진 과제·방법·아이디어</i></div><p>상황 극복을 위한 대응 활동과 조치<br><b>이 질문에서는</b> 반응 데이터 정리·공유, 두 방식의 소규모 시험을 과제로 제시하세요.</p><div class="l">How<i>추진 방안·계획</i></div><p>구체적 실행 방안·절차, 우선순위 결정 요소, 핵심 성공 요인과 위험(장애) 요소<br><b>이 질문에서는</b> 1일 안에 가능한 시험 범위, 판단 지표, 결과가 반대로 나올 위험까지 말하세요.</p></div><p class="note" style="margin:10px 0 0">경험 회고(“~했습니다”)가 아니라 미래 추론형(“~하겠습니다, ~할 것입니다”)으로 쓰세요.</p></div></div><div class="tp" data-tp="tail"><h3 class="ex-tab">꼬리질문</h3><div class="card"><h3>꼬리질문과 답변</h3><div class="tq"><span class="tg tr">논리 공백</span><p class="q">데이터를 한 장으로 정리해 공유하겠다고 하셨는데, 어떤 지표를 근거로 숏폼이 더 효과적이라고 판단하시겠습니까?</p><details><summary>답변 방향 보기</summary><div class="dir">도달 수, 시청 지속 시간, 전환율 중 한두 가지를 고르고 선택 이유를 설명</div></details><details><summary>모범 답변 보기</summary><div class="pz" style="margin-top:8px"><p class="pr" style="margin:0 0 6px">저는 숏폼의 도달 수와 시청 지속 시간, 최종 전환율을 함께 보겠습니다. 도달만 높은 콘텐츠일 수 있어 지속 시간과 전환율로 반응의 질을 확인하고, 이 근거를 한 장으로 정리해 선배님께 보여 드리겠습니다.</p></div></details></div><div class="tq"><span class="tg neg">리스크 압박</span><p class="q">시험해 본 결과 인플루언서 협찬이 더 좋은 성과를 내면 어떻게 하시겠습니까?</p><details><summary>답변 방향 보기</summary><div class="dir">내 가설이 틀렸음을 인정하고 결과로 판단을 바꾸는 태도와 다음 행동을 설명</div></details><details><summary>모범 답변 보기</summary><div class="pz" style="margin-top:8px"><p class="pr" style="margin:0 0 6px">시험 결과 인플루언서 협찬이 더 좋다면 제 가설이 틀렸다고 인정하고 협찬 비중을 높이는 쪽으로 바꾸겠습니다. 다만 숏폼이 약했던 이유를 따로 분석해 다음 캠페인에 보완하겠습니다.</p></div></details></div><div class="tq"><span class="tg pos">가치관 확인</span><p class="q">선배가 끝내 기존 방식을 고집하신다면 근거와 관계 중 무엇을 택하시겠습니까?</p><details><summary>답변 방향 보기</summary><div class="dir">의견은 전달하되 최종 결정은 존중하는 기준을 말하고 이유를 설명</div></details><details><summary>모범 답변 보기</summary><div class="pz" style="margin-top:8px"><p class="pr" style="margin:0 0 6px">결정권은 선배님과 팀장님께 있으므로 제 의견을 근거와 함께 한 번 분명히 전달한 뒤에는 결정을 따르겠습니다. 관계를 지키는 것과 근거를 말하는 것은 함께 할 수 있다고 판단합니다.</p></div></details></div></div></div><div class="tp" data-tp="ev"><h3 class="ex-tab">평가</h3><div class="card"><h3><span class="n">4</span>평가 <span class="sp"></span><span class="tg pos" style="font-size:14px">20 / 30점</span></h3><table class="cmp" style="margin-bottom:14px"><tbody><tr><th style="width:110px">평가 요소</th><th style="width:70px">점수</th><th>평가 내용</th></tr><tr><td><b>상황 인식</b><br><span class="tg pos">충족</span></td><td><b>8</b> / 10</td><td>의견 차이의 본질과 일정 압박을 모두 짚었으나 선배가 기존 방식을 제안한 이유는 짧게 언급되었습니다.</td></tr><tr><td><b>상황 판단</b><br><span class="tg tr">부분</span></td><td><b>5</b> / 10</td><td>데이터를 우선하는 판단은 분명하지만 왜 그것이 가장 중요한지, 결정이 팀 관계에 미칠 영향이 빠졌습니다.</td></tr><tr><td><b>행동 의도</b><br><span class="tg pos">충족</span></td><td><b>7</b> / 10</td><td>확인, 공유, 소규모 시험의 순서가 구체적입니다. 기대하는 결과를 한 문장 더 분명히 하세요.</td></tr></tbody></table><h4 style="margin:0 0 6px;font-size:14px">답변 속 Why · What · How 점검</h4><div class="ev" style="margin-bottom:14px"><div><b>Why · 목적·기대<span class="tg tr">부분</span></b>성과 목적은 있으나 관계 측면의 목적이 없습니다.</div><div><b>What · 추진 과제·방법·아이디어<span class="tg pos">충족</span></b>데이터 공유와 시험이라는 과제가 분명합니다.</div><div><b>How · 추진 방안·계획<span class="tg tr">부분</span></b>판단 지표와 결과가 반대로 나왔을 때의 위험 대응이 약합니다.</div></div><div class="angle"><b>강점</b> 의견 확인에서 시작해 근거 공유와 소규모 시험으로 이어지는 행동 순서가 구체적입니다.<br><b>핵심 보완점</b> 왜 그 판단이 가장 중요한지(상황 판단)와 결정이 팀 관계에 미칠 영향이 빠져 있습니다.<br><b>다음 목표</b> 답변 중간에 "가장 중요하게 보는 기준은 ~이며, 이는 ~에 영향을 주기 때문입니다" 한 문장을 넣는 연습을 하세요.</div><div class="pz"><b>🎙 면접관 시점</b><p class="pr" style="margin-top:6px">이 지원자는 선배와 의견이 다를 때 바로 반박하지 않고 이유를 먼저 확인하는 태도가 잘 드러났습니다. 다만 근거와 관계 중 무엇을 더 중요하게 보는지 판단 기준이 부족했고, 시험 결과가 반대로 나왔을 때의 대응에 대해 더 질문하고 싶다는 인상을 받았습니다.</p></div></div><div class="card"><h3>수정 전후 비교 <span class="sp"></span><span class="tg pos">14 → 20점</span></h3><table class="cmp"><tbody><tr><th>평가 요소</th><th>초안</th><th>수정안</th><th>변화</th></tr><tr><td>상황 인식</td><td>6</td><td>8</td><td>↑</td></tr><tr><td>상황 판단</td><td>3</td><td>5</td><td>↑</td></tr><tr><td>행동 의도</td><td>5</td><td>7</td><td>↑</td></tr></tbody></table></div></div></div></main></div></body></html>

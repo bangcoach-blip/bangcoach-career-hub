@@ -1,4 +1,4 @@
-// 도구 사용 신청·승인 창구
+// 도구 사용 신청·승인 창구 (api/access.js가 /api/grant 요청을 이 파일로 넘깁니다)
 //   GET  /api/grant                → 지금 열린 묶음 { groups: { resume: { until } } }
 //   GET  /api/grant?g=&c=          → 메일의 [도구 열기] 링크: 코드 확인 후 쿠키를 주고 도구로 이동
 //   GET  /api/grant?sweep=1        → 노션에서 '승인'으로 바뀐 신청에 코드 메일 발송(주기 실행용, 여러 번 불려도 안전)

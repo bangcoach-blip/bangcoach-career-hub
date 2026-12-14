@@ -1,7 +1,9 @@
 // 방문자 코드 입력: 맞는 코드면 만료일까지 유효한 쿠키를 주고, 현재 열림 상태를 알려 줍니다.
 const { isEnabled, findCode, cookieFor, clearCookie, getAccess } = require("./_access");
+const grantApi = require("./_grant-api"); // /api/grant (vercel.json 경로 변경) — 함수 개수 제한(12개) 때문에 여기서 함께 처리
 
 module.exports = async function handler(req, res) {
+  if (req.query && req.query.mode === "grant") return grantApi(req, res);
   res.setHeader("Cache-Control", "no-store");
   try {
     if (req.method === "GET") {

@@ -10,11 +10,11 @@
     "/tools/cover-letter.html": ["resume", "cover-letter", "/tools/samples/cover-letter-cj.html"],
     "/tools/self-intro.html": ["interview", "self-intro", "/tools/samples/self-intro-marketing.html"],
     "/tools/personality-interview.html": ["interview", "personality-interview", "/tools/samples/personality-interview-retail-sales.html"],
-    "/tools/experience-interview.html": ["interview", "experience-interview", ""],
-    "/tools/situational-interview.html": ["interview", "situational-interview", ""],
+    "/tools/experience-interview.html": ["interview", "experience-interview", "/tools/samples/experience-interview-sample.html"],
+    "/tools/situational-interview.html": ["interview", "situational-interview", "/tools/samples/situational-interview-sample.html"],
     "/tools/pt-interview.html": ["interview", "pt-interview", "/tools/samples/pt-situational-hanbit-food.html"],
-    "/tools/discussion-interview.html": ["interview", "discussion-interview", ""],
-    "/tools/portfolio-interview.html": ["interview", "portfolio-interview", ""],
+    "/tools/discussion-interview.html": ["interview", "discussion-interview", "/tools/samples/discussion-interview-sample.html"],
+    "/tools/portfolio-interview.html": ["interview", "portfolio-interview", "/tools/samples/portfolio-interview-sample.html"],
   };
   let GRANT = {};
   const LOCK_TAG = '<span class="lock-tag gate-tag">승인 후 사용</span>';
