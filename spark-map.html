@@ -578,6 +578,110 @@ dialog::backdrop{background:rgba(21,33,26,.35)}
 .rvfill .bar{flex:1;min-width:160px;height:8px;border-radius:99px;background:var(--blue-2);overflow:hidden}
 .rvfill .bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
 .rvfill b{color:var(--ink);font-size:16px}
+
+/* ---------- v2: 나를 한 줄로 ---------- */
+.me{padding:8px 0 34px;margin-bottom:8px;border-bottom:1px solid var(--rule)}
+.me-h{font-size:clamp(26px,4.2vw,40px);line-height:1.28;letter-spacing:-.04em;margin:4px 0 10px;font-weight:800;color:var(--ink);word-break:keep-all}
+.me-h mark{background:linear-gradient(transparent 62%,#d8f07a 62%,#d8f07a 92%,transparent 92%);color:inherit;padding:0 2px}
+.me-sub{color:var(--muted);margin:0 0 22px;font-size:14.5px}
+.me-top{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.me-top li{display:grid;grid-template-columns:34px 1fr;gap:4px;padding:16px 18px 4px 0;border-right:1px solid var(--rule)}
+.me-top li+li{padding-left:18px}
+.me-top li:last-child{border-right:0}
+.me-n{font-size:22px;font-weight:800;color:var(--blue);line-height:1.1;font-variant-numeric:tabular-nums}
+.me-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.me-t b{font-size:16.5px;letter-spacing:-.02em}
+.me-ev{margin:6px 0 2px;font-size:13.5px;color:var(--ink-2)}
+.me-ev b{color:var(--ink)}
+.me-from{margin:0;font-size:12.5px;color:var(--soft)}
+.dt{display:inline-flex;gap:3px;vertical-align:middle}
+.dt i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--blue);background:transparent}
+.dt i.on{background:var(--blue)}
+
+/* ---------- v2: 역량 증거표 ---------- */
+.cb{padding:6px 22px 10px}
+.cb-g{padding:14px 0 6px}
+.cb-g+.cb-g{border-top:1px solid var(--rule)}
+.cb-gh{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--ink);margin-bottom:4px}
+.cb-gh i{width:8px;height:8px;border-radius:2px}
+.cb-gh span{font-weight:500;color:var(--soft);letter-spacing:0;margin-left:4px}
+.cb-r{display:grid;grid-template-columns:190px 96px 1fr;gap:14px;align-items:center;padding:10px 0;border-top:1px dashed var(--rule)}
+.cb-g .cb-r:first-of-type{border-top:0}
+.cb-nm{font-weight:700;font-size:14.5px;letter-spacing:-.01em;line-height:1.35}
+.cb-nm small{display:block;font-weight:500;font-size:11.5px;color:var(--soft);margin-top:1px}
+.cb-lv{display:flex;flex-direction:column;gap:3px;padding-top:3px}
+.cb-lv{flex-direction:row!important;align-items:baseline;gap:5px!important;padding:0!important}.cb-lv small{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
+.cb-k{font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--blue);line-height:1;font-variant-numeric:tabular-nums}.cb-k.zero{color:#fdba74}
+.cb-body{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.cb-ex{display:flex;flex-wrap:wrap;gap:5px}
+.cb-c{font-size:12.5px;font-weight:600;text-decoration:none;padding:3px 9px;border-radius:6px;border:1px solid var(--rule-2);color:var(--ink-2)}
+.cb-c.l3{background:var(--blue);border-color:var(--blue);color:#fff}
+.cb-c.l2{background:var(--blue-2);border-color:#c9e7d4;color:var(--blue)}
+.cb-c:hover{outline:2px solid #d8f07a}
+.cb-num{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+.cb-num b{color:var(--ink);font-size:14px;letter-spacing:-.01em;background:linear-gradient(transparent 62%,#d8f07a 62%)}
+.cb-q{margin-top:6px;font-size:12.5px;color:var(--soft);border-left:2px solid var(--rule-2);padding-left:8px}
+.cb-r.gap{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#fbfaf5 6px,#fbfaf5 12px);border:1.5px dashed #fdba74;border-radius:10px;padding:12px 14px;margin:6px 0}
+.cb-r.gap .cb-nm{color:var(--muted)}
+.cb-r.gap .cb-body{font-size:13px;color:var(--ink-2)}
+.cb-r.gap .cb-body b{color:#c2410c}
+
+/* ---------- v2: 연결 지도 역량 칩 + 모바일 목록 ---------- */
+.cchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px 18px;border-bottom:1px solid var(--rule);align-items:center}
+.cchips .cl{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;margin-right:4px}
+.cchips button{font:inherit;font-size:12.5px;font-weight:600;white-space:nowrap;border:1px solid var(--rule-2);background:#fff;color:var(--ink-2);border-radius:99px;padding:5px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.cchips button i{width:7px;height:7px;border-radius:50%}
+.cchips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.mm{display:none;padding:14px}
+.mm-seg{margin-bottom:12px}
+.mm-x{border:1px solid var(--rule);border-radius:12px;margin-bottom:8px;background:#fff;transition:opacity .15s}
+.mm-x.dim{opacity:.35}
+.mm-x summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
+.mm-x summary::-webkit-details-marker{display:none}
+.mm-x summary::after{content:"＋";margin-left:auto;color:var(--soft);font-weight:700}
+.mm-x[open] summary::after{content:"－"}
+.mm-no{font-weight:800;color:var(--blue);font-size:12px}
+.mm-al{font-weight:700;font-size:14.5px;display:flex;flex-direction:column;line-height:1.3}
+.mm-al small{font-weight:500;font-size:11.5px;color:var(--muted);margin-top:2px}
+.mm-fd{display:flex;gap:3px;margin-left:auto}
+.mm-fd i{width:6px;height:14px;border-radius:2px}
+.mm-b{padding:0 14px 14px;border-top:1px dashed var(--rule)}
+.mm-h{font-size:11.5px;font-weight:700;color:var(--muted);margin:12px 0 6px;letter-spacing:.02em}
+.mm-q{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.mm-q li{font-size:14px;display:flex;gap:8px;align-items:baseline}
+.mm-q li span{color:var(--blue);font-weight:800;width:14px}
+.mm-q li.p{font-weight:700}
+.mm-q li.s{color:var(--muted)}
+.mm-q em{font-style:normal;font-size:11px;color:var(--soft)}
+.mm-f{display:flex;flex-direction:column;gap:5px}
+.mm-f span{font-size:13px;display:flex;align-items:center;gap:6px}
+.mm-f span i{width:7px;height:7px;border-radius:50%}
+.mm-f .dt{margin-left:auto}
+.mm-an{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+
+@media (max-width:760px){
+  /* 상단 바: 두 줄로 */
+  .top .wrap{flex-wrap:wrap;height:auto;gap:4px 10px;padding-top:8px}
+  .top .brand{flex:1}
+  .top .nav{order:3;flex-basis:100%;padding-bottom:6px;margin:0 -4px}
+  .top .nav a{font-size:13px;padding:5px 9px;background:var(--bg);border:1px solid var(--rule)}
+  .top .aib{display:none}
+  /* 지도: 선 대신 펼침 목록 */
+  #map .scroll,#map .mapbar .legend,#map #seg,#map .readme{display:none}
+  #map .mapbar{padding:0;border:0}
+  .mm{display:block}
+  .me-top{grid-template-columns:1fr}
+  .me-top li,.me-top li+li{padding:14px 0;border-right:0;border-bottom:1px solid var(--rule)}
+  .cb{padding:4px 14px 8px}
+  .cb-r{grid-template-columns:1fr auto;gap:6px 10px}
+  .cb-lv{flex-direction:row;align-items:center;gap:6px;padding-top:0}
+  .cb-body{grid-column:1/-1}
+  .cb-r.gap .cb-lv{display:none}
+  .cb-lv{grid-row:1;grid-column:2}
+  /* 자소서 버튼: 아래 고정 띠 */
+  #coverFab{left:12px!important;right:12px!important;bottom:12px!important;justify-content:center}
+  body{padding-bottom:72px}
+}
 </style>
 <!-- jsonld:start -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "SPARK 경험 지도", "url": "https://bangcoach-ai-career-site.vercel.app/spark-map.html", "description": "내 경험을 SPARK 방식으로 정리하고, 지원 직무와 자기소개서 항목에 어떤 경험을 쓸지 한눈에 연결하는 취업 준비 도구입니다.", "applicationCategory": "EducationalApplication", "operatingSystem": "웹 브라우저", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Person", "name": "방영황", "alternateName": "방코치", "url": "https://bangcoach-ai-career-site.vercel.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "방코치 홈", "item": "https://bangcoach-ai-career-site.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "취업 도구", "item": "https://bangcoach-ai-career-site.vercel.app/tools/guide.html"}, {"@type": "ListItem", "position": 3, "name": "SPARK 경험 지도", "item": "https://bangcoach-ai-career-site.vercel.app/spark-map.html"}]}]}</script>
@@ -587,7 +691,7 @@ dialog::backdrop{background:rgba(21,33,26,.35)}
 <header class="top"><div class="wrap">
   <div class="brand"><i></i>SPARK 경험 지도</div>
   <nav class="nav" id="nav">
-    <a href="#work">작업실</a><a href="#review">종합 평가</a><a href="#map">연결 지도</a><a href="#exps">경험 카드</a><a href="#board">항목별 설계</a><a href="#final">최종 배치표</a><a href="#plan">부족한 곳</a><a href="#resume">이력서</a>
+    <a href="#work">작업실</a><a href="#review">종합 평가</a><a href="#comp">역량 증거표</a><a href="#map">연결 지도</a><a href="#exps">경험 카드</a><a href="#board">항목별 설계</a><a href="#final">최종 배치표</a><a href="#plan">부족한 곳</a><a href="#resume">이력서</a>
   </nav>
   <div class="tools"><span class="aib" id="aiBadge">연결 확인 중</span><button class="btn" id="btnWipe" hidden>전체 초기화</button><a class="btn" href="/samples/spark-cj-marketing.html" target="_blank" rel="noopener">완성 사례 보기</a><button class="btn" id="btnLoad">데이터 불러오기</button><button class="btn primary" id="btnPrint" onclick="window.print()">PDF 저장</button></div>
 </div></header>
@@ -1291,6 +1395,7 @@ STEP 8 이력서 만들기 _ 정리한 경험 + 산업·기업·직무 자료 �
 {
   "meta": {"name": "", "date": "", "mode": "company|basic", "industry": "", "company": "", "job": ""},
   "story": "한 줄 지원 스토리",
+  "headline": "나를 한 줄로 소개하는 정체성 문장(15~25자, "~하는 ○○ 직무인" 꼴, 핵심 2~4단어는 **굵게**)",
   "review": {"summary": "총평 3문장", "good": ["잘된 점"], "lack": ["부족한 점"], "next": ["지금 할 일"]},
   "factors": [
     {"id": "f1", "group": "산업 흐름|사회 이슈|기업 방향|직무 과업|직무 역량", "kind": "지식|경험|태도 (직무 역량만)", "name": "", "detail": "", "source": "학생 자료|채용공고|추정"}
@@ -1714,8 +1819,99 @@ function flowMap(){
   var der=D0&&D0._derived?'<div class="warnbox" style="margin-bottom:12px">붙여넣은 데이터에 항목 매칭이 없어, 경험에 적힌 항목으로 간단히 그렸습니다. 항목별 분석까지 보려면 「데이터 요청문 복사」로 정해진 형식의 데이터를 다시 받아 주세요.</div>':'';
   return '<section id="map"><p class="eyebrow">01 · 연결 지도</p><h2>어떤 경험을 어느 항목에 쓸까</h2>'+der+'<p class="lead">선은 \'이 경험이 이것을 보여준다\'는 뜻입니다. 경험이나 항목을 누르면 그 연결만 남고, 아래에 쓰는 법이 나옵니다.</p>'+readme+ins+
    '<div class="panel"><div class="mapbar"><div class="seg" id="seg"><button data-m="full" class="'+(showF?"on":"")+'">요인까지 보기</button><button data-m="simple" class="'+(showF?"":"on")+'">경험 → 항목만</button></div>'+legend+'</div>'+
-   '<div class="scroll" style="padding:18px">'+s+'</div><div class="detail" id="detail">항목이나 경험을 누르면 여기에 쓰는 법이 나옵니다.</div></div></section>';
+   compChips()+'<div class="scroll" style="padding:18px">'+s+'</div>'+mobileMap()+'<div class="detail" id="detail">항목이나 경험을 누르면 여기에 쓰는 법이 나옵니다.</div></div></section>';
 }
+/* ---------- v2: 역량이 보이는 장치 ---------- */
+var JOBG=["직무 과업","직무 역량"],ALLG=["직무 과업","직무 역량","산업 흐름","사회 이슈","기업 방향"];
+function fStat(fid){
+  var ex=[],mx=0,sum=0;
+  (D.experiences||[]).forEach(function(e){(e.links||[]).forEach(function(l){if(l.factor===fid){ex.push({e:e,lv:l.level,ev:l.evidence,as:l.assumed});mx=Math.max(mx,l.level);sum+=l.level;}});});
+  ex.sort(function(a,b){return b.lv-a.lv;});
+  var nums=[];ex.forEach(function(x){if(x.lv<3)return;var n=(x.e.numbers||[])[0];if(n&&nums.length<2&&nums.every(function(m){return m.value!==n.value;}))nums.push(n);});
+  return {ex:ex,mx:mx,sum:sum,nums:nums};
+}
+function dots(n){var s='';for(var i=1;i<=3;i++)s+='<i class="'+(i<=n?'on':'')+'"></i>';return '<span class="dt" title="'+(LV[n]||'연결 없음')+'">'+s+'</span>';}
+function topComps(k){
+  return (D.factors||[]).filter(function(f){return JOBG.indexOf(f.group)>=0;}).map(function(f){var s=fStat(f.id);return {f:f,s:s};})
+    .filter(function(x){return x.s.ex.length;}).sort(function(a,b){return (dn(b.s)-dn(a.s))||(b.s.ex.length-a.s.ex.length)||(b.s.sum-a.s.sum);}).slice(0,k);
+}
+function meBlock(){
+  var m=D.meta||{},h=String(D.headline||m.headline||"").trim(),hh;
+  if(h){hh=esc(h).replace(/\*\*([^*]+)\*\*/g,'<mark>$1</mark>').replace(/\s*\[가정\]/g,'');(m.headline_mark||[]).forEach(function(w){hh=hh.replace(esc(w),'<mark>'+esc(w)+'</mark>');});}
+  else hh='내 경험이 증명하는 <mark>대표 역량</mark>';
+  var tops=topComps(3);
+  return '<div class="me"><p class="eyebrow">나를 한 줄로</p><h1 class="me-h">'+hh+'</h1>'+
+    '<p class="me-sub">'+esc((m.company||"")+(m.job?" · "+m.job:""))+' — 정리한 경험 '+(D.experiences||[]).length+'개에서 가장 또렷하게 보이는 역량 세 가지</p>'+
+    '<ol class="me-top">'+tops.map(function(x,i){
+      return '<li><span class="me-n">'+(i+1)+'</span><div><div class="me-t"><b>'+esc(x.f.name)+'</b></div>'+
+        '<p class="me-ev">직접 증명 <b>'+x.s.ex.filter(function(y){return y.lv===3;}).length+'</b> · 함께 보여줌 <b>'+x.s.ex.length+'</b>개 경험'+x.s.nums.map(function(n){return ' · <b>'+esc(n.value)+'</b> '+esc(n.label);}).join('')+'</p>'+
+        '<p class="me-from">'+x.s.ex.slice(0,3).map(function(y){return esc(nm(y.e));}).join(' ')+'</p></div></li>';
+    }).join('')+'</ol></div>';
+}
+function dn(s){return s.ex.filter(function(y){return y.lv===3;}).length;}
+function cnt(s){var a=s.ex.filter(function(y){return y.lv===3;}).length,b=s.ex.length-a;return '<span class="cb-k">'+a+'</span><small>직접'+(b?' · 비슷 '+b:'')+'</small>';}
+function xpIdx(e){return (D.experiences||[]).filter(function(x){return x.spark;}).indexOf(e);}
+function fillTip(g){
+  return JOBG.indexOf(g)>=0?'직무 준비 노력 항목의 빈칸이에요. 수업 과제나 작은 개인 프로젝트 한 장면을 경험 카드에 덧붙이면 연결돼요.'
+    :'겪은 경험이 없어도 지원동기·입사 후 포부에서 \'관심을 가진 이유\'로 쓸 수 있어요. 관련 기사나 자료를 본 장면을 메모로 덧붙여 두세요.';
+}
+function compBoard(){
+  var fs=D.factors||[];if(!fs.length)return '';
+  var empty=fs.filter(function(f){return !fStat(f.id).ex.length;});
+  var rows=ALLG.map(function(g){
+    var list=fs.filter(function(f){return f.group===g;}).map(function(f){return {f:f,s:fStat(f.id)};}).sort(function(a,b){return (dn(b.s)-dn(a.s))||(b.s.ex.length-a.s.ex.length);});
+    if(!list.length)return '';
+    return '<div class="cb-g"><div class="cb-gh"><i style="background:'+GC[g]+'"></i>'+esc(g)+'<span>'+(JOBG.indexOf(g)>=0?'직무가 하는 일·필요한 힘':'지원처가 원하는 흐름')+'</span></div>'+
+      list.map(function(x){var f=x.f,s=x.s;
+        if(!s.ex.length)return '<div class="cb-r gap"><div class="cb-nm">'+esc(f.name)+'</div><div class="cb-lv"><span class="cb-k zero">0</span></div><div class="cb-body"><b>아직 보여준 경험이 없어요.</b> '+esc(fillTip(g))+'</div></div>';
+        var ev=s.ex[0].ev?String(s.ex[0].ev).replace(/^'[^']*'\s*장면\s*/,''):'';
+        return '<div class="cb-r" data-f="'+f.id+'"><div class="cb-nm">'+esc(f.name)+(f.kind?'<small>'+esc(f.kind)+'</small>':'')+'</div><div class="cb-lv">'+cnt(s)+'</div>'+
+          '<div class="cb-body"><div class="cb-ex">'+s.ex.map(function(y){return '<a href="#exps" data-xp="'+xpIdx(y.e)+'" class="cb-c l'+y.lv+'">'+esc(y.e.alias||y.e.title)+'</a>';}).join('')+'</div>'+
+          (s.nums.length?'<div class="cb-num">'+s.nums.map(function(n){return '<span><b>'+esc(n.value)+'</b> '+esc(n.label)+'</span>';}).join('')+'</div>':'')+
+          '</div></div>';
+      }).join('')+'</div>';
+  }).join('');
+  return '<section id="comp"><p class="eyebrow">00 · 역량 증거표</p><h2>내 역량, 어떤 경험이 증명하나</h2>'+
+    '<p class="lead">경험이 아니라 역량을 기준으로 다시 모았습니다. 숫자는 그 역량을 <b>직접 보여준 경험 수</b>입니다. 진한 경험은 직접, 연한 경험은 비슷한 경험입니다. 경험 이름을 누르면 그 카드로 갑니다.</p>'+
+    (empty.length?'<div class="insight"><b>보강할 곳</b> '+empty.map(function(f){return '<b>'+esc(f.name)+'</b>';}).join(', ')+'은(는) 아직 이어진 경험이 없어요. 아래 점선 줄에 채우는 방법을 적어 두었습니다.</div>':'')+
+    '<div class="panel cb">'+rows+'</div></section>';
+}
+function compChips(){
+  var fs=(D.factors||[]).filter(function(f){return fStat(f.id).ex.length;});
+  fs.sort(function(a,b){return ALLG.indexOf(a.group)-ALLG.indexOf(b.group);});
+  return '<div class="cchips"><span class="cl">역량으로 보기</span>'+fs.map(function(f){return '<button type="button" data-cf="'+f.id+'"><i style="background:'+GC[f.group]+'"></i>'+esc(f.name)+'</button>';}).join('')+'</div>';
+}
+function mobileMap(){
+  var items=D.items||[];
+  var ex=(D.experiences||[]).map(function(e){
+    var p=items.filter(function(q){return q.primary.indexOf(e.id)>=0;}),s=items.filter(function(q){return q.secondary.indexOf(e.id)>=0;});
+    var fl=(e.links||[]).slice().sort(function(a,b){return b.level-a.level;});
+    return '<details class="mm-x" data-e="'+e.id+'"><summary><span class="mm-no">'+esc(e.no||"")+'</span><span class="mm-al">'+esc(e.alias||e.title)+'<small>1순위 '+p.length+' · 2순위 '+s.length+'</small></span><span class="mm-fd">'+fl.map(function(l){return F[l.factor]?'<i style="background:'+GC[F[l.factor].group]+';opacity:'+(.3+l.level*.23)+'"></i>':'';}).join('')+'</span></summary>'+
+      '<div class="mm-b"><p class="mm-h">이 항목에 씁니다</p><ul class="mm-q">'+p.map(function(q){return '<li class="p"><span>→</span>'+esc(q.name)+'</li>';}).join('')+s.map(function(q){return '<li class="s"><span>⇢</span>'+esc(q.name)+' <em>대신 쓸 때</em></li>';}).join('')+(p.length+s.length?'':'<li class="s">아직 쓰인 항목이 없어요</li>')+'</ul>'+
+      '<p class="mm-h">보여주는 역량</p><div class="mm-f">'+fl.map(function(l){var f=F[l.factor];return f?'<span><i style="background:'+GC[f.group]+'"></i>'+esc(f.name)+' '+dots(l.level)+'</span>':'';}).join('')+'</div></div></details>';
+  }).join('');
+  var qs=items.map(function(q){
+    return '<details class="mm-x"><summary><span class="mm-al">'+esc(q.name)+'<small>'+esc(q.status||"")+'</small></span></summary><div class="mm-b"><ul class="mm-q">'+
+      q.primary.map(function(id){return E[id]?'<li class="p"><span>←</span>'+esc(nm(E[id]))+'</li>':'';}).join('')+q.secondary.map(function(id){return E[id]?'<li class="s"><span>⇠</span>'+esc(nm(E[id]))+' <em>대신 쓸 때</em></li>':'';}).join('')+
+      '</ul>'+(q.angle?'<p class="mm-an">'+esc(q.angle)+'</p>':'')+'</div></details>';
+  }).join('');
+  return '<div class="mm"><div class="seg mm-seg"><button type="button" data-mm="x" class="on">경험 기준</button><button type="button" data-mm="q">항목 기준</button></div><div class="mm-l" data-l="x">'+ex+'</div><div class="mm-l" data-l="q" hidden>'+qs+'</div></div>';
+}
+function bindV2(){
+  var cur=null;
+  document.querySelectorAll(".cchips button").forEach(function(b){b.onclick=function(){
+    var id=b.getAttribute("data-cf");cur=cur===id?null:id;pinned=cur;
+    document.querySelectorAll(".cchips button").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-cf")===cur);});
+    focus(cur);detail(cur);
+    var r=cur?related(cur):null;
+    document.querySelectorAll(".mm-x[data-e]").forEach(function(d){var on=!r||r.on[d.getAttribute("data-e")];d.classList.toggle("dim",!on);});
+  };});
+  document.querySelectorAll(".mm-seg button").forEach(function(b){b.onclick=function(){
+    var k=b.getAttribute("data-mm");document.querySelectorAll(".mm-seg button").forEach(function(x){x.classList.toggle("on",x===b);});
+    document.querySelectorAll(".mm-l").forEach(function(l){l.hidden=l.getAttribute("data-l")!==k;});
+  };});
+}
+
 function related(id){
   var on={},ls=[];on[id]=1;
   function add(a,b){on[a]=1;on[b]=1;ls.push(a+"|"+b);}
@@ -1745,7 +1941,7 @@ function bindMap(){
   svg.addEventListener("mouseleave",function(){if(!pinned)focus(null);});
   svg.addEventListener("click",function(ev){var g=ev.target.closest(".node");var id=g?g.getAttribute("data-id"):null;if(id&&id.indexOf("g:")===0)id=null;
     pinned=(id&&pinned!==id)?id:null;focus(pinned);detail(pinned);});
-  document.querySelectorAll("#seg button").forEach(function(b){b.onclick=function(){mapMode=b.getAttribute("data-m");pinned=null;var sec=document.getElementById("map");sec.outerHTML=flowMap();bindMap();};});
+  document.querySelectorAll("#seg button").forEach(function(b){b.onclick=function(){mapMode=b.getAttribute("data-m");pinned=null;var sec=document.getElementById("map");sec.outerHTML=flowMap();bindMap();};});bindV2();
 }
 
 /* ---------- 3. mind map ---------- */
@@ -1858,7 +2054,7 @@ function review(){
   if(!next.length)next=[gaps.length?'아래 부족한 곳의 질문에 답해 빈 항목에 쓸 경험을 찾아보세요.':'','AI가 짐작해 채운 문장과 세어볼 숫자 '+na+'곳을 실제 내용으로 고치세요.'].filter(Boolean);
   function ul(t,a,c){return a.length?'<div class="rvw '+c+'"><b>'+t+'</b><ul>'+a.map(function(x){return '<li>'+mark(x)+'</li>';}).join("")+'</ul></div>':'';}
   var bars=sc.map(function(o){var l=scoreLab(o.v);return '<a class="cbar" href="#x-'+esc(o.e.id)+'"><span class="cn">'+esc(o.e.alias||o.e.title)+'</span><span class="ct"><i class="'+l[1]+'" style="width:'+o.v+'%"></i></span><span class="cv">'+o.v+'<small> · '+l[0]+'</small></span></a>';}).join("");
-  return '<section id="review"><p class="eyebrow">00 · 종합 평가</p><h2>내 경험 정리, 지금 어디까지 왔을까</h2>'+
+  return '<section id="review">'+meBlock()+'<p class="eyebrow">00 · 종합 평가</p><h2>내 경험 정리, 지금 어디까지 왔을까</h2>'+
     '<div class="revgrid"><div class="panel revscore"><div class="donut" style="--p:'+tot+'"><div><b>'+tot+'</b><small>/ 100</small></div></div><span class="status s-'+L[1]+'">'+L[0]+'</span>'+
       '<div class="revmini"><span>경험 완성도 <b>'+avgE+'</b></span><span>항목 준비도 <b>'+cov+'</b></span></div></div>'+
     '<div class="panel revtext"><p class="revsum">'+mark(summary)+'</p>'+ul("잘된 점",good,"good")+ul("부족한 점",lack,"lack")+ul("지금 할 일",next,"next")+'</div></div>'+
@@ -2382,6 +2578,7 @@ var EXPORT_REQ=`지금까지 대화에서 정리한 내용을 'SPARK 경험 지�
 
 {"meta":{"name":"","date":"","mode":"company 또는 basic","industry":"","company":"","job":""},
 "story":"내 경험으로 만든 한 줄 지원 스토리",
+"headline":"나를 한 줄로 소개하는 정체성 문장(15~25자, "~하는 ○○ 직무인" 꼴, 핵심 2~4단어는 **굵게**)",
 "factors":[{"id":"f1","group":"직무 역량","kind":"지식|경험|태도","name":"4~12자","detail":"한 줄","source":"학생 자료|채용공고|추정"}],
 "experiences":[{"id":"e1","no":"01","alias":"","title":"","when":"기간 / 소속 / 역할","status":"확정|가정 포함|가정 중심",
  "spark":{"S":"","P":"","A":"","R":"","K":""},
@@ -2485,9 +2682,10 @@ match:{tier:"complex",label:"자소서 항목 매칭과 작성 흐름",rules:`[�
 - 매칭할 경험이 없으면 primary [], status "공백", flow [], weak에 무엇이 비었는지.
 - example 문장은 정리본의 사실만 쓰고 [가정]·[수치 확인]을 그대로 남긴다.
 - story: 내 경험들을 하나로 꿰어 지원 직무(기업이 있으면 기업)와 잇는 한 줄 지원 스토리. 정리본의 사실만.
+- headline: 여러 경험에 공통으로 보이는 일하는 방식으로 나를 소개하는 15~25자 정체성 문장. 예) 소비자의 말을 **데이터로 읽는** 식품 브랜드 마케터. 핵심 2~4단어만 **굵게**. 정리본에 없는 강점은 만들지 않는다.
 - gaps: 공백 항목과 fit이 절반 이하인 항목마다 {item(항목 id), why(무엇이 비었는지 1줄), questions(이미 한 경험 안에서 장면을 다시 떠올리게 하는 회상형 질문 1~2개), maybe("혹시 ~한 적은 없었나요?" 형태로 학생의 학교·알바·동아리·일상에서 있었을 법한 경험 1~2개)}. 앞으로 할 일이나 기간 계획은 쓰지 않는다.
 [출력 JSON]
-{"story":"","review":{"summary":"","good":[],"lack":[],"next":[]},"items":[{"id":"q1","name":"지원동기·포부","extra":false,"asks":"","chars":800,"primary":["e1"],"secondary":["e2"],"alts":[{"exp":"e2","scene":"","angle":"","example":""}],"why":"","lesson":"","fit":"3/4 (빠진 조건)","scene":"","angle":"","factors":["f1"],"status":"바로 사용","flow":[{"part":"","chars":150,"use":"","example":""}],"weak":""}],"gaps":[{"item":"q4","why":"","questions":[""],"maybe":[""]}]}`},
+{"story":"","headline":"","review":{"summary":"","good":[],"lack":[],"next":[]},"items":[{"id":"q1","name":"지원동기·포부","extra":false,"asks":"","chars":800,"primary":["e1"],"secondary":["e2"],"alts":[{"exp":"e2","scene":"","angle":"","example":""}],"why":"","lesson":"","fit":"3/4 (빠진 조건)","scene":"","angle":"","factors":["f1"],"status":"바로 사용","flow":[{"part":"","chars":150,"use":"","example":""}],"weak":""}],"gaps":[{"item":"q4","why":"","questions":[""],"maybe":[""]}]}`},
 draft:{tier:"complex",label:"기업·직무 맞춤 예시 사례",rules:`[할 일] 입력의 기업·직무·문항·글자수로 예시 사례(완성 원고) 한 편을 쓴다. 학생은 이것을 그대로 내지 않고 참고해 자기 말로 다시 쓴다.
 - 문항이 자소서 항목 중 무엇인지 판단해 item에 그 항목 id를 쓴다(둘에 걸치면 비중이 큰 쪽). 입력 item이 있으면 그 항목.
 - 그 항목의 매칭(primary, scene, flow)을 출발점으로 문단 순서를 정한다. 그 항목의 lesson이 있으면 마지막 문단의 배운 점은 lesson을 살려 쓴다. 문항과 상관없는 장면은 뺀다.
@@ -2722,7 +2920,7 @@ function finish(){
     var items=arr(r.items),have={};items.forEach(function(q){have[q.id]=1;q.primary=arr(q.primary);q.secondary=arr(q.secondary);});
     if(!qs.length)BASE.forEach(function(b){if(!have[b[0]])items.push({id:b[0],name:b[1],primary:[],secondary:[],status:"공백",flow:[],asks:"",fit:"0"});});
     items.sort(function(a,b){return (+a.id.slice(1))-(+b.id.slice(1));});
-    D0.items=items;D0._stale=false;D0.story=r.story||"";D0.gaps=arr(r.gaps);D0.review=r.review||null;D0.chains=[];D0.skeleton=[];D0.boosts=[];D0.setups=[];
+    D0.items=items;D0._stale=false;D0.story=r.story||"";D0.headline=r.headline||D0.headline||"";D0.gaps=arr(r.gaps);D0.review=r.review||null;D0.chains=[];D0.skeleton=[];D0.boosts=[];D0.setups=[];
     D0.drafts=arr(D0.drafts).filter(function(d){return items.some(function(q){return q.id===d.item&&(q.asks||q.name)===(d.question||"");});});
     setStep("done");commit();window.scrollTo({top:0,behavior:"instant"});toast("분석을 마쳤습니다. 이어서 항목별 예시 글을 만듭니다");setTimeout(draftAll,600);
   }).catch(fail);
@@ -2912,7 +3110,7 @@ function render(){
   if(claude&&step!=="done")hasE=false;
   var top=hasE?hero():intro();
   var w=(claude?(step==="done"&&hasE?"":work()):(hasE?"":work()));
-  app.innerHTML=top+w+(hasE?review()+(hasI?flowMap():'')+experiences()+(hasI?board()+finalMap():'<section id="map"><p class="eyebrow">01 · 연결 지도</p><h2>지도를 그릴 항목 매칭이 없어요</h2><p class="lead">붙여넣은 데이터에 자소서 항목 매칭(items)이 비어 있습니다. 사용한 AI에게 <b>"STEP 4 항목 매칭까지 하고 내보내기 ②번 데이터를 다시 줘"</b>라고 요청한 뒤 다시 붙여넣어 주세요.</p></section>')+plan()+resumeSec()+(claude&&step==="done"?work():"")+saveBar():"")+'<footer>SPARK 경험 지도 · 정리 시점의 스냅샷입니다.</footer>';
+  app.innerHTML=top+w+(hasE?review()+compBoard()+(hasI?flowMap():'')+experiences()+(hasI?board()+finalMap():'<section id="map"><p class="eyebrow">01 · 연결 지도</p><h2>지도를 그릴 항목 매칭이 없어요</h2><p class="lead">붙여넣은 데이터에 자소서 항목 매칭(items)이 비어 있습니다. 사용한 AI에게 <b>"STEP 4 항목 매칭까지 하고 내보내기 ②번 데이터를 다시 줘"</b>라고 요청한 뒤 다시 붙여넣어 주세요.</p></section>')+plan()+resumeSec()+(claude&&step==="done"?work():"")+saveBar():"")+'<footer>SPARK 경험 지도 · 정리 시점의 스냅샷입니다.</footer>';
   if(document.getElementById("flow"))bindMap();if(document.getElementById("btnSave"))bindChecks();updBadge();
   document.querySelectorAll("#nav a").forEach(function(a){a.hidden=!document.getElementById(a.getAttribute("href").slice(1));});
   var wb=document.getElementById("btnWipe");if(wb){wb.hidden=(EMB&&AI.state!=="claude")||!(arr(D0.experiences).length||String(inp().raw||"").trim());wb.onclick=wipeAll;}
