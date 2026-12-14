@@ -3,7 +3,8 @@
 //      → 확인 작업(sweep)이 코드·만료일(기본 30일)을 채우고 신청자에게 메일 발송
 //      → 신청자가 메일의 링크를 누르거나 코드를 넣으면 그 묶음의 도구가 열림(쿠키)
 // 묶음: 경험·자소서(경험 지도 승인 = 자소서 도구도 승인), 면접(면접 도구 전부)
-// 노션에서 상태를 '중지'로 바꾸면 1분 안에 막힙니다(middleware.js가 확인).
+// 노션 또는 어드민 페이지에서 상태를 '중지'로 바꾸면 1분 안에 막힙니다(_page-gate.js가 확인).
+// 어드민 페이지에서 묶음별로 '누구나 사용'을 켜면 신청 없이 열립니다(readModes).
 const crypto = require("crypto");
 const { notion } = require("./_notion");
 
@@ -250,4 +251,58 @@ function readGrants(req) {
   return out;
 }
 
-module.exports = { GROUPS, DAYS, enabled, apply, sweep, findByCode, cookieFor, readGrants, grantOf, normCode };
+// ---------- 도구 사용 방식(묶음별: 승인제 'approval' / 누구나 사용 'free') ----------
+// 노션 콘텐츠 DB의 유형 '설정' 행('도구 사용 방식') 설명 칸에 {"resume":"approval","interview":"free"} 형태로 저장합니다.
+// 어드민 페이지 버튼으로 바꾸며, 30초 안에 사이트 전체에 반영됩니다.
+const MODE_TITLE = "도구 사용 방식";
+let modeCache = { at: 0, modes: null, id: null };
+async function modeRow() {
+  const s = await ensureSchema();
+  const data = await notion(`/databases/${process.env.NOTION_CONTENT_DB_ID}/query`, {
+    method: "POST",
+    body: JSON.stringify({
+      page_size: 1,
+      filter: { and: [{ property: "유형", select: { equals: "설정" } }, { property: s.title, title: { equals: MODE_TITLE } }] },
+    }),
+  });
+  return data.results[0] || null;
+}
+function parseModes(page) {
+  const out = {};
+  let raw = {};
+  try { raw = JSON.parse(rtText(page && page.properties["설명"]?.rich_text) || "{}"); } catch (e) {}
+  for (const g of Object.keys(GROUPS)) out[g] = raw[g] === "free" ? "free" : "approval";
+  return out;
+}
+async function readModes(force) {
+  if (!enabled()) return parseModes(null);
+  if (!force && modeCache.modes && Date.now() - modeCache.at < 30e3) return modeCache.modes;
+  try {
+    const page = await modeRow();
+    modeCache = { at: Date.now(), modes: parseModes(page), id: page ? page.id : null };
+  } catch (e) {
+    if (!modeCache.modes) return parseModes(null); // 노션이 안 될 때는 직전 값(없으면 승인제)
+    modeCache.at = Date.now();
+  }
+  return modeCache.modes;
+}
+async function setMode(group, mode) {
+  if (!GROUPS[group] || !["approval", "free"].includes(mode)) throw new Error("bad mode");
+  const s = await ensureSchema();
+  const page = await modeRow();
+  const modes = Object.assign(parseModes(page), { [group]: mode });
+  const desc = { 설명: { rich_text: rt(JSON.stringify(modes)) } };
+  if (page) await notion(`/pages/${page.id}`, { method: "PATCH", body: JSON.stringify({ properties: desc }) });
+  else
+    await notion("/pages", {
+      method: "POST",
+      body: JSON.stringify({
+        parent: { database_id: process.env.NOTION_CONTENT_DB_ID },
+        properties: { [s.title]: { title: rt(MODE_TITLE) }, 유형: { select: { name: "설정" } }, 상태: { select: { name: "초안" } }, ...desc },
+      }),
+    });
+  modeCache = { at: Date.now(), modes, id: page ? page.id : null };
+  return modes;
+}
+
+module.exports = { GROUPS, DAYS, enabled, apply, sweep, findByCode, cookieFor, readGrants, grantOf, normCode, readModes, setMode, ensureSchema, groupByName, expiryMs, kstDate };

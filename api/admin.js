@@ -1,9 +1,10 @@
-// 관리자 페이지 API: 로그인, 자료·영상 등록(노션에 기록), 최근 목록, 공개/비공개 전환
+// 관리자 페이지 API: 로그인, 자료·영상 등록(노션에 기록), 최근 목록, 공개/비공개 전환, 도구 사용 승인
 const { notion } = require("./_notion");
 const { isEnabled, checkPassword, isAdmin, loginCookie, logoutCookie } = require("./_admin-auth");
 const crypto = require("crypto");
 const { normalize, expiryMs, rtText, forget } = require("./_access");
 const { isBlob, parseFiles, serializeFiles } = require("./_tools");
+const grant = require("./_grant");
 
 const TYPES = ["자료", "영상"];
 const clip = (v, n) => String(v || "").trim().slice(0, n);
@@ -313,6 +314,68 @@ async function toolDelete(b) {
   return [200, { ok: true }];
 }
 
+// ── 도구 사용 승인(신청자 승인·중지, 묶음별 승인제/누구나 사용) ───────────
+function applyRow(page) {
+  const p = page.properties;
+  const g = grant.groupByName(p["승인도구"]?.select?.name);
+  const exp = grant.expiryMs(page);
+  return {
+    id: page.id,
+    name: rtText(Object.values(p).find((v) => v.type === "title")?.title),
+    email: p["이메일"]?.email || "",
+    group: g || "",
+    groupName: p["승인도구"]?.select?.name || "",
+    note: rtText(p["설명"]?.rich_text),
+    status: p["상태"]?.select?.name || "",
+    expires: p["만료일"]?.date?.start?.slice(0, 10) || "",
+    expired: exp !== null && exp <= Date.now(),
+    sent: Boolean(p["발송일"]?.date?.start),
+    createdTime: page.created_time,
+  };
+}
+
+async function grantList(dbId) {
+  await grant.ensureSchema();
+  const pages = await queryAll(dbId, { property: "유형", select: { equals: "신청" } });
+  const rank = { 대기: 0, 승인: 1, 중지: 2 };
+  const rows = pages
+    .filter((pg) => !pg.archived && !pg.in_trash)
+    .map(applyRow)
+    .sort((a, b) => (rank[a.status] ?? 3) - (rank[b.status] ?? 3) || (a.createdTime < b.createdTime ? 1 : -1));
+  const modes = await grant.readModes(true);
+  const groups = Object.entries(grant.GROUPS).map(([k, g]) => ({ key: k, name: g.name, tools: g.tools.map((t) => t.title), mode: modes[k] }));
+  return [200, { rows, groups, days: grant.DAYS, mail: Boolean(process.env.RESEND_API_KEY) }];
+}
+
+async function grantDecide(b) {
+  const page = await notion(`/pages/${encodeURIComponent(clip(b.id, 60))}`);
+  if (page.properties["유형"]?.select?.name !== "신청") return [400, { error: "신청을 찾을 수 없습니다." }];
+  const props = {};
+  if (b.decision === "approve") {
+    const days = Math.min(365, Math.max(1, Number(b.days) || grant.DAYS));
+    props["상태"] = { select: { name: "승인" } };
+    props["만료일"] = { date: { start: grant.kstDate(Date.now() + days * 864e5) } };
+    props["발송일"] = { date: null }; // 승인 메일을 (다시) 보냄
+  } else if (b.decision === "stop") {
+    props["상태"] = { select: { name: "중지" } };
+  } else if (b.decision === "resend") {
+    if (page.properties["상태"]?.select?.name !== "승인") return [400, { error: "승인된 신청만 메일을 다시 보낼 수 있습니다." }];
+    props["발송일"] = { date: null };
+  } else return [400, { error: "알 수 없는 처리입니다." }];
+  await notion(`/pages/${page.id}`, { method: "PATCH", body: JSON.stringify({ properties: props }) });
+  let mailed = null;
+  if (b.decision !== "stop") {
+    const r = await grant.sweep(true).catch(() => null);
+    mailed = Boolean(r && r.sent);
+  }
+  return [200, { ok: true, mailed }];
+}
+
+async function grantSetMode(b) {
+  const modes = await grant.setMode(clip(b.group, 20), b.mode === "free" ? "free" : "approval");
+  return [200, { ok: true, modes }];
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method === "GET") {
@@ -368,6 +431,9 @@ module.exports = async function handler(req, res) {
     if (b.action === "toolCreate") result = await toolCreate(b, dbId);
     if (b.action === "toolUpdate") result = await toolUpdate(b);
     if (b.action === "toolDelete") result = await toolDelete(b);
+    if (b.action === "grantList") result = await grantList(dbId);
+    if (b.action === "grantDecide") result = await grantDecide(b);
+    if (b.action === "grantSetMode") result = await grantSetMode(b);
     res.status(result[0]).json(result[1]);
   } catch (e) {
     console.error("admin", e.message);

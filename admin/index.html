@@ -53,6 +53,15 @@
   .badge { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:700; background:#dcfce7; color:#166534; }
   .badge.off { background:#f3f4f6; color:#6b7280; }
   .badge.end { background:#fee2e2; color:#b91c1c; }
+  .badge.wait { background:#fef3c7; color:#92400e; }
+  .mode { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid var(--line); border-radius:14px; margin:8px 0; font-size:14px; }
+  .mode small { display:block; color:var(--muted); }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; flex:none; }
+  .seg button { border:0; background:#fff; padding:8px 14px; font-size:13px; font-weight:700; cursor:pointer; color:var(--muted); }
+  .seg button.on { background:var(--ink); color:#fff; }
+  .gfilter { display:flex; gap:6px; flex-wrap:wrap; margin:14px 0 6px; }
+  .gfilter button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .ghost.ok { background:#166534; color:#fff; border-color:#166534; }
   .tools { display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:flex-end; }
   .tools input[type=date] { margin:0; padding:6px 8px; font-size:13px; }
   .note { margin:0 0 14px; font-size:13px; color:var(--muted); }
@@ -164,6 +173,18 @@
     <h2>등록된 도구</h2>
     <p class="note">카드 순서는 노션 '사이트 콘텐츠'의 '순서' 칸(작은 숫자가 먼저)으로 바꿀 수 있습니다.</p>
     <div id="toolList"></div>
+  </div>
+
+  <!-- 도구 사용 승인 -->
+  <div class="card hidden" id="grantCard">
+    <h2>도구 사용 승인</h2>
+    <p class="note">묶음마다 <b>승인제</b>(신청한 사람 중 내가 승인한 사람만)와 <b>누구나 사용</b>(신청 없이 모두에게 열림)을 고릅니다. 바꾸면 30초 안에 사이트에 반영됩니다.</p>
+    <div id="grantModes"></div>
+    <div class="gfilter" id="grantFilter">
+      <button class="ghost on" type="button" data-f="대기">대기</button><button class="ghost" type="button" data-f="승인">승인</button><button class="ghost" type="button" data-f="중지">중지</button><button class="ghost" type="button" data-f="">전체</button>
+    </div>
+    <p class="status" id="grantStatus" role="status"></p>
+    <div id="grantList"></div>
   </div>
 
   <!-- 접근 코드 -->
@@ -366,6 +387,51 @@
     }
   });
 
+  // ── 도구 사용 승인 ──
+  let grantData = { rows: [], groups: [] }, grantF = "대기";
+  async function renderGrants(reload = true) {
+    if (reload) grantData = await api("grantList");
+    const G = grantData;
+    $("grantModes").innerHTML = G.groups.map((g) => `<div class="mode"><div><b>${esc(g.name)} 도구</b><small>${esc(g.tools.join(", "))}</small></div>
+      <div class="seg" role="group" aria-label="${esc(g.name)} 사용 방식"><button type="button" data-mode="approval" data-g="${g.key}" class="${g.mode === "approval" ? "on" : ""}">승인제</button><button type="button" data-mode="free" data-g="${g.key}" class="${g.mode === "free" ? "on" : ""}">누구나 사용</button></div></div>`).join("");
+    const cnt = (f) => G.rows.filter((r) => !f || r.status === f).length;
+    document.querySelectorAll("#grantFilter button").forEach((b) => { b.classList.toggle("on", b.dataset.f === grantF); b.textContent = `${b.dataset.f || "전체"} ${cnt(b.dataset.f)}`; });
+    const rows = G.rows.filter((r) => !grantF || r.status === grantF);
+    $("grantList").innerHTML = rows.map((r) => {
+      const st = r.status === "대기" ? ["대기", "wait"] : r.status === "중지" ? ["중지됨", "off"] : r.expired ? ["만료됨", "end"] : ["승인", ""];
+      const info = [esc(r.groupName), esc(r.email), r.status === "승인" ? `${esc(r.expires)}까지 · ${r.sent ? "메일 보냄" : "메일 안 감"}` : "", `신청 ${r.createdTime.slice(0, 10)}`].filter(Boolean).join(" · ");
+      const act = r.status === "대기" ? `<button class="ghost ok" type="button" data-ok="${r.id}">승인</button><button class="ghost" type="button" data-stop="${r.id}">거절</button>`
+        : r.status === "승인" ? (r.expired ? `<button class="ghost ok" type="button" data-ok="${r.id}">다시 승인</button>` : `<button class="ghost" type="button" data-resend="${r.id}">메일 다시 보내기</button><button class="ghost" type="button" data-stop="${r.id}">중지</button>`)
+        : `<button class="ghost ok" type="button" data-ok="${r.id}">다시 승인</button>`;
+      return `<div class="row"><div><b>${esc(r.name)}</b> <span class="badge ${st[1]}">${st[0]}</span><small>${info}</small>${r.note ? `<small>${esc(r.note).replace(/\n/g, " · ")}</small>` : ""}</div>
+        <div class="tools"><label style="font-size:12px;color:var(--muted)">기간 <input type="number" min="1" max="365" value="${G.days}" data-days="${r.id}" style="width:62px;margin:0;padding:6px" />일</label>${act}</div></div>`;
+    }).join("") || `<p>${grantF ? `${grantF} 상태인 신청이 없습니다.` : "아직 신청이 없습니다."}</p>`;
+    if (!G.mail) setStatus($("grantStatus"), "메일 발송 설정(RESEND_API_KEY)이 없어 승인 메일은 가지 않습니다. 코드는 노션 '접근코드' 칸에서 확인해 전달해 주세요.", "err");
+  }
+  $("grantFilter").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; grantF = b.dataset.f; renderGrants(false); });
+  $("grantModes").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-mode]"); if (!b || b.classList.contains("on")) return;
+    const g = grantData.groups.find((x) => x.key === b.dataset.g);
+    const msg = b.dataset.mode === "free" ? `${g.name} 도구를 신청 없이 누구나 쓰게 열까요?` : `${g.name} 도구를 승인한 사람만 쓰게 바꿀까요? (승인받지 않은 사람은 바로 막힙니다)`;
+    if (!confirm(msg)) return;
+    try { await api("grantSetMode", { group: g.key, mode: b.dataset.mode }); setStatus($("grantStatus"), `${g.name}: ${b.dataset.mode === "free" ? "누구나 사용" : "승인제"}로 바꿨습니다.`, "ok"); await renderGrants(); }
+    catch (err) { setStatus($("grantStatus"), err.message, "err"); }
+  });
+  $("grantList").addEventListener("click", async (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const id = b.dataset.ok || b.dataset.stop || b.dataset.resend; if (!id) return;
+    const r = grantData.rows.find((x) => x.id === id);
+    const decision = b.dataset.ok ? "approve" : b.dataset.stop ? "stop" : "resend";
+    if (decision === "stop" && !confirm(`${r.name} 님의 사용을 ${r.status === "대기" ? "거절" : "중지"}할까요?`)) return;
+    const days = Number((document.querySelector(`[data-days="${id}"]`) || {}).value) || grantData.days;
+    b.disabled = true;
+    try {
+      const out = await api("grantDecide", { id, decision, days });
+      setStatus($("grantStatus"), decision === "stop" ? `${r.name} 님 사용을 막았습니다(1분 안에 반영).` : out.mailed ? `${r.name} 님에게 승인 메일을 보냈습니다.` : `${r.name} 님을 승인했습니다. 메일은 가지 않았습니다.`, decision === "stop" || out.mailed ? "ok" : "err");
+      await renderGrants();
+    } catch (err) { setStatus($("grantStatus"), err.message, "err"); b.disabled = false; }
+  });
+
   // ── 접근 코드 ──
   async function renderCodes() {
     const { codes } = await api("codeList");
@@ -477,12 +543,13 @@
     show($("uploadCard"));
     show($("toolCard"));
     show($("toolListCard"));
+    show($("grantCard"));
     show($("codeCard"));
     show($("lockCard"));
     show($("listCard"));
     show($("logoutBtn"));
     show($("toolResume")); show($("toolInterview")); fetch("/api/grant").catch(() => {}); // 관리자 도구 쿠키 미리 발급
-    await Promise.all([renderList(), renderTools(), renderCodes(), renderLocks()]);
+    await Promise.all([renderList(), renderTools(), renderGrants(), renderCodes(), renderLocks()]);
   }
 
   // ── 시작 ──

@@ -4,7 +4,7 @@
 const fs = require("fs");
 const path = require("path");
 const { notion } = require("./_notion");
-const { enabled, readGrants, grantOf } = require("./_grant");
+const { enabled, readGrants, grantOf, readModes } = require("./_grant");
 
 const PAGES = {
   "spark-map": ["resume", "spark-map.html"],
@@ -46,6 +46,7 @@ module.exports = async function pageGate(req, res) {
   const [group, file] = page;
   res.setHeader("Cache-Control", "private, no-store");
   let pass = !enabled(); // 설정 전에는 잠그지 않음
+  if (!pass) pass = (await readModes())[group] === "free"; // 어드민에서 '누구나 사용'으로 둔 묶음
   if (!pass) {
     const mine = readGrants(req)[group];
     pass = Boolean(mine && (mine.id === "admin" || (await stillOk(mine.id, group)))); // admin 쿠키는 관리자 로그인으로만 발급

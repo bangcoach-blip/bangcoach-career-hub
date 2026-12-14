@@ -151,11 +151,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--g)}
     const t0 = k.tools.find((t) => t.slug === pick);
     $("hTitle").textContent = t0 ? `${t0.title}, 이런 결과를 얻어요` : `${k.name} 도구로 이런 결과를 얻어요`;
     $("gLead").textContent = k.lead + " 사진을 누르면 크게 볼 수 있어요.";
-    $("gNote").textContent = granted[g] ? `승인됨 · ${day(granted[g].until)}까지` : "";
+    $("gNote").textContent = granted[g] ? (granted[g].free ? "지금은 누구나 사용" : `승인됨 · ${day(granted[g].until)}까지`) : "";
     $("fLead").textContent = `${k.name} 도구 ${k.tools.length}개를 신청합니다. 승인되면 메일로 30일 사용 코드가 가요.`;
     const gr = $("granted");
     gr.classList.toggle("on", Boolean(granted[g]));
-    gr.innerHTML = granted[g] ? `<b>이미 승인됐어요.</b> ${day(granted[g].until)}까지 쓸 수 있어요. 아래 카드의 [도구 열기]를 누르세요.` : "";
+    gr.innerHTML = granted[g] ? (granted[g].free ? "<b>지금은 신청 없이 누구나 쓸 수 있어요.</b> 아래 카드의 [도구 열기]를 누르세요." : `<b>이미 승인됐어요.</b> ${day(granted[g].until)}까지 쓸 수 있어요. 아래 카드의 [도구 열기]를 누르세요.`) : "";
     $("grid").innerHTML = k.tools.map((t) => {
       const open = granted[g];
       const href = t.slug === "spark-map" ? "/spark-map.html" : `/tools/${t.slug}.html`;

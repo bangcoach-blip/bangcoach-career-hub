@@ -1,11 +1,11 @@
 // 도구 사용 신청·승인 창구 (api/access.js가 /api/grant 요청을 이 파일로 넘깁니다)
-//   GET  /api/grant                → 지금 열린 묶음 { groups: { resume: { until } } }
+//   GET  /api/grant                → 지금 열린 묶음 { groups: { resume: { until } } } ('누구나 사용' 묶음은 { free: true })
 //   GET  /api/grant?g=&c=          → 메일의 [도구 열기] 링크: 코드 확인 후 쿠키를 주고 도구로 이동
 //   GET  /api/grant?open=resume|interview → 관리자 로그인 상태면 쿠키를 주고 바로 도구로 이동
 //   GET  /api/grant?sweep=1        → 노션에서 '승인'으로 바뀐 신청에 코드 메일 발송(주기 실행용, 여러 번 불려도 안전)
 //   POST /api/grant {action:"apply", name, email, org, purpose, group}
 //   POST /api/grant {action:"code", code, group?}
-const { GROUPS, enabled, apply, sweep, findByCode, cookieFor, readGrants } = require("./_grant");
+const { GROUPS, enabled, apply, sweep, findByCode, cookieFor, readGrants, readModes } = require("./_grant");
 const { isAdmin } = require("./_admin-auth");
 const ADMIN_DAYS = 30; // 관리자(방코치)는 신청 없이 모든 도구를 씀: 관리자 로그인 상태면 두 묶음 쿠키를 자동 발급
 
@@ -51,6 +51,8 @@ module.exports = async function handler(req, res) {
       sweep(false).catch(() => {}); // 방문이 있을 때마다 승인 대기 메일도 확인
       const groups = {};
       for (const [g, v] of Object.entries(grants)) groups[g] = { until: v.until };
+      const modes = await readModes();
+      for (const g of Object.keys(GROUPS)) if (modes[g] === "free" && !groups[g]) groups[g] = { until: null, free: true }; // 누구나 사용
       return res.status(200).json({ groups });
     }
 
