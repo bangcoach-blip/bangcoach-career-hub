@@ -205,6 +205,24 @@ td input[type=checkbox]{width:17px;height:17px;accent-color:var(--blue)}
 .nums{display:flex;flex-wrap:wrap;gap:6px}
 .nums span{font-size:13px;background:#fff;border:1px solid var(--blue-2);border-radius:8px;padding:4px 10px;color:var(--ink)}
 .nums span b{font-weight:600;color:var(--blue);margin-right:6px}
+/* 경험 카드 SPARK 색 */
+.xc .sec{--c:#1b4d38;--t:#eef6f1;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,var(--t),#fff 75%);border-left:4px solid var(--c)}
+.xc .sec>b{background:var(--c);color:#fff;box-shadow:0 2px 6px -2px var(--c)}
+.xc .sec.c-s{--c:#2563eb;--t:#eff6ff}.xc .sec.c-p{--c:#e11d48;--t:#fff1f2}.xc .sec.c-a{--c:#7c3aed;--t:#f5f3ff}
+.xc .sec.c-r{--c:#059669;--t:#ecfdf5}.xc .sec.c-k{--c:#d97706;--t:#fffbeb}.xc .sec.c-i{--c:#ea580c;--t:#fff7ed}
+.xc .sec.c-q{--c:#0891b2;--t:#ecfeff}.xc .sec.c-n{--c:#4f46e5;--t:#eef2ff}
+.xc .sec.c-a .stp{border-left-color:#ddd6fe}.xc .sec.c-a .stp::before{border-color:#7c3aed;color:#7c3aed}
+.xc .sec.c-q .quote{border-left-color:#67e8f9}
+.xc .sec.c-n .nums span{border-color:#c7d2fe}.xc .sec.c-n .nums span b{color:#4f46e5}
+.xc .no{display:inline-block;background:linear-gradient(90deg,#2563eb,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xc details.narr{border:1.5px solid #c7d2fe;border-radius:12px;background:#f8faff;overflow:hidden}
+.xc details.narr>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 16px;font-size:16px;font-weight:800;color:#3730a3}
+.xc details.narr>summary::-webkit-details-marker{display:none}
+.xc details.narr>summary::before{content:"▸";font-size:15px;transition:transform .15s}
+.xc details.narr[open]>summary::before{transform:rotate(90deg)}
+.xc details.narr>summary em{font-style:normal;font-size:13px;font-weight:700;color:#fff;background:#4f46e5;border-radius:999px;padding:2px 10px;margin-left:auto}
+.xc details.narr>summary:hover{background:#eef2ff}
+.xc details.narr>p{margin:0;padding:4px 18px 16px;font-size:15.5px;line-height:1.85;color:var(--ink)}
 /* flow */
 .fbar{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px;margin:4px 0 10px}
 .fbar i{display:block;height:100%;background:var(--blue)}
@@ -2142,7 +2160,7 @@ function expCard(e,inWork,on){
   var LBL={S:"상황",P:"문제·목표",A:"행동",R:"결과",K:"배운 점"};
   (function(){})();
     var sp=e.spark||{},ck=e.check||{},steps=e.steps||[];
-    function sec(k,body){return body?'<div class="sec"><b>'+k+'</b><div>'+body+'</div></div>':'';}
+    function sec(k,body,c){return body?'<div class="sec'+(c?' c-'+c:'')+'"><b>'+k+'</b><div>'+body+'</div></div>':'';}
     var act=steps.length?'<div class="steps">'+steps.map(function(t,i){return '<div class="stp" data-n="'+(i+1)+'"><h4>\''+esc(t.name)+'\'</h4><dl>'+
         (t.did?'<dt>한 일</dt><dd>'+mark(t.did)+'</dd>':'')+(t.why?'<dt>고른 이유</dt><dd>'+mark(t.why)+'</dd>':'')+(t.alt&&t.alt!=="-"?'<dt>다른 방법</dt><dd>'+mark(t.alt)+'</dd>':'')+(t.result?'<dt>그 결과</dt><dd>'+mark(t.result)+'</dd>':'')+'</dl></div>';}).join("")+'</div>'+
         (e.hurdle?'<div style="margin-top:8px;font-size:13.5px"><b style="font-size:12px;color:var(--soft)">어려웠던 점 </b>'+mark(e.hurdle)+'</div>':''):mark(sp.A);
@@ -2159,13 +2177,13 @@ function expCard(e,inWork,on){
       (fl4?'<span class="'+(fo===fl4?"":"no")+'">상황→문제→행동→결과→배운 점 연결 '+fo+'/'+fl4+'</span>':'')+'</div>':'';
     return '<article class="panel xc'+(on?" on":"")+'"'+(inWork?'':' id="x-'+esc(e.id)+'"')+'><div class="hd" style="display:flex;justify-content:space-between;gap:10px"><div><div class="no">경험 '+esc(e.no)+'</div><h3>'+esc(nm(e))+(e._edited?'<span class="xedited">내가 고침</span>':'')+'</h3><div class="when">'+esc((e.alias&&e.title!==e.alias?e.title+" · ":"")+(e.when||""))+'</div></div><div style="display:flex;gap:8px;align-items:flex-start">'+(inWork?'':'<button type="button" class="btn xed-btn" data-xe="open">✎ 수정</button>')+st(e.status)+'</div></div>'+
       depthHtml(e)+
-      '<div class="spark" style="gap:12px">'+sec(LBL.S,mark(sp.S))+sec(LBL.P,mark(sp.P))+sec(LBL.A,act)+sec(LBL.R,mark(sp.R))+sec(LBL.K,mark(sp.K)+(e.later&&e.later!=="-"?'<div style="margin-top:6px;font-size:13.5px"><b style="font-size:12px;color:var(--soft)">이후 적용 </b>'+mark(e.later)+'</div>':''))+
-      sec("생각·감정",inner)+sec("주고받은 말",quotes)+sec("숫자로 보면",nums)+'</div>'+
+      '<div class="spark" style="gap:12px">'+sec(LBL.S,mark(sp.S),'s')+sec(LBL.P,mark(sp.P),'p')+sec(LBL.A,act,'a')+sec(LBL.R,mark(sp.R),'r')+sec(LBL.K,mark(sp.K)+(e.later&&e.later!=="-"?'<div style="margin-top:6px;font-size:13.5px"><b style="font-size:12px;color:var(--soft)">이후 적용 </b>'+mark(e.later)+'</div>':''),'k')+
+      sec("생각·감정",inner,"i")+sec("주고받은 말",quotes,"q")+sec("숫자로 보면",nums,"n")+'</div>'+
       (e.apply?'<div class="applyl"><span class="k" style="display:block">직무 적용</span>'+esc(e.apply)+'</div>':'')+
       (jl.length?'<div><div class="k">직무 역량과의 연결</div><div class="chips">'+jl.slice().sort(function(a,b){return b.level-a.level;}).map(function(l){return fchip(l.factor,l.level,l.assumed);}).join("")+'</div></div>':'')+
       chk+
       (e.note?'<div class="xnote"><b>내가 덧붙인 내용</b>'+esc(e.note)+'</div>':'')+
-      (e.narrative?'<details><summary>경험 원고 보기 · '+e.narrative.replace(/\s*\[가정\]/g,"").length+'자</summary><p>'+mark(e.narrative)+'</p></details>':'')+
+      (e.narrative?'<details class="narr"><summary>경험 원고 보기 <em>'+e.narrative.replace(/\s*\[가정\]/g,"").length+'자</em></summary><p>'+mark(e.narrative)+'</p></details>':'')+
       (inWork?'':xEditHtml(e))+
     '</article>';
 }
