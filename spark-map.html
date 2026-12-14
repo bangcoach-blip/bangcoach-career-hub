@@ -441,6 +441,128 @@ dialog::backdrop{background:rgba(21,33,26,.35)}
   details>*{display:block}
   h2{break-after:avoid}
 }
+/* ===== 여정 대시보드 ===== */
+.jr{margin-top:22px;border-radius:20px;background:linear-gradient(160deg,#0f3324 0%,#1b4d38 62%,#235f44 100%);color:#fff;padding:26px 28px 24px;position:relative;box-shadow:0 18px 40px rgba(15,51,36,.22)}
+.jr::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(640px 260px at 88% -12%,rgba(159,211,180,.28),transparent 70%);pointer-events:none}
+.jr-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px;align-items:flex-end;position:relative}
+.jr-top small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:#9fd3b4;margin-bottom:4px}
+.jr-top h3{margin:0;font-size:24px;letter-spacing:-.02em;line-height:1.3}
+.jr-top p{margin:4px 0 0;font-size:13.5px;color:#c9e7d4}
+.jr-prog{min-width:240px;flex:1;max-width:420px}
+.jr-prog .row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#c9e7d4;margin-bottom:6px}
+.jr-prog .row b{color:#fff;font-size:22px}
+.jr-prog .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.jr-prog .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9fd3b4,#e8f7a8);animation:jrBar 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes jrBar{from{width:0}}
+.jr-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px;position:relative}
+.jr-kpi div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:11px 14px}
+.jr-kpi b{display:block;font-size:24px;line-height:1.15}
+.jr-kpi b small{font-size:13px;font-weight:600;color:#c9e7d4;margin-left:2px}
+.jr-kpi span{font-size:12.5px;color:#c9e7d4}
+.jr-map{position:relative;margin-top:14px;height:300px}
+.jr-map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.jr-path{fill:none;stroke:rgba(255,255,255,.13);stroke-width:16;stroke-linecap:round}
+.jr-path2{fill:none;stroke:rgba(159,211,180,.55);stroke-width:2;stroke-linecap:round;stroke-dasharray:2 9}
+.jr-draw{fill:none;stroke:#e8f7a8;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:jrDraw 1.8s .25s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes jrDraw{to{stroke-dashoffset:var(--to,0)}}
+.jr-stop{position:absolute;transform:translate(-50%,-23px);display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;color:#fff;cursor:pointer;font:inherit;padding:0;width:132px;opacity:0;animation:jrPop .45s cubic-bezier(.2,.9,.3,1.3) forwards}
+@keyframes jrPop{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+.jr-stop .dot{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;background:#fff;color:#0f3324;box-shadow:0 0 0 5px rgba(255,255,255,.14),0 8px 18px rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s}
+.jr-stop.ok .dot{background:#e8f7a8}.jr-stop.warn .dot{background:#fde68a}.jr-stop.bad .dot{background:#fecaca}
+.jr-stop:hover .dot,.jr-stop.on .dot{transform:scale(1.12)}
+.jr-stop.on .dot{box-shadow:0 0 0 5px #9fd3b4,0 8px 22px rgba(0,0,0,.3)}
+.jr-stop:focus-visible{outline:none}.jr-stop:focus-visible .dot{box-shadow:0 0 0 4px #fff,0 0 0 7px #9fd3b4}
+.jr-stop .lb{font-size:13px;font-weight:700;line-height:1.3;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.jr-stop .sc{font-size:11.5px;color:#c9e7d4}
+.jr-end{position:absolute;transform:translate(-50%,-50%);text-align:center;font-size:12px;color:#c9e7d4;width:130px;line-height:1.35}
+.jr-end b{display:block;color:#fff;font-size:13px}
+.jr-end i{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.14);font-style:normal;font-size:12px;font-weight:800;color:#e8f7a8;margin-bottom:4px}
+.jr-hint{position:absolute;left:0;bottom:-2px;font-size:12px;color:#9fd3b4}
+.jr-pop{position:absolute;z-index:6;width:340px;max-width:92%;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 20px 44px rgba(0,0,0,.3);padding:14px 16px 12px;animation:jrIn .22s ease-out}
+@keyframes jrIn{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+.jr-pop h4{margin:0 26px 2px 0;font-size:15.5px;line-height:1.35}
+.jr-pop .meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+.jr-tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-bottom:9px}
+.jr-tabs button{border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--muted);padding:6px 8px;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
+.jr-tabs button.on{color:var(--blue);border-color:var(--blue)}
+.jr-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.45}
+.jr-list li{display:flex;gap:8px;align-items:flex-start}
+.jr-list .ck{flex:none;width:18px;height:18px;border-radius:5px;border:1.5px solid var(--rule-2);display:grid;place-items:center;font-size:11px;font-weight:800;margin-top:1px;color:transparent}
+.jr-list li.y .ck{background:var(--blue);border-color:var(--blue);color:#fff}
+.jr-list li.y{color:var(--ink-2)}
+.jr-list .tg{margin-left:auto;flex:none;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:#fef3c7;color:#92400e}
+.jr-list .tg.ok{background:var(--blue-tint);color:var(--blue)}
+.jr-pane[hidden]{display:none}
+.jr-pop .go{margin-top:11px;display:flex;gap:6px;justify-content:flex-end}
+.jr-pop .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:20px;line-height:1;color:var(--soft);cursor:pointer;padding:4px}
+@media (max-width:760px){
+ .jr{padding:20px 16px}
+ .jr-top h3{font-size:20px}
+ .jr-kpi{grid-template-columns:repeat(2,1fr)}
+ .jr-map{height:auto;display:flex;flex-direction:column;gap:8px;padding:6px 0 4px}
+ .jr-map svg,.jr-hint{display:none}
+ .jr-map::before{content:"";position:absolute;left:22px;top:24px;bottom:24px;border-left:3px dashed rgba(159,211,180,.45)}
+ .jr-stop,.jr-end{position:relative;transform:none;left:auto!important;top:auto!important;width:auto;flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;animation:none;opacity:1}
+ .jr-end{display:flex;align-items:center}
+ .jr-end i{margin:0;flex:none;width:46px;height:46px;border-radius:50%}
+ .jr-stop .dot{flex:none}
+ .jr-stop .lb{text-align:left}
+ .jr-stop .sc{margin-left:auto}
+ .jr-pop{position:relative;left:auto!important;top:auto!important;bottom:auto!important;width:100%;max-width:none;animation:none}
+}
+@media (prefers-reduced-motion:reduce){.jr-prog .bar i,.jr-stop,.jr-pop,.xp-stage>.xc.on{animation:none;opacity:1}.jr-draw{animation:none;stroke-dashoffset:var(--to,0)}}
+/* ===== 경험 카드 넘기기 ===== */
+.xp-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.xp-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:2px 2px 6px;max-width:100%;flex:1;min-width:0}
+.xp-tabs button{flex:none;border:1px solid var(--rule-2);background:var(--paper);border-radius:99px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink-2);cursor:pointer;display:flex;gap:7px;align-items:center;transition:background .15s,color .15s,border-color .15s}
+.xp-tabs button:hover{border-color:var(--blue);color:var(--blue)}
+.xp-tabs button i{width:8px;height:8px;border-radius:50%;background:var(--soft)}
+.xp-tabs button i.ok{background:var(--ok)}.xp-tabs button i.warn{background:#f59e0b}.xp-tabs button i.bad{background:var(--bad)}
+.xp-tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.xp-nav{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);flex:none}
+.xp-nav b{color:var(--ink)}
+.xp-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule-2);background:var(--paper);font-size:20px;line-height:1;cursor:pointer;color:var(--ink);transition:border-color .15s,color .15s}
+.xp-nav button:hover{border-color:var(--blue);color:var(--blue)}
+.xp-stage>.xc{display:none}
+.xp-stage>.xc.on{display:flex;animation:xpIn .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes xpIn{from{opacity:0;translate:var(--dx,24px) 0}to{opacity:1;translate:0 0}}
+.xp-dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.xp-dots i{width:8px;height:8px;border-radius:99px;background:var(--rule-2);transition:width .2s,background .2s}
+.xp-dots i.on{width:24px;background:var(--blue)}
+.xedit{border-top:1px dashed var(--rule-2);padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.xedit .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.xedit .xf{display:none;flex-direction:column;gap:10px}
+.xedit.open .xf{display:flex}
+.xedit label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.xedit textarea{font:inherit;font-size:14px;font-weight:400;line-height:1.6;border:1px solid var(--rule-2);border-radius:10px;padding:9px 11px;resize:vertical;color:var(--ink);background:var(--paper)}
+.xedit textarea:focus{outline:2px solid var(--blue-2);border-color:var(--blue)}
+.xnote{background:#fffbeb;border-left:3px solid #f59e0b;border-radius:8px;padding:8px 12px;font-size:14px;white-space:pre-line}
+.xnote b{display:block;font-size:12px;color:#92400e}
+.xedited{font-size:11.5px;font-weight:700;color:var(--blue);background:var(--blue-tint);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+@media print{.xp-stage>.xc{display:flex!important;animation:none}.xp-head,.xp-dots,.xedit,.jr-map,.jr-pop{display:none!important}}
+/* ===== 초안 체크 ===== */
+.dr{display:flex;flex-direction:column;gap:10px}
+.dr-top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;background:var(--blue-tint);border-radius:12px;padding:11px 14px;font-size:14px;line-height:1.55}
+.dr-top b{color:var(--blue)}
+.dr-row{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:var(--paper);display:grid;grid-template-columns:1fr auto;gap:6px 12px;transition:border-color .2s,background .2s}
+.dr-row h5{margin:0;font-size:13px;color:var(--blue);grid-column:1}
+.dr-row .tx{grid-column:1;font-size:14.5px;line-height:1.7}
+.dr-row .tx ol{margin:0;padding-left:20px}
+.dr-row .ok{grid-column:2;grid-row:1/3;align-self:start;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--blue);cursor:pointer;white-space:nowrap;padding:7px 12px;border-radius:99px;background:var(--blue-tint);min-height:36px}
+.dr-row .ok input{width:18px;height:18px;margin:0;accent-color:var(--blue)}
+.dr-row textarea{grid-column:1/3;display:none;font:inherit;font-size:14px;line-height:1.6;border:1px solid #f59e0b;border-radius:10px;padding:9px 11px;resize:vertical;background:#fff;color:var(--ink)}
+.dr-row.off{border-color:#f59e0b;background:#fffbeb}
+.dr-row.off textarea{display:block}
+.dr-row.off .ok{background:#fef3c7;color:#92400e}
+.dr-more{border:1px solid var(--rule);border-radius:12px;padding:10px 14px;background:#f6f8f5}
+.dr-more>summary{font-size:13.5px}
+.dr-more[open]>summary{margin-bottom:10px}
+@media (max-width:560px){.dr-row{grid-template-columns:1fr}.dr-row .ok{grid-column:1;grid-row:auto;justify-self:start}}
+/* ===== 이력서 채움 ===== */
+.rvfill{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px 16px;font-size:13.5px;color:var(--muted)}
+.rvfill .bar{flex:1;min-width:160px;height:8px;border-radius:99px;background:var(--blue-2);overflow:hidden}
+.rvfill .bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.rvfill b{color:var(--ink);font-size:16px}
 </style>
 <!-- jsonld:start -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "SPARK 경험 지도", "url": "https://bangcoach-ai-career-site.vercel.app/spark-map.html", "description": "내 경험을 SPARK 방식으로 정리하고, 지원 직무와 자기소개서 항목에 어떤 경험을 쓸지 한눈에 연결하는 취업 준비 도구입니다.", "applicationCategory": "EducationalApplication", "operatingSystem": "웹 브라우저", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Person", "name": "방영황", "alternateName": "방코치", "url": "https://bangcoach-ai-career-site.vercel.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "방코치 홈", "item": "https://bangcoach-ai-career-site.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "취업 도구", "item": "https://bangcoach-ai-career-site.vercel.app/tools/guide.html"}, {"@type": "ListItem", "position": 3, "name": "SPARK 경험 지도", "item": "https://bangcoach-ai-career-site.vercel.app/spark-map.html"}]}]}</script>
@@ -628,6 +750,7 @@ STEP 8 이력서 만들기 _ 정리한 경험 + 산업·기업·직무 자료 �
 
 2-1. 한 경험의 진행 순서
 ① 초안 + 깊이 점검 + 타겟 연결 + 깊이 질문 → ② 학생 답변 → ③ 확정본 + 다음 경험 초안
+- 학생이 처음부터 많이 쓰다 지치지 않도록, 초안은 원문에 없는 빈 곳을 [가정]으로 미리 채운 완성형(재료 분량 800자 가능 수준)으로 씁니다. 학생은 "맞아요" 또는 고칠 칸만 답하면 되고, 깊이 질문은 답하지 않아도 되는 선택 질문입니다.
 첫 경험만 초안으로 시작하고, 두 번째 경험부터는 "이전 경험 확정본 + 다음 경험 초안"을 한 응답에 함께 출력합니다.
 
 2-2. 초안 출력 형식
@@ -704,6 +827,8 @@ STEP 8 이력서 만들기 _ 정리한 경험 + 산업·기업·직무 자료 �
 나. 질문 → 연결 항목: 자소서 항목 이름 / 연결 요인: 〔분류〕 이름
 
 [선택해주세요]
+0. 맞아요: 초안이 내 경험과 맞으면 "맞아요"만 적어주세요. 그대로 확정하고 다음 경험으로 넘어갑니다.
+   고칠 칸만 있으면 칸 이름과 내용만 적어주세요. 예: "결과: 폐기 14개 → 5개, 나머지는 맞아요"
 1. 답하기: [깊이 질문] 번호에 맞춰 기억나는 만큼 적어주세요. 짧아도 됩니다.
 2. 넘어감: 답하지 않은 칸은 [가정]으로 채우고 다음 경험으로 넘어갑니다.
 "넘어감", "가상으로", "몰라요", "패스"는 모두 2번으로 처리합니다. 번호별로 섞어서 답해도 됩니다. 예: "1번은 점장님이 '품절 나면 어떡해'라고 했다, 나머지는 넘어감"
@@ -1365,13 +1490,62 @@ function hero(){
   return '<div class="hero"><p class="eyebrow">'+esc([m.date,m.name,basic?"기본 경험 분석":"기업별 경험 분석"].filter(Boolean).join(" · "))+'</p>'+
   '<h1>내 경험이 <span>'+esc(basic?(m.job&&m.job!=="미정"?m.job:"지원 직무"):(m.company&&m.company!=="미정"?m.company:"지원 기업"))+'</span>에<br>얼마나 준비되어 있을까요</h1>'+
   '<div class="target">'+(m.industry&&m.industry!=="미정"?'<b><em>산업</em>'+esc(m.industry)+'</b>':'')+(!basic&&m.company&&m.company!=="미정"?'<b><em>기업</em>'+esc(m.company)+'</b>':'')+'<b><em>직무</em>'+esc(m.job||"미정")+'</b></div>'+
-  '<div class="stats">'+
-   '<div class="panel stat"><div class="n">'+exps.length+'<small>개</small></div><div class="l">정리한 경험</div></div>'+
-   '<div class="panel stat ok"><div class="n">'+ready+'<small>/'+items.length+'</small></div><div class="l">바로 쓸 수 있는 항목</div></div>'+
-   '<div class="panel stat warn"><div class="n">'+bend+'<small>개</small></div><div class="l">각도를 바꾸면 쓸 수 있는 항목</div></div>'+
-   '<div class="panel stat bad"><div class="n">'+gaps+'<small>개</small></div><div class="l">아직 쓸 경험이 없는 항목</div></div>'+
-  '</div></div>';
+  journey()+'</div>';
 }
+
+/* ---------- 여정 대시보드 ---------- */
+var JR=-1;
+function expsList(){return (D.experiences||[]).filter(function(e){return e.spark;});}
+function journey(){
+  var ex=expsList();if(!ex.length)return "";
+  var m=D.meta||{},items=D.items||[],basic=m.mode==="basic";
+  var sc=ex.map(function(e){return expScore(e);}),avg=Math.round(sc.reduce(function(a,b){return a+b;},0)/sc.length);
+  var cov=items.length?Math.round(items.reduce(function(a,q){return a+(q.status==="바로 사용"?1:q.status==="공백"?0:.6);},0)/items.length*100):avg;
+  var tot=Math.round(avg*.6+cov*.4),ready=items.filter(function(q){return q.status==="바로 사용";}).length,open=0;
+  ex.forEach(function(e){arr(e.assumptions).forEach(function(a){if(!a.confirmed)open++;});});
+  var W=1000,N=ex.length,P=[[40,222]];
+  ex.forEach(function(e,i){P.push([N>1?150+i*(700/(N-1)):500,i%2?212:88]);});
+  P.push([960,N%2?212:88]);
+  var d="M"+P[0][0]+" "+P[0][1];
+  for(var i=1;i<P.length;i++){var a=P[i-1],b=P[i],dx=(b[0]-a[0])/2;d+=" C"+(a[0]+dx)+" "+a[1]+" "+(b[0]-dx)+" "+b[1]+" "+b[0]+" "+b[1];}
+  var who=m.name?esc(m.name)+"님의 ":"내 ";
+  var goal=basic?(m.job&&m.job!=="미정"?m.job:"지원 직무"):[m.company&&m.company!=="미정"?m.company:"",m.job&&m.job!=="미정"?m.job:""].filter(Boolean).join(" · ")||"지원";
+  var stops=ex.map(function(e,i){var p=P[i+1],L=scoreLab(sc[i]);
+    return '<button type="button" class="jr-stop '+L[1]+'" data-js="'+i+'" style="left:'+(p[0]/W*100)+'%;top:'+p[1]+'px;animation-delay:'+(0.35+i*0.12)+'s" aria-label="'+esc((e.alias||e.title)+" "+sc[i]+"점 "+L[0])+'"><span class="dot">'+esc(e.no||String(i+1).padStart(2,"0"))+'</span><span class="lb">'+esc(e.alias||e.title)+'</span><span class="sc">'+sc[i]+'점 · '+L[0]+'</span></button>';}).join("");
+  return '<div class="jr" id="journey"><div class="jr-top"><div><small>EXPERIENCE JOURNEY</small><h3>'+who+'경험 여정</h3><p>출발부터 '+esc(goal)+'까지, 정리한 경험 '+N+'개가 이렇게 이어집니다. 지점을 누르면 점검표가 열려요.</p></div>'+
+    '<div class="jr-prog"><div class="row"><span>지원 준비도</span><b>'+tot+'%</b></div><div class="bar"><i style="width:'+tot+'%"></i></div></div></div>'+
+    '<div class="jr-kpi"><div><b>'+N+'<small>개</small></b><span>정리한 경험</span></div><div><b>'+avg+'<small>점</small></b><span>경험 평균 완성도</span></div><div><b>'+(items.length?ready+'<small>/'+items.length+'</small>':'-')+'</b><span>바로 쓸 자소서 항목</span></div><div><b>'+open+'<small>곳</small></b><span>내가 확인할 AI 짐작</span></div></div>'+
+    '<div class="jr-map"><svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path class="jr-path" d="'+d+'" vector-effect="non-scaling-stroke"/><path class="jr-path2" d="'+d+'" vector-effect="non-scaling-stroke"/><path class="jr-draw" d="'+d+'" pathLength="1" style="--to:'+(1-tot/100).toFixed(3)+'" vector-effect="non-scaling-stroke"/></svg>'+
+    '<div class="jr-end" style="left:4%;top:222px"><i>출발</i><b>경험 자료</b>'+N+'개 경험 발견</div>'+stops+
+    '<div class="jr-end" style="left:96%;top:'+P[P.length-1][1]+'px"><i>GOAL</i><b>'+esc(goal)+'</b>준비도 '+tot+'%</div><span class="jr-hint">● 연두 완성 · 노랑 보강 필요 · 분홍 재료 부족</span></div></div>';
+}
+function jrItems(e){return (D.items||[]).filter(function(q){return arr(q.primary).indexOf(e.id)>=0||arr(q.secondary).indexOf(e.id)>=0;});}
+function jrPop(i){
+  var e=expsList()[i];if(!e)return "";
+  var ck=e.check||{},fl=String(ck.flow||""),fo=fl.split("").filter(function(c){return c==="○";}).length,open=arr(e.assumptions).filter(function(a){return !a.confirmed;}).length;
+  function li(y,t,tag,ok){return '<li class="'+(y?"y":"")+'"><span class="ck">✓</span><span>'+t+'</span>'+(tag?'<span class="tg'+(ok?" ok":"")+'">'+tag+'</span>':'')+'</li>';}
+  var c1=li(ck.goal==="○","목표가 분명해요")+li(ck.result==="○","결과에 근거(숫자·반응)가 있어요")+li(fl&&fo===fl.length,"상황→문제→행동→결과→배운 점이 이어져요",fl?fo+"/"+fl.length:"",fl&&fo===fl.length)+
+    li(arr(e.steps).length>=2,"행동을 단계로 나눴어요",arr(e.steps).length+"단계",true)+li(arr(e.numbers).length>0,"숫자로 보여줘요",arr(e.numbers).length?arr(e.numbers).length+"개":"",true)+
+    li(arr(e.inner).length>=2,"그때의 생각·감정이 담겼어요")+li(!open,"AI가 짐작한 문장을 확인했어요",open?"확인 "+open+"곳":"");
+  var JOB={"직무 과업":1,"직무 역량":1},ls=arr(e.links).filter(function(l){return F[l.factor];}).sort(function(a,b){return b.level-a.level;});
+  var LV={3:"직접 증명",2:"비슷한 경험",1:"맥락"};
+  var c2=ls.length?ls.slice(0,7).map(function(l){var f=F[l.factor];return li(l.level>=2,'<b>'+esc(f.name)+'</b> <small style="color:var(--muted)">'+esc(f.group)+'</small>',LV[l.level]||"",l.level>=2);}).join(""):'<li>아직 연결된 요인이 없어요</li>';
+  var its=jrItems(e),c3=its.length?its.map(function(q){return li(arr(q.primary).indexOf(e.id)>=0,esc(q.name),arr(q.primary).indexOf(e.id)>=0?"주 경험":"보조",arr(q.primary).indexOf(e.id)>=0);}).join(""):'<li>아직 이 경험을 쓸 항목이 정해지지 않았어요</li>';
+  return '<div class="jr-pop" role="dialog" aria-label="'+esc(e.alias||e.title)+' 점검표"><button type="button" class="x" data-jx aria-label="닫기">×</button><h4>'+esc(e.alias||e.title)+'</h4><div class="meta">'+esc(e.when||"")+' · '+expScore(e)+'점 · '+scoreLab(expScore(e))[0]+'</div>'+
+    '<div class="jr-tabs"><button type="button" class="on" data-jt="0">정리 점검</button><button type="button" data-jt="1">연결 역량</button><button type="button" data-jt="2">쓰일 항목</button></div>'+
+    '<ul class="jr-list jr-pane">'+c1+'</ul><ul class="jr-list jr-pane" hidden>'+c2+'</ul><ul class="jr-list jr-pane" hidden>'+c3+'</ul>'+
+    '<div class="go"><button type="button" class="btn primary" data-jgo="'+i+'">경험 카드 보기 →</button></div></div>';
+}
+function jrClose(){var p=document.querySelector("#journey .jr-pop");if(p)p.remove();document.querySelectorAll("#journey .jr-stop.on").forEach(function(b){b.classList.remove("on");});JR=-1;}
+function jrOpen(i,btn){
+  var same=JR===i;jrClose();if(same)return;JR=i;btn.classList.add("on");
+  var t=document.createElement("div");t.innerHTML=jrPop(i);var p=t.firstChild;
+  var x=parseFloat(btn.style.left),y=parseFloat(btn.style.top);
+  p.style.left="calc("+Math.min(Math.max(x,17),83)+"% - 170px)";
+  if(y>150){p.style.bottom=(300-y+34)+"px";}else{p.style.top=(y+62)+"px";}
+  btn.insertAdjacentElement("afterend",p);
+}
+function jrTab(b){var p=b.closest(".jr-pop"),k=+b.getAttribute("data-jt");p.querySelectorAll(".jr-tabs button").forEach(function(x,j){x.classList.toggle("on",j===k);});p.querySelectorAll(".jr-pane").forEach(function(x,j){x.hidden=j!==k;});}
 /* ---------- 0. final setup ---------- */
 function setups(){
   var items=D.items||[],exps=(D.experiences||[]).filter(function(e){return e.spark;});
@@ -1755,7 +1929,7 @@ function depthHtml(e){
   return '<div><div class="depth"><span class="bar"><i class="on"></i><i class="'+(lv>=2?"on":"")+'"></i><i class="'+(lv>=3?"on":"")+'"></i></span>정리 깊이 <b>'+GL[lv]+'</b></div>'+
     ((d.lacks||[]).length?'<div class="lacks">더 담으면 좋은 내용 · '+esc(d.lacks.join(", "))+'</div>':'')+'</div>';
 }
-function expCard(e,inWork){
+function expCard(e,inWork,on){
   var LBL={S:"상황",P:"문제·목표",A:"행동",R:"결과",K:"배운 점"};
   (function(){})();
     var sp=e.spark||{},ck=e.check||{},steps=e.steps||[];
@@ -1774,21 +1948,69 @@ function expCard(e,inWork){
       (ck.goal?'<span class="'+(ck.goal==="○"?"":"no")+'">목표 '+okx(ck.goal)+'</span>':'')+
       (ck.result?'<span class="'+(ck.result==="○"?"":"no")+'">결과 '+okx(ck.result)+'</span>':'')+
       (fl4?'<span class="'+(fo===fl4?"":"no")+'">상황→문제→행동→결과→배운 점 연결 '+fo+'/'+fl4+'</span>':'')+'</div>':'';
-    return '<article class="panel xc"'+(inWork?'':' id="x-'+esc(e.id)+'"')+'><div class="hd" style="display:flex;justify-content:space-between;gap:10px"><div><div class="no">경험 '+esc(e.no)+'</div><h3>'+esc(nm(e))+'</h3><div class="when">'+esc((e.alias&&e.title!==e.alias?e.title+" · ":"")+(e.when||""))+'</div></div>'+st(e.status)+'</div>'+
+    return '<article class="panel xc'+(on?" on":"")+'"'+(inWork?'':' id="x-'+esc(e.id)+'"')+'><div class="hd" style="display:flex;justify-content:space-between;gap:10px"><div><div class="no">경험 '+esc(e.no)+'</div><h3>'+esc(nm(e))+(e._edited?'<span class="xedited">내가 고침</span>':'')+'</h3><div class="when">'+esc((e.alias&&e.title!==e.alias?e.title+" · ":"")+(e.when||""))+'</div></div>'+st(e.status)+'</div>'+
       depthHtml(e)+
       '<div class="spark" style="gap:12px">'+sec(LBL.S,mark(sp.S))+sec(LBL.P,mark(sp.P))+sec(LBL.A,act)+sec(LBL.R,mark(sp.R))+sec(LBL.K,mark(sp.K)+(e.later&&e.later!=="-"?'<div style="margin-top:6px;font-size:13.5px"><b style="font-size:12px;color:var(--soft)">이후 적용 </b>'+mark(e.later)+'</div>':''))+
       sec("생각·감정",inner)+sec("주고받은 말",quotes)+sec("숫자로 보면",nums)+'</div>'+
       (e.apply?'<div class="applyl"><span class="k" style="display:block">직무 적용</span>'+esc(e.apply)+'</div>':'')+
       (jl.length?'<div><div class="k">직무 역량과의 연결</div><div class="chips">'+jl.slice().sort(function(a,b){return b.level-a.level;}).map(function(l){return fchip(l.factor,l.level,l.assumed);}).join("")+'</div></div>':'')+
       chk+
-
+      (e.note?'<div class="xnote"><b>내가 덧붙인 내용</b>'+esc(e.note)+'</div>':'')+
       (e.narrative?'<details><summary>경험 원고 보기 · '+e.narrative.replace(/\s*\[가정\]/g,"").length+'자</summary><p>'+mark(e.narrative)+'</p></details>':'')+
+      (inWork?'':xEditHtml(e))+
     '</article>';
 }
 function experiences(){
-  var cards=(D.experiences||[]).filter(function(e){return e.spark;}).map(function(e){return expCard(e);}).join("");
-  if(!cards)return "";
-  return '<section id="exps"><p class="eyebrow">02 · 경험 카드</p><h2>깊게 정리한 경험</h2><p class="lead">행동은 단계별로 나누고, 그때의 생각·감정, 주고받은 말, 숫자를 따로 모았습니다. 카드 아래에서 경험 원고를 볼 수 있습니다. 이 경험을 어느 항목에 어떻게 쓰는지는 아래 「항목별 경험 설계」에 있습니다.</p><div class="exps">'+cards+'</div></section>';
+  var ex=expsList();if(!ex.length)return "";
+  if(XP>=ex.length)XP=0;
+  var tabs=ex.map(function(e,i){return '<button type="button" data-xp="'+i+'" class="'+(i===XP?"on":"")+'" aria-pressed="'+(i===XP)+'"><i class="'+scoreLab(expScore(e))[1]+'"></i>'+esc(e.no||String(i+1))+' '+esc(e.alias||e.title)+'</button>';}).join("");
+  return '<section id="exps"><p class="eyebrow">02 · 경험 카드</p><h2>깊게 정리한 경험</h2><p class="lead">경험을 한 장씩 넘겨 보세요. 고치고 싶은 칸이 있으면 카드 아래 <b>이 경험 고치기</b>에서 그 칸만 바꾸거나, 떠오른 장면을 덧붙이면 됩니다. 어느 항목에 어떻게 쓰는지는 아래 「항목별 경험 설계」에 있습니다.</p>'+
+    '<div class="xp-head"><div class="xp-tabs">'+tabs+'</div><div class="xp-nav"><button type="button" data-xpm="-1" aria-label="이전 경험">‹</button><span class="xp-cnt"><b>'+(XP+1)+'</b> / '+ex.length+'</span><button type="button" data-xpm="1" aria-label="다음 경험">›</button></div></div>'+
+    '<div class="xp-stage">'+ex.map(function(e,i){return expCard(e,false,i===XP);}).join("")+'</div><div class="xp-dots">'+ex.map(function(e,i){return '<i class="'+(i===XP?"on":"")+'"></i>';}).join("")+'</div></section>';
+}
+var XP=0;
+function xpGo(i,dir){
+  var ex=expsList();if(!ex.length)return;i=(i%ex.length+ex.length)%ex.length;XP=i;
+  document.querySelectorAll("#exps .xp-stage>.xc").forEach(function(c,j){if(j===i)c.style.setProperty("--dx",(dir<0?-28:28)+"px");c.classList.toggle("on",j===i);});
+  document.querySelectorAll("#exps .xp-tabs button").forEach(function(b,j){b.classList.toggle("on",j===i);b.setAttribute("aria-pressed",String(j===i));if(j===i){var tb=b.parentNode;tb.scrollTo({left:b.offsetLeft-tb.clientWidth/2+b.clientWidth/2,behavior:"smooth"});}});
+  document.querySelectorAll("#exps .xp-dots i").forEach(function(d,j){d.classList.toggle("on",j===i);});
+  var c=document.querySelector("#exps .xp-cnt b");if(c)c.textContent=i+1;
+}
+function xEditHtml(e){
+  var o=getE(e.id)||e,sp=o.spark||{};
+  function ta(k,label,v,rows){return '<label>'+label+'<textarea data-xf="'+k+'" rows="'+(rows||3)+'">'+esc(v||"")+'</textarea></label>';}
+  return '<div class="xedit" data-xid="'+esc(e.id)+'"><div class="bar"><button type="button" class="btn" data-xe="open">✎ 이 경험 고치기 · 덧붙이기</button><span class="wnote">바꾸고 싶은 칸만 고치면 돼요. 저장하면 카드와 이력서·자소서 재료에 반영됩니다.</span></div>'+
+    '<div class="xf">'+ta("note","덧붙일 내용 (떠오른 장면, 숫자, 들은 말 무엇이든)",o.note,3)+ta("S","상황",sp.S)+ta("P","문제와 목표",sp.P)+ta("A","행동 요약",sp.A)+ta("R","결과",sp.R)+ta("K","배운 점",sp.K)+ta("apply","직무 적용",o.apply,2)+
+    '<div class="bar"><button type="button" class="btn primary" data-xe="save">저장</button>'+(AI.state==="claude"?'<button type="button" class="btn" data-xe="ai">저장하고 AI로 다시 다듬기</button>':'')+'<button type="button" class="btn ghost" data-xe="cancel">닫기</button></div></div></div>';
+}
+function xeSave(box,ai){
+  var e=getE(box.getAttribute("data-xid"));if(!e)return;e.spark=e.spark||{};
+  var L={S:"상황",P:"문제와 목표",A:"행동 요약",R:"결과",K:"배운 점",apply:"직무 적용",note:"덧붙인 내용"},ch=[];
+  box.querySelectorAll("textarea[data-xf]").forEach(function(t){var k=t.getAttribute("data-xf"),v=t.value.trim();
+    if(k==="apply"||k==="note"){if(v!==String(e[k]||"").trim()){e[k]=v;ch.push({k:k,v:v});}}
+    else if(v!==String(e.spark[k]||"").trim()){e.spark[k]=v.replace(/\s*\[가정\]/g,"");ch.push({k:k,v:v});}});
+  if(!ch.length&&!ai){toast("바뀐 내용이 없어요");return;}
+  if(ch.length)e._edited=today();
+  if(ai&&AI.state==="claude"){
+    e.answers=arr(e.answers);ch.forEach(function(c){if(c.v)e.answers.push({q:c.k==="note"?"학생이 덧붙인 내용 (알맞은 칸에 반영)":"학생이 카드에서 직접 고친 '"+L[c.k]+"' 칸 (사실로 그대로 살리고 나머지 칸을 이에 맞춘다)",a:c.v});});
+    return sparkCall(e,"fill").then(function(){toast("고친 내용으로 다시 다듬었어요");}).catch(fail);
+  }
+  commit();toast("저장했어요");
+}
+function onDashClick(ev){
+  var b=ev.target.closest&&ev.target.closest("[data-xp],[data-xpm],[data-xe],[data-js],[data-jt],[data-jx],[data-jgo]");
+  if(!b){var a=ev.target.closest&&ev.target.closest('a[href^="#x-"]');if(a){var id=a.getAttribute("href").slice(3);expsList().forEach(function(e,k){if(e.id===id)xpGo(k,1);});}
+    else if(JR>=0&&!(ev.target.closest&&ev.target.closest(".jr-pop")))jrClose();return;}
+  if(b.hasAttribute("data-xp")){var n=+b.getAttribute("data-xp");return xpGo(n,n-XP);}
+  if(b.hasAttribute("data-xpm")){var dd=+b.getAttribute("data-xpm");return xpGo(XP+dd,dd);}
+  if(b.hasAttribute("data-xe")){var box=b.closest(".xedit"),act=b.getAttribute("data-xe"),ob=box.querySelector('[data-xe="open"]');
+    if(act==="open"){box.classList.add("open");ob.hidden=true;var t=box.querySelector("textarea");if(t)t.focus();}
+    else if(act==="cancel"){box.classList.remove("open");ob.hidden=false;}
+    else xeSave(box,act==="ai");return;}
+  if(b.hasAttribute("data-js"))return jrOpen(+b.getAttribute("data-js"),b);
+  if(b.hasAttribute("data-jt"))return jrTab(b);
+  if(b.hasAttribute("data-jx"))return jrClose();
+  if(b.hasAttribute("data-jgo")){var gi=+b.getAttribute("data-jgo");jrClose();xpGo(gi,1);var sec=document.getElementById("exps");if(sec)window.scrollTo({top:sec.getBoundingClientRect().top+window.scrollY-64,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});}
 }
 function draftsOf(e){
   return (D.drafts||[]).filter(function(d){var q=Q[d.item];if(q&&q.primary[0]===e.id)return true;if(q&&q.primary.length)return false;return (d.paras||[]).some(function(p){return String(p.from||"").indexOf(e.alias||"@@")>=0;});});
@@ -1909,6 +2131,7 @@ var RVCSS=`.rv{display:flex;flex-direction:column;gap:22px}
 .rv .rvf{display:flex;gap:8px;align-items:baseline;font-size:14px;color:var(--ink,#15211a);min-width:0}
 .rv .rvf b{flex:none;font-weight:500;font-size:12px;color:var(--ink-2,#33443a);border:1px solid var(--rule-2,#cfdad2);border-radius:6px;padding:1px 8px;background:var(--paper,#fff)}
 .rv .rvf.dim span{color:var(--soft,#8a9a8f)}
+.rvf.chk span{color:#92400e;background:#fef3c7;border-radius:4px;padding:0 4px}
 .rv .rvbody{font-size:14.5px;line-height:1.75;color:var(--ink,#15211a)}
 .rv .rvbody p{margin:0}
 .rv .rvbody .t{font-weight:700;margin-bottom:6px}
@@ -1930,7 +2153,7 @@ function rvText(kind,o){
   var L=[];function b(a){rvL(a).forEach(function(s){L.push("- "+s);});}
   if(o.title&&kind!=="projects")L.push("["+o.title+"]");
   if(o.core)L.push((kind==="courses"?"핵심 학습 역량: ":"핵심 역량: ")+o.core);
-  if(kind==="career"){L.push("1. 상세 업무");b(o.details);L.push("2. 주요 성과");b(o.results);if(o.apply){L.push("3. 직무 적용 방안");b([o.apply]);}}
+  if(kind==="career"){L.push("1. 상세 업무");b(rvL(o.details).length?o.details:["[상세 업무 확인: 맡은 일·쓴 도구·팀 안 역할]"]);L.push("2. 주요 성과");b(o.results);if(o.apply){L.push("3. 직무 적용 방안");b([o.apply]);}}
   else if(kind==="projects"){var n=1;if(o.purpose){L.push((n++)+". 목적");b([o.purpose]);}if(rvL(o.roles).length){L.push((n++)+". 역할");b(o.roles);}
     var pr=arr(o.process).filter(function(p){return p&&(p.h||rvL(p.items).length);});if(pr.length){L.push((n++)+". 문제 분석 및 개선 과정");pr.forEach(function(p,i){L.push((i+1)+") "+(p.h||""));b(p.items);});}
     if(rvL(o.results).length){L.push("[성과]");b(o.results);}if(o.apply){L.push("[직무 적용]");b([o.apply]);}}
@@ -1946,7 +2169,16 @@ var RVK={career:["직장경력",[["근무처","org"],["기간","period"],["부�
   awards:["수상경력",[["상훈명","name"],["수여기관","org"],["발급일","date"]]],
   courses:["교육이수사항",[["교육명","name"],["교육기관명","org"],["기간","period"],["교육시간","hours"]]],
   activities:["학내외활동",[["활동구분","kind"],["기관 및 조직명","org"],["활동기간","period"],["역할","role"]]]};
-function rvMeta(F,o){return '<div class="rvmeta">'+F.filter(function(f){return o[f[1]];}).map(function(f){return '<div class="rvf"><b>'+esc(f[0])+'</b><span>'+esc(o[f[1]])+'</span></div>';}).join("")+'</div>';}
+function rvChk(v){return /\[[^\]]*확인[^\]]*\]/.test(String(v||""));}
+function rvMeta(F,o){return '<div class="rvmeta">'+F.map(function(f){var v=o[f[1]];if(!String(v||"").trim())return '<div class="rvf dim"><b>'+esc(f[0])+'</b><span>직접 입력</span></div>';return '<div class="rvf'+(rvChk(v)?" chk":"")+'"><b>'+esc(f[0])+'</b><span>'+esc(v)+'</span></div>';}).join("")+'</div>';}
+function rvFill(R){
+  var t=0,f=0,c=0;function one(v){t++;var x=Array.isArray(v)?rvL(v).length:String(v||"").trim();if(x){if(!Array.isArray(v)&&rvChk(v))c++;else f++;}}
+  Object.keys(RVK).forEach(function(k){arr(R[k]).filter(Boolean).forEach(function(o){RVK[k][1].forEach(function(F){one(o[F[1]]);});["core","apply"].forEach(function(x){if(k!=="awards")one(o[x]);});
+    if(k==="career"){one(o.details);one(o.results);}if(k==="projects"){one(o.purpose);one(o.roles);one(o.process);one(o.results);}if(k==="activities"){one(o.background);one(o.contents);one(o.results);}if(k==="courses")one(o.contents);if(k==="awards")one(o.role);});});
+  arr(R.education).forEach(function(o){["school","major","period","gpa","status"].forEach(function(x){one(o[x]);});});
+  one(R.summary);one(R.skills);
+  return {t:t,f:f,c:c,p:t?Math.round(f/t*100):0};
+}
 function rvBody(L){
   return '<div class="rvbody">'+L.map(function(s){var c="";
     if(RVH.test(s)||/^\d+\. /.test(s))c="h1";
@@ -1991,6 +2223,7 @@ function rvAll(R){
 function resumeSec(){
   var R=rvR();if(!R)return "";
   return '<section id="resume"><p class="eyebrow">06 · 이력서</p><h2>정리한 경험으로 만든 이력서</h2><p class="lead">채용 사이트 이력서 칸에 항목별로 붙여넣을 수 있게 정리했습니다. 경험마다 핵심 역량 → 한 일 → 성과 → 직무 적용 순서입니다. [가정]과 [확인] 표시는 실제 내용으로 고친 뒤 제출하세요.</p>'+
+    (function(){var q=rvFill(R);return '<div class="rvfill"><span>이력서 칸 채움 <b>'+q.p+'%</b></span><span class="bar"><i style="width:'+q.p+'%"></i></span><span>채운 칸 '+q.f+' · 확인할 칸 '+q.c+' · 빈 칸 '+(q.t-q.f-q.c)+'</span></div>';})()+
     '<div class="rv"><div class="rvtools"><button class="btn" type="button" data-rv="all">전체 텍스트 복사</button><button class="btn primary" type="button" data-rv="save">이력서만 HTML로 저장</button></div>'+rvInner(R,true)+'</div></section>';
 }
 function rvSave(){
@@ -2086,7 +2319,8 @@ start:{tier:"default",label:"타겟 카드와 경험 목록",rules:`[할 일] �
 - 경험이 아닌 문장: 성격·성향은 memos.성격, 관심 계기·이슈에 대한 생각은 memos.계기(관련 요인 이름을 〔분류〕 이름으로 덧붙임), 나머지는 memos.기타.
 [출력 JSON]
 {"factors":[{"id":"f1","group":"산업 흐름","kind":"","name":"","detail":"","source":"추정"}],"experiences":[{"id":"e1","no":"01","alias":"","title":"","when":"기간 / 소속 / 역할","raw":["원문 문장"],"expected":["f1"],"depth":{"grade":"300자 수준","lacks":[""]}}],"memos":{"성격":[],"계기":[],"기타":[]}}`},
-spark:{tier:"default",label:"경험 심층 정리",rules:`[할 일] 입력의 경험 하나를 심층 SPARK로 정리한다. raw(원문)와 answers(학생이 깊이 질문에 한 답)를 모두 반영한다. current가 있으면 그 정리를 고쳐 쓴다. mode가 "fill"이면 학생이 답하지 않은 빈 곳을 [가정]으로 채워 완성하고 questions와 suggest는 빈 배열로 둔다.
+spark:{tier:"default",label:"경험 초안 채우기",rules:`[할 일] 입력의 경험 하나를 심층 SPARK로 정리한다. raw(원문)와 answers(학생이 깊이 질문에 한 답, 학생이 직접 고친 칸)를 모두 반영한다. current가 있으면 그 정리를 고쳐 쓴다. 학생이 직접 고친 칸은 한 글자도 바꾸지 않고 사실로 살리며, 나머지 칸을 그 내용과 어긋나지 않게 맞춘다.
+- mode가 "draft"여도 학생은 아직 아무것도 답하지 않은 상태다. 학생이 칸마다 '이대로 적용'만 체크하고 넘어갈 수 있도록, 빈 곳을 [가정]으로 채운 바로 쓸 수 있는 완성 초안(재료 분량 800자 가능 수준, 행동 2~3단계)으로 만든다. questions는 답하지 않아도 되는 선택 질문으로 최대 3개. mode가 "fill"이면 학생이 답하지 않은 빈 곳을 [가정]으로 채워 완성하고 questions와 suggest는 빈 배열로 둔다.
 - spark.S 상황: 배경(언제·어디서·역할), 조건·제약, 그때 나의 처지. spark.P 문제와 목표: 눈에 보인 현상(숫자), 원인, 왜 내가 신경 썼나(감정, 학생 말 그대로), 목표. spark.A 행동 요약 2~3문장. spark.R 결과: 숫자 전후, 주변 반응(들은 말), 목표 대비, 아쉬움. spark.K 배운 점: 이 경험의 의도(무엇을 하려 했고 무엇에 막혔는지)에 맞춰, 그때 깨달은 점과 그 뒤 달라진 행동을 1~2문장으로(공통 규칙 9). 각 칸 2~5문장.
 - steps: 행동을 단계별로. name(장면 이름 2~8자), did(한 일, 구체 명사), why(무엇을 보고 이렇게 했나), alt(떠올렸지만 고르지 않은 방법과 이유, 없으면 "-"), result(그 결과, 다음 단계의 계기면 그 연결). 단계 사이는 '앞 단계 결과 → 다음 단계 계기'로 이어진다.
 - hurdle 어려웠던 점과 넘은 방법. inner [{"type":"생각|감정|고민","text":""}] 장면마다 1줄. 가정이면 '~했을 것입니다'가 아니라 '~라는 생각이 들었습니다' 같은 단정형으로 쓰고 [가정]. quotes 그때 한 말·들은 말·속으로 한 말 1~3개("누구: \\"말\\"" 형식). 학생이 말하지 않았으면 그 상황에서 오갔을 법한 짧은 일상 대사로 채우고 끝에 [가정]. 성과·칭찬을 대사로 만들지 않는다. numbers [{"label":"","value":""}]. later 이 기준을 다른 경험에서 다시 쓴 장면. apply 직무 적용 한 줄.
@@ -2176,7 +2410,9 @@ resume:{tier:"complex",label:"이력서",rules:`[할 일] 정리된 경험(exper
 - courses: core 핵심 학습 역량 → contents 배운 지식·도구·실습 3~5줄 → apply 실무 적용.
 - awards: name, org, date → role 수상 과정에서 맡은 역할 1~2줄 → contrib 기여도.
 - role(참여역할·역할 칸)은 "역할 / 한 일 요약" 한 줄. title은 [ ] 안에 들어갈 결과물 중심 제목(예: 명절 배송 운영 및 고객 컴플레인 대응).
-- 문체: 개조식 명사형 종결(~확인, ~수행, ~설정, ~개선, ~협의). 한 줄에 한 행동을 쓰고, 무엇을 보고 그렇게 했는지가 드러나게 쓴다. 학생이 쓴 구체 명사(도구, 대상, 수량)를 살린다. "다양한", "적극적으로", "원활한", "성공적으로" 같은 흐린 말과 "~에 기여", "역량 강화" 같은 빈말은 쓰지 않는다. 항목 하나는 공백 포함 400~900자로, 너무 길게 늘이지 않는다.
+- 문체: 개조식 명사형 종결(~확인, ~수행, ~설정, ~개선, ~협의). 한 줄에 한 행동을 쓰고, 무엇을 보고 그렇게 했는지가 드러나게 쓴다. 학생이 쓴 구체 명사(도구, 대상, 수량)를 살린다. "다양한", "적극적으로", "원활한", "성공적으로" 같은 흐린 말과 "~에 기여", "역량 강화" 같은 빈말은 쓰지 않는다. 항목 하나는 공백 포함 600~1000자로 쓴다.
+- 칸 채우기(가장 중요): 출력 JSON의 모든 키를 채운다. 빈 문자열("")이나 빈 배열([])을 남기지 않는다. 내용 칸(title, core, task, dept, position, kind, role, details, roles, process, contents, results, apply)은 정리본의 행동 단계(steps), 숫자(numbers), 들은 말(quotes), 어려웠던 점(hurdle)을 옮겨 담아 채운다. 분량: career details 4~5줄·results 3줄, projects roles 3~4줄·process 3단계(단계마다 items 3줄)·results 2~3줄, activities contents 3묶음(묶음마다 items 3줄)·results 2~3줄, courses contents 4~5줄, awards role 2줄. 사실 칸(org, period, contrib, gpa, date, hours, reason, school, major, status)은 정리본의 when·extra에 있으면 옮기고, 없으면 지어내지 말고 "[기관명 확인]", "[기간 확인]", "[기여도 확인]"처럼 무엇을 채울지 적은 확인 표시로 채운다. dept·position은 역할에서 알 수 있으면 쓰고 아니면 "[확인]".
+- summary는 지원 분야 기준 3문장, skills는 6~8개.
 - 사실: 정리본과 extra에 있는 사실만 쓴다. 회사명·기관명·날짜·학점·점수·수치·기여도를 만들지 않는다. 모르는 칸은 "[기간 확인]", "[기여도 확인]", "[수치 확인: 무엇을 세어볼지]"로 둔다. 정리본의 [가정] 내용을 쓴 줄 끝에는 [가정]을 붙인다.
 - info(산업·기업·직무 자료)가 있으면 그 자료의 과업·용어에 맞춰 core, apply, summary의 각도를 정한다. 자료에 없는 기업 사실은 쓰지 않는다.
 - summary: 지원 분야 기준 자기소개 요약 2문장(경험 근거로). skills: 이력서 전체를 대표하는 핵심 역량 키워드 5~8개.
@@ -2350,17 +2586,16 @@ function saveAsm(e){
   saveEdits();
 }
 function nextFromExp(e){
-  if(e.stage==="확정"){
-    saveAsm(e);
-    var t=document.getElementById("add-"+e.id),v=t?t.value.trim():"";
-    if(!v){applyEdits();return forwardFrom(e);}
-    e.answers=arr(e.answers);
-    arr(e.assumptions).forEach(function(a,i){var k="a:"+akey(e,a,i),ed=ED[k];if(ed&&ed.on&&ed.v&&ed.v!==a.text)e.answers.push({q:"AI가 짐작한 문장 고침: "+a.text,a:ed.v});delete ED[k];});
-    saveEdits();
-    e.answers.push({q:"추가로 보탠 내용",a:v});
-    return sparkCall(e,"fill").then(function(){setStep("exp",e.id);commit();toWork();}).catch(fail);
-  }
-  collectAns(e);
+  var before=arr(e.answers).length;collectAns(e);e.answers=arr(e.answers);
+  var L={S:"상황",P:"문제와 목표",A:"행동",R:"결과",K:"배운 점",apply:"직무 적용"},fx=[];
+  document.querySelectorAll("#work .dr-row").forEach(function(r){var k=r.getAttribute("data-dr"),c=r.querySelector("input[data-drk]"),t=r.querySelector("textarea");
+    if(c&&!c.checked&&t){var v=t.value.trim(),o=drVal(e,k).replace(/\s*\[가정\]/g,"").trim();if(v&&v!==o)fx.push({k:k,v:v});}});
+  var ad=document.getElementById("add-"+e.id),av=ad?ad.value.trim():"";
+  if(!fx.length&&e.answers.length===before&&!av){e.stage="확정";e.questions=[];D0._stale=true;commit();return forwardFrom(e);}
+  fx.forEach(function(f){
+    if(f.k==="apply")e.apply=f.v;else if(f.k!=="A"){e.spark=e.spark||{};e.spark[f.k]=f.v;}
+    e.answers.push({q:"학생이 직접 고친 '"+L[f.k]+"' 칸 (사실로 그대로 살리고, 나머지 칸을 이에 맞춰 고친다)",a:f.v});});
+  if(av)e.answers.push({q:"추가로 보탠 내용",a:av});
   return sparkCall(e,"fill").then(function(){setStep("exp",e.id);commit();toWork();}).catch(fail);
 }
 function dropExp(e){
@@ -2425,7 +2660,7 @@ function addExp(raw){
 /* --- 화면 --- */
 function fld(k,label,ph,big,full){var v=inp()[k]||"";return '<label class="wf'+(full?" full":"")+'"><span>'+label+'</span>'+(big?'<textarea id="in-'+k+'" data-in="'+k+'" rows="'+big+'" placeholder="'+esc(ph||"")+'">'+esc(v)+'</textarea>':'<input id="in-'+k+'" data-in="'+k+'" value="'+esc(v)+'" placeholder="'+esc(ph||"")+'">')+'</label>';}
 function stepBar(cur){
-  var S=[["input","분석 방식·경험 적기"],["exp","질문에 답하기"],["done","완성"]],ix=S.map(function(s){return s[0];}).indexOf(cur);
+  var S=[["input","분석 방식·경험 적기"],["exp","초안 확인하기"],["done","완성"]],ix=S.map(function(s){return s[0];}).indexOf(cur);
   return '<ol class="wbar">'+S.map(function(s,i){return '<li class="'+(i<ix?"done":i===ix?"on":"")+'"><b>'+(i<ix?"✓":(i+1))+'</b>'+s[1]+'</li>';}).join("")+'</ol>';
 }
 function sInput(){
@@ -2441,23 +2676,33 @@ function sInput(){
     '<h3 style="margin-top:10px;font-size:18px">내 경험 자료를 모두 넣어주세요</h3><p class="wnote">가지고 있는 자료는 전부 붙여넣을수록 정리가 깊어집니다. <b>① 이력서</b> (경력·활동·교육·수상 칸 그대로) <b>② 기존 자기소개서</b> (예전에 쓴 글 전부) <b>③ 경험 정리 로우데이터</b> (메모, 활동 일지, 떠오르는 장면을 적은 글)를 순서 상관없이 한 칸에 넣으면 됩니다. 자료가 없으면 아르바이트, 조별과제, 동아리, 혼자 꾸준히 한 일을 한 줄씩 적어도 됩니다.</p>'+
     fld("raw","내 경험 자료 (이력서 · 기존 자기소개서 · 경험 메모)","예) 편의점 야간 알바를 하며 폐기가 너무 많아서 2주 동안 메모해 점장님께 보여드렸다.\n예) 조별과제에서 연락이 안 되는 팀원이 있었는데 따로 연락해서 이유를 물어봤다.",8,1)+
     '<div class="wgrid" style="margin-top:4px">'+fld("name","이름","표지에 쓰여요")+'</div>'+
-    '<div class="wact"><button class="btn primary big" data-act="start">다음 →</button><span class="wnote">Claude가 경험을 나누고 첫 질문을 준비합니다. 1분쯤 걸려요.</span></div></div>';
+    '<div class="wact"><button class="btn primary big" data-act="start">다음 →</button><span class="wnote">Claude가 경험을 나누고 경험마다 초안을 미리 채워 둡니다. 맞는 칸은 체크만 하면 돼요.</span></div></div>';
 }
 function sExp(){
   var exps=arr(D0.experiences),f=F0(),e=getE(f.cur)||exps.filter(function(x){return x.stage!=="확정";})[0]||exps[0];if(!e)return sInput();
   f.cur=e.id;var i=exps.indexOf(e),left=exps.filter(function(x){return x.stage!=="확정";}).length;
   var h='<div class="wstep"><div class="wexphd"><span class="wnote">경험 '+(i+1)+' / '+exps.length+'</span><h3>'+esc(nm(e))+'</h3></div>';
   if(!e.spark){
-    h+='<p class="wnote">이 경험을 정리하고 질문을 준비하는 중입니다. 화면이 멈춰 있으면 아래 버튼을 눌러주세요.</p><div class="wact"><button class="btn" data-act="back">← 이전</button><button class="btn primary big" data-act="ask" data-id="'+e.id+'">질문 받기</button></div>';
+    h+='<p class="wnote">AI가 이 경험의 초안을 채우는 중입니다. 화면이 멈춰 있으면 아래 버튼을 눌러주세요.</p><div class="wact"><button class="btn" data-act="back">← 이전</button><button class="btn primary big" data-act="ask" data-id="'+e.id+'">초안 받기</button></div>';
   }else{
-    var qs=arr(e.questions);
     var doneE=e.stage==="확정";
-    if(doneE)h+='<p class="wnote">정리를 마쳤어요. 답하지 않은 빈 곳은 AI가 자연스럽게 이어지도록 짐작해 채웠습니다. 아래에서 내 경험과 다른 문장만 고쳐 주세요.</p>'+asmHtml(e)+'<label class="wf full wadd"><span>그 밖에 고치거나 보탤 내용 (선택)</span><textarea id="add-'+e.id+'" rows="2" placeholder="예) 사실 두 번째 단계는 점장님이 먼저 제안하셨어요."></textarea></label>';
-    else h+=qs.length?'<p class="wnote">이 경험을 <b>더 구체적으로</b>, 그리고 지원 직무에서 보여줄 수 있는 모습이 드러나게 다듬는 질문이에요. 기억나는 만큼만 짧게 적어주세요. 모르면 비워두고 다음을 눌러도 됩니다.</p><div class="wq">'+qs.map(function(q,j){return '<label class="wf full"><span>'+(q.extra?'<em style="font-style:normal;color:var(--blue);font-weight:700">이런 장면도 있었나요? </em>':(j+1)+'. ')+esc(q.q)+'</span><textarea id="ans-'+e.id+'-'+j+'" data-ans="'+e.id+':'+j+'" rows="2">'+esc(arr(e._ans)[j]||"")+'</textarea></label>';}).join("")+'</div>':'<p class="wnote">더 물어볼 것이 없습니다. 다음을 누르면 이 경험을 마무리합니다.</p>';
-    h+='<div class="wact"><button class="btn" data-act="back">← 이전</button><button class="btn primary big" data-act="next" data-id="'+e.id+'">'+(i<exps.length-1?"다음 경험 →":"다음 →")+'</button><button class="btn ghost" data-act="drop" data-id="'+e.id+'">이 경험은 빼기</button><button class="btn ghost" data-act="reset">전체 초기화</button></div>'+
-      '<details class="wpeek"'+(doneE?' open':'')+'><summary>'+(doneE?'정리된 내용':'지금까지 정리된 내용 보기')+'</summary>'+expCard(E[e.id]||e,true)+'</details>';
+    h+=draftCheck(e,doneE);
+    h+='<div class="wact"><button class="btn" data-act="back">← 이전</button><button class="btn primary big" data-act="next" data-id="'+e.id+'">'+(i<exps.length-1?"이대로 적용하고 다음 경험 →":"이대로 적용하고 완성 →")+'</button><button class="btn ghost" data-act="drop" data-id="'+e.id+'">이 경험은 빼기</button><button class="btn ghost" data-act="reset">전체 초기화</button></div>'+
+      '<details class="wpeek"><summary>전체 정리 카드로 보기</summary>'+expCard(E[e.id]||e,true)+'</details>';
   }
   return h+'</div>';
+}
+var DRK=[["S","상황"],["P","문제와 목표"],["A","행동"],["R","결과"],["K","배운 점"],["apply","직무 적용"]];
+function drVal(e,k){if(k==="apply")return e.apply||"";if(k==="A"&&arr(e.steps).length)return arr(e.steps).map(function(s,i){return (i+1)+") "+(s.name||"")+": "+(s.did||"")+(s.result?" → "+s.result:"");}).join("\n");return (e.spark||{})[k]||"";}
+function draftCheck(e,doneE){
+  var qs=arr(e.questions),open=arr(e.assumptions).filter(function(a){return !a.confirmed;}).length;
+  var rows=DRK.map(function(p){var k=p[0],v=drVal(e,k);if(!v)return "";var has=/\[가정\]|\[수치 확인/.test(v);
+    var tx=k==="A"&&arr(e.steps).length?'<ol>'+arr(e.steps).map(function(s){return '<li><b>'+esc(s.name||"")+'</b> '+mark(s.did)+(s.result?' → '+mark(s.result):'')+'</li>';}).join("")+'</ol>':mark(v);
+    return '<div class="dr-row" data-dr="'+k+'"><h5>'+p[1]+(has?' <span class="tag-as">AI 짐작 포함</span>':'')+'</h5><div class="tx">'+tx+'</div><label class="ok"><input type="checkbox" data-drk="'+e.id+':'+k+'" checked> 이대로 적용</label><textarea data-drt="'+e.id+':'+k+'" rows="3" aria-label="'+p[1]+' 고쳐 쓰기">'+esc(v.replace(/\s*\[가정\]/g,""))+'</textarea></div>';}).join("");
+  var more='<details class="dr-more"><summary>'+(qs.length?'더 구체적으로 만들고 싶다면 · 선택 질문 '+qs.length+'개':'덧붙이고 싶은 내용이 있다면 (선택)')+'</summary>'+
+    (qs.length?'<div class="wq">'+qs.map(function(q,j){return '<label class="wf full"><span>'+(q.extra?'<em style="font-style:normal;color:var(--blue);font-weight:700">이런 장면도 있었나요? </em>':(j+1)+'. ')+esc(q.q)+'</span><textarea id="ans-'+e.id+'-'+j+'" data-ans="'+e.id+':'+j+'" rows="2">'+esc(arr(e._ans)[j]||"")+'</textarea></label>';}).join("")+'</div>':'')+
+    '<label class="wf full wadd"><span>그 밖에 고치거나 보탤 내용</span><textarea id="add-'+e.id+'" rows="2" placeholder="예) 사실 두 번째 단계는 점장님이 먼저 제안하셨어요."></textarea></label></details>';
+  return '<div class="dr"><div class="dr-top"><span>'+(doneE?'<b>고친 내용을 반영했어요.</b> 다시 한 번 훑어보고 맞으면 다음으로 넘어가세요.':'<b>AI가 이 경험을 미리 정리해 두었어요.</b> 맞는 칸은 그대로 두고, 다른 칸만 체크를 풀어 고쳐 주세요.')+'</span>'+(open?'<span class="wnote">노란 밑줄 = AI가 짐작한 문장 '+open+'곳</span>':'')+'</div>'+rows+more+'</div>';
 }
 function asmHtml(e){
   var as=arr(e.assumptions);if(!as.length)return "";
@@ -2501,6 +2746,7 @@ function work(){
 function intro(){return '<div class="hero"><p class="eyebrow">SPARK 경험 지도</p><h1>내 경험을 <span>자소서에 쓸 재료</span>로<br>정리해 드려요</h1></div>';}
 function onWorkInput(ev){
   var t=ev.target,k;
+  if(t.hasAttribute&&t.hasAttribute("data-drk")){var rw=t.closest(".dr-row");if(rw){rw.classList.toggle("off",!t.checked);if(!t.checked&&ev.type==="change"){var tt=rw.querySelector("textarea");if(tt)tt.focus();}}return;}
   if((k=t.getAttribute("data-in"))){inp()[k]=t.value;saveAll();return;}
   if((k=t.getAttribute("data-ans"))){var p=k.split(":"),e2=getE(p[0]);if(e2){(e2._ans=arr(e2._ans))[+p[1]]=t.value;saveAll();}}
 }
@@ -2595,7 +2841,8 @@ function boot(){
   var loc=null;try{var s=store(SKEY);if(s)loc=validate(JSON.parse(s));}catch(e){loc=null;}
   D0=(loc&&(+loc._at||0)>=(+(EMB&&EMB._at)||0))?loc:(EMB||blank());
   sanitize();
-  app.addEventListener("click",onWorkClick);app.addEventListener("input",onWorkInput);app.addEventListener("change",onWorkInput);
+  app.addEventListener("click",onDashClick);app.addEventListener("click",onWorkClick);
+  document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&JR>=0)jrClose();var t=ev.target;if(!t.closest||!t.closest("#exps .xp-head"))return;if(ev.key==="ArrowRight"){ev.preventDefault();xpGo(XP+1,1);}if(ev.key==="ArrowLeft"){ev.preventDefault();xpGo(XP-1,-1);}});app.addEventListener("input",onWorkInput);app.addEventListener("change",onWorkInput);
   document.addEventListener("click",function(ev){
     var a=ev.target.closest('a[href^="#"]');if(!a)return;
     var t=document.getElementById(a.getAttribute("href").slice(1));if(!t)return;
