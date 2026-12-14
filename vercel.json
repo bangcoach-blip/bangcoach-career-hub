@@ -1,6 +1,22 @@
 {
   "rewrites": [
     {
+      "source": "/spark-map",
+      "destination": "/api/access?mode=page&t=spark-map"
+    },
+    {
+      "source": "/spark-map.html",
+      "destination": "/api/access?mode=page&t=spark-map"
+    },
+    {
+      "source": "/tools/:t(cover-letter|self-intro|personality-interview|experience-interview|situational-interview|pt-interview|discussion-interview|portfolio-interview)",
+      "destination": "/api/access?mode=page&t=:t"
+    },
+    {
+      "source": "/tools/:t(cover-letter|self-intro|personality-interview|experience-interview|situational-interview|pt-interview|discussion-interview|portfolio-interview).html",
+      "destination": "/api/access?mode=page&t=:t"
+    },
+    {
       "source": "/api/grant",
       "destination": "/api/access?mode=grant"
     },
@@ -32,5 +48,17 @@
       "source": "/(about|videos|materials|prompts|contact)",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "redirects": [
+    {
+      "source": "/_locked/:path*",
+      "destination": "/apply.html",
+      "permanent": false
+    }
+  ],
+  "functions": {
+    "api/access.js": {
+      "includeFiles": "_locked/**"
+    }
+  }
 }
