@@ -742,6 +742,36 @@ mark.ok:nth-of-type(4n){background:linear-gradient(transparent 55%,#e4d8ff 55%)}
 .cb-r:nth-child(3n+2) .cb-num span:nth-child(even) b{background:linear-gradient(transparent 62%,#cfe0ff 62%)}
 .cb-r:nth-child(3n) .cb-num span:nth-child(odd) b{background:linear-gradient(transparent 62%,#e4d8ff 62%)}
 .cb-r:nth-child(3n) .cb-num span:nth-child(even) b{background:linear-gradient(transparent 62%,#ffd9b8 62%)}
+/* 지원 준비도 */
+.rd-top{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;padding:22px 26px}
+.rd-score{text-align:center}.rd-score b{display:block;font-size:64px;line-height:1;font-weight:900;color:#C41A1F;letter-spacing:-.03em}
+.rd-score span{color:var(--muted);font-size:13px}.rd-score em{display:inline-block;margin-top:10px;font-style:normal;font-weight:800;font-size:13px;background:#111;color:#fff;border-radius:8px;padding:4px 11px}
+.rd-big{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rd-k{border:1px solid #e6e6e6;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.rd-k span{font-size:13px;font-weight:700;color:var(--ink-2)}.rd-k b{font-size:30px;font-weight:900;line-height:1.1}.rd-k small{font-size:12px;color:var(--muted)}
+.rd-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.rd-box{padding:18px 20px}.rd-box h4{margin:0 0 12px;font-size:15px}.rd-box h4 small{font-weight:500;color:var(--muted);font-size:12.5px;margin-left:6px}
+.rd-row{display:grid;grid-template-columns:96px 1fr 34px;align-items:center;gap:4px 10px;margin:9px 0}
+.rd-n{font-size:13.5px;font-weight:600}.rd-row b{text-align:right;font-size:14px}
+.rd-t{height:10px;background:#111;border-radius:99px;overflow:hidden}.rd-t i{display:block;height:100%;background:#C41A1F;border-radius:99px 0 0 99px}
+.rd-row small{grid-column:2/4;font-size:12px;color:var(--muted);margin-top:-3px}
+.rd-certs{display:flex;flex-wrap:wrap;gap:5px;margin:-2px 0 8px 106px}.rd-certs span{font-size:11.5px;border:1px solid #cfcfcf;border-radius:6px;padding:1px 7px;color:var(--muted)}
+.rd-certs span.on{border-color:#C41A1F;color:#C41A1F;font-weight:700}
+.rd-note{font-size:12px;color:var(--soft);margin-top:10px}
+@media (max-width:860px){.rd-top{grid-template-columns:1fr}.rd-big,.rd-grid{grid-template-columns:1fr}.rd-certs{margin-left:0}}
+/* 이력 사항 */
+.pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.pf{padding:16px 18px}
+.pf h4{margin:0 0 8px;font-size:14px;color:#C41A1F;letter-spacing:-.01em}
+.pf ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:14px;line-height:1.45}
+.pf li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px}
+.pf small{color:var(--muted);font-size:12.5px}
+.pf-v{margin-left:auto;font-weight:800}
+.pf-k{font-size:11.5px;font-weight:700;border:1px solid #111;border-radius:5px;padding:0 6px}
+.pf-x{font-size:12px;font-weight:700;color:#C41A1F;text-decoration:none}
+.pf-none{margin:0;color:var(--soft);font-size:13.5px}
+.spec-up{display:flex;align-items:center;gap:10px;margin:4px 0 8px;flex-wrap:wrap}
+.spec-up .btn{cursor:pointer}
 </style>
 <!-- jsonld:start -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "SPARK 경험 지도", "url": "https://bangcoach-ai-career-site.vercel.app/spark-map.html", "description": "내 경험을 SPARK 방식으로 정리하고, 지원 직무와 자기소개서 항목에 어떤 경험을 쓸지 한눈에 연결하는 취업 준비 솔루션입니다.", "applicationCategory": "EducationalApplication", "operatingSystem": "웹 브라우저", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Person", "name": "방영황", "alternateName": "방코치", "url": "https://bangcoach-ai-career-site.vercel.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "방코치 홈", "item": "https://bangcoach-ai-career-site.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "취업 솔루션", "item": "https://bangcoach-ai-career-site.vercel.app/tools/guide.html"}, {"@type": "ListItem", "position": 3, "name": "SPARK 경험 지도", "item": "https://bangcoach-ai-career-site.vercel.app/spark-map.html"}]}]}</script>
@@ -752,7 +782,7 @@ mark.ok:nth-of-type(4n){background:linear-gradient(transparent 55%,#e4d8ff 55%)}
 <header class="top"><div class="wrap">
   <div class="brand"><i></i>SPARK 경험 지도</div>
   <nav class="nav" id="nav">
-    <a href="#work">작업실</a><a href="#review">종합 평가</a><a href="#comp">역량 증거표</a><a href="#map">연결 지도</a><a href="#exps">경험 카드</a><a href="#board">항목별 설계</a><a href="#final">최종 배치표</a><a href="#plan">부족한 곳</a><a href="#resume">이력서</a>
+    <a href="#work">작업실</a><a href="#review">종합 평가</a><a href="#ready">지원 준비도</a><a href="#profile">이력 사항</a><a href="#comp">역량 증거표</a><a href="#map">연결 지도</a><a href="#exps">경험 카드</a><a href="#board">항목별 설계</a><a href="#final">최종 배치표</a><a href="#plan">부족한 곳</a><a href="#resume">이력서</a>
   </nav>
   <div class="tools"><span class="aib" id="aiBadge">연결 확인 중</span><button class="btn" id="btnWipe" hidden>전체 초기화</button><a class="btn" href="/samples/spark-cj-marketing.html" target="_blank" rel="noopener">완성 사례 보기</a><button class="btn" id="btnLoad">데이터 불러오기</button><button class="btn primary" id="btnPrint" onclick="window.print()">PDF 저장</button></div>
 </div></header>
@@ -885,11 +915,13 @@ STEP 8 이력서 만들기 _ 정리한 경험 + 산업·기업·직무 자료 �
 ① 이력서: 경력·대외활동·교육·수상 칸을 그대로
 ② 기존 자기소개서: 예전에 쓴 글을 전부(합격·불합격 상관없이)
 ③ 경험 정리 로우데이터: 메모, 활동 일지, 떠오르는 장면을 적은 글
+④ 이력 사항: 학교·전공·학점, 자격증, 어학 점수, 대내외활동, 수상, 교육 이수, 경력. 미리 정리한 이력서·포트폴리오 파일을 첨부해도 됩니다.
 세 가지가 다 있으면 모두, 일부만 있으면 있는 것만 넣어주세요. 자료가 없으면 떠오르는 경험을 적어주세요. 한 줄도 괜찮고, 길게 써도 전부 반영합니다. 아르바이트, 조별과제, 동아리, 혼자 꾸준히 한 일 모두 소재가 됩니다. 그때 답답했던 일, 망설였던 일, 누가 했던 말이 기억나면 함께 적어주세요. 자소서의 깊이는 거기서 나옵니다."
 
 추가 확인
 - 학생이 둘 중 하나만 답하면 빠진 쪽을 다시 묻습니다.
 - 이력서·기존 자기소개서·경험 로우데이터 중 빠진 것이 있으면 "혹시 OO도 있으면 함께 넣어주세요. 없으면 '없음'이라고 답해주세요"라고 한 번만 묻습니다. 세 자료에서 같은 경험이 나오면 하나로 합치고, 서로 다른 내용은 모두 살립니다.
+- 이력 사항(④)은 경험 목록과 같은 응답에 "내 이력 사항" 표(학력 · 자격증 · 어학 · 대내외활동 · 수상 · 교육 · 경력)로 정리해 보여주고, 학생이 준 내용만 씁니다. 점수·날짜·기관명을 만들지 않고, 빠진 칸은 "확인 필요"로 둡니다. 대내외활동·경력은 경험 목록의 경험과 이어지면 그 경험 이름을 함께 적습니다. 첨부 파일에서 뽑았으면 "첨부 파일에서 추출"이라고 밝힙니다.
 - 분석 자료가 없으면 위 순서로 검색해 타겟 맥락 카드를 만듭니다. 검색을 쓸 수 없을 때만 일반 지식으로 만들고 모든 요인에 [추정]을 붙여 "채용공고로 검증이 필요합니다"를 명시합니다.
 
 1-1. 타겟 맥락 카드 _ 경험 목록과 같은 응답에 출력
@@ -2156,13 +2188,92 @@ function board(){
   return '<section id="board"><p class="eyebrow">03 · 항목별 경험 설계</p><h2>항목마다 어떤 경험을 어떻게 쓸까</h2><p class="lead">항목마다 활용 경험, 그 경험이 항목에 맞는 이유(항목 매칭), 활용 장면, 문단 구조와 예시 글, 다른 경험으로 바꿔 쓸 때의 예시를 차례로 정리했습니다.'+(AI.state==="claude"&&arr(D.items).some(function(q){return q.status!=="공백"&&q.primary.length&&!draftOf(q);})?' <button class="btn" type="button" data-act="idraftall" style="margin-left:4px">빈 항목 예시 글 모두 만들기</button>':'')+' <span class="status s-warn" style="vertical-align:1px">각도 바꿔 사용</span>은 경험이 딱 맞지 않아도 쓰는 각도를 잡으면 쓸 수 있는 항목, 빨간 점선은 아직 쓸 경험이 없는 항목입니다.</p><div class="board">'+cards+'</div></section>';
 }
 function expScore(e){
-  var g=String((e.depth||{}).grade||""),b=/800/.test(g)?90:/500/.test(g)?66:/300/.test(g)?40:55,c=e.check||{};
+  var g=String((e.depth||{}).grade||""),b=/800/.test(g)?78:/500/.test(g)?58:/300/.test(g)?36:48,c=e.check||{};
+  /* 가산점(최대 +22): 숫자 성과·생각과 감정·행동 단계·주고받은 말·어려움·직무 직접 증명 */
+  var nu=arr(e.numbers).length,ni=arr(e.inner).length,ns=arr(e.steps).length,nq=arr(e.quotes).length,nd=arr(e.links).filter(function(l){return l.level>=3;}).length;
+  b+=(nu>=3?5:nu===2?4:nu===1?2:0)+(ni>=2?4:ni===1?2:0)+(ns>=3?4:ns===2?2:0)+(nq?2:0)+(e.hurdle?2:0)+(nd>=4?5:nd===3?4:nd===2?3:nd===1?1:0);
   ["goal","result"].forEach(function(k){if(c[k]==="△")b-=6;else if(c[k]==="×")b-=12;});
   var fl=String(c.flow||"");b-=(fl.match(/[△×]/g)||[]).length*3;
   var na=arr(e.assumptions).filter(function(a){return a.type!=="수치 확인";}).length,nn=arr(e.assumptions).length-na;b-=Math.min(16,na*3+nn*2);
   return Math.max(15,Math.min(100,Math.round(b)));
 }
 function scoreLab(v){return v>=85?["완성","ok"]:v>=70?["거의 완성","ok"]:v>=50?["보강 필요","warn"]:["재료 부족","bad"];}
+/* --- 지원 준비도: 직무 요구 부합 + 같은 직무군 이력 비교(이력서 DB 익명 통계) + 경험 완성도 --- */
+var BENCH={"n":583,"fam":{"경영지원·인사·사무":{"n":33,"gpa":[3.5,3.72,3.87,4.0,4.04],"toeic":null,"langRate":0.36,"cert":[0,1,1,2,3],"act":[0,0,2,3,8],"award":[0,0,0,1,3],"career":[0,0,1,3,4],"topCerts":[["컴퓨터활용능력2급",0.33],["컴퓨터활용능력1급",0.21],["GTQ",0.12],["ADsP",0.12],["공인노무사",0.09]]},"전체":{"n":572,"gpa":[3.25,3.56,3.83,4.1,4.29],"toeic":[710,795,855,925,950],"langRate":0.35,"cert":[0,0,1,1,3],"act":[0,0,1,3,7],"award":[0,0,0,1,3],"career":[0,0,0,1,3],"topCerts":[["ADsP",0.13],["SQLD",0.09],["컴퓨터활용능력2급",0.08],["컴퓨터활용능력1급",0.08],["정보처리기사",0.06]]},"마케팅·영업·MD":{"n":31,"gpa":[3.64,3.79,3.92,4.0,4.06],"toeic":null,"langRate":0.42,"cert":[0,0,0,1,2],"act":[0,0,3,5,10],"award":[0,0,0,2,3],"career":[0,0,0,2,4],"topCerts":[["GTQ",0.13],["유통관리사2급",0.13]]},"건설·건축":{"n":16,"gpa":[3.2,3.4,3.81,3.97,4.26],"toeic":null,"langRate":0.38,"cert":[0,0,1,3,3],"act":[0,1,2,3,8],"award":[0,0,0,0,3],"career":[0,0,1,5,6],"topCerts":[["건축기사",0.62],["컴퓨터활용능력2급",0.25],["건설안전기사",0.25]]},"금융·회계":{"n":20,"gpa":[3.3,3.59,4.1,4.16,4.19],"toeic":null,"langRate":0.5,"cert":[1,1,2,3,4],"act":[0,0,1,4,6],"award":[0,0,0,0,1],"career":[0,0,0,3,4],"topCerts":[["전산회계1급",0.25],["전산세무2급",0.25],["컴퓨터활용능력2급",0.2],["컴퓨터활용능력1급",0.15],["유통관리사2급",0.15],["투자자산운용사",0.15]]},"공공·서비스·교육":{"n":16,"gpa":null,"toeic":null,"langRate":0.25,"cert":[0,0,0,0,1],"act":[0,1,2,5,7],"award":[0,0,0,1,3],"career":[0,0,1,2,3],"topCerts":[]},"기계·생산·품질":{"n":32,"gpa":[3.15,3.59,3.83,4.3,4.38],"toeic":null,"langRate":0.41,"cert":[0,0,0,1,2],"act":[0,0,2,6,10],"award":[0,0,0,2,5],"career":[0,0,1,2,3],"topCerts":[["일반기계기사",0.16],["컴퓨터활용능력2급",0.16]]},"IT·개발":{"n":55,"gpa":[3.23,3.38,3.75,3.85,4.2],"toeic":null,"langRate":0.31,"cert":[0,0,1,2,3],"act":[0,0,2,5,8],"award":[0,0,0,1,3],"career":[0,0,0,1,2],"topCerts":[["정보처리기사",0.38],["SQLD",0.22],["ADsP",0.09],["리눅스마스터2급",0.05],["컴퓨터활용능력1급",0.05]]},"전자·반도체":{"n":134,"gpa":[3.44,3.59,3.9,4.11,4.25],"toeic":null,"langRate":0.29,"cert":[0,0,0,1,1],"act":[0,0,1,2,5],"award":[0,0,0,2,3],"career":[0,0,0,1,2],"topCerts":[["컴퓨터활용능력1급",0.1],["ADsP",0.05]]},"데이터·AI":{"n":75,"gpa":[3.31,3.65,3.9,4.11,4.2],"toeic":[710,755,855,875,950],"langRate":0.39,"cert":[0,1,2,3,4],"act":[0,0,2,5,9],"award":[0,0,0,1,4],"career":[0,0,0,1,2],"topCerts":[["ADsP",0.57],["SQLD",0.41],["빅데이터분석기사",0.15],["정보처리기사",0.15],["컴퓨터활용능력1급",0.08]]},"화학·바이오":{"n":58,"gpa":[3.0,3.0,3.73,4.11,4.3],"toeic":[805,805,875,890,955],"langRate":0.48,"cert":[0,0,1,1,3],"act":[0,0,2,4,7],"award":[0,0,0,1,3],"career":[0,0,0,2,4],"topCerts":[["ADsP",0.22],["산업안전기사",0.14],["위험물산업기사",0.12],["화학분석기사",0.07],["컴퓨터활용능력1급",0.07],["화공기사",0.05]]}}};
+var FAMRE=[["데이터·AI",/데이터|data|AI|인공지능|머신러닝|빅데이터|분석가/i],["IT·개발",/개발|SW|소프트웨어|백엔드|프론트|서버|보안|클라우드|IT/i],["전자·반도체",/반도체|회로|소자|전자|전기|장비|공정/],["기계·생산·품질",/생산|품질|기계|설비|제조|안전|자동차/],["화학·바이오",/화학|바이오|제약|임상|연구/],["건설·건축",/건축|건설|토목|시공/],["금융·회계",/금융|은행|증권|보험|회계|세무|재무/],["마케팅·영업·MD",/마케팅|영업|MD|브랜드|광고|홍보|상품기획|세일즈/i],["경영지원·인사·사무",/인사|총무|경영지원|사무|기획|HR|구매|행정/i],["공공·서비스·교육",/공공|공단|교육|복지|돌봄|간호|서비스|CS|상담/i]];
+function famOf(){var m=D.meta||{},s=[m.job,m.industry].join(" ");for(var i=0;i<FAMRE.length;i++)if(FAMRE[i][1].test(s)&&BENCH.fam[FAMRE[i][0]])return FAMRE[i][0];return "전체";}
+function pctIn(v,q){if(v==null||!q)return null;var P=[10,25,50,75,90];if(v<q[0])return Math.max(3,Math.round(10*v/(q[0]||1)));for(var i=1;i<5;i++)if(v<q[i])return Math.round(P[i-1]+(P[i]-P[i-1])*(v-q[i-1])/((q[i]-q[i-1])||1));return v>q[4]?97:90;}
+function numIn(s,re){var m=String(s||"").match(re);return m?parseFloat(m[1]):null;}
+function profStats(p){
+  var ed=arr(p.education)[0]||{},g=numIn(ed.gpa,/(\d\.\d+)/),sc=numIn(ed.gpa,/\/\s*(\d\.\d)/)||4.5;if(g!=null&&g<=sc)g=Math.round(g/sc*450)/100;else g=null;
+  var t=null;arr(p.langs).forEach(function(l){if(/toeic|토익/i.test(l.name)&&!/speaking|스피킹/i.test(l.name)){var v=numIn(l.score,/(\d{3})/);if(v>=300&&v<=990)t=v;}});
+  var cs=arr(p.certs).filter(function(c){return c&&c.name&&!/운전|면허|보통/.test(c.name);});
+  var act=arr(p.activities).filter(function(a){return !/인턴/.test(a.kind||"");}).length+arr(p.courses).length;
+  var car=arr(p.career).length+arr(p.activities).filter(function(a){return /인턴/.test(a.kind||"");}).length;
+  return {gpa:g,toeic:t,lang:arr(p.langs).length,cert:cs.length,certs:cs.map(function(c){return String(c.name).replace(/\s+/g,"");}),act:act,award:arr(p.awards).length,career:car};
+}
+function readiness(){
+  var exps=(D.experiences||[]).filter(function(e){return e.spark;}),items=D.items||[],facs=D.factors||[],p=D.profile;
+  if(!exps.length)return null;
+  /* 1) 직무 요구 부합: 요인마다 경험 연결·이력 근거의 가장 높은 단계 */
+  var W={"직무 역량":.35,"직무 과업":.3,"기업 방향":.2,"산업 흐름":.1,"사회 이슈":.05},G={},lv={};
+  facs.forEach(function(f){lv[f.id]=0;});
+  exps.forEach(function(e){arr(e.links).forEach(function(l){if(lv[l.factor]!=null)lv[l.factor]=Math.max(lv[l.factor],+l.level||0);});});
+  if(p)["education","certs","langs","activities","awards","courses","career"].forEach(function(k){arr(p[k]).forEach(function(x){arr(x&&x.fit).forEach(function(id){if(lv[id]!=null)lv[id]=Math.max(lv[id],2);});});});
+  facs.forEach(function(f){var g=f.group||"기타";(G[g]=G[g]||[]).push(lv[f.id]/3*100);});
+  var gs=Object.keys(G).map(function(g){var a=G[g];return {g:g,v:Math.round(a.reduce(function(s,x){return s+x;},0)/a.length),w:W[g]||.05,miss:a.filter(function(x){return x===0;}).length};});
+  var wt=gs.reduce(function(s,x){return s+x.w;},0),fit=wt?Math.round(gs.reduce(function(s,x){return s+x.v*x.w;},0)/wt):null;
+  gs.sort(function(a,b){return b.w-a.w;});
+  /* 2) 같은 직무군 이력 비교 */
+  var fam=famOf(),B=BENCH.fam[fam]||BENCH.fam["전체"],A=BENCH.fam["전체"],ms=[],spec=null,st=p?profStats(p):null;
+  if(st){
+    function add(k,label,v,show){var q=B[k],base=fam;if(!q){q=A[k];base="전체";}var pc=pctIn(v,q);if(pc!=null)ms.push({label:label,show:show,pc:pc,base:base});}
+    add("gpa","학점",st.gpa,st.gpa!=null?st.gpa.toFixed(2)+" / 4.5":"");
+    if(st.toeic!=null)add("toeic","어학",st.toeic,"TOEIC "+st.toeic);else ms.push({label:"어학",show:st.lang?"점수 확인 필요":"없음",pc:st.lang?55:Math.round((1-(B.langRate||A.langRate))*50),base:fam});
+    add("cert","자격증",st.cert,st.cert+"개");add("act","대내외활동",st.act,st.act+"건");add("award","수상",st.award,st.award+"건");add("career","경력·인턴",st.career,st.career+"건");
+    var tc=arr(B.topCerts),have=tc.filter(function(c){return st.certs.some(function(n){return n.indexOf(c[0])>=0||c[0].indexOf(n)>=0;});});
+    if(tc.length)ms.push({label:"직무군 주요 자격",show:have.length+" / "+tc.length,pc:Math.round(have.length/tc.length*100),base:fam,certs:tc.map(function(c){return [c[0],have.indexOf(c)>=0];})});
+    spec=Math.round(ms.reduce(function(s,m){return s+m.pc;},0)/ms.length);
+  }
+  /* 3) 경험 완성도(종합 평가와 같은 식) */
+  var avgE=Math.round(exps.reduce(function(a,e){return a+expScore(e);},0)/exps.length);
+  var cov=items.length?Math.round(items.reduce(function(a,q){return a+(q.status==="바로 사용"?1:q.status==="공백"?0:.6);},0)/items.length*100):avgE,exp=Math.round(avgE*.6+cov*.4);
+  var parts=[["직무 요구 부합",fit,.45],["이력 경쟁력",spec,.3],["경험 완성도",exp,.25]].filter(function(x){return x[1]!=null;});
+  var tw=parts.reduce(function(s,x){return s+x[2];},0),tot=Math.round(parts.reduce(function(s,x){return s+x[1]*x[2];},0)/tw);
+  return {tot:tot,fit:fit,spec:spec,exp:exp,gs:gs,ms:ms,fam:fam,n:(BENCH.fam[fam]||A).n};
+}
+function rdLab(v){return v>=80?"잘 맞음":v>=65?"대체로 맞음":v>=50?"보강 필요":"많이 부족";}
+function rdBar(label,v,sub){return '<div class="rd-row"><span class="rd-n">'+label+'</span><span class="rd-t"><i style="width:'+Math.max(2,v)+'%"></i></span><b>'+v+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>';}
+function readySec(){
+  var r=readiness();if(!r)return "";
+  var big=[["직무 요구 부합",r.fit,"산업·기업·직무 요인을 경험과 이력으로 증명한 정도"],["이력 경쟁력",r.spec,r.spec==null?"이력 사항을 넣으면 계산됩니다":"취업 자료 7,400여 건으로 만든 DB 기반 · 같은 직무군과 비교"],["경험 완성도",r.exp,"경험 깊이와 자소서 항목 준비도"]];
+  return '<section id="ready"><p class="eyebrow">지원 준비도</p><h2>지원 직무에 얼마나 맞춰져 있을까</h2>'+
+   '<div class="rd-top panel"><div class="rd-score"><b>'+r.tot+'</b><span>/ 100</span><em>'+rdLab(r.tot)+'</em></div><div class="rd-big">'+
+   big.map(function(b){return '<div class="rd-k"><span>'+b[0]+'</span><b>'+(b[1]==null?'–':b[1])+'</b><small>'+b[2]+'</small></div>';}).join("")+'</div></div>'+
+   '<div class="rd-grid"><div class="panel rd-box"><h4>직무 요구 부합 <small>요인 묶음별</small></h4>'+
+   r.gs.map(function(g){return rdBar(g.g,g.v,g.miss?'근거 없는 요인 '+g.miss+'개':'');}).join("")+'</div>'+
+   '<div class="panel rd-box"><h4>이력 경쟁력 <small>'+esc(r.fam)+' 직무군 안에서의 위치(백분위)</small></h4>'+
+   (r.ms.length?r.ms.map(function(m){return rdBar(m.label,m.pc,esc(m.show)+(m.base!==r.fam?' · 전체 기준':''))+(m.certs?'<div class="rd-certs">'+m.certs.map(function(c){return '<span class="'+(c[1]?'on':'')+'">'+(c[1]?'✓ ':'')+esc(c[0])+'</span>';}).join("")+'</div>':'');}).join(""):'<p class="pf-none">이력 사항을 넣으면 같은 직무군과 비교합니다.</p>')+
+   '</div></div></section>';
+}
+function profileSec(){
+  var p=D.profile;if(!p||typeof p!=="object")return "";
+  function rows(list,fmt){list=arr(list).filter(function(x){return x&&typeof x==="object";});return list.length?'<ul>'+list.map(function(x){return '<li>'+fmt(x)+'</li>';}).join("")+'</ul>':'<p class="pf-none">없음</p>';}
+  function t(s){return esc(s||"");}
+  function sm(s){return s?' <small>'+esc(s)+'</small>':'';}
+  function ex(x){var e=x.exp&&(D.experiences||[]).filter(function(y){return y.id===x.exp;})[0];return e?' <a class="pf-x" href="#x-'+esc(e.id)+'">경험 '+esc(e.no||"")+'</a>':'';}
+  var B=[
+    ["학력",rows(p.education,function(x){return '<b>'+t(x.school)+'</b> '+t(x.major)+sm([x.period,x.status].filter(Boolean).join(" · "))+(x.gpa?'<span class="pf-v">'+t(x.gpa)+'</span>':'');})],
+    ["자격증",rows(p.certs,function(x){return '<b>'+t(x.name)+'</b>'+sm([x.org,x.date].filter(Boolean).join(" · "));})],
+    ["어학",rows(p.langs,function(x){return '<b>'+t(x.name)+'</b>'+sm(x.date)+(x.score?'<span class="pf-v">'+t(x.score)+'</span>':'');})],
+    ["수상",rows(p.awards,function(x){return '<b>'+t(x.name)+'</b>'+(x.rank?' '+t(x.rank):'')+sm([x.org,x.date].filter(Boolean).join(" · "));})],
+    ["대내외활동",rows(p.activities,function(x){return (x.kind?'<span class="pf-k">'+t(x.kind)+'</span>':'')+'<b>'+t(x.org)+'</b> '+t(x.role)+sm(x.period)+ex(x);})],
+    ["교육 이수",rows(p.courses,function(x){return '<b>'+t(x.name)+'</b>'+sm([x.org,x.period,x.hours].filter(Boolean).join(" · "));})],
+    ["경력",rows(p.career,function(x){return '<b>'+t(x.org)+'</b> '+t(x.position)+sm(x.period)+ex(x);})]
+  ];
+  return '<section id="profile"><p class="eyebrow">이력 사항</p><h2>내 이력, 한눈에 보기</h2><p class="lead">학생이 적거나 첨부한 이력 사항을 그대로 정리했습니다. 지원 산업·기업·직무 요구사항과 비교하는 기준이 됩니다.</p>'+
+    '<div class="pf-grid">'+B.map(function(b){return '<div class="panel pf"><h4>'+b[0]+'</h4>'+b[1]+'</div>';}).join("")+'</div></section>';
+}
 function review(){
   var items=D.items||[],exps=(D.experiences||[]).filter(function(e){return e.spark;});if(!exps.length)return "";
   var sc=exps.map(function(e){return {e:e,v:expScore(e)};}),avgE=Math.round(sc.reduce(function(a,b){return a+b.v;},0)/sc.length);
@@ -2181,7 +2292,7 @@ function review(){
     '<div class="revgrid"><div class="panel revscore"><div class="donut" style="--p:'+tot+'"><div><b>'+tot+'</b><small>/ 100</small></div></div><span class="status s-'+L[1]+'">'+L[0]+'</span>'+
       '<div class="revmini"><span>경험 완성도 <b>'+avgE+'</b></span><span>항목 준비도 <b>'+cov+'</b></span></div></div>'+
     '<div class="panel revtext"><p class="revsum">'+mark(summary)+'</p>'+ul("잘된 점",good,"good")+ul("부족한 점",lack,"lack")+ul("지금 할 일",next,"next")+'</div></div>'+
-    '<div class="panel revchart"><div class="rch"><b>경험별 완성도</b><span>깊이(재료 분량)·목표와 결과의 연결·AI가 짐작해 채운 부분을 함께 반영한 점수입니다. 막대를 누르면 경험 카드로 갑니다.</span></div>'+bars+'</div></section>';
+    '<div class="panel revchart"><div class="rch"><b>경험별 완성도</b><span>재료 분량에 숫자 성과·생각과 감정·행동 단계·주고받은 말·어려움·직무 직접 증명을 더하고, 목표·결과 연결이 약하거나 AI가 짐작한 부분을 뺀 점수입니다. 막대를 누르면 경험 카드로 갑니다.</span></div>'+bars+'</div></section>';
 }
 function draftOf(q){var ds=(D.drafts||[]).filter(function(d){return d.item===q.id;});return ds[ds.length-1]||null;}
 function itemDraft(q){
@@ -2697,6 +2808,8 @@ var EXPORT_REQ=`지금까지 대화에서 정리한 내용을 'SPARK 경험 지�
 - experiences: 정리한 모든 경험. id는 e1부터, alias는 8~14자 경험 이름. spark의 S·P·A·R·K는 정리한 문장을 줄이지 말고 그대로. links는 이 경험이 보여주는 요인 id와 level(3 직접 증명, 2 비슷한 경험, 1 맥락만).
 - items: 자소서 항목 매칭. 기업 문항이 있었으면 문항마다 하나(extra true, asks에 문항 원문), 없으면 기본 10개 항목(지원동기·포부, 성장과정, 성격 장점, 성격 단점, 직무 준비 노력, 도전·열정, 문제해결·개선, 팀워크, 갈등 해결, 윤리적 행동)을 모두. primary·secondary에는 경험 id(e1 등)를 씁니다. status는 "바로 사용|각도 바꿔 사용|공백". 쓸 경험이 없으면 primary [], status "공백".
 - gaps: 공백·약한 항목마다 다시 답해볼 질문과 "혹시 ~한 적은 없었나요?" 질문.
+- profile: 학생이 준 이력 사항(학력·자격증·어학·대내외활동·수상·교육·경력)을 있는 그대로. activities의 exp에는 이어지는 경험 id. 항목마다 fit에 이 이력이 근거가 되는 factors id 배열. 없는 칸은 빈 배열.
+  {"profile":{"education":[{"school":"","major":"","period":"","gpa":"3.9 / 4.5","status":"","fit":[]}],"certs":[{"name":"","org":"","date":"","fit":["f11"]}],"langs":[{"name":"TOEIC","score":"","date":"","fit":[]}],"activities":[{"kind":"","org":"","period":"","role":"","exp":"e1","fit":[]}],"awards":[{"name":"","org":"","date":"","rank":"","fit":[]}],"courses":[{"name":"","org":"","period":"","hours":"","fit":[]}],"career":[{"org":"","period":"","position":"","fit":[]}]}}
 - 대화에 없는 숫자·수상·기관명은 만들지 않습니다. 짐작한 문장 끝에는 [가정]을 붙입니다.
 
 {"meta":{"name":"","date":"","mode":"company 또는 basic","industry":"","company":"","job":""},
@@ -2743,9 +2856,10 @@ start:{tier:"default",label:"타겟 카드와 경험 목록",rules:`[할 일] �
 - analysis(학생이 미리 분석한 산업·기업·직무 자료)가 있으면 요인을 그 자료에서 먼저 뽑는다. 자료의 핵심 표현(사업 방향, 인재상, 직무 과업, 요구 역량, 채용공고 문구)을 name·detail에 살리고 source는 "학생 자료"(채용공고 문구면 "채용공고"). 자료에 없는 분류만 일반 지식으로 채우고 "추정". 자료 내용을 지어내거나 바꾸지 않는다.
 - factors: 분류마다 2~4개, 모두 10~16개. id는 f1부터 차례로. name은 4~12자 명사구, detail은 한 줄(기업 방향은 '지금 → 앞으로' 또는 인재상). 학생이 준 분석 자료에서 나온 것은 source "학생 자료", 채용공고 문구는 "채용공고", 일반 지식은 "추정". 산업·기업·직무 중 "미정"인 축의 분류는 만들지 않는다(직무가 미정이면 직무 과업·직무 역량을 학생 경험에서 반복되는 역량으로 [제안] 표시해 만든다). 직무 역량은 kind(지식|경험|태도)를 단다.
 - experiences: 학생 자료에서 경험을 뽑는다. id는 e1부터, no는 "01"부터. 같은 활동이라도 문제 상황이 다르면 나눈다. 원문을 문장 단위로 쪼개 raw 배열에 고치지 않고 그대로 넣는다. alias는 8~14자로 무엇을 했는지 보이게(예: 편의점 폐기 줄이기). expected는 예상 연결 요인 id. depth.grade는 지금 원문만으로 쓸 수 있는 분량(800자 가능|500자 수준|300자 수준), lacks는 이 경험을 더 구체적이고 지원 직무에 잘 맞게 만들려면 더 담으면 좋은 내용(예: 판단 근거, 다른 사람과 맞춘 장면, 전후 숫자).
+- profile: spec(학생이 적거나 첨부 파일에서 뽑은 이력 사항)에서 학력·자격증·어학·대내외활동·수상·교육·경력을 뽑는다. 적힌 그대로 옮기고 점수·날짜·기관명을 지어내지 않는다(모르면 빈 문자열). activities·career는 experiences 중 같은 활동이 있으면 exp에 그 경험 id를 넣는다. 모든 이력 항목에 fit(이 이력이 근거가 되는 factors id 배열, 직무 역량·직무 과업 위주, 근거 없으면 빈 배열)을 단다(예: 데이터 분석 자격증 → 데이터 분석 역량 요인). 이력 사항 속 활동도 경험 소재가 되면 experiences에 넣는다.
 - 경험이 아닌 문장: 성격·성향은 memos.성격, 관심 계기·이슈에 대한 생각은 memos.계기(관련 요인 이름을 〔분류〕 이름으로 덧붙임), 나머지는 memos.기타.
 [출력 JSON]
-{"factors":[{"id":"f1","group":"산업 흐름","kind":"","name":"","detail":"","source":"추정"}],"experiences":[{"id":"e1","no":"01","alias":"","title":"","when":"기간 / 소속 / 역할","raw":["원문 문장"],"expected":["f1"],"depth":{"grade":"300자 수준","lacks":[""]}}],"memos":{"성격":[],"계기":[],"기타":[]}}`},
+{"factors":[{"id":"f1","group":"산업 흐름","kind":"","name":"","detail":"","source":"추정"}],"experiences":[{"id":"e1","no":"01","alias":"","title":"","when":"기간 / 소속 / 역할","raw":["원문 문장"],"expected":["f1"],"depth":{"grade":"300자 수준","lacks":[""]}}],"memos":{"성격":[],"계기":[],"기타":[]},"profile":{"education":[{"school":"","major":"","period":"","gpa":"3.9/4.5","status":"졸업|졸업예정|재학"}],"certs":[{"name":"","org":"","date":""}],"langs":[{"name":"","score":"","date":""}],"activities":[{"kind":"인턴|아르바이트|동아리|학생회|대외활동|봉사|프로젝트","org":"","period":"","role":"","exp":"e1 또는 빈칸","fit":["f1"]}],"awards":[{"name":"","org":"","date":"","rank":""}],"courses":[{"name":"","org":"","period":"","hours":""}],"career":[{"org":"","period":"","position":""}]}}`},
 spark:{tier:"default",label:"경험 초안 채우기",rules:`[할 일] 입력의 경험 하나를 심층 SPARK로 정리한다. raw(원문)와 answers(학생이 깊이 질문에 한 답, 학생이 직접 고친 칸)를 모두 반영한다. current가 있으면 그 정리를 고쳐 쓴다. 학생이 직접 고친 칸은 한 글자도 바꾸지 않고 사실로 살리며, 나머지 칸을 그 내용과 어긋나지 않게 맞춘다.
 - mode가 "draft"여도 학생은 아직 아무것도 답하지 않은 상태다. 학생이 칸마다 '이대로 적용'만 체크하고 넘어갈 수 있도록, 빈 곳을 [가정]으로 채운 바로 쓸 수 있는 완성 초안(재료 분량 800자 가능 수준, 행동 2~3단계)으로 만든다. questions는 답하지 않아도 되는 선택 질문으로 최대 3개. mode가 "fill"이면 학생이 답하지 않은 빈 곳을 [가정]으로 채워 완성하고 questions와 suggest는 빈 배열로 둔다.
 - spark.S 상황: 배경(언제·어디서·역할), 조건·제약, 그때 나의 처지. spark.P 문제와 목표: 눈에 보인 현상(숫자), 원인, 왜 내가 신경 썼나(감정, 학생 말 그대로), 목표. spark.A 행동 요약 2~3문장. spark.R 결과: 숫자 전후, 주변 반응(들은 말), 목표 대비, 아쉬움. spark.K 배운 점: 이 경험의 의도(무엇을 하려 했고 무엇에 막혔는지)에 맞춰, 그때 깨달은 점과 그 뒤 달라진 행동을 1~2문장으로(공통 규칙 9). 각 칸 2~5문장.
@@ -2903,6 +3017,30 @@ function runTask(task,payload){
   if(AI.state!=="claude")return Promise.reject({msg:"이 화면에서는 Claude를 부를 수 없습니다"});
   return viaClaude(task,buildPrompt(task,payload)).catch(function(e){if(e&&e.fallback)throw {msg:e.raw?"Claude의 답을 읽지 못했습니다. 다시 눌러주세요":(e.msg||"Claude 응답이 끊겼습니다. 다시 눌러주세요")};throw e;});
 }
+/* --- 이력 사항 파일 불러오기 --- */
+function loadLib(src){return new Promise(function(ok,no){var s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=function(){no({msg:"파일 도구를 불러오지 못했습니다. 내용을 복사해 붙여넣어 주세요"});};document.head.appendChild(s);});}
+function readSpecFile(file){
+  var n=(file.name||"").toLowerCase();
+  if(/\.(txt|md)$/.test(n))return file.text();
+  if(/\.pdf$/.test(n))return (window.pdfjsLib?Promise.resolve():loadLib("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js")).then(function(){
+    pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    return file.arrayBuffer().then(function(b){return pdfjsLib.getDocument({data:b}).promise;}).then(function(pdf){
+      var ps=[];for(var i=1;i<=Math.min(pdf.numPages,20);i++)ps.push(pdf.getPage(i).then(function(pg){return pg.getTextContent();}).then(function(c){return c.items.map(function(it){return it.str+(it.hasEOL?"\n":" ");}).join("");}));
+      return Promise.all(ps).then(function(a){return a.join("\n");});});});
+  if(/\.docx$/.test(n))return (window.mammoth?Promise.resolve():loadLib("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js")).then(function(){return file.arrayBuffer();}).then(function(b){return mammoth.extractRawText({arrayBuffer:b});}).then(function(r){return r.value;});
+  return Promise.reject({msg:"PDF, Word(docx), 텍스트 파일만 불러올 수 있어요. 한글(hwp)은 내용을 복사해 붙여넣어 주세요"});
+}
+document.addEventListener("change",function(ev){
+  var t=ev.target;if(!t||t.id!=="specFile"||!t.files||!t.files[0])return;
+  var f=t.files[0],m=document.getElementById("specMsg");if(m)m.textContent="'"+f.name+"' 읽는 중…";
+  readSpecFile(f).then(function(txt){
+    txt=String(txt||"").replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+    if(!txt)throw {msg:"파일에서 글자를 찾지 못했습니다. 스캔 이미지 PDF라면 내용을 직접 적어주세요"};
+    var I=inp(),cur=String(I.spec||"").trim();I.spec=(cur?cur+"\n\n":"")+"[첨부: "+f.name+"]\n"+txt.slice(0,12000);saveAll();rerender();
+    var m2=document.getElementById("specMsg");if(m2)m2.textContent="'"+f.name+"'에서 내용을 불러왔어요. 틀린 곳은 바로 고쳐주세요";
+  }).catch(function(e){var m3=document.getElementById("specMsg");if(m3)m3.textContent="";fail(e);});
+  t.value="";
+});
 function fail(e){if(e&&e.cancelled)return;toast((e&&e.msg)||"처리하지 못했습니다. 다시 눌러주세요");if(e&&!e.msg&&window.console)console.error(e);}
 
 /* --- 저장 --- */
@@ -2977,15 +3115,15 @@ function F0(){return D0.flow||(D0.flow={step:arr(D0.experiences).some(function(e
 function getE(id){return arr(D0.experiences).filter(function(x){return x.id===id;})[0];}
 function setStep(step,cur){var f=F0();f.step=step;if(cur!==undefined)f.cur=cur;}
 function doStart(){
-  var I=inp(),basic=I.mode==="basic";if(!String(I.raw||"").trim())return toast("경험을 먼저 적어주세요");
+  var I=inp(),basic=I.mode==="basic",spec=String(I.spec||"").trim();if(!String(I.raw||"").trim()&&!spec)return toast("경험이나 이력 사항을 먼저 적어주세요");
   if(!basic&&!String(I.company||"").trim()&&!String(I.job||"").trim())return toast("지원 기업이나 직무를 적어주세요");
   var qs=basic?[]:qLines(I.questions);
-  return runTask("start",{target:{industry:I.industry||"미정",company:basic?"미정":(I.company||"미정"),job:I.job||"미정"},questions:qs,analysis:String(I.analysis||"").slice(0,12000),materials:I.raw}).then(function(r){
+  return runTask("start",{target:{industry:I.industry||"미정",company:basic?"미정":(I.company||"미정"),job:I.job||"미정"},questions:qs,analysis:String(I.analysis||"").slice(0,12000),materials:String(I.raw||""),spec:spec.slice(0,12000)}).then(function(r){
     var keep=D0.input||{};D0=blank();D0.input=keep;
     D0.meta={name:keep.name||"",date:today(),mode:basic?"basic":"company",industry:keep.industry||"미정",company:basic?"미정":(keep.company||"미정"),job:keep.job||"미정"};
     D0.factors=arr(r.factors).map(function(f,i){f.id=f.id||("f"+(i+1));return f;});
     D0.experiences=arr(r.experiences).map(function(e,i){e.id=e.id||("e"+(i+1));e.no=e.no||String(i+1).padStart(2,"0");e.raw=arr(e.raw);e.links=arr(e.expected).map(function(id){return {factor:id,level:1,evidence:"예상 연결"};});e.status="대기";e.stage="대기";delete e.expected;return e;});
-    D0.memos=r.memos||{};ED={};saveEdits();
+    D0.memos=r.memos||{};D0.profile=r.profile||null;ED={};saveEdits();
     if(!D0.experiences.length){setStep("input");commit();throw {msg:"경험을 찾지 못했습니다. 조금 더 자세히 적어주세요"};}
     setStep("exp",D0.experiences[0].id);commit();
     return askQuestions(D0.experiences[0]);
@@ -3113,6 +3251,9 @@ function sInput(){
   return '<div class="wstep"><h3>어떤 직무에 지원하나요?</h3>'+modes+tg+
     '<h3 style="margin-top:10px;font-size:18px">내 경험 자료를 모두 넣어주세요</h3><p class="wnote">가지고 있는 자료는 전부 붙여넣을수록 정리가 깊어집니다. <b>① 이력서</b> (경력·활동·교육·수상 칸 그대로) <b>② 기존 자기소개서</b> (예전에 쓴 글 전부) <b>③ 경험 정리 로우데이터</b> (메모, 활동 일지, 떠오르는 장면을 적은 글)를 순서 상관없이 한 칸에 넣으면 됩니다. 자료가 없으면 아르바이트, 조별과제, 동아리, 혼자 꾸준히 한 일을 한 줄씩 적어도 됩니다.</p>'+
     fld("raw","내 경험 자료 (이력서 · 기존 자기소개서 · 경험 메모)","예) 편의점 야간 알바를 하며 폐기가 너무 많아서 2주 동안 메모해 점장님께 보여드렸다.\n예) 조별과제에서 연락이 안 되는 팀원이 있었는데 따로 연락해서 이유를 물어봤다.",8,1)+
+    '<h3 style="margin-top:18px;font-size:18px">내 이력 사항</h3><p class="wnote">학교·전공·학점, 자격증, 어학 점수, 대내외활동, 수상, 교육 이수를 적거나, 미리 정리한 이력서 파일을 올리면 내용을 뽑아 이 칸에 넣어요. 나중에 지원 기업·직무 요구사항과 비교하는 데 씁니다.</p>'+
+    '<div class="spec-up"><label class="btn"><input type="file" id="specFile" accept=".pdf,.docx,.txt,.md" hidden>파일에서 불러오기 (PDF · Word · 텍스트)</label><span class="wnote" id="specMsg"></span></div>'+
+    fld("spec","이력 사항","예) OO대학교 경영학과 4학년 · 학점 3.9/4.5\n예) ADsP (2025.05) · 컴퓨터활용능력 1급\n예) TOEIC 880 (2025.03)\n예) 교내 마케팅 동아리 SNS 팀장 (2024.03~2025.02)\n예) OO식품 대학생 마케팅 공모전 우수상 (2025.09)",6,1)+
     '<div class="wgrid" style="margin-top:4px">'+fld("name","이름","표지에 쓰여요")+'</div>'+
     '<div class="wact"><button class="btn primary big" data-act="start">다음 →</button><span class="wnote">Claude가 경험을 나누고 경험마다 초안을 미리 채워 둡니다. 맞는 칸은 체크만 하면 돼요.</span></div></div>';
 }
@@ -3263,7 +3404,7 @@ function render(){
   if(claude&&step!=="done")hasE=false;
   var top=hasE?hero():intro();
   var w=(claude?(step==="done"&&hasE?"":work()):(hasE?"":work()));
-  app.innerHTML=top+w+(hasE?review()+compBoard()+(hasI?flowMap():'')+experiences()+(hasI?board()+finalMap():'<section id="map"><p class="eyebrow">01 · 연결 지도</p><h2>지도를 그릴 항목 매칭이 없어요</h2><p class="lead">붙여넣은 데이터에 자소서 항목 매칭(items)이 비어 있습니다. 사용한 AI에게 <b>"STEP 4 항목 매칭까지 하고 내보내기 ②번 데이터를 다시 줘"</b>라고 요청한 뒤 다시 붙여넣어 주세요.</p></section>')+plan()+resumeSec()+(claude&&step==="done"?work():"")+saveBar():'')+'<footer>SPARK 경험 지도 · 정리 시점의 스냅샷입니다.</footer>';
+  app.innerHTML=top+w+(hasE?review()+readySec()+profileSec()+compBoard()+(hasI?flowMap():'')+experiences()+(hasI?board()+finalMap():'<section id="map"><p class="eyebrow">01 · 연결 지도</p><h2>지도를 그릴 항목 매칭이 없어요</h2><p class="lead">붙여넣은 데이터에 자소서 항목 매칭(items)이 비어 있습니다. 사용한 AI에게 <b>"STEP 4 항목 매칭까지 하고 내보내기 ②번 데이터를 다시 줘"</b>라고 요청한 뒤 다시 붙여넣어 주세요.</p></section>')+plan()+resumeSec()+(claude&&step==="done"?work():"")+saveBar():'')+'<footer>SPARK 경험 지도 · 정리 시점의 스냅샷입니다.</footer>';
   if(document.getElementById("flow"))bindMap();if(document.getElementById("btnSave"))bindChecks();updBadge();
   document.querySelectorAll("#nav a").forEach(function(a){a.hidden=!document.getElementById(a.getAttribute("href").slice(1));});
   var wb=document.getElementById("btnWipe");if(wb){wb.hidden=(EMB&&AI.state!=="claude")||!(arr(D0.experiences).length||String(inp().raw||"").trim());wb.onclick=wipeAll;}
