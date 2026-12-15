@@ -45,8 +45,8 @@
       "destination": "/api/posts?view=rss"
     },
     {
-      "source": "/(about|videos|materials|prompts|contact)",
-      "destination": "/index.html"
+      "source": "/:t(about|videos|materials|prompts|contact)",
+      "destination": "/api/access?mode=spa&t=:t"
     }
   ],
   "redirects": [
@@ -58,7 +58,7 @@
   ],
   "functions": {
     "api/access.js": {
-      "includeFiles": "_locked/**"
+      "includeFiles": "{_locked/**,index.html}"
     }
   }
 }

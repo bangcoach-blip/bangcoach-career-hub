@@ -45,7 +45,7 @@ const TAB_TITLES = {
   prompts: "취업 솔루션",
   contact: "강의 문의",
 };
-const BASE_TITLE = document.title;
+const BASE_TITLE = document.title.replace(/^(소개|블로그|강의 영상|자료 공유|취업 솔루션|강의 문의) \| /, ""); // /about 등은 서버가 제목 앞에 탭 이름을 붙여 보냄
 
 // 탭마다 따로 주소를 씁니다(/about, /prompts …). 블로그는 검색용 글 페이지(/blog)가 따로 있어 #blog를 씁니다.
 const PATH_TABS = ["about", "videos", "materials", "prompts", "contact"];
@@ -58,7 +58,7 @@ const TAB_DESC = {
   contact: "대학·공공기관·기업 맞춤 자기소개서·면접·AI 취업 강의 문의와 출강 가능한 일정을 확인하세요.",
 };
 const DESC_EL = document.querySelector('meta[name="description"]');
-const BASE_DESC = DESC_EL ? DESC_EL.content : "";
+const BASE_DESC = DESC_EL ? DESC_EL.dataset.home || DESC_EL.content : "";
 const CANON_EL = document.querySelector('link[rel="canonical"]');
 const tabUrl = (t) => (t === "home" ? "/" : PATH_TABS.includes(t) ? `/${t}` : `/#${t}`);
 function setTabMeta(t) {
