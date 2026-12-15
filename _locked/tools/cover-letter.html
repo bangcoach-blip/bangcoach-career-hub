@@ -61,11 +61,12 @@ textarea{line-height:1.85;resize:vertical}
 .ws{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start;margin-top:4px}
 .qnav{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:4px}
 .qnav .qg{margin:8px 6px 2px;font-size:12px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:6px}
-.qn{display:flex;gap:10px;align-items:flex-start;text-align:left;border:0;background:none;border-radius:11px;padding:9px 10px;cursor:pointer;font:inherit;color:var(--ink)}
-.qn b{font-size:17px;font-weight:800;color:var(--muted);min-width:24px;line-height:1.3}.qn span{font-size:13.5px;font-weight:700;line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.qn{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid transparent;background:none;border-radius:12px;padding:8px 10px;cursor:pointer;font:inherit;color:var(--ink)}
+.qn b{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:14px;font-weight:800;color:var(--muted);background:#f1f4f2;line-height:1}.qn span{font-size:13.5px;font-weight:700;line-height:1.35;min-width:0;overflow-wrap:anywhere}
 .qn small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
-.qn:hover{background:#f4f6f3}.qn.on{background:var(--tint);box-shadow:inset 3px 0 0 var(--blue)}.qn.on b,.qn.dn b{color:var(--blue)}
+.qn:hover{background:#f6f8f7}.qn.on{background:#fff;border-color:var(--rule);box-shadow:0 4px 14px rgba(21,33,26,.08)}.qn.on b{background:var(--blue);color:#fff}.qn.dn:not(.on) b{background:var(--tint2);color:var(--blue)}
 .qmore{margin:6px 4px 2px}
+.wshead{position:relative;z-index:20}.wshead .row{flex-wrap:wrap;gap:8px;align-items:center}.wshead .row>*{flex:none}.wshead .row>.sp{flex:1}.wshead .mm{right:0;left:auto}.wshead .tag{display:inline-block;width:auto;height:auto;line-height:1.6;border-radius:6px}
 .wsmain{min-width:0}.wsmain>.card:first-child{margin-top:0}
 .qcard .qno{display:inline-block;margin-right:8px;color:var(--blue);font-weight:800}
 .qmeta{margin-top:10px;gap:6px;align-items:center}.qmeta .xpn{font-size:13px;color:var(--muted)}
@@ -688,9 +689,7 @@ function navList() {
   const corp = S.items.filter(i => i.group === 'corp'), basic = S.items.filter(i => i.group !== 'corp');
   return '<nav class="qnav" aria-label="문항 목록">' +
     (corp.length ? '<p class="qg">' + esc(S.co && S.co.name ? S.co.name : '기업 문항') + '</p>' + corp.map(item).join('') : '') +
-    (basic.length ? (corp.length && !BASIC_OPEN && !basic.some(i => i.id === S.sel)
-      ? '<button class="btn s qmore" data-act="basic">기본 항목 ' + basic.length + '개 ▾</button>'
-      : '<p class="qg">기본 항목' + (corp.length ? ' <button class="btn s" data-act="basic">접기</button>' : '') + '</p>' + basic.map(item).join('')) : '') +
+    (basic.length && !corp.length ? '<p class="qg">기본 항목</p>' + basic.map(item).join('') : '') +
     '<button class="btn s qmore" data-act="add">+ 문항 추가</button></nav>';
 }
 function expSection(it) {
@@ -763,6 +762,7 @@ function essaySection(it) {
     '</div>';
 }
 function render() {
+  { const c0 = S.items.find(i => i.group === 'corp'), c1 = cur(); if (c0 && c1 && c1.group !== 'corp') S.sel = c0.id; }
   const it = cur();
   if (it) S.sel = it.id;
   const done = S.items.filter(i => i.result).length, grp = it ? S.items.filter(i => (i.group === 'corp') === (it.group === 'corp')) : [], rest = grp.filter(i => !i.result).length;
@@ -777,7 +777,7 @@ function render() {
     h += '<div class="card"><div class="empty">아직 문항이 없습니다. 지원 기업을 적고 [기업 문항 찾기]를 누르거나, [문항 직접 붙여넣기]로 지원서 문항을 넣어 주세요.<br>경험 지도의 기본 항목으로 쓰려면 [경험 데이터 불러오기]를 누르세요.</div></div>';
     app.innerHTML = h; window.BCKit && BCKit.place && BCKit.place(); return;
   }
-  h += '<div class="card wshead"><div class="row"><p class="eyebrow" style="margin:0">STEP 2 · 문항별 작성</p><span class="sp"></span><span class="tag n">' + done + ' / ' + S.items.length + ' 작성</span>' + (grp.some(i => i.result) && rest ? '<button class="btn s" data-act="rest">' + (it.group === 'corp' ? '기업 문항' : '기본 항목') + ' 남은 ' + rest + '개 이어서 요청</button>' : '') + '<details class="more"><summary>내려받기 ▾</summary><div class="mm" style="top:calc(100% + 6px);right:0"><button class="btn" data-act="doc">Word (.doc)</button><button class="btn" data-act="txt">텍스트 (.txt)</button></div></details><span id="bcKitHost"></span></div></div>';
+  h += '<div class="card wshead"><div class="row"><p class="eyebrow" style="margin:0">STEP 2 · 문항별 작성</p><span class="sp"></span><span class="tag n">' + grp.filter(i => i.result).length + ' / ' + grp.length + ' 작성</span>' + (grp.some(i => i.result) && rest ? '<button class="btn s" data-act="rest">' + (it.group === 'corp' ? '기업 문항' : '기본 항목') + ' 남은 ' + rest + '개 이어서 요청</button>' : '') + '<details class="more"><summary>내려받기 ▾</summary><div class="mm" style="top:calc(100% + 6px);right:0"><button class="btn" data-act="doc">Word (.doc)</button><button class="btn" data-act="txt">텍스트 (.txt)</button></div></details><span id="bcKitHost"></span></div></div>';
   h += '<div class="ws">' + navList() + '<div class="wsmain">';
   h += '<div class="card qcard"><div class="qbox"><span class="qno">' + String(S.items.indexOf(it) + 1).padStart(2, '0') + '</span>' + esc(it.question || it.name) + '<small>' + esc(it.name) + ' · ' + it.limit + '자 이내 · 공백 포함</small></div>' +
     '<div class="row qmeta">' + (it.prompt ? '<span class="pill pr">● ' + (it.sample ? '예시 ' : '') + '기업 프롬프트로 작성</span>' : '<span class="pill fit0">방코치 기본 기준(' + esc(it.type) + ')으로 작성</span>') + fitPill(it) + '<span class="xpn">' + (((it.match && it.match.exps) || []).map(esc).join(' + ') || '연결할 경험 확인 필요') + '</span></div>' +
