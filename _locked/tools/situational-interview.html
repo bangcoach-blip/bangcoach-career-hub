@@ -178,6 +178,12 @@ h4{margin:0}
 .hero .flowline a{background:#fff!important;border-color:#d6d6d6!important;color:#111!important}
 .hero .flowline a:hover{border-color:#c41a1f!important;color:#c41a1f!important}
 </style>
+<style id="smp-css">
+.smp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:14px;font-size:13px}
+.smp span{color:#6b6b6b;font-weight:700;margin-right:2px}
+.smp button{background:none;border:0;border-bottom:1px solid #d6d6d6;padding:2px 0;margin-right:10px;font:inherit;font-weight:600;color:#333;cursor:pointer}
+.smp button:hover,.smp button:focus-visible{color:#c41a1f;border-color:#c41a1f;outline:none}
+</style>
 </head>
 <body>
 <div class="shell"><aside id="side" aria-label="메뉴"><div id="sideNav"></div></aside><main id="app"></main></div>
@@ -607,7 +613,8 @@ function home() {
   $('#dock').hidden = true; mountDL(null);
   const own = jget('sit1:data', null);
   $('#app').innerHTML = '<section class="hero"><div class="eyebrow">방코치 상황면접</div><h1>“이런 상황이라면?”<br>미래 대응형 상황면접</h1><p>내 AI가 기업·직무·경력 수준에 맞는 상황 질문을 유형별로 만들고, 이 페이지에서 상황 인식·판단·행동 의도 구조로 답변을 쓰고, 꼬리질문·평가·모범 답변·창의적 접근까지 연습합니다.</p>' +
-    '<div class="acts"><button class="btn big w" data-act="prompt">① 프롬프트 복사</button><button class="btn big g" data-act="tpl">② 내 정보 입력 양식 복사</button><button class="btn big g" data-act="paste">③ AI 답변 붙여넣기</button>' + Object.entries(SAMPLES).map(([k, s]) => '<button class="btn big g" data-act="sample" data-k="' + k + '">샘플 · ' + esc(s.name) + '</button>').join('') + (own ? '<button class="btn big g" data-act="mine">내 질문 열기</button>' : '') + '</div>' +
+    '<div class="acts"><button class="btn big w" data-act="prompt">① 프롬프트 복사</button><button class="btn big g" data-act="tpl">② 내 정보 입력 양식 복사</button><button class="btn big g" data-act="paste">③ AI 답변 붙여넣기</button>' + (own ? '<button class="btn big g" data-act="mine">내 질문 열기</button>' : '') + '</div>' +
+    '<div class="smp"><span>샘플로 먼저 보기</span>' + Object.entries(SAMPLES).map(([k, s]) => '<button type="button" data-act="sample" data-k="' + k + '">' + esc(s.name) + '</button>').join('') + '</div>' +
     '<div class="flow"><div><b>STEP 1</b>프롬프트를 내 AI 새 채팅에 붙여넣기</div><div><b>STEP 2</b>기업·직무·인재상·경력·훈련 영역을 알려 주고 질문 JSON 받기</div><div><b>STEP 3</b>JSON을 여기에 붙여넣고 질문 고르기</div><div><b>STEP 4</b>답변 쓰기 → 꼬리질문 → 평가 → 모범 답변</div></div></section>' +
     '<div class="card"><h3>이 페이지에서 할 수 있는 것</h3><div class="feat"><div><b>6가지 상황 유형</b>갈등·협업, 위기·마감, 윤리 딜레마, 이해관계자 대응, 창의적 문제해결, 리더십·팔로워십. 질문마다 딜레마가 들어 있습니다.</div><div><b>3단계 답변 틀</b>상황 인식 → 상황 판단 → 행동 의도. 답변 속에 Why·What·How가 들어 있는지 점검하고, 막히면 힌트로 뼈대를 먼저 봅니다.</div><div><b>꼬리질문과 30점 평가</b>내 답변을 읽고 만든 꼬리질문 3개, 3요소 30점 평가, Why·What·How 점검, 면접관 시점 총평을 받습니다.</div><div><b>수정 루프</b>모범 답변과 창의적 접근을 본 뒤 다시 써서 초안과 수정안을 비교합니다.</div></div></div>';
   $('#app').insertAdjacentHTML('beforeend', SB.saveCard() + SB.helpCard('sit', PROMPT));

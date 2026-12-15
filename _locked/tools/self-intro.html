@@ -129,6 +129,12 @@ dialog::backdrop{background:rgba(17,17,17,.5)}
 .hero .flowline a{background:#fff!important;border-color:#d6d6d6!important;color:#111!important}
 .hero .flowline a:hover{border-color:#c41a1f!important;color:#c41a1f!important}
 </style>
+<style id="smp-css">
+.smp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:14px;font-size:13px}
+.smp span{color:#6b6b6b;font-weight:700;margin-right:2px}
+.smp button{background:none;border:0;border-bottom:1px solid #d6d6d6;padding:2px 0;margin-right:10px;font:inherit;font-weight:600;color:#333;cursor:pointer}
+.smp button:hover,.smp button:focus-visible{color:#c41a1f;border-color:#c41a1f;outline:none}
+</style>
 </head>
 <body>
 <div class="shell"><aside id="side" aria-label="메뉴"><div id="sideNav"></div></aside><main id="app"></main></div>
@@ -517,7 +523,8 @@ function home() {
   $('#dock').hidden = true; mountDL(null);
   const own = jget('intro1:data', null);
   $('#app').innerHTML = '<section class="hero"><div class="eyebrow">방코치 1분 자기소개</div><h1>내 경험으로 만드는<br>1분 자기소개</h1><p>내 AI가 경험 중에서 쓸 것을 고르고, 연결 멘트로 이어진 말하듯 단정한 자기소개를 JSON으로 만듭니다. 이 페이지에서 고쳐 쓰고, 문체를 점검하고, 1분 타이머로 말하기 연습까지 합니다.</p>' +
-    '<div class="acts"><button class="btn big w" data-act="prompt">① 프롬프트 복사</button><button class="btn big g" data-act="paste">② AI 답변 붙여넣기</button>' + Object.entries(SAMPLES).map(([k, s]) => '<button class="btn big g" data-act="sample" data-k="' + k + '">샘플 · ' + esc(s.name) + '</button>').join('') + (own ? '<button class="btn big g" data-act="mine">내 자기소개 열기</button>' : '') + '</div>' +
+    '<div class="acts"><button class="btn big w" data-act="prompt">① 프롬프트 복사</button><button class="btn big g" data-act="paste">② AI 답변 붙여넣기</button>' + (own ? '<button class="btn big g" data-act="mine">내 자기소개 열기</button>' : '') + '</div>' +
+    '<div class="smp"><span>샘플로 먼저 보기</span>' + Object.entries(SAMPLES).map(([k, s]) => '<button type="button" data-act="sample" data-k="' + k + '">' + esc(s.name) + '</button>').join('') + '</div>' +
     '<div class="flow"><div><b>STEP 1</b>프롬프트를 내 AI 새 채팅에 붙여넣기</div><div><b>STEP 2</b>기업·직무·면접 단계와 경험을 아는 만큼 적기</div><div><b>STEP 3</b>AI가 준 JSON을 여기에 붙여넣기</div><div><b>STEP 4</b>고쳐 쓰고 타이머로 말해 보기</div></div></section>' +
     '<div class="card"><h3>이 페이지에서 할 수 있는 것</h3><div class="feat"><div><b>경험 고르기</b>무작위 경험 중 쓸 것 1~3개를 고르고 제외한 이유까지 보여 줍니다. 직무와 무관한 경험도 업무로 연결합니다.</div><div><b>연결 멘트와 설계</b>문단 사이를 앞 결론이 다음 이유가 되도록 잇고, 문단마다 역할과 암기 키워드를 보여 줍니다.</div><div><b>문체 자동 점검</b>해요체, AI 말투, 일상 표현을 찾아 면접 표현으로 바꿀 곳을 알려 줍니다.</div><div><b>말하기 연습</b>1분 타이머와 키워드 카드로 외우지 않고 말하는 연습을 합니다. 꼬리질문 답변 칸도 있습니다.</div></div></div>';
   $('#app').insertAdjacentHTML('beforeend', SB.saveCard() + SB.helpCard('intro', PROMPT));
