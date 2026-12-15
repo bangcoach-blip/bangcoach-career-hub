@@ -20,16 +20,17 @@ const PAGES = {
 
 const live = new Map(); // 노션 확인 1분 캐시
 async function stillOk(id, group) {
-  const hit = live.get(id);
+  const key = `${id}:${group}`;
+  const hit = live.get(key);
   if (hit && Date.now() - hit.at < 60e3) return hit.ok;
   let ok = false;
   try {
     const g = grantOf(await notion(`/pages/${encodeURIComponent(id)}`));
-    ok = Boolean(g && g.group === group);
+    ok = Boolean(g && g.groups.includes(group));
   } catch (e) {
     ok = Boolean(hit && hit.ok); // 노션이 잠깐 안 될 때는 직전 판단 유지
   }
-  live.set(id, { ok, at: Date.now() });
+  live.set(key, { ok, at: Date.now() });
   return ok;
 }
 

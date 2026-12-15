@@ -175,11 +175,16 @@
     <div id="toolList"></div>
   </div>
 
+  <style>.gadd{margin:14px 0;padding:14px 16px;border:1px solid var(--line,#e5e5e5);border-radius:12px}.gadd b{display:block}.gadd small{display:block;color:var(--muted);margin:2px 0 10px}.gadd-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.gadd-row input[name=name]{width:120px;margin:0}.gadd-row input[name=email]{flex:1;min-width:200px;margin:0}</style>
   <!-- 도구 사용 승인 -->
   <div class="card hidden" id="grantCard">
     <h2>도구 사용 승인</h2>
     <p class="note">묶음마다 <b>승인제</b>(신청한 사람 중 내가 승인한 사람만)와 <b>누구나 사용</b>(신청 없이 모두에게 열림)을 고릅니다. 바꾸면 30초 안에 사이트에 반영됩니다.</p>
     <div id="grantModes"></div>
+    <form id="grantAdd" class="gadd">
+      <b>전체 솔루션 바로 승인</b><small>신청 없이 이름·이메일만 넣으면 경험·자소서와 면접 솔루션 전체가 열리고, 사용 코드 메일이 갑니다.</small>
+      <div class="gadd-row"><input name="name" placeholder="이름" required maxlength="30" /><input name="email" type="email" placeholder="이메일" required maxlength="120" /><label style="font-size:12px;color:var(--muted)">기간 <input name="days" type="number" min="1" max="365" value="30" style="width:62px;margin:0;padding:6px" />일</label><button class="ok" type="submit">전체 승인</button></div>
+    </form>
     <div class="gfilter" id="grantFilter">
       <button class="ghost on" type="button" data-f="대기">대기</button><button class="ghost" type="button" data-f="승인">승인</button><button class="ghost" type="button" data-f="중지">중지</button><button class="ghost" type="button" data-f="">전체</button>
     </div>
@@ -400,14 +405,29 @@
     $("grantList").innerHTML = rows.map((r) => {
       const st = r.status === "대기" ? ["대기", "wait"] : r.status === "중지" ? ["중지됨", "off"] : r.expired ? ["만료됨", "end"] : ["승인", ""];
       const info = [esc(r.groupName), esc(r.email), r.status === "승인" ? `${esc(r.expires)}까지 · ${r.sent ? "메일 보냄" : "메일 안 감"}` : "", `신청 ${r.createdTime.slice(0, 10)}`].filter(Boolean).join(" · ");
-      const act = r.status === "대기" ? `<button class="ghost ok" type="button" data-ok="${r.id}">승인</button><button class="ghost" type="button" data-stop="${r.id}">거절</button>`
-        : r.status === "승인" ? (r.expired ? `<button class="ghost ok" type="button" data-ok="${r.id}">다시 승인</button>` : `<button class="ghost" type="button" data-resend="${r.id}">메일 다시 보내기</button><button class="ghost" type="button" data-stop="${r.id}">중지</button>`)
-        : `<button class="ghost ok" type="button" data-ok="${r.id}">다시 승인</button>`;
+      const isAll = r.groupName === "전체 솔루션";
+      const allBtn = isAll ? "" : `<button class="ghost ok" type="button" data-okall="${r.id}" title="경험·자소서와 면접 솔루션을 모두 엽니다">전체 승인</button>`;
+      const act = r.status === "대기" ? `<button class="ghost ok" type="button" data-ok="${r.id}">${esc(r.groupName || "")} 승인</button>${allBtn}<button class="ghost" type="button" data-stop="${r.id}">거절</button>`
+        : r.status === "승인" ? (r.expired ? `<button class="ghost ok" type="button" data-ok="${r.id}">다시 승인</button>${allBtn}` : `${allBtn}<button class="ghost" type="button" data-resend="${r.id}">메일 다시 보내기</button><button class="ghost" type="button" data-stop="${r.id}">중지</button>`)
+        : `<button class="ghost ok" type="button" data-ok="${r.id}">다시 승인</button>${allBtn}`;
       return `<div class="row"><div><b>${esc(r.name)}</b> <span class="badge ${st[1]}">${st[0]}</span><small>${info}</small>${r.note ? `<small>${esc(r.note).replace(/\n/g, " · ")}</small>` : ""}</div>
         <div class="tools"><label style="font-size:12px;color:var(--muted)">기간 <input type="number" min="1" max="365" value="${G.days}" data-days="${r.id}" style="width:62px;margin:0;padding:6px" />일</label>${act}</div></div>`;
     }).join("") || `<p>${grantF ? `${grantF} 상태인 신청이 없습니다.` : "아직 신청이 없습니다."}</p>`;
     if (!G.mail) setStatus($("grantStatus"), "메일 발송 설정(RESEND_API_KEY)이 없어 승인 메일은 가지 않습니다. 코드는 노션 '접근코드' 칸에서 확인해 전달해 주세요.", "err");
   }
+  $("grantAdd").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target, btn = f.querySelector("button");
+    const el = f.elements, name = el.namedItem("name").value.trim(), email = el.namedItem("email").value.trim(), days = Number(el.namedItem("days").value) || 30;
+    if (!confirm(`${name}(${email}) 님에게 전체 솔루션을 ${days}일 동안 열까요?`)) return;
+    btn.disabled = true;
+    try {
+      const out = await api("grantAdd", { name, email, days });
+      setStatus($("grantStatus"), out.mailed ? `${name} 님에게 전체 승인 메일을 보냈습니다.` : `${name} 님을 전체 승인했습니다. 메일은 가지 않았습니다(코드는 노션 '접근코드' 칸).`, out.mailed ? "ok" : "err");
+      f.reset(); grantF = "승인"; await renderGrants();
+    } catch (err) { setStatus($("grantStatus"), err.message, "err"); }
+    btn.disabled = false;
+  });
   $("grantFilter").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; grantF = b.dataset.f; renderGrants(false); });
   $("grantModes").addEventListener("click", async (e) => {
     const b = e.target.closest("[data-mode]"); if (!b || b.classList.contains("on")) return;
@@ -419,14 +439,15 @@
   });
   $("grantList").addEventListener("click", async (e) => {
     const b = e.target.closest("button"); if (!b) return;
-    const id = b.dataset.ok || b.dataset.stop || b.dataset.resend; if (!id) return;
+    const id = b.dataset.ok || b.dataset.okall || b.dataset.stop || b.dataset.resend; if (!id) return;
     const r = grantData.rows.find((x) => x.id === id);
-    const decision = b.dataset.ok ? "approve" : b.dataset.stop ? "stop" : "resend";
+    const all = Boolean(b.dataset.okall);
+    const decision = b.dataset.ok || all ? "approve" : b.dataset.stop ? "stop" : "resend";
     if (decision === "stop" && !confirm(`${r.name} 님의 사용을 ${r.status === "대기" ? "거절" : "중지"}할까요?`)) return;
     const days = Number((document.querySelector(`[data-days="${id}"]`) || {}).value) || grantData.days;
     b.disabled = true;
     try {
-      const out = await api("grantDecide", { id, decision, days });
+      const out = await api("grantDecide", { id, decision, days, all });
       setStatus($("grantStatus"), decision === "stop" ? `${r.name} 님 사용을 막았습니다(1분 안에 반영).` : out.mailed ? `${r.name} 님에게 승인 메일을 보냈습니다.` : `${r.name} 님을 승인했습니다. 메일은 가지 않았습니다.`, decision === "stop" || out.mailed ? "ok" : "err");
       await renderGrants();
     } catch (err) { setStatus($("grantStatus"), err.message, "err"); b.disabled = false; }

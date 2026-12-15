@@ -356,6 +356,7 @@ async function grantDecide(b) {
     props["상태"] = { select: { name: "승인" } };
     props["만료일"] = { date: { start: grant.kstDate(Date.now() + days * 864e5) } };
     props["발송일"] = { date: null }; // 승인 메일을 (다시) 보냄
+    if (b.all) props["승인도구"] = { select: { name: grant.ALL_NAME } };
   } else if (b.decision === "stop") {
     props["상태"] = { select: { name: "중지" } };
   } else if (b.decision === "resend") {
@@ -369,6 +370,27 @@ async function grantDecide(b) {
     mailed = Boolean(r && r.sent);
   }
   return [200, { ok: true, mailed }];
+}
+
+// 신청 없이 바로 전체 솔루션 승인(이름·이메일만 넣으면 행을 만들고 메일 발송)
+async function grantAdd(b) {
+  const name = clip(b.name, 30), email = clip(b.email, 120).toLowerCase();
+  if (name.length < 2) return [400, { error: "이름을 적어 주세요." }];
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return [400, { error: "이메일 주소를 확인해 주세요." }];
+  const s = await grant.ensureSchema();
+  const days = Math.min(365, Math.max(1, Number(b.days) || grant.DAYS));
+  const props = {
+    [s.title]: { title: [{ type: "text", text: { content: `${name} · ${grant.ALL_NAME}` } }] },
+    유형: { select: { name: "신청" } },
+    상태: { select: { name: "승인" } },
+    이메일: { email },
+    승인도구: { select: { name: grant.ALL_NAME } },
+    만료일: { date: { start: grant.kstDate(Date.now() + days * 864e5) } },
+  };
+  if (s.hasDesc) props["설명"] = { rich_text: [{ type: "text", text: { content: "관리자가 직접 승인" } }] };
+  await notion("/pages", { method: "POST", body: JSON.stringify({ parent: { database_id: process.env.NOTION_CONTENT_DB_ID }, properties: props }) });
+  const r = await grant.sweep(true).catch(() => null);
+  return [200, { ok: true, mailed: Boolean(r && r.sent) }];
 }
 
 async function grantSetMode(b) {
@@ -433,6 +455,7 @@ module.exports = async function handler(req, res) {
     if (b.action === "toolDelete") result = await toolDelete(b);
     if (b.action === "grantList") result = await grantList(dbId);
     if (b.action === "grantDecide") result = await grantDecide(b);
+    if (b.action === "grantAdd") result = await grantAdd(b);
     if (b.action === "grantSetMode") result = await grantSetMode(b);
     res.status(result[0]).json(result[1]);
   } catch (e) {

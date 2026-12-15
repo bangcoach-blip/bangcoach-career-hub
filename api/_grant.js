@@ -34,6 +34,13 @@ const GROUPS = {
   },
 };
 const groupByName = (n) => Object.keys(GROUPS).find((k) => GROUPS[k].name === n) || null;
+// '전체 솔루션' 승인: 모든 묶음을 한 번에 엽니다(어드민의 [전체 승인] 버튼)
+const ALL_NAME = "전체 솔루션";
+const groupsOf = (n) => (n === ALL_NAME ? Object.keys(GROUPS) : [groupByName(n)].filter(Boolean));
+const groupInfo = (g) =>
+  g === "all"
+    ? { name: ALL_NAME, start: "/tools/guide.html", tools: Object.values(GROUPS).flatMap((x) => x.tools) }
+    : GROUPS[g];
 
 const secret = () => process.env.ACCESS_SECRET || process.env.ADMIN_PASSWORD || "";
 const enabled = () => secret().length >= 10 && Boolean(process.env.NOTION_TOKEN && process.env.NOTION_CONTENT_DB_ID);
@@ -66,10 +73,11 @@ function grantOf(page) {
   if (!page || page.archived || page.in_trash) return null;
   const p = page.properties;
   if (p["유형"]?.select?.name !== "신청" || p["상태"]?.select?.name !== "승인") return null;
-  const g = groupByName(p["승인도구"]?.select?.name);
+  const n = p["승인도구"]?.select?.name;
+  const groups = groupsOf(n);
   const exp = expiryMs(page);
-  if (!g || !exp || exp <= Date.now()) return null;
-  return { group: g, until: exp };
+  if (!groups.length || !exp || exp <= Date.now()) return null;
+  return { group: n === ALL_NAME ? "all" : groups[0], groups, until: exp };
 }
 
 // ---------- 노션 칸 준비(처음 한 번) ----------
@@ -81,7 +89,7 @@ async function ensureSchema() {
   const props = db.properties || {};
   const add = {};
   if (!props["이메일"]) add["이메일"] = { email: {} };
-  if (!props["승인도구"]) add["승인도구"] = { select: { options: Object.values(GROUPS).map((g) => ({ name: g.name })) } };
+  if (!props["승인도구"]) add["승인도구"] = { select: { options: Object.values(GROUPS).map((g) => ({ name: g.name })).concat([{ name: ALL_NAME }]) } };
   if (!props["발송일"]) add["발송일"] = { date: {} };
   if (!props["만료일"]) add["만료일"] = { date: {} };
   if (!props["접근코드"]) add["접근코드"] = { rich_text: {} };
@@ -110,7 +118,7 @@ async function mail(to, subject, html) {
 }
 
 function grantMailHtml(name, group, code, until) {
-  const g = GROUPS[group];
+  const g = groupInfo(group);
   const link = `${SITE}/api/grant?g=${group}&c=${code}`;
   return `<div style="font-family:sans-serif;line-height:1.75;color:#15211a;max-width:520px">
     <h2 style="margin:0 0 10px">${escHtml(name)}님, ${g.name} 도구 사용이 승인됐어요</h2>
@@ -136,12 +144,11 @@ async function apply({ name, email, org, purpose, group }) {
         and: [
           { property: "유형", select: { equals: "신청" } },
           { property: "이메일", email: { equals: email } },
-          { property: "승인도구", select: { equals: gname } },
         ],
       },
     }),
   });
-  const live = dup.results.find((p) => ["대기", "승인"].includes(p.properties["상태"]?.select?.name) && !(expiryMs(p) && expiryMs(p) <= Date.now()));
+  const live = dup.results.filter((p) => groupsOf(p.properties["승인도구"]?.select?.name).includes(group)).find((p) => ["대기", "승인"].includes(p.properties["상태"]?.select?.name) && !(expiryMs(p) && expiryMs(p) <= Date.now()));
   if (live) return { already: live.properties["상태"]?.select?.name };
   const props = {
     [s.title]: { title: rt(`${name}${org ? ` (${org})` : ""} · ${gname}`) },
@@ -188,7 +195,8 @@ async function sweep(force) {
   let sent = 0;
   for (const page of data.results) {
     const p = page.properties;
-    const group = groupByName(p["승인도구"]?.select?.name);
+    const gn = p["승인도구"]?.select?.name;
+    const group = gn === ALL_NAME ? "all" : groupByName(gn);
     const email = p["이메일"]?.email;
     if (!group || !email) continue;
     const code = normCode(rtText(p["접근코드"]?.rich_text)) || newCode();
@@ -199,7 +207,7 @@ async function sweep(force) {
       method: "PATCH",
       body: JSON.stringify({ properties: { 접근코드: { rich_text: rt(code) }, 만료일: { date: { start: kstDate(until) } } } }),
     });
-    if (await mail(email, `[방코치] ${GROUPS[group].name} 도구 사용이 승인됐어요`, grantMailHtml(name, group, code, until))) {
+    if (await mail(email, `[방코치] ${groupInfo(group).name} 사용이 승인됐어요`, grantMailHtml(name, group, code, until))) {
       await notion(`/pages/${page.id}`, { method: "PATCH", body: JSON.stringify({ properties: { 발송일: { date: { start: new Date().toISOString() } } } }) });
       sent++;
     }
@@ -225,7 +233,7 @@ async function findByCode(code, group) {
   });
   for (const page of data.results) {
     const g = grantOf(page);
-    if (g && (!group || g.group === group)) return { page, ...g };
+    if (g && (!group || g.groups.includes(group))) return { page, ...g };
   }
   return null;
 }
@@ -305,4 +313,4 @@ async function setMode(group, mode) {
   return modes;
 }
 
-module.exports = { GROUPS, DAYS, enabled, apply, sweep, findByCode, cookieFor, readGrants, grantOf, normCode, readModes, setMode, ensureSchema, groupByName, expiryMs, kstDate };
+module.exports = { ALL_NAME, groupInfo, newCode, GROUPS, DAYS, enabled, apply, sweep, findByCode, cookieFor, readGrants, grantOf, normCode, readModes, setMode, ensureSchema, groupByName, expiryMs, kstDate };

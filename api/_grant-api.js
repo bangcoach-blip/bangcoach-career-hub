@@ -5,7 +5,7 @@
 //   GET  /api/grant?sweep=1        → 노션에서 '승인'으로 바뀐 신청에 코드 메일 발송(주기 실행용, 여러 번 불려도 안전)
 //   POST /api/grant {action:"apply", name, email, org, purpose, group}
 //   POST /api/grant {action:"code", code, group?}
-const { GROUPS, enabled, apply, sweep, findByCode, cookieFor, readGrants, readModes } = require("./_grant");
+const { GROUPS, groupInfo, enabled, apply, sweep, findByCode, cookieFor, readGrants, readModes } = require("./_grant");
 const { isAdmin } = require("./_admin-auth");
 const ADMIN_DAYS = 30; // 관리자(방코치)는 신청 없이 모든 도구를 씀: 관리자 로그인 상태면 두 묶음 쿠키를 자동 발급
 
@@ -36,8 +36,8 @@ module.exports = async function handler(req, res) {
           res.redirect(302, `/apply.html?g=${g || "resume"}&err=code`);
           return;
         }
-        res.setHeader("Set-Cookie", cookieFor(hit.page.id, hit.group, hit.until));
-        res.redirect(302, GROUPS[hit.group].start);
+        res.setHeader("Set-Cookie", hit.groups.map((g) => cookieFor(hit.page.id, g, hit.until)));
+        res.redirect(302, groupInfo(hit.group).start);
         return;
       }
       const grants = readGrants(req);
@@ -82,8 +82,8 @@ module.exports = async function handler(req, res) {
         await new Promise((r) => setTimeout(r, 800));
         return res.status(401).json({ error: "코드가 맞지 않거나 사용 기간이 끝났어요." });
       }
-      res.setHeader("Set-Cookie", cookieFor(hit.page.id, hit.group, hit.until));
-      return res.status(200).json({ ok: true, group: hit.group, start: GROUPS[hit.group].start, until: hit.until });
+      res.setHeader("Set-Cookie", hit.groups.map((g) => cookieFor(hit.page.id, g, hit.until)));
+      return res.status(200).json({ ok: true, group: hit.group, start: groupInfo(hit.group).start, until: hit.until });
     }
 
     res.status(400).json({ error: "알 수 없는 요청입니다." });

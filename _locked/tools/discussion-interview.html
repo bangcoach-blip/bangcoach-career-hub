@@ -250,6 +250,8 @@ dialog::backdrop{background:rgba(17,17,17,.4)}
 </style>
 <link rel="stylesheet" href="/css/tool-side.css?v=20261216">
 <script src="/js/tool-side.js"></script>
+<script src="/js/my-docs.js?v=20261217"></script>
+<script src="/js/company-interview.js?v=20261217"></script>
 <!-- jsonld:start -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "토론·토의면접 연습 솔루션", "url": "https://bangcoach-ai-career-site.vercel.app/tools/discussion-interview.html", "description": "현업 과제 토의·인문 토의·찬반 토론 주제를 만들고, AI 진행자와 가상 지원자 4명과 모의 토의한 뒤 피드백과 꼬리질문을 받는 취업 준비 솔루션입니다.", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Person", "name": "방코치"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "방코치", "item": "https://bangcoach-ai-career-site.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "토론·토의면접 연습", "item": "https://bangcoach-ai-career-site.vercel.app/tools/discussion-interview.html"}]}]}</script>
 <!-- jsonld:end -->
@@ -824,7 +826,7 @@ function renderHome() {
        ['6', '토의가 끝나면 같은 채팅에서 피드백과 꼬리질문을 받아 사이트에 붙여 넣습니다.']
       ].map(([a, b]) => h('tr', {}, h('td', {}, a), h('td', {}, b))))),
     h('div', { class: 'acts' },
-      h('button', { class: 'btn primary big', 'data-act': 'prompt', onclick: async () => toast(await copyText(PROMPT) ? '프롬프트를 복사했습니다. AI 새 채팅에 붙여 넣으세요' : '복사 실패: 아래 프롬프트 전문을 직접 복사하세요') }, '프롬프트 복사'),
+      h('button', { class: 'btn primary big', 'data-act': 'prompt', onclick: async () => toast(await copyText(window.BCDocs ? BCDocs.wrap(PROMPT) : PROMPT) ? '프롬프트를 복사했습니다. AI 새 채팅에 붙여 넣으세요' : '복사 실패: 아래 프롬프트 전문을 직접 복사하세요') }, '프롬프트 복사'),
       h('button', { class: 'btn dark big', 'data-act': 'paste', onclick: openDlg }, 'AI 답변 붙여넣기'),
       Object.entries(SAMPLES).map(([k, s]) => h('button', { class: 'btn big', onclick: () => { setBank(s.bank, 'sample:' + k); location.hash = ''; render(); setTimeout(() => $('#bank').scrollIntoView(), 60); } }, '샘플 체험 · ' + s.name)))));
   if (BANK) {
@@ -892,7 +894,7 @@ function renderTopic(id) {
   const fbText = () => ['[토의 피드백 요청]', '이 채팅 위쪽의 모의 토의 대화 전체와 아래 주제·내 준비를 바탕으로 피드백 데이터(dc-feedback JSON)를 만들어 주세요.', ''].concat(base()).join('\n');
   const fuText = () => ['[토의 꼬리질문 요청]', '이 채팅 위쪽의 모의 토의 대화와 아래 주제·내 준비를 바탕으로, 토의가 끝난 뒤 면접관이 던질 꼬리질문 데이터(dc-followup JSON)를 만들어 주세요.', ''].concat(base()).join('\n');
   const copyBtn = (label, fn, primary) => h('button', { class: 'btn' + (primary ? ' primary' : ''), onclick: async () => toast(await copyText(fn()) ? label + '을 복사했습니다. AI 채팅에 붙여 넣으세요' : '복사에 실패했습니다') }, label + ' 복사');
-  const promptBtn = () => h('button', { class: 'btn', onclick: async () => toast(await copyText(PROMPT) ? '프롬프트를 복사했습니다 (새 채팅일 때 먼저 보내세요)' : '복사 실패') }, '프롬프트 복사(새 채팅용)');
+  const promptBtn = () => h('button', { class: 'btn', onclick: async () => toast(await copyText(window.BCDocs ? BCDocs.wrap(PROMPT) : PROMPT) ? '프롬프트를 복사했습니다 (새 채팅일 때 먼저 보내세요)' : '복사 실패') }, '프롬프트 복사(새 채팅용)');
   function pasteBox(kind, steps, label, fn) {
     const ta = h('textarea', { placeholder: kind === 'dc-feedback' ? 'AI가 준 피드백 JSON(dc-feedback)을 여기에 붙여 넣으세요' : 'AI가 준 꼬리질문 JSON(dc-followup)을 여기에 붙여 넣으세요', 'aria-label': label + ' JSON' });
     const er = h('span', { class: 'err' });
@@ -1047,7 +1049,7 @@ function sidebar() {
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-sb]'); if (!b) return; const a = b.dataset.sb;
-  if (a === 'prompt') toast(await copyText(PROMPT) ? '프롬프트를 복사했습니다. AI 새 채팅에 붙여 넣으세요' : '복사 실패: 프롬프트 전문을 직접 복사하세요');
+  if (a === 'prompt') toast(await copyText(window.BCDocs ? BCDocs.wrap(PROMPT) : PROMPT) ? '프롬프트를 복사했습니다. AI 새 채팅에 붙여 넣으세요' : '복사 실패: 프롬프트 전문을 직접 복사하세요');
   else if (a === 'paste') openDlg();
   else if (a === 'sample') { setBank(SAMPLES[b.dataset.k].bank, 'sample:' + b.dataset.k); location.hash = ''; render(); }
   else if (a === 'mine') { setBank(jget('dc1:bank', null), 'user'); location.hash = ''; render(); }

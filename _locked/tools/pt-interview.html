@@ -250,6 +250,8 @@ dialog::backdrop{background:rgba(17,17,17,.4)}
 </style>
 <link rel="stylesheet" href="/css/tool-side.css?v=20261216">
 <script src="/js/tool-side.js"></script>
+<script src="/js/my-docs.js?v=20261217"></script>
+<script src="/js/company-interview.js?v=20261217"></script>
 <!-- jsonld:start -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "PT면접 연습 솔루션", "url": "https://bangcoach-ai-career-site.vercel.app/tools/pt-interview.html", "description": "PT면접 시험지를 만들고 해설과 함께 발표면접을 연습하는 취업 준비 솔루션입니다.", "applicationCategory": "EducationalApplication", "operatingSystem": "웹 브라우저", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Person", "name": "방영황", "alternateName": "방코치", "url": "https://bangcoach-ai-career-site.vercel.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "방코치 홈", "item": "https://bangcoach-ai-career-site.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "취업 솔루션", "item": "https://bangcoach-ai-career-site.vercel.app/tools/guide.html"}, {"@type": "ListItem", "position": 3, "name": "PT면접 연습 솔루션", "item": "https://bangcoach-ai-career-site.vercel.app/tools/pt-interview.html"}]}]}</script>
 <!-- jsonld:end -->
@@ -768,7 +770,7 @@ function renderHome() {
        ['5', '내 말로 답안을 써 보고, ‘내 답안 첨삭 받기’로 첨삭을 받습니다.']
       ].map(([a, b]) => h('tr', {}, h('td', {}, a), h('td', {}, b))))),
     h('div', { class: 'acts' },
-      h('button', { class: 'btn primary big', onclick: async () => toast(await copyText(PROMPT) ? '프롬프트를 복사했습니다. AI 새 채팅에 붙여 넣으세요' : '복사 실패: 아래 프롬프트 전문을 직접 복사하세요') }, '프롬프트 복사'),
+      h('button', { class: 'btn primary big', onclick: async () => toast(await copyText(window.BCDocs ? BCDocs.wrap(PROMPT) : PROMPT) ? '프롬프트를 복사했습니다. AI 새 채팅에 붙여 넣으세요' : '복사 실패: 아래 프롬프트 전문을 직접 복사하세요') }, '프롬프트 복사'),
       h('button', { class: 'btn dark big', onclick: openDlg }, 'AI 답변 붙여넣기'),
       Object.entries(SAMPLES).map(([k, s]) => h('button', { class: 'btn big', onclick: () => { setBank(s.bank, 'sample:' + k); location.hash = ''; render(); setTimeout(() => $('#bank').scrollIntoView(), 60); } }, '샘플 체험 · ' + s.name)))));
 
@@ -926,7 +928,7 @@ function renderExam(pid) {
     h('div', { class: 'acts', style: 'margin:0' },
       h('button', { class: 'btn' + (hasAns() ? '' : ' primary'), onclick: async () => toast(await copyText(requestText(false)) ? '베스트 답안 요청문을 복사했습니다. AI 채팅에 붙여 넣으세요' : '복사에 실패했습니다') }, '베스트 답안 먼저 받기'),
       h('button', { class: 'btn' + (hasAns() ? ' primary' : ''), onclick: async () => { if (!hasAns()) return toast('먼저 내 답안을 써 주세요'); toast(await copyText(requestText(true)) ? '첨삭 요청문을 복사했습니다. AI 채팅에 붙여 넣으세요' : '복사에 실패했습니다'); } }, '내 답안 첨삭 받기'),
-      h('button', { class: 'btn', onclick: async () => toast(await copyText(PROMPT) ? '프롬프트를 복사했습니다 (새 채팅일 때 먼저 보내세요)' : '복사 실패') }, '프롬프트 복사(새 채팅용)')),
+      h('button', { class: 'btn', onclick: async () => toast(await copyText(window.BCDocs ? BCDocs.wrap(PROMPT) : PROMPT) ? '프롬프트를 복사했습니다 (새 채팅일 때 먼저 보내세요)' : '복사 실패') }, '프롬프트 복사(새 채팅용)')),
     ta2,
     h('div', { class: 'acts', style: 'margin:0;align-items:center' }, h('button', { class: 'btn dark', onclick: () => {
       try { const d = parseLoose(ta2.value); if (!d.model) throw new Error('model(모범답안)이 없습니다.'); if (d.problemId && d.problemId !== pid) throw new Error('이 해설은 ' + d.problemId + ' 문제용입니다. 지금은 ' + pid + ' 문제입니다.');
@@ -954,7 +956,7 @@ function renderExam(pid) {
         h('li', {}, 'AI가 준 JSON을 아래 칸에 붙여 넣고 ‘꼬리질문 열기’를 누릅니다.')),
       h('div', { class: 'acts', style: 'margin:0' },
         h('button', { class: 'btn primary', onclick: async () => { if (!hasAns()) return toast('먼저 내 답안을 써 주세요'); toast(await copyText(fuText()) ? '꼬리질문 요청문을 복사했습니다. AI 채팅에 붙여 넣으세요' : '복사에 실패했습니다'); } }, '꼬리질문 요청문 복사'),
-        h('button', { class: 'btn', onclick: async () => toast(await copyText(PROMPT) ? '프롬프트를 복사했습니다 (새 채팅일 때 먼저 보내세요)' : '복사 실패') }, '프롬프트 복사(새 채팅용)')),
+        h('button', { class: 'btn', onclick: async () => toast(await copyText(window.BCDocs ? BCDocs.wrap(PROMPT) : PROMPT) ? '프롬프트를 복사했습니다 (새 채팅일 때 먼저 보내세요)' : '복사 실패') }, '프롬프트 복사(새 채팅용)')),
       ta3,
       h('div', { class: 'acts', style: 'margin:0;align-items:center' }, h('button', { class: 'btn dark', onclick: () => {
         try {
@@ -1154,7 +1156,7 @@ function sidebar() {
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-sb]'); if (!b) return; const a = b.dataset.sb;
-  if (a === 'prompt') toast(await copyText(PROMPT) ? '프롬프트를 복사했습니다. AI 새 채팅에 붙여 넣으세요' : '복사 실패: 프롬프트 전문을 직접 복사하세요');
+  if (a === 'prompt') toast(await copyText(window.BCDocs ? BCDocs.wrap(PROMPT) : PROMPT) ? '프롬프트를 복사했습니다. AI 새 채팅에 붙여 넣으세요' : '복사 실패: 프롬프트 전문을 직접 복사하세요');
   else if (a === 'paste') openDlg();
   else if (a === 'sample') { setBank(SAMPLES[b.dataset.k].bank, 'sample:' + b.dataset.k); location.hash = ''; render(); }
   else if (a === 'mine') { setBank(jget('pt3:bank', null), 'user'); location.hash = ''; render(); }

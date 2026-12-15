@@ -5,7 +5,7 @@ const { parseFiles, hrefs } = require("./_tools");
 const text = (arr = []) => arr.map((t) => t.plain_text).join("");
 
 // '공개범위'가 '코드 필요'인 프롬프트·자료는 코드를 입력한 방문자에게만 본문과 파일을 줍니다.
-const LOCKABLE = ["프롬프트", "자료", "도구", "기업자소서"];
+const LOCKABLE = ["프롬프트", "자료", "도구", "기업자소서", "기업면접"];
 const isLocked = (p) => LOCKABLE.includes(p["유형"]?.select?.name) && p["공개범위"]?.select?.name === "코드 필요";
 
 module.exports = async function handler(req, res) {

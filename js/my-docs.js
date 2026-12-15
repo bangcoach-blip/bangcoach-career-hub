@@ -101,10 +101,15 @@
       (s.ans.length ? '<details><summary>쌓인 면접 답변 보기 (' + s.ans.length + ')</summary><p class="s" style="margin:8px 0">답변 칸에 30자 넘게 쓰면 질문별로 자동 저장됩니다. 최근 12개가 프롬프트에 같이 붙습니다.</p><ul class="ans">' +
         s.ans.map(function (x, i) { return '<li><b>' + esc(x.tool) + '</b> ' + esc(x.q) + '<p>' + esc(x.a.length > 160 ? x.a.slice(0, 160) + '…' : x.a) + '</p><button type="button" data-bcd-del="' + i + '" aria-label="이 답변 지우기">×</button></li>'; }).join('') + '</ul></details>' : '') + '</div>';
   }
+  /* 시작 화면의 '프롬프트 복사' 큰 버튼 줄 */
+  function promptRow(app) {
+    var btn = app.querySelector('.acts [data-act="prompt"]');
+    if (!btn) btn = [].slice.call(app.querySelectorAll('button.big')).filter(function (b) { return /프롬프트 복사/.test(b.textContent); })[0];
+    return btn ? (btn.closest('.acts') || btn.parentElement) : null;
+  }
   function mount() {
     var app = document.getElementById('app'); if (!app) return;
-    var btn = app.querySelector('.acts [data-act="prompt"]'); if (!btn) return;
-    var acts = btn.closest('.acts'); if (!acts || (acts.nextElementSibling && acts.nextElementSibling.hasAttribute('data-bcd-card'))) return;
+    var acts = promptRow(app); if (!acts || app.querySelector('[data-bcd-card]')) return;
     acts.insertAdjacentHTML('afterend', card());
   }
   function refresh() { var c = document.querySelector('[data-bcd-card]'); if (c) { c.outerHTML = card(); } }
@@ -134,5 +139,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
-  window.BCDocs = { state: state, block: block, wrap: wrap, setCurrent: function (id) { if (id) set(CUR, id); } };
+  window.BCDocs = { promptRow: promptRow, state: state, block: block, wrap: wrap, setCurrent: function (id) { if (id) set(CUR, id); } };
 })();
