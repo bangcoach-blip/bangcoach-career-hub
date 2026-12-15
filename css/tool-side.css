@@ -107,3 +107,10 @@ details.gd{margin-top:12px;border-top:1px dashed #e6e6e6;padding-top:10px}detail
   #side:not(.open) #sideNav,#side:not(.open) .sb-foot{display:none}
   #side.open #sideNav{max-height:65vh}
 }
+
+/* 정렬: 사용법 모션은 본문 폭에 맞추고, 아래 설명 글은 본문 칸 기준으로 놓는다 */
+.shell:not(.paper)>#app .hm{max-width:none;margin-left:0;margin-right:0}
+@media(min-width:901px){
+  .shell:not(.paper) ~ .seo-about{max-width:936px!important;margin-left:332px!important;margin-right:auto!important;box-sizing:border-box}
+  .shell.paper ~ .seo-about{max-width:880px!important;margin-left:calc(300px + (100% - 300px - 880px) / 2)!important;margin-right:auto!important;box-sizing:border-box}
+}
