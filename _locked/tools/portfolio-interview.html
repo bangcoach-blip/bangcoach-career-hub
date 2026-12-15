@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>포트폴리오 면접 연습 도구 | IT·디자인·이공계 포트폴리오 질문과 베스트 답변 · 방코치</title>
+<title>포트폴리오 면접 연습 솔루션 | IT·디자인·이공계 포트폴리오 질문과 베스트 답변 · 방코치</title>
 <meta name="description" content="포트폴리오를 첨부하면 왼쪽에 내 포트폴리오, 오른쪽에 그 내용에서 뽑은 면접 질문과 베스트 답변이 나옵니다. 사고 흐름·문제 해결·트레이드오프·직무 매칭까지 IT 개발·디자인·이공계 포트폴리오 면접을 준비하세요.">
 <link rel="canonical" href="https://bangcoach-ai-career-site.vercel.app/tools/portfolio-interview.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="포트폴리오 면접 연습 도구 · 방코치">
+<meta property="og:title" content="포트폴리오 면접 연습 솔루션 · 방코치">
 <meta property="og:description" content="내 포트폴리오를 보면서, 그 내용에서 나온 면접 질문과 베스트 답변으로 연습합니다.">
 <meta property="og:url" content="https://bangcoach-ai-career-site.vercel.app/tools/portfolio-interview.html">
 <meta property="og:image" content="https://bangcoach-ai-career-site.vercel.app/img/og-image.png">
@@ -766,7 +766,7 @@ source.quote에는 그 문장을 포트폴리오 원문 그대로, 줄임표나 
 - 디자인: 리서치로 문제를 정의한 근거, 버린 시안과 이유, 사용성 검증과 지표, 개발 제약·일정과의 교환, 디자인 시스템 일관성과 예외, 접근성, 콘셉트의 근거와 확장성.
 - 이공계 연구·엔지니어링: 연구 목적과 가설, 방법 선택(실험·시뮬레이션·분석법), 변수 통제와 재현성, 결과 해석의 한계, 원가·양산성·안전·규격과의 교환, 현업 적용.
 - 연차 보정: 신입은 선택 이유와 직접 해 본 범위, 주니어는 검증과 협업, 시니어는 설계 판단·리딩·사업 영향까지.
-- 생성형 AI·AI 코딩 도구를 쓴 기록이 있으면, 본인이 직접 판단한 부분을 확인하는 질문을 1개 넣을 수 있습니다.
+- 생성형 AI·AI 코딩 솔루션을 쓴 기록이 있으면, 본인이 직접 판단한 부분을 확인하는 질문을 1개 넣을 수 있습니다.
 
 [6. 베스트 답변]
 - 지원자가 면접장에서 말할 합쇼체 1분 답변, 300~450자.
@@ -863,7 +863,7 @@ ${(mine[q.id] || "").trim()}
       jset("qs", qs); sample = false; go(3); toast(`질문 ${qs.questions.length}개를 불러왔어요`);
     } else if (d.type === "pf-feedback") {
       fb[d.id] = d; jset("fb", fb); qtab[d.id] = "mine"; openId = d.id; render(); toast("피드백을 붙였어요");
-    } else throw new Error("이 도구의 AI 답변 형식이 아니에요. 도구에서 복사한 요청문으로 받은 답변을 붙여 넣어 주세요.");
+    } else throw new Error("이 솔루션의 AI 답변 형식이 아니에요. 솔루션에서 복사한 요청문으로 받은 답변을 붙여 넣어 주세요.");
   }
   function pasteBox(id, label) {
     return `<div class="paste" id="${id}" hidden>

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>상황면접 연습 도구 | 상황형 질문 답변 준비 · 방코치</title>
-<meta name="description" content="상황형 면접 질문에 대한 답변을 준비하고 연습하는 취업 준비 도구입니다.">
+<title>상황면접 연습 솔루션 | 상황형 질문 답변 준비 · 방코치</title>
+<meta name="description" content="상황형 면접 질문에 대한 답변을 준비하고 연습하는 취업 준비 솔루션입니다.">
 <link rel="canonical" href="https://bangcoach-ai-career-site.vercel.app/tools/situational-interview.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="상황면접 연습 도구 | 상황형 질문 답변 준비 · 방코치">
-<meta property="og:description" content="상황형 면접 질문에 대한 답변을 준비하고 연습하는 취업 준비 도구입니다.">
+<meta property="og:title" content="상황면접 연습 솔루션 | 상황형 질문 답변 준비 · 방코치">
+<meta property="og:description" content="상황형 면접 질문에 대한 답변을 준비하고 연습하는 취업 준비 솔루션입니다.">
 <meta property="og:url" content="https://bangcoach-ai-career-site.vercel.app/tools/situational-interview.html">
 <meta property="og:image" content="https://bangcoach-ai-career-site.vercel.app/img/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
@@ -160,7 +160,7 @@ h4{margin:0}
 <link rel="stylesheet" href="/css/tool-side.css">
 <script src="/js/tool-side.js"></script>
 <!-- jsonld:start -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "상황면접 연습 도구", "url": "https://bangcoach-ai-career-site.vercel.app/tools/situational-interview.html", "description": "상황형 면접 질문에 대한 답변을 준비하고 연습하는 취업 준비 도구입니다.", "applicationCategory": "EducationalApplication", "operatingSystem": "웹 브라우저", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Person", "name": "방영황", "alternateName": "방코치", "url": "https://bangcoach-ai-career-site.vercel.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "방코치 홈", "item": "https://bangcoach-ai-career-site.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "취업 도구", "item": "https://bangcoach-ai-career-site.vercel.app/tools/guide.html"}, {"@type": "ListItem", "position": 3, "name": "상황면접 연습 도구", "item": "https://bangcoach-ai-career-site.vercel.app/tools/situational-interview.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "상황면접 연습 솔루션", "url": "https://bangcoach-ai-career-site.vercel.app/tools/situational-interview.html", "description": "상황형 면접 질문에 대한 답변을 준비하고 연습하는 취업 준비 솔루션입니다.", "applicationCategory": "EducationalApplication", "operatingSystem": "웹 브라우저", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Person", "name": "방영황", "alternateName": "방코치", "url": "https://bangcoach-ai-career-site.vercel.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "방코치 홈", "item": "https://bangcoach-ai-career-site.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "취업 솔루션", "item": "https://bangcoach-ai-career-site.vercel.app/tools/guide.html"}, {"@type": "ListItem", "position": 3, "name": "상황면접 연습 솔루션", "item": "https://bangcoach-ai-career-site.vercel.app/tools/situational-interview.html"}]}]}</script>
 <!-- jsonld:end -->
 <style id="hero-white">
 .hero{background:#fff!important;color:#111!important;border:1.5px solid #e6e6e6;box-shadow:none!important}
@@ -680,9 +680,9 @@ function detail(id) {
       (cr ? '<div class="swp" data-swp="cr" hidden><div class="speech"><p class="pr">' + esc(dt.creative.text) + '</p></div><div class="angle"><b>이 접근이 돋보이는 이유</b> ' + esc(dt.creative.why) + '</div></div>' : '') + '</div>';
   }
   h += '<div class="card"><h3>내 답변 <small>미래형으로: “~하겠습니다”</small></h3>' + (S.hint[id] ? hintHtml(dt, id) : '') +
-    '<div class="tools noprint" style="margin:0 0 8px"><span class="timer" id="tm">00:00</span><span class="note" id="tres">목표 1분 30초 · 타이머는 ⋯ 연습 도구에서</span></div>' +
+    '<div class="tools noprint" style="margin:0 0 8px"><span class="timer" id="tm">00:00</span><span class="note" id="tres">목표 1분 30초 · 타이머는 ⋯ 연습 솔루션에서</span></div>' +
     '<textarea id="ta" data-qa="' + esc(id) + '" spellcheck="false" style="min-height:200px" placeholder="이 상황은 ~라고 이해합니다. 가장 먼저 ~하겠습니다. 그 이유는 ~이며, 이를 통해 ~를 기대합니다.">' + esc(ans) + '</textarea><div class="stats" id="cnt" style="margin-top:8px">' + cnt(ans) + '</div>' +
-    '<div class="qact noprint"><details class="more"><summary>⋯ 연습 도구</summary><div class="mm"><button class="btn s" id="tmb" data-act="tm">▶ 타이머</button><button class="btn s" data-act="tz">타이머 처음부터</button><button class="btn s" id="recb" data-act="rec">🎙 말로 답하기</button>' +
+    '<div class="qact noprint"><details class="more"><summary>⋯ 연습 솔루션</summary><div class="mm"><button class="btn s" id="tmb" data-act="tm">▶ 타이머</button><button class="btn s" data-act="tz">타이머 처음부터</button><button class="btn s" id="recb" data-act="rec">🎙 말로 답하기</button>' +
       (dt ? '<button class="btn s" data-act="hint" data-id="' + esc(id) + '">' + (S.hint[id] ? '힌트 닫기' : '🆘 힌트 보기') + '</button>' : '') +
       (dt && dt.best && filled(dt.best.text) ? '<button class="btn s" data-act="loadbest" data-id="' + esc(id) + '">모범 답변 불러와 고치기</button>' : '') +
     '</div></details><button class="btn s rec" id="recstop" data-act="rec" hidden>⏹ 말하기 끝</button><span class="sp"></span>' + nextBtn + '</div></div>';
@@ -809,7 +809,7 @@ render();
 <a class="bc-back" href="/#prompts">← 방영황 사이트</a><style>.bc-back{position:fixed;left:14px;bottom:14px;z-index:2147483000;padding:9px 14px;border-radius:999px;background:#0a0a0a;color:#fff!important;font:700 13px/1 'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}.bc-back:hover{background:#c41a1f}@media print{.bc-back{display:none}}</style><script src="/js/tool-kit.js" data-prefix="sit1:" data-name="상황면접"></script>
 <!-- seo-about:start -->
 <style>.seo-about{max-width:960px;margin:48px auto 32px;padding:28px 24px;border-top:1px solid #e6e6e6;font-family:inherit;color:#333333;font-size:15px;line-height:1.7}.seo-about h2{font-size:20px;color:#111111;margin:0 0 8px}.seo-about h3{font-size:16px;color:#111111;margin:20px 0 6px}.seo-about ol,.seo-about ul{margin:0;padding-left:20px}.seo-about nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}.seo-about nav a{display:inline-block;padding:6px 12px;border:1px solid #d6d6d6;border-radius:999px;color:#c41a1f;text-decoration:none;font-size:14px}.seo-about nav a[aria-current]{background:#c41a1f;color:#fff;border-color:#c41a1f}@media print{.seo-about{display:none}}</style>
-<section class="seo-about" aria-labelledby="seo-about-h"><h2 id="seo-about-h">상황면접 질문에 판단과 행동으로 답하는 연습</h2><p>"이런 상황이라면?" 여섯 가지 상황 유형의 상황면접 질문에 상황 인식 → 판단 → 행동 의도 순서로 답하고, 꼬리질문과 30점 평가로 다듬는 무료 면접 준비 도구입니다.</p><h3>이렇게 씁니다</h3><ol><li>기업·직무·인재상·경력 수준·연습할 영역을 알려 주고 질문을 받습니다.</li><li>질문을 골라 모범 답변과 힌트를 보며 내 답을 씁니다.</li><li>답변에 Why·What·How가 들어 있는지 점검합니다.</li><li>꼬리질문 3개와 30점 평가를 받고 다시 써서 초안과 비교합니다.</li></ol><h3>알아 두세요</h3><ul><li>회원가입·로그인 없이 무료로 씁니다. 평소 쓰는 ChatGPT·Claude·Gemini 어디서든 됩니다.</li><li>입력한 내용은 서버가 아니라 지금 쓰는 브라우저에 저장됩니다. 다른 기기에서 이어 하려면 💾 내 기록 → 기록 파일로 저장을 쓰세요.</li></ul><h3>방코치 취업 도구</h3><nav aria-label="취업 도구 목록"><ul><li><a href="/spark-map.html">SPARK 경험 지도</a></li><li><a href="/tools/cover-letter.html">자기소개서 작성</a></li><li><a href="/tools/self-intro.html">1분 자기소개</a></li><li><a href="/tools/personality-interview.html">인성면접</a></li><li><a href="/tools/experience-interview.html">경험면접</a></li><li><a href="/tools/situational-interview.html" aria-current="page">상황면접</a></li><li><a href="/tools/pt-interview.html">PT면접</a></li><li><a href="/tools/discussion-interview.html">토론·토의면접</a></li><li><a href="/tools/guide.html">사용 가이드</a></li><li><a href="/">방코치 홈</a></li></ul></nav></section>
+<section class="seo-about" aria-labelledby="seo-about-h"><h2 id="seo-about-h">상황면접 질문에 판단과 행동으로 답하는 연습</h2><p>"이런 상황이라면?" 여섯 가지 상황 유형의 상황면접 질문에 상황 인식 → 판단 → 행동 의도 순서로 답하고, 꼬리질문과 30점 평가로 다듬는 무료 면접 준비 솔루션입니다.</p><h3>이렇게 씁니다</h3><ol><li>기업·직무·인재상·경력 수준·연습할 영역을 알려 주고 질문을 받습니다.</li><li>질문을 골라 모범 답변과 힌트를 보며 내 답을 씁니다.</li><li>답변에 Why·What·How가 들어 있는지 점검합니다.</li><li>꼬리질문 3개와 30점 평가를 받고 다시 써서 초안과 비교합니다.</li></ol><h3>알아 두세요</h3><ul><li>회원가입·로그인 없이 무료로 씁니다. 평소 쓰는 ChatGPT·Claude·Gemini 어디서든 됩니다.</li><li>입력한 내용은 서버가 아니라 지금 쓰는 브라우저에 저장됩니다. 다른 기기에서 이어 하려면 💾 내 기록 → 기록 파일로 저장을 쓰세요.</li></ul><h3>방코치 취업 솔루션</h3><nav aria-label="취업 솔루션 목록"><ul><li><a href="/spark-map.html">SPARK 경험 지도</a></li><li><a href="/tools/cover-letter.html">자기소개서 작성</a></li><li><a href="/tools/self-intro.html">1분 자기소개</a></li><li><a href="/tools/personality-interview.html">인성면접</a></li><li><a href="/tools/experience-interview.html">경험면접</a></li><li><a href="/tools/situational-interview.html" aria-current="page">상황면접</a></li><li><a href="/tools/pt-interview.html">PT면접</a></li><li><a href="/tools/discussion-interview.html">토론·토의면접</a></li><li><a href="/tools/guide.html">사용 가이드</a></li><li><a href="/">방코치 홈</a></li></ul></nav></section>
 <!-- seo-about:end -->
 <script src="/js/howto-motion.js" defer></script>
 </body>

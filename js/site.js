@@ -66,8 +66,11 @@ function setTabMeta(t) {
   if (CANON_EL) CANON_EL.href = SITE_URL + (PATH_TABS.includes(t) ? `/${t}` : "/");
 }
 
+// 모바일은 홈 대신 취업 솔루션을 바로 보여 준다(소개는 짧게 위에 붙임)
+const IS_MOBILE = window.matchMedia("(max-width: 640px)");
 function switchTab(tabName, { push = true } = {}) {
   if (!(tabName in TAB_TITLES)) tabName = "home";
+  if (tabName === "home" && IS_MOBILE.matches) { tabName = "prompts"; push = false; }
   if (push) {
     const url = tabUrl(tabName);
     if (location.pathname + location.hash !== url) history.pushState(null, "", url + location.search);
@@ -120,7 +123,7 @@ const tabFromHash = () => {
 };
 window.addEventListener("popstate", () => switchTab(tabFromHash(), { push: false }));
 document.addEventListener("DOMContentLoaded", () => {
-  if (tabFromHash() !== "home") switchTab(tabFromHash(), { push: false });
+  if (tabFromHash() !== "home" || IS_MOBILE.matches) switchTab(tabFromHash(), { push: false });
 });
 
 // ── 공통 CSV 로더 ────────────────────────────────────────────────────

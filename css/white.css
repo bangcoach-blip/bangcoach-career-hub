@@ -497,3 +497,19 @@ body { font-feature-settings: "ss06", "tnum" 0; -webkit-font-smoothing: antialia
   .page-hero { grid-template-columns: 1fr !important; }
   .page-hero-icon { display: none; }
 }
+
+/* 모바일: 홈 대신 취업 솔루션 + 짧은 소개 */
+.m-intro { display: none; }
+@media (max-width: 640px) {
+  .m-intro { display: block; padding: 28px 20px 22px; border-bottom: 1.5px solid #111; }
+  .m-intro-eyebrow { margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: #555; display: flex; align-items: center; gap: 8px; }
+  .m-intro-eyebrow::before { content: ""; width: 16px; height: 2px; background: var(--pt); }
+  .m-intro-title { margin: 12px 0 10px; font-family: Paperlogy, Pretendard, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.2; color: #111; }
+  .m-intro-title em { font-style: normal; color: var(--pt); }
+  .m-intro-sub { margin: 0 0 16px; font-size: 15px; line-height: 1.65; color: #555; }
+  .m-intro-links { display: flex; gap: 8px; }
+  .m-intro-links button { flex: 1; padding: 11px 0; border-radius: 999px; border: 1.5px solid #111; background: #fff; color: #111; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .m-intro-links button:last-child { background: #111; color: #fff; }
+  .m-intro-links button:active { background: var(--pt); border-color: var(--pt); color: #fff; }
+  .page-hero[data-hero="prompts"] { display: none !important; }
+}

@@ -21,7 +21,7 @@ a{color:inherit}
 button{font-family:inherit}
 #app{max-width:880px;background:var(--paper);margin:28px auto 96px;padding:56px 64px 44px;box-shadow:0 1px 3px rgba(0,0,0,.12),0 10px 30px rgba(0,0,0,.06);counter-reset:sec}
 
-/* 도구 상자 */
+/* 솔루션 상자 */
 .dock{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:8px 10px}
 .dock[hidden]{display:none}
 .timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:15px;padding:5px 10px;border-radius:5px;background:var(--blue-tint);color:var(--blue);min-width:66px;text-align:center}
@@ -706,7 +706,7 @@ function renderHome() {
      ['내 답안은 어디에 저장되나요?', '이 브라우저에만 저장됩니다. 다른 기기에서는 보이지 않으니, 시험지의 ‘다운로드’로 MD·Word·PDF 파일을 남겨 두세요.']
     ].map(([q, a]) => h('details', { class: 'faq' }, h('summary', {}, q), h('p', {}, a))),
     h('details', { class: 'pv', 'data-noexport': '' }, h('summary', {}, '프롬프트 전문 보기 (' + PROMPT.length.toLocaleString() + '자)'), h('pre', {}, PROMPT))));
-  app.append(h('footer', {}, '방코치 PT면접 연습 · 연습용 도구입니다.'));
+  app.append(h('footer', {}, '방코치 PT면접 연습 · 연습용 솔루션입니다.'));
 }
 
 /* ======================= 시험지 ======================= */

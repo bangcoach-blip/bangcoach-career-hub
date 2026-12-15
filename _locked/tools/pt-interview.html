@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PT면접 연습 도구 | 발표면접 문제와 해설 · 방코치</title>
-<meta name="description" content="PT면접 시험지를 만들고 해설과 함께 발표면접을 연습하는 취업 준비 도구입니다.">
+<title>PT면접 연습 솔루션 | 발표면접 문제와 해설 · 방코치</title>
+<meta name="description" content="PT면접 시험지를 만들고 해설과 함께 발표면접을 연습하는 취업 준비 솔루션입니다.">
 <link rel="canonical" href="https://bangcoach-ai-career-site.vercel.app/tools/pt-interview.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PT면접 연습 도구 | 발표면접 문제와 해설 · 방코치">
-<meta property="og:description" content="PT면접 시험지를 만들고 해설과 함께 발표면접을 연습하는 취업 준비 도구입니다.">
+<meta property="og:title" content="PT면접 연습 솔루션 | 발표면접 문제와 해설 · 방코치">
+<meta property="og:description" content="PT면접 시험지를 만들고 해설과 함께 발표면접을 연습하는 취업 준비 솔루션입니다.">
 <meta property="og:url" content="https://bangcoach-ai-career-site.vercel.app/tools/pt-interview.html">
 <meta property="og:image" content="https://bangcoach-ai-career-site.vercel.app/img/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
@@ -28,7 +28,7 @@ a{color:inherit}
 button{font-family:inherit}
 #app{max-width:880px;background:var(--paper);margin:28px auto 96px;padding:56px 64px 44px;box-shadow:0 1px 3px rgba(0,0,0,.12),0 10px 30px rgba(0,0,0,.06);counter-reset:sec}
 
-/* 도구 상자 */
+/* 솔루션 상자 */
 .dock{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:8px 10px}
 .dock[hidden]{display:none}
 .timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:15px;padding:5px 10px;border-radius:5px;background:var(--blue-tint);color:var(--blue);min-width:66px;text-align:center}
@@ -251,7 +251,7 @@ dialog::backdrop{background:rgba(17,17,17,.4)}
 <link rel="stylesheet" href="/css/tool-side.css">
 <script src="/js/tool-side.js"></script>
 <!-- jsonld:start -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "PT면접 연습 도구", "url": "https://bangcoach-ai-career-site.vercel.app/tools/pt-interview.html", "description": "PT면접 시험지를 만들고 해설과 함께 발표면접을 연습하는 취업 준비 도구입니다.", "applicationCategory": "EducationalApplication", "operatingSystem": "웹 브라우저", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Person", "name": "방영황", "alternateName": "방코치", "url": "https://bangcoach-ai-career-site.vercel.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "방코치 홈", "item": "https://bangcoach-ai-career-site.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "취업 도구", "item": "https://bangcoach-ai-career-site.vercel.app/tools/guide.html"}, {"@type": "ListItem", "position": 3, "name": "PT면접 연습 도구", "item": "https://bangcoach-ai-career-site.vercel.app/tools/pt-interview.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "PT면접 연습 솔루션", "url": "https://bangcoach-ai-career-site.vercel.app/tools/pt-interview.html", "description": "PT면접 시험지를 만들고 해설과 함께 발표면접을 연습하는 취업 준비 솔루션입니다.", "applicationCategory": "EducationalApplication", "operatingSystem": "웹 브라우저", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Person", "name": "방영황", "alternateName": "방코치", "url": "https://bangcoach-ai-career-site.vercel.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "방코치 홈", "item": "https://bangcoach-ai-career-site.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "취업 솔루션", "item": "https://bangcoach-ai-career-site.vercel.app/tools/guide.html"}, {"@type": "ListItem", "position": 3, "name": "PT면접 연습 솔루션", "item": "https://bangcoach-ai-career-site.vercel.app/tools/pt-interview.html"}]}]}</script>
 <!-- jsonld:end -->
 <style>
 .fug{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin:26px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--ink,#111)}
@@ -810,7 +810,7 @@ function renderHome() {
       ].map(([a, b]) => h('tr', {}, h('th', { style: 'width:22%' }, a), h('td', {}, b)))))));
 
   { const box = h('div', {}); box.innerHTML = SB.saveCard('시험지의 다운로드(MD/Word/PDF)') + SB.helpCard('pt', PROMPT); app.append(box); }
-  app.append(h('footer', {}, '방코치 PT면접 연습 · 연습용 도구입니다.'));
+  app.append(h('footer', {}, '방코치 PT면접 연습 · 연습용 솔루션입니다.'));
 }
 
 /* ======================= 시험지 ======================= */
@@ -1182,7 +1182,7 @@ render();
 <a class="bc-back" href="/#prompts">← 방영황 사이트</a><style>.bc-back{position:fixed;left:14px;bottom:14px;z-index:2147483000;padding:9px 14px;border-radius:999px;background:#0a0a0a;color:#fff!important;font:700 13px/1 'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}.bc-back:hover{background:#c41a1f}@media print{.bc-back{display:none}}</style><script src="/js/tool-kit.js" data-prefix="pt3" data-name="PT면접"></script>
 <!-- seo-about:start -->
 <style>.seo-about{max-width:960px;margin:48px auto 32px;padding:28px 24px;border-top:1px solid #e6e6e6;font-family:inherit;color:#333333;font-size:15px;line-height:1.7}.seo-about h2{font-size:20px;color:#111111;margin:0 0 8px}.seo-about h3{font-size:16px;color:#111111;margin:20px 0 6px}.seo-about ol,.seo-about ul{margin:0;padding-left:20px}.seo-about nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}.seo-about nav a{display:inline-block;padding:6px 12px;border:1px solid #d6d6d6;border-radius:999px;color:#c41a1f;text-decoration:none;font-size:14px}.seo-about nav a[aria-current]{background:#c41a1f;color:#fff;border-color:#c41a1f}@media print{.seo-about{display:none}}</style>
-<section class="seo-about" aria-labelledby="seo-about-h"><h2 id="seo-about-h">PT면접(발표면접) 문제 은행과 답안 첨삭</h2><p>지원 기업·직무·산업에 맞춘 영역별 PT면접 문제 은행을 만들고, 출제 의도·모범답안·발표 시나리오를 본 뒤 타이머를 켜고 내 답안을 써서 PREP 첨삭을 받는 무료 발표면접 준비 도구입니다.</p><h3>이렇게 씁니다</h3><ol><li>기업·직무·전공·산업, 출제 범위, 작성·발표 시간을 답하고 문제 은행을 받습니다.</li><li>문제를 고르면 자료가 담긴 시험지가 열립니다.</li><li>베스트 답안 해설로 출제 의도와 발표 흐름을 먼저 익힙니다.</li><li>타이머를 켜고 내 답안을 쓴 뒤 잘한 점·고칠 점·PREP 첨삭을 받습니다.</li></ol><h3>알아 두세요</h3><ul><li>회원가입·로그인 없이 무료로 씁니다. 평소 쓰는 ChatGPT·Claude·Gemini 어디서든 됩니다.</li><li>입력한 내용은 서버가 아니라 지금 쓰는 브라우저에 저장됩니다. 다른 기기에서 이어 하려면 💾 내 기록 → 기록 파일로 저장을 쓰세요.</li></ul><h3>방코치 취업 도구</h3><nav aria-label="취업 도구 목록"><ul><li><a href="/spark-map.html">SPARK 경험 지도</a></li><li><a href="/tools/cover-letter.html">자기소개서 작성</a></li><li><a href="/tools/self-intro.html">1분 자기소개</a></li><li><a href="/tools/personality-interview.html">인성면접</a></li><li><a href="/tools/experience-interview.html">경험면접</a></li><li><a href="/tools/situational-interview.html">상황면접</a></li><li><a href="/tools/pt-interview.html" aria-current="page">PT면접</a></li><li><a href="/tools/discussion-interview.html">토론·토의면접</a></li><li><a href="/tools/guide.html">사용 가이드</a></li><li><a href="/">방코치 홈</a></li></ul></nav></section>
+<section class="seo-about" aria-labelledby="seo-about-h"><h2 id="seo-about-h">PT면접(발표면접) 문제 은행과 답안 첨삭</h2><p>지원 기업·직무·산업에 맞춘 영역별 PT면접 문제 은행을 만들고, 출제 의도·모범답안·발표 시나리오를 본 뒤 타이머를 켜고 내 답안을 써서 PREP 첨삭을 받는 무료 발표면접 준비 솔루션입니다.</p><h3>이렇게 씁니다</h3><ol><li>기업·직무·전공·산업, 출제 범위, 작성·발표 시간을 답하고 문제 은행을 받습니다.</li><li>문제를 고르면 자료가 담긴 시험지가 열립니다.</li><li>베스트 답안 해설로 출제 의도와 발표 흐름을 먼저 익힙니다.</li><li>타이머를 켜고 내 답안을 쓴 뒤 잘한 점·고칠 점·PREP 첨삭을 받습니다.</li></ol><h3>알아 두세요</h3><ul><li>회원가입·로그인 없이 무료로 씁니다. 평소 쓰는 ChatGPT·Claude·Gemini 어디서든 됩니다.</li><li>입력한 내용은 서버가 아니라 지금 쓰는 브라우저에 저장됩니다. 다른 기기에서 이어 하려면 💾 내 기록 → 기록 파일로 저장을 쓰세요.</li></ul><h3>방코치 취업 솔루션</h3><nav aria-label="취업 솔루션 목록"><ul><li><a href="/spark-map.html">SPARK 경험 지도</a></li><li><a href="/tools/cover-letter.html">자기소개서 작성</a></li><li><a href="/tools/self-intro.html">1분 자기소개</a></li><li><a href="/tools/personality-interview.html">인성면접</a></li><li><a href="/tools/experience-interview.html">경험면접</a></li><li><a href="/tools/situational-interview.html">상황면접</a></li><li><a href="/tools/pt-interview.html" aria-current="page">PT면접</a></li><li><a href="/tools/discussion-interview.html">토론·토의면접</a></li><li><a href="/tools/guide.html">사용 가이드</a></li><li><a href="/">방코치 홈</a></li></ul></nav></section>
 <!-- seo-about:end -->
 <script src="/js/howto-motion.js" defer></script>
 </body>
