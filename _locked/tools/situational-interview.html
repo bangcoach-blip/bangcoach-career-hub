@@ -157,8 +157,9 @@ table.cmp th,table.cmp td{border:1px solid var(--rule);padding:7px 10px;text-ali
 table.cmp th{background:#eef9f4;font-weight:800}
 h4{margin:0}
 </style>
-<link rel="stylesheet" href="/css/tool-side.css?v=20261215">
+<link rel="stylesheet" href="/css/tool-side.css?v=20261216">
 <script src="/js/tool-side.js"></script>
+<script src="/js/my-docs.js?v=20261215"></script>
 <!-- jsonld:start -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "상황면접 연습 솔루션", "url": "https://bangcoach-ai-career-site.vercel.app/tools/situational-interview.html", "description": "상황형 면접 질문에 대한 답변을 준비하고 연습하는 취업 준비 솔루션입니다.", "applicationCategory": "EducationalApplication", "operatingSystem": "웹 브라우저", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Person", "name": "방영황", "alternateName": "방코치", "url": "https://bangcoach-ai-career-site.vercel.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "방코치 홈", "item": "https://bangcoach-ai-career-site.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "취업 솔루션", "item": "https://bangcoach-ai-career-site.vercel.app/tools/guide.html"}, {"@type": "ListItem", "position": 3, "name": "상황면접 연습 솔루션", "item": "https://bangcoach-ai-career-site.vercel.app/tools/situational-interview.html"}]}]}</script>
 <!-- jsonld:end -->
@@ -770,7 +771,7 @@ function draw() { if (!D || !D.set || ROUTE === 'home') return home(); if (ROUTE
 document.addEventListener('click', e => {
   const ln = e.target.closest('a[href="#"]'); if (ln) { e.preventDefault(); nav('home'); return; }
   const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
-  if (a === 'prompt') copy(PROMPT, '프롬프트를 복사했습니다. 내 AI 새 채팅에 붙여넣으세요');
+  if (a === 'prompt') copy(window.BCDocs ? BCDocs.wrap(PROMPT) : PROMPT, '프롬프트를 복사했습니다. 내 AI 새 채팅에 붙여넣으세요');
   else if (a === 'paste') openDlg();
   else if (a === 'tpl') copy(TPL, '입력 양식을 복사했습니다. 채워서 프롬프트를 붙여넣은 AI 채팅에 보내세요');
   else if (a === 'sample') { setData(dataOf('sample:' + b.dataset.k), 'sample:' + b.dataset.k); nav(''); }

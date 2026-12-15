@@ -108,8 +108,9 @@ dialog::backdrop{background:rgba(17,17,17,.5)}
 @media(max-width:760px){.flow,.feat{grid-template-columns:1fr 1fr}.pk{grid-template-columns:44px 1fr}.pk span:last-child{grid-column:1/-1}.hero{padding:26px 20px}h1{font-size:25px}.speech .pr{font-size:15.5px}}
 @media print{.dock,.acts,.tools,.noprint,.addv,.vtabs{display:none!important}body{background:#fff}.card{border:0;padding:8px 0}}
 </style>
-<link rel="stylesheet" href="/css/tool-side.css?v=20261215">
+<link rel="stylesheet" href="/css/tool-side.css?v=20261216">
 <script src="/js/tool-side.js"></script>
+<script src="/js/my-docs.js?v=20261215"></script>
 <!-- jsonld:start -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "1분 자기소개 만들기 솔루션", "url": "https://bangcoach-ai-career-site.vercel.app/tools/self-intro.html", "description": "내 경험으로 면접용 1분 자기소개를 만들고 다듬는 취업 준비 솔루션입니다.", "applicationCategory": "EducationalApplication", "operatingSystem": "웹 브라우저", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Person", "name": "방영황", "alternateName": "방코치", "url": "https://bangcoach-ai-career-site.vercel.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "방코치 홈", "item": "https://bangcoach-ai-career-site.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "취업 솔루션", "item": "https://bangcoach-ai-career-site.vercel.app/tools/guide.html"}, {"@type": "ListItem", "position": 3, "name": "1분 자기소개 만들기 솔루션", "item": "https://bangcoach-ai-career-site.vercel.app/tools/self-intro.html"}]}]}</script>
 <!-- jsonld:end -->
@@ -606,7 +607,7 @@ function render() { stopAll(); if (D && D.versions && D.versions.length && ROUTE
 document.addEventListener('click', e => {
   const ln = e.target.closest('a[href="#"]'); if (ln) { e.preventDefault(); nav('home'); return; }
   const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
-  if (a === 'prompt') copy(PROMPT, '프롬프트를 복사했습니다. 내 AI 새 채팅에 붙여넣으세요');
+  if (a === 'prompt') copy(window.BCDocs ? BCDocs.wrap(PROMPT) : PROMPT, '프롬프트를 복사했습니다. 내 AI 새 채팅에 붙여넣으세요');
   else if (a === 'paste') openDlg();
   else if (a === 'sample') { setData(SAMPLES[b.dataset.k].data, 'sample:' + b.dataset.k); nav(''); }
   else if (a === 'mine') { const o = jget('intro1:data', null); if (o) { setData(o, 'user'); nav(''); } }

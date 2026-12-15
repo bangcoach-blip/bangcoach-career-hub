@@ -114,3 +114,8 @@ details.gd{margin-top:12px;border-top:1px dashed #e6e6e6;padding-top:10px}detail
   .shell:not(.paper) ~ .seo-about{max-width:936px!important;margin-left:332px!important;margin-right:auto!important;box-sizing:border-box}
   .shell.paper ~ .seo-about{max-width:880px!important;margin-left:calc(300px + (100% - 300px - 880px) / 2)!important;margin-right:auto!important;box-sizing:border-box}
 }
+
+/* 왼쪽 메뉴 칸은 본문이 끝난 아래(설명 글 영역)까지 흰색으로 이어지게 */
+@media(min-width:901px){
+  html:has(body>.shell),body:has(>.shell){background-image:linear-gradient(90deg,#fff 0 299px,#e6e6e6 299px 300px,transparent 300px);background-repeat:repeat-y}
+}
