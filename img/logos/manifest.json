@@ -1,0 +1,227 @@
+[
+  {
+    "name": "가천대",
+    "file": "gachon.png",
+    "source": "https://www.gachon.ac.kr/kor/index.do"
+  },
+  {
+    "name": "가톨릭관동대",
+    "file": "cku.png",
+    "source": "https://www.cku.ac.kr/sites/cku_kr/intro/intro.html"
+  },
+  {
+    "name": "삼성생명",
+    "file": "samsung-life.png",
+    "source": "https://www.samsunglife.com/"
+  },
+  {
+    "name": "강남대",
+    "file": "kangnam.jpg",
+    "source": "https://web.kangnam.ac.kr/"
+  },
+  {
+    "name": "강릉원주대",
+    "file": null,
+    "source": "https://www.gwnu.ac.kr/"
+  },
+  {
+    "name": "삼성카드",
+    "file": "samsung-card.png",
+    "source": "https://www.samsungcard.com/"
+  },
+  {
+    "name": "건국대",
+    "file": "konkuk.png",
+    "source": "https://www.konkuk.ac.kr/konkuk/index.do"
+  },
+  {
+    "name": "경남대",
+    "file": "kyungnam.png",
+    "source": "https://www.kyungnam.ac.kr/sites/ko/main.jsp"
+  },
+  {
+    "name": "삼성웰스토리",
+    "file": "samsung-welstory.svg",
+    "source": "https://www.samsungwelstory.com/main.do"
+  },
+  {
+    "name": "경북대",
+    "file": "knu.png",
+    "source": "https://www.knu.ac.kr/wbbs/wbbs/main/main.action"
+  },
+  {
+    "name": "계명대",
+    "file": "kmu.png",
+    "source": "https://www.kmu.ac.kr/"
+  },
+  {
+    "name": "삼성멀티캠퍼스",
+    "file": "multicampus.png",
+    "source": "https://www.multicampus.com/"
+  },
+  {
+    "name": "공주대",
+    "file": "kongju.png",
+    "source": "https://www.kongju.ac.kr/KNU/index.do"
+  },
+  {
+    "name": "광주대",
+    "file": "gwangju.png",
+    "source": "https://www.gwangju.ac.kr/"
+  },
+  {
+    "name": "SK",
+    "file": "sk.png",
+    "source": "https://www.sk.com/"
+  },
+  {
+    "name": "금오공대",
+    "file": "kumoh.png",
+    "source": "https://www.kumoh.ac.kr/ko/index.do"
+  },
+  {
+    "name": "단국대",
+    "file": "dankook.png",
+    "source": "https://www.dankook.ac.kr/web/kor"
+  },
+  {
+    "name": "포스코",
+    "file": "posco.png",
+    "source": "https://www.posco.co.kr/homepage/docs/kor7/jsp/s91a0000001i.jsp"
+  },
+  {
+    "name": "대구대",
+    "file": "daegu.svg",
+    "source": "https://www.daegu.ac.kr/main"
+  },
+  {
+    "name": "대진대",
+    "file": "daejin.png",
+    "source": "https://www.daejin.ac.kr/daejin/index.do"
+  },
+  {
+    "name": "신세계아이엔씨",
+    "file": "shinsegae-inc.png",
+    "source": "https://shinsegae-inc.com/"
+  },
+  {
+    "name": "덕성여대",
+    "file": "duksung.png",
+    "source": "https://www.duksung.ac.kr/main.do"
+  },
+  {
+    "name": "동국대",
+    "file": "dongguk.png",
+    "source": "https://www.dongguk.edu/main"
+  },
+  {
+    "name": "하만",
+    "file": "harman.png",
+    "source": "https://www.harman.com/"
+  },
+  {
+    "name": "동서대",
+    "file": "dongseo.png",
+    "source": "https://www.dongseo.ac.kr/kr/"
+  },
+  {
+    "name": "동서울대",
+    "file": "du.png",
+    "source": "https://www.du.ac.kr/main.do"
+  },
+  {
+    "name": "경동나비엔",
+    "file": "kdnavien.svg",
+    "source": "https://www.kdnavien.co.kr/ko"
+  },
+  {
+    "name": "목원대",
+    "file": "mokwon.svg",
+    "source": "https://www.mokwon.ac.kr/kr/"
+  },
+  {
+    "name": "목포대",
+    "file": "mokpo.png",
+    "source": "https://www.mokpo.ac.kr/sites/www/index.do"
+  },
+  {
+    "name": "교보문고",
+    "file": "kyobobook.svg",
+    "source": "https://www.kyobobook.co.kr/"
+  },
+  {
+    "name": "배재대",
+    "file": "pcu.svg",
+    "source": "https://www.pcu.ac.kr/kor"
+  },
+  {
+    "name": "백석대",
+    "file": "bu.png",
+    "source": "https://www.bu.ac.kr/web/index.do"
+  },
+  {
+    "name": "에듀윌",
+    "file": "eduwill.svg",
+    "source": "https://www.eduwill.net/sites/home"
+  },
+  {
+    "name": "부경대",
+    "file": "pknu.png",
+    "source": "https://www.pknu.ac.kr/main"
+  },
+  {
+    "name": "부산외대",
+    "file": "bufs.png",
+    "source": "https://enter.bufs.ac.kr/"
+  },
+  {
+    "name": "호산비전",
+    "file": null,
+    "source": null
+  },
+  {
+    "name": "삼육대",
+    "file": "syu.png",
+    "source": "https://www.syu.ac.kr/"
+  },
+  {
+    "name": "상명대",
+    "file": "smu.svg",
+    "source": "https://www.smu.ac.kr/kor/index.do"
+  },
+  {
+    "name": "한국고용정보원",
+    "file": "keis.png",
+    "source": "https://www.keis.or.kr/keis/ko/index.do"
+  },
+  {
+    "name": "서울과기대",
+    "file": "seoultech.svg",
+    "source": "https://www.seoultech.ac.kr/"
+  },
+  {
+    "name": "서울시립대",
+    "file": "uos.png",
+    "source": "https://www.uos.ac.kr/main.do"
+  },
+  {
+    "name": "한국소비자원",
+    "file": "kca.png",
+    "source": "https://www.kca.go.kr/home/main.do"
+  },
+  {
+    "name": "서원대",
+    "file": "seowon.png",
+    "source": "https://www.seowon.ac.kr/sites/seowon/index.do"
+  },
+  {
+    "name": "서일대",
+    "file": "seoil.png",
+    "source": "https://www.seoil.ac.kr/seoil/2949/subview.do"
+  },
+  {
+    "name": "한국전력공사",
+    "file": "kepco.svg",
+    "source": "https://www.kepco.co.kr/"
+  }
+]
