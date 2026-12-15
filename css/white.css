@@ -490,8 +490,8 @@ body { font-feature-settings: "ss06", "tnum" 0; -webkit-font-smoothing: antialia
 .page-hero { grid-template-columns: minmax(0, 1fr) auto !important; align-items: end !important; }
 .page-hero-sub { max-width: 46em !important; }
 .page-hero[data-hero="about"] .page-hero-text { max-width: none !important; }
-.page-hero-icon { width: 88px; height: 88px; border: 1.5px solid #111; border-radius: 22px; display: grid; place-items: center; color: #111; margin-bottom: 8px; }
-.page-hero-icon svg { width: 40px; height: 40px; }
+.page-hero-icon { width: 88px; height: 88px; border: 0; display: grid; place-items: center; color: #111; margin-bottom: 8px; }
+.page-hero-icon svg { width: 64px; height: 64px; }
 .page-hero-icon .a { stroke: var(--pt); }
 @media (max-width: 860px) {
   .page-hero { grid-template-columns: 1fr !important; }
