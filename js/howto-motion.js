@@ -46,7 +46,7 @@
     var el = document.createElement('div'); el.className = 'hm'; el.setAttribute('aria-label', '사용 방법 움직이는 화면');
     el.innerHTML = '<div class="hm-cap">' + C.steps.map(function (s, i) { return '<span>' + '①②③④'[i] + ' ' + e(s) + '</span>'; }).join('') + '</div>' +
       '<div class="hm-stage"><div class="hm-toast">복사했어요</div>' +
-      '<div class="hm-win"><div class="hm-bar"><i></i><i></i><i></i><b>방코치 도구</b></div><div class="hm-body">' +
+      '<div class="hm-win"><div class="hm-bar"><i></i><i></i><i></i><b>방코치 솔루션</b></div><div class="hm-body">' +
       '<span class="hm-btn" data-k="copy">' + e(C.copy) + '</span>' +
       '<div class="hm-paste" data-k="paste">AI가 준 코드를 여기에 붙여넣기</div>' +
       '<span class="hm-btn g" data-k="go">붙여넣기</span>' +

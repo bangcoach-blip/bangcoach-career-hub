@@ -81,7 +81,7 @@
   box.className = 'tsc';
   box.setAttribute('role', 'region');
   box.setAttribute('aria-roledescription', 'carousel');
-  box.setAttribute('aria-label', 'AI 취업 도구');
+  box.setAttribute('aria-label', 'AI 취업 솔루션');
   box.innerHTML = `
     <div class="tsc-chat">
       <div class="chat-head"><span class="chat-logo" aria-hidden="true">AI</span><b>방코치 AI</b><small>예시 대화</small><span class="tsc-num"></span></div>
@@ -112,13 +112,13 @@
       <div class="tsc-foot">
         <a class="tsc-go" href="#"></a>
         <div class="tsc-nav">
-          <button type="button" class="tsc-btn" data-d="-1" aria-label="이전 도구">←</button>
+          <button type="button" class="tsc-btn" data-d="-1" aria-label="이전 솔루션">←</button>
           <span class="tsc-count" aria-hidden="true"></span>
-          <button type="button" class="tsc-btn" data-d="1" aria-label="다음 도구">→</button>
+          <button type="button" class="tsc-btn" data-d="1" aria-label="다음 솔루션">→</button>
         </div>
       </div>
     </div>
-    <div class="tsc-dots" role="tablist" aria-label="도구 선택">
+    <div class="tsc-dots" role="tablist" aria-label="솔루션 선택">
       ${items.map((it, i) => `<button type="button" role="tab" class="tsc-dot" data-i="${i}" aria-label="${i + 1}. ${esc(it.title)}"><i aria-hidden="true">${pad(i + 1)}</i><span>${esc(it.title)}</span></button>`).join('')}
     </div>`;
   rail.after(box);

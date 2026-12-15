@@ -43,7 +43,7 @@ if (!document.querySelector('script[src="/js/motion-shot.js"]')) { const m = doc
       : "";
     return `<article class="ai-tool-card">
       <div class="ai-tool-card-head">
-        <span class="ai-tool-cat">${esc(t.subCategory || "AI 도구")}</span>${gt ? LOCK_TAG : Access.lockTag(t.locked)}
+        <span class="ai-tool-cat">${esc(t.subCategory || "AI 솔루션")}</span>${gt ? LOCK_TAG : Access.lockTag(t.locked)}
         <span class="ai-tool-like">${Likes.button(t.id, "item", t.likes)}</span>
       </div>
       <h3 class="ai-tool-title">${esc(clean(t.title))}</h3>
@@ -122,7 +122,7 @@ if (!document.querySelector('script[src="/js/motion-shot.js"]')) { const m = doc
           <div class="fx-foot">
             ${gt
               ? `<a class="fx-go" href="${safeHref(gt.example)}" target="_blank" rel="noopener">예시 결과 보기<span aria-hidden="true">→</span></a><a class="fx-sub" href="${safeHref(gt.apply)}">사용 신청</a>`
-              : `<a class="fx-go" href="${safeHref(s.href)}" target="_blank" rel="noopener"${lock}>도구 시작하기<span aria-hidden="true">→</span></a>${claude}`}
+              : `<a class="fx-go" href="${safeHref(s.href)}" target="_blank" rel="noopener"${lock}>솔루션 시작하기<span aria-hidden="true">→</span></a>${claude}`}
             <span class="fx-like">${t ? Likes.button(t.id, "item", t.likes) : ""}</span>
           </div>
         </div>
@@ -191,7 +191,7 @@ if (!document.querySelector('script[src="/js/motion-shot.js"]')) { const m = doc
       </div>`;
     }).join("");
     const rest = others.length
-      ? `<h3 class="flow-others">그 밖의 도구</h3><div class="ai-tool-grid">${others.map(card).join("")}</div>`
+      ? `<h3 class="flow-others">그 밖의 솔루션</h3><div class="ai-tool-grid">${others.map(card).join("")}</div>`
       : "";
     flow.innerHTML = `<div class="fx-bar"><div class="fx-tabs" role="group" aria-label="준비할 것 고르기">${tabs}</div><div class="fx-dots" aria-label="단계 바로가기"></div><div class="fx-prog" aria-hidden="true"><i></i></div></div>${panels}${rest}`;
     renderDots();

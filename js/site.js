@@ -42,7 +42,7 @@ const TAB_TITLES = {
   blog: "블로그",
   videos: "강의 영상",
   materials: "자료 공유",
-  prompts: "프롬프트 도구",
+  prompts: "취업 솔루션",
   contact: "강의 문의",
 };
 const BASE_TITLE = document.title;
@@ -54,7 +54,7 @@ const TAB_DESC = {
   about: "취업 교육 17년, 68개 대학과 기업·공공기관에서 강의한 방영황(방코치)의 이력·강의 프로그램·출강 기관을 소개합니다.",
   videos: "자기소개서·면접·AI 활용 취업 강의 영상을 주제별로 모았습니다.",
   materials: "강의에서 사용한 취업·AI 교육 자료(PPT·PDF)를 무료로 내려받을 수 있습니다.",
-  prompts: "회원가입 없이 쓰는 AI 취업 도구 9종과 자기소개서·면접·이력서 프롬프트 모음.",
+  prompts: "회원가입 없이 쓰는 AI 취업 솔루션 9종과 자기소개서·면접·이력서 프롬프트 모음.",
   contact: "대학·공공기관·기업 맞춤 자기소개서·면접·AI 취업 강의 문의와 출강 가능한 일정을 확인하세요.",
 };
 const DESC_EL = document.querySelector('meta[name="description"]');

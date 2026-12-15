@@ -35,7 +35,7 @@
         var d = JSON.parse(r.result);
         if (d.kind !== 'bangcoach-backup' || !d.data) throw new Error('방코치 기록 파일이 아닙니다.');
         var ks = Object.keys(d.data).filter(mine);
-        if (!ks.length) throw new Error((d.tool || '다른') + ' 도구의 기록 파일입니다. 해당 도구에서 불러오세요.');
+        if (!ks.length) throw new Error((d.tool || '다른') + ' 솔루션의 기록 파일입니다. 해당 솔루션에서 불러오세요.');
         if (keys().length && !confirm('지금 이 브라우저에 있는 ' + NAME + ' 기록을 파일 내용으로 바꿉니다. 계속할까요?')) return;
         var s = ls(); keys().forEach(function (k) { s.removeItem(k); });
         ks.forEach(function (k) { s.setItem(k, d.data[k]); });

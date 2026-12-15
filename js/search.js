@@ -4,7 +4,7 @@
   if (!openBtn) return;
   const TOOLS = [
     ["SPARK 경험 지도", "경험 정리 자기소개서 항목 연결", "/spark-map.html"],
-    ["자기소개서 작성 도구", "자소서 초안 기업별 문항", "/tools/cover-letter.html"],
+    ["자기소개서 작성 솔루션", "자소서 초안 기업별 문항", "/tools/cover-letter.html"],
     ["1분 자기소개 메이커", "면접 첫 답변 자기소개", "/tools/self-intro.html"],
     ["인성면접 연습", "인성 질문 합쇼체 꼬리질문", "/tools/personality-interview.html"],
     ["경험면접 연습", "경험 꼬리질문 역량", "/tools/experience-interview.html"],
@@ -12,12 +12,12 @@
     ["PT면접 연습", "발표 과제 PREP 첨삭", "/tools/pt-interview.html"],
     ["토론·토의면접 연습", "토론 토의 가상 지원자", "/tools/discussion-interview.html"],
     ["포트폴리오 면접 연습", "포트폴리오 질문 디자인", "/tools/portfolio-interview.html"],
-    ["취업 도구 사용 가이드", "사용법 안내", "/tools/guide.html"],
+    ["취업 솔루션 사용 가이드", "사용법 안내", "/tools/guide.html"],
   ];
   const PAGES = [
     ["강사 소개", "방영황 이력 출강 대학 기관 강의 프로그램", "about"],
     ["강의 문의", "강의 문의 출강 일정 견적", "contact"],
-    ["프롬프트 도구", "프롬프트 모음 기업별 자기소개서", "prompts"],
+    ["취업 솔루션", "프롬프트 모음 기업별 자기소개서", "prompts"],
     ["강의 영상", "영상", "videos"],
     ["자료 공유", "PPT PDF 자료 다운로드", "materials"],
     ["블로그", "취업 트렌드 AI 활용", "blog"],
@@ -32,7 +32,7 @@
     <div class="search-box" role="dialog" aria-modal="true" aria-label="사이트 검색">
       <div class="search-field">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" placeholder="도구, 프롬프트, 블로그, 영상, 자료 검색" aria-label="검색어" />
+        <input type="search" placeholder="솔루션, 프롬프트, 블로그, 영상, 자료 검색" aria-label="검색어" />
         <button type="button" class="search-close" aria-label="검색 닫기">Esc</button>
       </div>
       <div class="search-results" aria-live="polite"></div>
@@ -69,7 +69,7 @@
     const groups = [];
     const add = (label, rows) => rows.length && groups.push([label, rows.slice(0, 6)]);
     add("페이지", PAGES.filter(([t, k]) => hit(q, t, k)).map(([t, k, tab]) => ({ t, d: "", act: `tab:${tab}` })));
-    add("무료 AI 도구", TOOLS.filter(([t, k]) => hit(q, t, k)).map(([t, k, u]) => ({ t, d: k, act: `url:${u}` })));
+    add("무료 취업 솔루션", TOOLS.filter(([t, k]) => hit(q, t, k)).map(([t, k, u]) => ({ t, d: k, act: `url:${u}` })));
     const P = typeof PROMPTS !== "undefined" ? PROMPTS : [];
     add("프롬프트", P.map((p, i) => ({ p, i })).filter(({ p }) => hit(q, p.title, p.category, p.description)).map(({ p, i }) => ({ t: p.title, d: p.category, act: `prompt:${i}` })));
     if (remote) {
