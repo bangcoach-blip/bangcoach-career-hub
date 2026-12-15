@@ -129,6 +129,7 @@ module.exports = async function handler(req, res) {
     items.sort((a, b) => a.order - b.order || (a.createdTime < b.createdTime ? 1 : -1));
     res.status(200).json({ configured: true, items });
   } catch (e) {
-    res.status(500).json({ error: String(e.message || e) });
+    console.error("items", e);
+    res.status(500).json({ error: "자료를 불러오지 못했습니다." });
   }
 };

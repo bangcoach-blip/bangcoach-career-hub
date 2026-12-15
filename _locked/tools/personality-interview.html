@@ -426,8 +426,11 @@ dialog::backdrop{background:rgba(17,17,17,.5)}
       menu.appendChild(b);
     });
     btn.addEventListener('click', function (e) { e.stopPropagation(); wrap.classList.toggle('down', wrap.getBoundingClientRect().top < 280); wrap.classList.toggle('open'); });
-    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) wrap.classList.remove('open'); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') wrap.classList.remove('open'); });
+    if (!window.__bcxDoc) { /* 렌더할 때마다 쌓이지 않게 문서 리스너는 한 번만 */
+      window.__bcxDoc = true;
+      document.addEventListener('click', function (e) { document.querySelectorAll('.bcx.open').forEach(function (w) { if (!w.contains(e.target)) w.classList.remove('open'); }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelectorAll('.bcx.open').forEach(function (w) { w.classList.remove('open'); }); });
+    }
     wrap.appendChild(menu); wrap.appendChild(btn);
     return { el: wrap, run: function (k) { run(k, o); }, remove: function () { wrap.remove(); } };
   }
@@ -494,6 +497,7 @@ const curId = () => (ROUTE.match(/q=([^&]+)/) || [])[1];
 let SRC = AUTO ? 'sample:' + AUTO : (store.get('ins3:src') || 'user');
 const dataOf = src => src.startsWith('sample:') ? (SAMPLES[src.slice(7)] || {}).data || null : jget('ins3:data', null);
 let D = dataOf(SRC); if (!D && SRC !== 'user') { SRC = 'user'; D = dataOf('user'); }
+if (D && (typeof D.areas !== 'object' || !D.areas)) D.areas = {}; /* 저장값이 깨져도 빈 화면이 되지 않게 */
 const M = () => (D && D.meta) || {};
 const skey = () => 'ins3:st:' + (SRC.startsWith('sample:') ? SRC : hash(JSON.stringify([M().company, M().job])));
 let ST = null; const st = () => (ST = ST || Object.assign({ ans: {}, ok: {}, tl: {}, sec: {}, ev: null }, jget(skey(), {})));
@@ -539,7 +543,10 @@ $('#dlgOk').onclick = () => {
       st().ev = d; saveST(); dlg.close(); toast('AI 평가를 반영했습니다'); nav('report'); return;
     }
     if (!Array.isArray(d.qs) || !d.qs.length) throw new Error('"qs"(질문 목록)가 없습니다.');
-    const area = d.area || (d.qs[0] && d.qs[0].area) || '내 질문';
+    const rawArea = d.area || (d.qs[0] && d.qs[0].area) || '내 질문';
+    /* AI가 '직무 관련'처럼 띄어 쓰거나 다르게 적어도 화면 영역 이름에 맞춘다(안 맞으면 '내 질문') */
+    const akey = v => String(v || '').replace(/[\s·.,()\-_/]/g, '');
+    const area = [...AREAS, '내 질문'].find(a => akey(a) === akey(rawArea)) || AREAS.find(a => akey(rawArea).includes(akey(a)) || akey(a).includes(akey(rawArea))) || '내 질문';
     let base = (SRC === 'user' && D) ? D : (jget('ins3:data', null) || { meta: {}, areas: {} });
     const nm = v => String(v || '').replace(/[\s()㈜]|주식회사/g, '').toLowerCase();
     const same = (x, y) => !x.company || !y.company || nm(x.company) === nm(y.company);

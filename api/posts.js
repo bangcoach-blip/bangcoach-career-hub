@@ -72,6 +72,7 @@ module.exports = async function handler(req, res) {
       res.status(404).json({ error: "not found" });
       return;
     }
-    res.status(500).json({ error: String(e.message || e) });
+    console.error("posts", e);
+    res.status(500).json({ error: "글을 불러오지 못했습니다." });
   }
 };

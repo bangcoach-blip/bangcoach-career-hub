@@ -182,7 +182,8 @@ async function sweep(force) {
   const data = await notion(`/databases/${dbId}/query`, {
     method: "POST",
     body: JSON.stringify({
-      page_size: 20,
+      page_size: 50,
+      sorts: [{ timestamp: "last_edited_time", direction: "descending" }], // 방금 승인한 행부터(메일 실패 행이 쌓여도 새 승인을 놓치지 않게)
       filter: {
         and: [
           { property: "유형", select: { equals: "신청" } },
@@ -193,26 +194,36 @@ async function sweep(force) {
     }),
   });
   let sent = 0;
+  const sentIds = [];
   for (const page of data.results) {
+   try {
     const p = page.properties;
     const gn = p["승인도구"]?.select?.name;
     const group = gn === ALL_NAME ? "all" : groupByName(gn);
     const email = p["이메일"]?.email;
     if (!group || !email) continue;
-    const code = normCode(rtText(p["접근코드"]?.rich_text)) || newCode();
-    const until = expiryMs(page) || Date.parse(`${kstDate(Date.now() + DAYS * 864e5)}T23:59:59+09:00`);
+    const oldCode = normCode(rtText(p["접근코드"]?.rich_text)), oldUntil = expiryMs(page);
+    const code = oldCode || newCode();
+    const until = oldUntil || Date.parse(`${kstDate(Date.now() + DAYS * 864e5)}T23:59:59+09:00`);
     const titleKey = Object.keys(p).find((k) => p[k].type === "title");
     const name = rtText(p[titleKey]?.title).split(/[ (·]/)[0] || "신청자";
-    await notion(`/pages/${page.id}`, {
-      method: "PATCH",
-      body: JSON.stringify({ properties: { 접근코드: { rich_text: rt(code) }, 만료일: { date: { start: kstDate(until) } } } }),
-    });
+    // 코드·만료일이 이미 있으면 다시 쓰지 않음(메일 실패 행이 매번 '최근 수정'으로 올라오지 않게)
+    if (!oldCode || !oldUntil) {
+      await notion(`/pages/${page.id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ properties: { 접근코드: { rich_text: rt(code) }, 만료일: { date: { start: kstDate(until) } } } }),
+      });
+    }
     if (await mail(email, `[방코치] ${groupInfo(group).name} 사용이 승인됐어요`, grantMailHtml(name, group, code, until))) {
       await notion(`/pages/${page.id}`, { method: "PATCH", body: JSON.stringify({ properties: { 발송일: { date: { start: new Date().toISOString() } } } }) });
       sent++;
+      sentIds.push(page.id);
     }
+   } catch (e) {
+    console.error("grant sweep row", page.id, e.message); // 한 행 오류로 나머지가 멈추지 않게
+   }
   }
-  return { checked: data.results.length, sent };
+  return { checked: data.results.length, sent, sentIds };
 }
 
 // ---------- 코드 확인·쿠키 ----------

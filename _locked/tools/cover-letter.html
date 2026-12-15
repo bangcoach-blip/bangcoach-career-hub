@@ -367,7 +367,7 @@ const blank = () => ({ company: '', job: '', items: [], sel: null, mats: [], exp
 let S;
 try { S = JSON.parse(store.get(KEY)) || blank(); } catch (e) { S = blank(); }
 /* 이전 버전 저장분 맞추기 */
-S.exps = S.exps || []; S.base = S.base || []; S.mats = S.mats || [];
+S.items = Array.isArray(S.items) ? S.items : []; S.exps = S.exps || []; S.base = S.base || []; S.mats = S.mats || [];
 S.items.forEach(i => { if (!i.match && i.exps && i.exps.length) i.match = { exps: i.exps.map(e => e.name), fit: 'auto' }; if (!i.match && !S.exps.length && i.exps) S.exps = S.exps.concat(i.exps.filter(e => !S.exps.some(x => x.name === e.name)).map(e => ({ name: e.name, spark: e.spark, nums: [] }))); });
 
 if (!S.aid) S.aid = 'a' + Date.now().toString(36);

@@ -543,8 +543,11 @@ dialog::backdrop{background:rgba(17,17,17,.4)}
       menu.appendChild(b);
     });
     btn.addEventListener('click', function (e) { e.stopPropagation(); wrap.classList.toggle('down', wrap.getBoundingClientRect().top < 280); wrap.classList.toggle('open'); });
-    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) wrap.classList.remove('open'); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') wrap.classList.remove('open'); });
+    if (!window.__bcxDoc) { /* 렌더할 때마다 쌓이지 않게 문서 리스너는 한 번만 */
+      window.__bcxDoc = true;
+      document.addEventListener('click', function (e) { document.querySelectorAll('.bcx.open').forEach(function (w) { if (!w.contains(e.target)) w.classList.remove('open'); }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelectorAll('.bcx.open').forEach(function (w) { w.classList.remove('open'); }); });
+    }
     wrap.appendChild(menu); wrap.appendChild(btn);
     return { el: wrap, run: function (k) { run(k, o); }, remove: function () { wrap.remove(); } };
   }

@@ -112,7 +112,7 @@
     var a = null; for (var i = 0; i < SEL.length && !a; i++) a = document.querySelector(SEL[i]); if (!a || a.closest('.hm')) return;
     var host = a.closest('.hero') || a, nx = host.nextElementSibling;
     if (nx && !nx.classList.contains('hm') && /(^|\s)(acts|row|btns)(\s|$)/.test(nx.className) && nx.querySelector('button')) host = nx;
-    if (host.nextElementSibling && host.nextElementSibling.classList.contains('hm')) return;
+    if (document.querySelector('.hm')) return; /* 자료함 카드가 사이에 끼어도 두 번 만들지 않게 */
     var el = build(); host.parentNode.insertBefore(el, host.nextSibling); run(el);
   }
   var pend = 0;

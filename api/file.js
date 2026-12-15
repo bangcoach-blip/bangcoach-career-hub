@@ -19,7 +19,7 @@ module.exports = async function handler(req, res) {
       return;
     }
     const props = page.properties;
-    const locked = props["공개범위"]?.select?.name === "코드 필요" && ["자료", "프롬프트"].includes(props["유형"]?.select?.name);
+    const locked = props["공개범위"]?.select?.name === "코드 필요" && ["자료", "프롬프트", "기업자소서", "기업면접"].includes(props["유형"]?.select?.name);
     if (locked && !(await getAccess(req))) {
       res.status(403).setHeader("Content-Type", "text/html; charset=utf-8");
       res.send("<p style=\"font-family:sans-serif;padding:40px\">코드가 필요한 자료입니다. 사이트에서 코드를 입력한 뒤 다시 눌러 주세요.</p>");

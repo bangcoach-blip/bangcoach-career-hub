@@ -21,7 +21,10 @@
   // 아래 사이트 안내 등에서 바로 기업 가이드로 들어가는 링크
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-open-view]");
-    if (a) setTimeout(() => show(a.dataset.openView), 50);
+    if (!a) return;
+    // 다른 탭(/about 등)에서 누르면 /#prompts로 새로 불러와 보기가 사라지므로, 페이지 안에서 탭만 바꾼다
+    if (typeof window.switchTab === "function") { e.preventDefault(); window.switchTab("prompts"); }
+    setTimeout(() => show(a.dataset.openView), 50);
   });
   // 위 메뉴에서 '프롬프트 도구'를 다시 누르면 처음 화면으로
   document.addEventListener("site:tab", (e) => {

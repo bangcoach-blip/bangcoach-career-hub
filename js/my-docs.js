@@ -26,8 +26,8 @@
   }
   /* 면접 답변 기록: 솔루션에서 쓴 답변을 질문별로 모은다 */
   var TOOLS = { 'self-intro': ['1분 자기소개', 'intro1:src'], 'personality-interview': ['인성면접', 'ins3:src'], 'experience-interview': ['경험면접', 'exp1:src'], 'situational-interview': ['상황면접', 'sit1:src'] };
-  var PAGE = (location.pathname.match(/([a-z-]+)\.html$/) || [])[1] || '';
-  function answers() { return arr(json(ANS)); }
+  var PAGE = (location.pathname.match(/([a-z-]+?)(?:\.html)?$/) || [])[1] || '';
+  function answers() { return arr(json(ANS)).filter(function (x) { return x && x.q; }); }
   function saveAnswer(tool, q, a) {
     var L = answers().filter(function (x) { return !(x.tool === tool && x.q === q); });
     L.unshift({ tool: tool, q: q, a: a, upd: Date.now() });

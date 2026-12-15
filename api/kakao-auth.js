@@ -34,7 +34,7 @@ module.exports = async function handler(req, res) {
   });
   const t = await r.json();
   if (!t.refresh_token) {
-    res.status(400).send(page(`<h2>연결에 실패했습니다</h2><p>${String(t.error_description || t.error || r.status)}</p>`));
+    res.status(400).send(page(`<h2>연결에 실패했습니다</h2><p>${String(t.error_description || t.error || r.status).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]))}</p>`));
     return;
   }
   res.status(200).send(

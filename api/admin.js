@@ -189,7 +189,7 @@ async function codeDelete(b) {
 // 프롬프트·자료 목록과 '코드 필요' 여부
 async function lockList(dbId) {
   const pages = await queryAll(dbId, {
-    or: ["프롬프트", "자료", "도구", "기업자소서"].map((t) => ({ property: "유형", select: { equals: t } })),
+    or: ["프롬프트", "자료", "도구", "기업자소서", "기업면접"].map((t) => ({ property: "유형", select: { equals: t } })),
   });
   const items = pages
     .filter((page) => ["발행", "초안"].includes(page.properties["상태"]?.select?.name))
@@ -214,8 +214,8 @@ async function lockList(dbId) {
 async function setLock(b) {
   const page = await notion(`/pages/${encodeURIComponent(clip(b.id, 60))}`);
   const kind = page.properties["유형"]?.select?.name;
-  if (!["프롬프트", "자료", "도구", "기업자소서"].includes(kind)) {
-    return [400, { error: "프롬프트, 자료, 도구, 기업자소서만 바꿀 수 있습니다." }];
+  if (!["프롬프트", "자료", "도구", "기업자소서", "기업면접"].includes(kind)) {
+    return [400, { error: "프롬프트, 자료, 도구, 기업자소서, 기업면접만 바꿀 수 있습니다." }];
   }
   if (kind === "도구" && b.locked === true && !isBlob(parseFiles(rtText(page.properties["도구파일"]?.rich_text))?.main)) {
     return [400, { error: "사이트 폴더에 있는 도구는 잠글 수 없습니다. 어드민에서 파일을 올려 주세요." }];
@@ -367,7 +367,7 @@ async function grantDecide(b) {
   let mailed = null;
   if (b.decision !== "stop") {
     const r = await grant.sweep(true).catch(() => null);
-    mailed = Boolean(r && r.sent);
+    mailed = Boolean(r && r.sentIds && r.sentIds.includes(page.id)); // 이 행의 메일이 나갔는지
   }
   return [200, { ok: true, mailed }];
 }
@@ -388,9 +388,9 @@ async function grantAdd(b) {
     만료일: { date: { start: grant.kstDate(Date.now() + days * 864e5) } },
   };
   if (s.hasDesc) props["설명"] = { rich_text: [{ type: "text", text: { content: "관리자가 직접 승인" } }] };
-  await notion("/pages", { method: "POST", body: JSON.stringify({ parent: { database_id: process.env.NOTION_CONTENT_DB_ID }, properties: props }) });
+  const created = await notion("/pages", { method: "POST", body: JSON.stringify({ parent: { database_id: process.env.NOTION_CONTENT_DB_ID }, properties: props }) });
   const r = await grant.sweep(true).catch(() => null);
-  return [200, { ok: true, mailed: Boolean(r && r.sent) }];
+  return [200, { ok: true, mailed: Boolean(r && r.sentIds && created && r.sentIds.includes(created.id)) }];
 }
 
 async function grantSetMode(b) {
