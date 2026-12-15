@@ -471,3 +471,21 @@ body { font-feature-settings: "ss06", "tnum" 0; -webkit-font-smoothing: antialia
 .hero4-title { font-size: clamp(44px, 7vw, 92px) !important; line-height: 1.08 !important; letter-spacing: -.055em !important; }
 .hero4-lead { margin: 18px 0 0; font-family: Paperlogy, Pretendard, sans-serif; font-weight: 800; font-size: clamp(20px, 2.4vw, 30px); letter-spacing: -.04em; color: #111; }
 .hero4-lead + .hero4-sub { margin-top: 14px !important; }
+#homeTools6 .section-title em { font-style: normal; color: var(--pt); }
+/* AI 도구 제목: 3줄 양쪽 정렬 블록 */
+#homeTools6 .section-head { max-width: 720px; }
+#homeTools6 .section-title { text-align: justify !important; }
+#homeTools6 .section-title .jl { display: block; text-align: justify; text-align-last: justify; }
+#homeTools6 .section-sub { text-align: justify !important; text-align-last: justify; }
+@media (max-width: 860px) {
+  #homeTools6 .section-title .jl { display: inline; text-align-last: auto; }
+  #homeTools6 .section-sub { text-align-last: auto; }
+}
+#homeTools6 .section-head { max-width: none; width: fit-content; }
+#homeTools6 .section-title { font-size: clamp(24px, 2.6vw, 34px) !important; line-height: 1.35 !important; }
+#homeTools6 .section-title .jl { white-space: nowrap; text-justify: inter-character; }
+@media (max-width: 860px) {
+  #homeTools6 .section-head { width: auto; }
+  #homeTools6 .section-title { text-align: left !important; }
+  #homeTools6 .section-title .jl { white-space: normal; }
+}
