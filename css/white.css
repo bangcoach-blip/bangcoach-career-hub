@@ -485,3 +485,15 @@ body { font-feature-settings: "ss06", "tnum" 0; -webkit-font-smoothing: antialia
 #tab-blog .blog-card-date { padding-top: 6px; }
 @media (max-width: 980px) { #tab-blog .blog-list { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { #tab-blog .blog-list { grid-template-columns: 1fr; gap: 16px !important; margin-top: 28px !important; padding: 0 20px !important; } }
+
+/* 페이지 머리말: 그림 삭제 → 작은 아이콘, 글 영역 확대 */
+.page-hero { grid-template-columns: minmax(0, 1fr) auto !important; align-items: end !important; }
+.page-hero-sub { max-width: 46em !important; }
+.page-hero[data-hero="about"] .page-hero-text { max-width: none !important; }
+.page-hero-icon { width: 88px; height: 88px; border: 1.5px solid #111; border-radius: 22px; display: grid; place-items: center; color: #111; margin-bottom: 8px; }
+.page-hero-icon svg { width: 40px; height: 40px; }
+.page-hero-icon .a { stroke: var(--pt); }
+@media (max-width: 860px) {
+  .page-hero { grid-template-columns: 1fr !important; }
+  .page-hero-icon { display: none; }
+}
