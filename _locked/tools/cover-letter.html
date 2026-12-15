@@ -18,7 +18,7 @@
 --ai:#ffd6dd;--ai2:#c2364f;--fl:#fff1b3;--fl2:#a07400;--ev:#d6e8ff;--ev2:#2463b8;--ln:#e2f3c9;--ln2:#4d7a12}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--font);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
-#app{max-width:1000px;margin:0 auto;padding:20px 16px 110px}
+#app{max-width:1200px;margin:0 auto;padding:20px 16px 110px}
 .btn{font:inherit;font-size:13.5px;font-weight:700;border:1px solid #cfdad2;background:#fff;color:var(--ink2);padding:8px 14px;border-radius:9px;cursor:pointer;white-space:nowrap}
 .btn:hover{border-color:var(--blue);color:var(--blue)}
 .btn.p{background:var(--blue);border-color:var(--blue);color:#fff}.btn.p:hover{opacity:.9}
@@ -58,6 +58,19 @@ textarea{line-height:1.85;resize:vertical}
 .mt small.mx{display:none}
 .done{color:var(--ok);font-weight:800;font-size:12px;margin-left:4px}
 /* 문항 */
+.ws{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start;margin-top:4px}
+.qnav{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:4px}
+.qnav .qg{margin:8px 6px 2px;font-size:12px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:6px}
+.qn{display:flex;gap:10px;align-items:flex-start;text-align:left;border:0;background:none;border-radius:11px;padding:9px 10px;cursor:pointer;font:inherit;color:var(--ink)}
+.qn b{font-size:17px;font-weight:800;color:var(--muted);min-width:24px;line-height:1.3}.qn span{font-size:13.5px;font-weight:700;line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.qn small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+.qn:hover{background:#f4f6f3}.qn.on{background:var(--tint);box-shadow:inset 3px 0 0 var(--blue)}.qn.on b,.qn.dn b{color:var(--blue)}
+.qmore{margin:6px 4px 2px}
+.wsmain{min-width:0}.wsmain>.card:first-child{margin-top:0}
+.qcard .qno{display:inline-block;margin-right:8px;color:var(--blue);font-weight:800}
+.qmeta{margin-top:10px;gap:6px;align-items:center}.qmeta .xpn{font-size:13px;color:var(--muted)}
+.wsmain .stephead{margin:16px 0 10px}
+.xpwrap{margin-top:16px;border:1px solid var(--rule);border-radius:16px;background:#fff;padding:12px 16px}.xpwrap>summary{cursor:pointer;font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px}.xpwrap[open]>summary{margin-bottom:12px}
 .qbox{font-size:15.5px;font-weight:700}.qbox small{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-top:4px}
 .refx{margin-top:12px;border:1px solid var(--line,#e3e8ef);border-radius:12px;padding:10px 14px;background:#fbfcfe}
 .refx summary{cursor:pointer;font-weight:800;font-size:14px}.refx summary small{font-weight:500;color:var(--muted);margin-left:6px}
@@ -140,6 +153,7 @@ dialog h3{margin:0 0 6px}dialog p{margin:0 0 10px;font-size:13.5px;color:var(--m
 details.more{position:relative}details.more>summary{list-style:none;cursor:pointer}details.more>summary::-webkit-details-marker{display:none}
 details.more>summary{font-size:13.5px;font-weight:700;border:1px solid #cfdad2;border-radius:9px;padding:8px 14px;background:#fff;color:var(--ink2)}
 .mm{position:absolute;z-index:6;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;box-shadow:0 10px 30px rgba(21,33,26,.15);min-width:200px}
+@media(max-width:860px){.ws{grid-template-columns:1fr}.qnav{position:static;max-height:none;flex-direction:row;overflow-x:auto;padding:6px}.qnav .qg{display:none}.qn{flex:0 0 auto;max-width:170px}.qn small{display:none}.qmore{flex:0 0 auto;margin:0}}
 @media(max-width:760px){
  #app{padding:14px 10px 110px}.card{padding:16px 14px}
  .xps{grid-template-columns:1fr}
@@ -151,6 +165,7 @@ details.more>summary{font-size:13.5px;font-weight:700;border:1px solid #cfdad2;b
 .ctype{display:flex;flex-direction:column;gap:6px}.ctype b{font-size:13px}.ctype .seg{display:inline-flex;border:1px solid var(--line,#d7dfe9);border-radius:999px;overflow:hidden}.ctype .seg button{border:0;background:#fff;padding:9px 14px;font:inherit;font-size:13px;font-weight:700;color:var(--muted,#667);cursor:pointer}.ctype .seg button.on{background:var(--blue,#1b4d38);color:#fff}
 .pubnote{margin-top:12px;padding:10px 14px;border-radius:12px;background:#eef6f1;border:1px solid #cfe6d8;font-size:13px;line-height:1.6}.pubnote b{margin-right:6px}
 .altbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#f4f7f5;border:1px solid var(--line,#d7dfe9)}.altbar b{font-size:13px;margin-right:4px}.altbar .chip{border:1px solid var(--line,#d7dfe9);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.altbar .chip.on{background:var(--blue,#1b4d38);color:#fff;border-color:transparent;cursor:default}.altbar small{flex-basis:100%;color:var(--muted);font-size:12px}
+.anal{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#f7f8fb;border:1px solid var(--line,#d7dfe9);font-size:12.5px;line-height:1.6;color:#3b4652}.anal b{display:block;font-size:12px;margin-bottom:2px;color:#1b4d38}
 </style>
 <!-- jsonld:start -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "자기소개서 작성 도구", "url": "https://bangcoach-ai-career-site.vercel.app/tools/cover-letter.html", "description": "경험 정리의 1차 초안을 바탕으로 지원동기, 성장과정, 기업별 문항을 항목별로 다듬는 자기소개서 작성 도구입니다.", "applicationCategory": "EducationalApplication", "operatingSystem": "웹 브라우저", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Person", "name": "방영황", "alternateName": "방코치", "url": "https://bangcoach-ai-career-site.vercel.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "방코치 홈", "item": "https://bangcoach-ai-career-site.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "취업 도구", "item": "https://bangcoach-ai-career-site.vercel.app/tools/guide.html"}, {"@type": "ListItem", "position": 3, "name": "자기소개서 작성 도구", "item": "https://bangcoach-ai-career-site.vercel.app/tools/cover-letter.html"}]}]}</script>
@@ -182,7 +197,7 @@ const TYPES = {
   '갈등 해결': '상대를 일방적으로 나쁘게 쓰지 않음. 참은 것이 아니라 능동적으로 푼 방법 중심.',
   '문제 해결': '문제 상황 → 원인 분석 → 해결 행동 → 결과 → 직무에 적용할 점.',
   '직무 역량': '직무에 필요한 역량 1~2개를 정하고, 경험의 행동과 결과로 증명.',
-  '입사 후 포부': '막연한 다짐 대신 입사 후 할 일을 구체적으로. 3년·5년 연차 나열 대신 어떤 가치를 만들지 중심으로. 회사 비전을 베끼지 말고 내 역량에서 이어지는 실행으로.',
+  '입사 후 포부': '미래의 목표와 계획을 묻는 문항. 경험 이야기로 채우지 않는다(목표의 이유를 뒷받침할 때만 경험 한 문장 이내). 두괄식으로 쓰고 아래 틀을 따른다. ① "(기업명)의 (직무)로서 달성하고 싶은 목표는 ~입니다." ② "그 이유는 ~ 때문입니다."(산업 변화·기업 방향·내 강점 중 근거) ③ "이를 위한 저의 계획은 다음과 같습니다." ④ "첫 번째로, (산업의 변화·트렌드)에 맞춰 ~" ⑤ "두 번째로, (기업의 전략·요구)에 맞춰 ~하며 함께 성장하겠습니다." ⑥ "세 번째로, (직무 전문성)을 높이기 위해 ~"(자격증 취득은 쓰지 않고 실무 역량·업무 방식으로) ⑦ "마지막으로, 이 전문성을 바탕으로 산업과 기업의 변화에 대응해 (기업의 비전·목표)에 ~ 기여하겠습니다." 소제목은 할 일이 보이는 [목표+핵심 계획] 형식(예: [소비자 리뷰 분석으로 브랜드 선택률 높이기]). 3년·5년 연차 나열 금지. 산업·기업 사실은 [분석 자료]에 있는 것만 쓰고 없으면 [확인 필요: 무엇]',
   '직업윤리': '원칙·규정을 지켜야 했던 구체적 상황 하나. 쉬운 길(편법·관행)이 무엇이었고 왜 그 길을 택하지 않았는지, 원칙을 지키면서 일을 끝낸 방법과 결과까지 씀.',
   '기업별 문항': '문항이 묻는 것을 먼저 쪼개고 그 순서대로 답함. 업로드 자료의 기업·직무 사실과 경험을 연결.'
 };
@@ -202,7 +217,7 @@ const COMMON = [
   '같은 말 반복 금지: 같은 연결어(이후, 당시, 그 결과, 이를 통해, 이를 바탕으로, 먼저 등)는 세 문장 안에 두 번 쓰지 않는다. 같은 사실(예: "830명의 응답을 확보")을 두 문장에 되풀이하지 않는다. 다 쓴 뒤 반복된 연결어와 겹치는 문장을 찾아 고친다',
   '경험 활용: [내 경험]의 요약(상황·문제·행동·결과·배움)만 옮기지 말고, 단계별 행동(무엇을 왜 했고 다른 방법은 무엇이었는지), 어려웠던 점, 그때의 생각·대사, 숫자, 경험 원고에 있는 구체적인 장면을 골라 쓴다. 문항이 묻는 것(예: 팀워크면 역할 분담·소통·설득)이 드러나는 세부를 우선한다',
   '여러 문항에 같은 경험을 쓰면 서로 다른 장면과 강점을 쓸 것',
-  '단계 연결어: 단계가 바뀌는 첫 문장에 연결어로 신호를 준다. 상황 "당시 ~" → 문제 "하지만 문제는 ~ 점이었습니다" → 원인 판단 "그 이유를 두고 팀에서는 ~, 저는 ~" → 행동 "이를 해결하기 위해 ~" → 발견 "~을 발견했습니다" → 다음 행동 "우선 ~" → 결과 "이를 통해 ~" → 배운 점 "이 경험으로 ~을 배웠습니다" → 적용 "그 뒤로(앞으로는) ~". 같은 연결어를 연달아 쓰지 않는다. 지원동기 구조(F-1~F-4)를 쓸 때도 구조의 단계가 바뀌는 곳마다 앞 단계와 잇는 연결어구를 넣는다',
+  '단계 연결어: 단계가 바뀌는 첫 문장에 연결어로 신호를 준다. 상황 "당시 ~" → 문제 "하지만 문제는 ~ 점이었습니다" → 원인 판단 "그 이유를 두고 팀에서는 ~, 저는 ~" → 행동 "이를 해결하기 위해 ~" → 발견 "~을 발견했습니다" → 다음 행동 "우선 ~" → 결과 "이를 통해 ~" → 배운 점 "이 경험으로 ~을 배웠습니다" → 적용 "그 뒤로(앞으로는) ~". 같은 연결어를 연달아 쓰지 않는다. 지원동기·포부 유형을 쓸 때도 구조의 단계가 바뀌는 곳마다 앞 단계와 잇는 연결어구를 넣는다',
   '빠진 과정 채우기: 제안에서 결과로 바로 건너뛰지 않는다. 제안 → 허락·합의 → 실제로 바꾼 일 → 결과 순으로 한 문장씩 잇는다(예: "팀장님의 허락을 받아 2주 동안 상세페이지를 바꿔 운영했습니다")',
   '배운 점(경험을 직접 묻는 문항에서만, 지원동기·강점·포부 문항에서는 필수 아님): 직무의 핵심 가치(예: 고객 이해)를 내가 한 행동으로 풀어 쓴다(예: "고객을 이해하려면 리뷰를 하나씩 읽어야 한다는 것을 배웠습니다"). 대조 문장은 쓰지 않는다',
   '마무리(경험을 직접 묻는 문항): "~하는 습관이 생겼습니다", "~을 알게 됐습니다", "지금도 ~합니다"로 끝내지 않는다. 마지막 문장은 "앞으로도 ~하겠습니다"처럼 배운 점을 앞으로 할 구체적인 행동과 그로써 얻을 것(예: 고객 인사이트)으로 닫는다(예: "앞으로도 숫자가 이상할 때는 먼저 소비자의 말을 직접 읽고, 가장 작은 범위부터 바꿔 확인하며 고객 인사이트를 찾겠습니다")',
@@ -210,18 +225,18 @@ const COMMON = [
 ];
 /* 지원동기 구조 4가지: AI가 문항 의도를 보고 가장 맞는 구조를 골라 씀 */
 const MOTIVE = [
-  'F-1 산업→기업→직무→포부: 산업·직무에 관심 갖게 된 계기(언제, 어떤 경험) → 경쟁사와 다른 이 기업의 강점·전략·문화 중 공감한 것 → 직무를 위해 준비한 것 → 입사 후 만들고 싶은 가치(연차별 나열 금지). 산업·기업의 최근 변화 흐름을 근거로 씀',
-  'F-2 문제해결형: 이 산업·직무의 병목(지금 겪는 어려움) → 기업이 그 병목을 풀려는 노력과 방향 → 내가 대학·인턴 등에서 비슷한 문제를 고민하고 해결한 경험 → 얻은 결과와 자신감 → 지원 직무에서 그 문제를 어떻게 풀고 기여할지',
-  'F-3 목표 중심형: 입사해서 이루고 싶은 목표 → 그 목표를 왜 이 회사에서 이루고 싶은지 → 이를 위해 준비한 것 → 내 준비가 목표 달성에 어떻게 기여하는지',
-  'F-4 회사 선택 기준형: 내가 회사를 고르는 기준(조직문화·기술·동기부여 요인·산업 내 위치 등) → 그 기준을 세운 계기 → 이 회사가 기준에 맞는 이유 두 가지 → 나도 누군가의 선택 기준이 되도록 어떻게 일할지'
+  '산업→기업→직무 흐름형: 산업·직무에 관심 갖게 된 계기(언제, 어떤 경험) → 경쟁사와 다른 이 기업의 강점·전략·문화 중 공감한 것 → 직무를 위해 준비한 것 → 입사 후 만들고 싶은 가치(연차별 나열 금지). 산업·기업의 최근 변화 흐름을 근거로 씀',
+  '문제해결형: 이 산업·직무의 병목(지금 겪는 어려움) → 기업이 그 병목을 풀려는 노력과 방향 → 내가 대학·인턴 등에서 비슷한 문제를 고민하고 해결한 경험 → 얻은 결과와 자신감 → 지원 직무에서 그 문제를 어떻게 풀고 기여할지',
+  '목표 중심형: 입사해서 이루고 싶은 목표 → 그 목표를 왜 이 회사에서 이루고 싶은지 → 이를 위해 준비한 것 → 내 준비가 목표 달성에 어떻게 기여하는지',
+  '회사 선택 기준형: 내가 회사를 고르는 기준(조직문화·기술·동기부여 요인·산업 내 위치 등) → 그 기준을 세운 계기 → 이 회사가 기준에 맞는 이유 두 가지 → 나도 누군가의 선택 기준이 되도록 어떻게 일할지'
 ];
 const VISION = [
-  'P-1 가치 실현형: 입사 후 고객·사회에 만들고 싶은 가치 → 그 가치를 위해 직무에서 할 일 → 내 역량이 쓰이는 지점',
-  'P-2 기업 과제 기여형: 기업의 전략·주요 과제(자료에 있는 것) → 신입으로서 기여할 실행 1~2가지 → 준비된 역량',
-  'P-3 직무 전문성형: 되고 싶은 직무 전문가의 모습(구체적인 업무로) → 이를 위해 배우고 할 일 → 회사에 돌아갈 성과. 연차 나열 금지',
-  'P-4 문제해결 계획형: 현업에서 풀고 싶은 문제 → 해결 계획 1) 2) → 기대 결과'
+  '고객 가치 실현형: 목표를 "고객·소비자에게 만들고 싶은 가치"로 세움. 계획은 위 틀(산업 변화 → 기업 요구 → 직무 전문성 → 비전 기여)을 그대로 따름',
+  '기업 과제 기여형: 목표를 "기업의 전략·주요 과제(자료에 있는 것) 달성에 기여하는 성과"로 세움. 계획은 같은 틀',
+  '직무 전문가 성장형: 목표를 "되고 싶은 직무 전문가의 모습(구체적인 업무로)"으로 세움. 계획은 같은 틀',
+  '산업 변화 대응형: 목표를 "산업의 변화·트렌드에 맞춰 만들고 싶은 성과"로 세움. 계획은 같은 틀'
 ];
-const MOTIVE_PICK = '[지원동기·포부 유형] 지원동기는 아래 F-1~F-4, 입사 후 포부는 P-1~P-4 중 이 문항의 의도와 연결된 경험에 가장 잘 맞는 유형으로 body를 씁니다. 그리고 다른 유형으로 쓴 버전 2개를 alts에 함께 냅니다(같은 글자 수 기준, 같은 하위 질문 구성). 지원동기 유형 설명: 아래 4가지 중 이 문항의 의도(무엇을 묻는지, 포부를 같이 묻는지, 회사 선택 이유를 묻는지)와 연결된 경험에 가장 잘 맞는 구조 하나를 골라 그 순서로 씁니다. 문항이 두 가지를 함께 물으면 두 구조를 섞어도 됩니다. 고른 유형은 type에, 이유는 coach 첫머리에 밝힙니다. 지원동기와 포부를 함께 묻는 문항은 "F-1+P-2"처럼 조합으로 씁니다. 산업·기업 사실은 [분석 자료]에 있는 것만 쓰고, 없으면 [확인 필요: 기업 자료]를 남깁니다.';
+const MOTIVE_PICK = '[지원동기·포부 유형] 지원동기는 아래 지원동기 유형, 입사 후 포부는 아래 포부 유형 중 이 문항의 의도에 가장 잘 맞는 유형으로 body를 씁니다. 그리고 다른 유형으로 쓴 버전 2개를 alts에 함께 냅니다(같은 글자 수 기준, 같은 하위 질문 구성). type에는 유형 이름을 한글 그대로(예: "목표 중심형", "기업 과제 기여형", 함께 묻는 문항은 "목표 중심형 + 기업 과제 기여형") 쓰고, 고른 이유는 coach 첫머리에 밝힙니다. 문항이 두 가지를 함께 물으면 두 유형을 섞어도 됩니다. 산업·기업 사실은 [분석 자료]에 있는 것만 쓰고, 없으면 [확인 필요: 기업 자료]를 남깁니다.';
 /* 공기업 자기소개서 규칙 (기업 구분이 '공기업'일 때만 요청문에 들어감) */
 const PUB_RULES = [
   '블라인드: 학교명·학과명, 출신 지역, 가족 관계·부모 직업, 나이, 성별, 신체 조건, 혼인 여부, 종교를 쓰지 않는다. "OO대학교"처럼 가려 쓰는 것도 쓰지 않고 "교내 프로젝트", "전공 수업에서"처럼 일반화한다. 활동·근무처 이름이 학교·지역을 드러내면 "지역 공공기관 인턴"처럼 바꾼다',
@@ -345,7 +360,7 @@ function fixJson(t) { /* 문자열 안의 줄바꿈·탭을 이스케이프 */
 const norm = t => String(t || '').replace(/[\s·()\[\]「」'"]/g, '').toLowerCase();
 function typeOf(name) {
   const n = norm(name);
-  const rules = [['윤리', '직업윤리'], ['청렴', '직업윤리'], ['원칙을지', '직업윤리'], ['규정을지', '직업윤리'], ['성장', '성장과정'], ['지원동기', '지원동기'], ['지원한동기', '지원동기'], ['지원하게된', '지원동기'], ['장단점', '성격 장단점'], ['성격', '성격 장단점'], ['갈등', '갈등 해결'], ['팀', '팀워크·협업'], ['협업', '팀워크·협업'], ['협력', '팀워크·협업'], ['도전', '도전·목표 달성'], ['목표', '도전·목표 달성'], ['문제', '문제 해결'], ['포부', '입사 후 포부'], ['입사후', '입사 후 포부'], ['직무', '직무 역량'], ['역량', '직무 역량']];
+  const rules = [['입사후', '입사 후 포부'], ['포부', '입사 후 포부'], ['성장계획', '입사 후 포부'], ['달성하고싶은', '입사 후 포부'], ['이루고싶은', '입사 후 포부'], ['할계획', '입사 후 포부'], ['계획인지', '입사 후 포부'], ['윤리', '직업윤리'], ['청렴', '직업윤리'], ['원칙을지', '직업윤리'], ['규정을지', '직업윤리'], ['성장', '성장과정'], ['지원동기', '지원동기'], ['지원한동기', '지원동기'], ['지원하게된', '지원동기'], ['장단점', '성격 장단점'], ['성격', '성격 장단점'], ['갈등', '갈등 해결'], ['팀', '팀워크·협업'], ['협업', '팀워크·협업'], ['협력', '팀워크·협업'], ['도전', '도전·목표 달성'], ['목표', '도전·목표 달성'], ['문제', '문제 해결'], ['포부', '입사 후 포부'], ['입사후', '입사 후 포부'], ['직무', '직무 역량'], ['역량', '직무 역량']];
   const r = rules.find(x => n.includes(x[0]));
   return r ? r[1] : '기업별 문항';
 }
@@ -527,17 +542,22 @@ function buildRequest(items) {
   if (S.exps.length) { L.push('(이번 문항에 1차 연결된 경험은 세부까지, 나머지는 요약만 넣었습니다)'); S.exps.forEach(e => L.push(expBlock(e, !useN.size || useN.has(norm(e.name))))); } else L.push('(경험 데이터 없음. 문항별 1차 초안과 메모만 사용)');
   items.forEach((it, n) => {
     L.push('', '========== 문항 ' + (n + 1) + ' ==========', 'id: ' + it.id, '항목: ' + it.name, '문항: ' + (it.question || '(문항 원문 없음. 항목 이름의 의도로 작성)'), '글자 수: ' + it.limit + '자(공백 포함). 본문은 ' + Math.round(it.limit * .9) + '~' + it.limit + '자');
+    { const q0 = it.question || it.name || ''; if (!it.prompt && it.type === '성장과정' && /포부|입사 후|달성하고 싶은|이루고 싶은|성장 계획|할 계획/.test(q0)) it.type = '입사 후 포부'; }
     if (it.prompt) { L.push('[기업 프롬프트] 이 문항은 아래 프롬프트의 구성과 요구를 따릅니다. 대괄호 [ ]는 내 경험으로 채우고, 경험에 없으면 [확인 필요]로 둡니다.', it.prompt); if (it.guide) L.push('[기업 가이드 요약] ' + it.guide); }
     else L.push('[작성 기준] ' + TYPES[it.type]);
-    const qx = it.question || it.name || '', hasM = it.type === '지원동기' || /지원\s?동기|지원한 이유|지원하게 된|선택한 이유|지원하는 동기/.test(qx), hasV = it.type === '입사 후 포부' || /포부|입사 후|입사하여|이루고 싶은|향후 계획|앞으로의 계획|입사 후 계획/.test(qx);
-    if (hasM || hasV) { L.push(MOTIVE_PICK); if (hasM) MOTIVE.forEach(m => L.push('- ' + m)); if (hasV) { L.push('입사 후 포부 유형:'); VISION.forEach(m => L.push('- ' + m)); } }
-    const parts = [[hasM, '지원동기'], [/역량|강점|차별/.test(qx), '직무 역량·강점'], [/준비|노력|역량을 쌓|위해 한/.test(qx), '준비 노력'], [hasV, '입사 후 포부·계획']].filter(x => x[0]).map(x => x[1]);
+    const qx = it.question || it.name || '', hasM = it.type === '지원동기' || /지원\s?동기|지원한 이유|지원하게 된|선택한 이유|지원하는 동기/.test(qx), hasV = it.type === '입사 후 포부' || /포부|입사 후|입사하여|이루고 싶은|달성하고 싶은|향후 계획|앞으로의 계획|입사 후 계획|성장 계획|할 계획|노력을 할|노력할/.test(qx);
+    if (hasM || hasV) { L.push(MOTIVE_PICK); if (hasM) { L.push('지원동기 유형:'); MOTIVE.forEach(m => L.push('- ' + m)); } if (hasV) { L.push('입사 후 포부 유형(모두 [작성 기준]의 두괄식 틀을 따르고, 목표를 세우는 관점만 다름):'); VISION.forEach(m => L.push('- ' + m)); } }
+    const parts = [[hasM, '지원동기'], [/역량|강점|차별/.test(qx), '직무 역량·강점'], [/준비해 온|준비한|준비 과정|기울인 노력|해 온 노력|한 노력|노력해 왔|역량을 쌓|위해 한/.test(qx), '준비 노력(지금까지 한 일)'], [hasV, '입사 후 포부·계획']].filter(x => x[0]).map(x => x[1]);
+    if (hasV && /목표|이루고/.test(qx) && /계획|노력/.test(qx)) parts.splice(parts.indexOf('입사 후 포부·계획'), 1, '달성하고 싶은 목표(와 그 이유)', '목표를 위한 계획(첫 번째~마지막으로)');
     if (parts.length > 1) L.push('[문항 구성] 이 문항은 ' + parts.map((x, k) => '①②③④'[k] + ' ' + x).join(', ') + '을 함께 묻습니다. 하위 질문마다 덩어리를 나누고, 각 덩어리를 문항 단어로 시작해 그 질문에 맞는 내용과 경험으로 채웁니다.');
     if (PUB) L.push('[공기업 기준] 평가 능력: ' + (PUB_TYPES[it.type] || PUB_TYPES['기업별 문항']) + (it.prompt ? ' 기업 프롬프트와 겹치면 블라인드 규칙을 우선합니다.' : ''));
+    const pastQ = hasM || /경험|사례|했던|한 일|준비해 온|준비한|역량|강점|성장과정|극복|갈등|협업|팀/.test(qx);
+    if (hasV && !pastQ) L.push('[경험 사용] 이 문항은 미래의 목표와 계획을 묻습니다. 경험 이야기로 문단을 채우지 않습니다. 목표의 이유를 뒷받침할 때만 경험을 한 문장 이내로 쓰고, 아래 [1차 연결 경험]·[1차 초안]은 참고만 합니다.');
     if (it.match && it.match.exps && it.match.exps.length) L.push('[1차 연결 경험] ' + it.match.exps.join(', ') + (it.match.from ? ' (경험 지도의 "' + it.match.from + '" 항목 매칭)' : '') + '. 더 맞는 경험이 있으면 바꿔도 됩니다.');
     if (it.src.length) L.push('[1차 초안]', it.src.map(p => p.text).join('\n'));
   });
   L.push('', '[할 일] 문항마다 아래 순서로 합니다.',
+    '0. 문항 분석(먼저): 문항을 하위 질문으로 쪼개고, 각 하위 질문이 과거 경험을 묻는지 미래 계획을 묻는지, 덩어리마다 어떤 내용(경험·목표·계획·기업/산업 근거)이 들어가야 하는지, 각 덩어리의 두괄식 첫 문장을 정합니다. 이 판단을 analysis에 2~4줄로 적고(예: "① 달성하고 싶은 목표(미래) → 목표+이유 두괄식 / ② 노력할 계획(미래) → 산업 변화·기업 요구·직무 전문성·비전 기여 순 계획, 경험은 쓰지 않음"), 그 구성대로 씁니다.',
     '1. 연결: [내 경험]에서 이 문항에 가장 잘 맞는 경험 1~2개를 고릅니다(이름 그대로). fit은 "잘 맞음"(문항이 묻는 것을 경험이 직접 증명), "연결 필요"(일부만 맞아 이어 쓰는 문장이 필요), "쓸 경험 없음"(문항이 묻는 핵심을 증명하는 경험이 없음) 중 하나. why는 고른 이유 1문장.',
     '   - "연결 필요"나 "쓸 경험 없음"이면 gap에 문항이 묻는데 경험에 없는 것을 적고, bridge에 있는 경험을 이 문항으로 잇는 연결 초안 2~4문장을 씁니다. 없는 사실은 [확인 필요: 무엇]으로 남깁니다.',
     '2. 작성: title(소제목 15~25자, [경험+역량]·[경험+결과]·[경험+숫자+역량] 중 하나)과 body(문단은 \\n으로 구분). 위 기준과 AI 티 제거 규칙을 지키고, 글자 수를 맞추려고 나열하거나 너무 줄이지 않습니다.',
@@ -550,7 +570,7 @@ function buildRequest(items) {
     '   - fix: quote를 바꿀 문장. 모든 fix를 반영해도 글자 수 범위 안이어야 합니다',
     '4. coach: 이 글에 대한 방코치 한 줄 평(무엇이 좋고 무엇부터 고칠지). 지원자가 직접 겪은 감정·장면을 덧붙이면 좋아질 문장이 있으면 marks에 kind flow, rule "휴먼터치 필요"로 표시' + (PUB ? '. 공기업이면 이 문항이 평가하는 직업기초능력이 글에 드러났는지도 한마디' : ''),
     '', '[출력 형식]', '설명 없이 아래 JSON만 코드 블록 하나로 출력해 주세요. 모든 문항을 위 순서대로, id를 그대로 씁니다.',
-    '{"items":[{"id":"문항 id","name":"항목 이름","match":{"exps":["경험 이름"],"fit":"잘 맞음","why":"","gap":[],"bridge":""},"title":"헤드라인","body":"본문","type":"(지원동기·포부 문항만) F-1 등","alts":[{"type":"F-3","title":"","body":""}],"marks":[{"quote":"","kind":"ai","rule":"","why":"","fix":""}],"coach":""}]}');
+    '{"items":[{"id":"문항 id","name":"항목 이름","match":{"exps":["경험 이름"],"fit":"잘 맞음","why":"","gap":[],"bridge":""},"title":"헤드라인","analysis":"문항 분석","body":"본문","type":"(지원동기·포부 문항만) 유형 이름","alts":[{"type":"다른 유형 이름","title":"","body":""}],"marks":[{"quote":"","kind":"ai","rule":"","why":"","fix":""}],"coach":""}]}');
   return L.join('\n');
 }
 function readResult(text) {
@@ -580,7 +600,7 @@ function readResult(text) {
     used.add(it.id);
     if (r.match) { const mt = r.match; it.match = { exps: arr(mt.exps).map(String), fit: fitKey(mt.fit) || 'good', why: mt.why || '', gap: arr(mt.gap).map(String), bridge: mt.bridge || '' }; }
     if (it.result) it.prev = it.result;
-    it.result = { title: r.title || '', body: String(r.body), marks: arr(r.marks).filter(x => x && x.quote).map(x => ({ quote: String(x.quote), kind: kindOf(x.kind), rule: x.rule || '', why: x.why || '', fix: x.fix || '' })), type: r.type || '', alts: arr(r.alts).filter(x => x && x.body).map(x => ({ type: String(x.type || ''), title: x.title || '', body: String(x.body) })), coach: r.coach || '', feedback: arr(r.feedback) };
+    it.result = { title: r.title || '', body: String(r.body), marks: arr(r.marks).filter(x => x && x.quote).map(x => ({ quote: String(x.quote), kind: kindOf(x.kind), rule: x.rule || '', why: x.why || '', fix: x.fix || '' })), type: r.type || '', analysis: r.analysis || '', alts: arr(r.alts).filter(x => x && x.body).map(x => ({ type: String(x.type || ''), title: x.title || '', body: String(x.body) })), coach: r.coach || '', feedback: arr(r.feedback) };
     n++;
   });
   return { n, cut, list: list.length };
@@ -663,6 +683,16 @@ function tableRows() {
       ? '<tr><th colspan="4"><button class="btn s" data-act="basic">기본 항목' + (S.exps.length ? ' (경험 지도)' : '') + ' ' + basic.length + '개 보기 ▾</button></th></tr>'
       : '<tr><th colspan="4">기본 항목' + (S.exps.length ? ' (경험 지도)' : '') + (corp.length ? ' <button class="btn s" data-act="basic" style="margin-left:8px">접기 ▴</button>' : '') + '</th></tr>' + basic.map(row).join('')) : '') + '</tbody></table>';
 }
+function navList() {
+  const item = (i, k) => '<button type="button" class="qn' + (i.id === S.sel ? ' on' : '') + (i.result ? ' dn' : '') + '" data-sel="' + i.id + '" title="' + esc(i.question || i.name) + '"><b>' + String(k + 1).padStart(2, '0') + '</b><span>' + esc(i.name) + '<small>' + i.limit + '자' + (i.result ? ' · ✓ 작성' : '') + '</small></span></button>';
+  const corp = S.items.filter(i => i.group === 'corp'), basic = S.items.filter(i => i.group !== 'corp');
+  return '<nav class="qnav" aria-label="문항 목록">' +
+    (corp.length ? '<p class="qg">' + esc(S.co && S.co.name ? S.co.name : '기업 문항') + '</p>' + corp.map(item).join('') : '') +
+    (basic.length ? (corp.length && !BASIC_OPEN && !basic.some(i => i.id === S.sel)
+      ? '<button class="btn s qmore" data-act="basic">기본 항목 ' + basic.length + '개 ▾</button>'
+      : '<p class="qg">기본 항목' + (corp.length ? ' <button class="btn s" data-act="basic">접기</button>' : '') + '</p>' + basic.map(item).join('')) : '') +
+    '<button class="btn s qmore" data-act="add">+ 문항 추가</button></nav>';
+}
 function expSection(it) {
   const mt = it.match || {}, f = mt.fit || '', xs = arr(mt.exps).map(findExp).filter(Boolean);
   let h = '';
@@ -701,7 +731,7 @@ function essaySection(it) {
   } else {
     const text = r.body; let pos = 0;
     const paras = text.split('\n');
-    body = altBar(r) + (r.title ? '<p class="hl">[' + esc(r.title.replace(/^\[|\]$/g, '')) + ']</p>' : '');
+    body = (r.analysis ? '<div class="anal"><b>문항 분석</b>' + esc(r.analysis).replace(/\n/g, '<br>') + '</div>' : '') + altBar(r) + (r.title ? '<p class="hl">[' + esc(r.title.replace(/^\[|\]$/g, '')) + ']</p>' : '');
     paras.forEach(p => {
       const ps = pos, pe = pos + p.length; pos = pe + 1;
       if (!p.trim()) return;
@@ -747,15 +777,15 @@ function render() {
     h += '<div class="card"><div class="empty">아직 문항이 없습니다. 지원 기업을 적고 [기업 문항 찾기]를 누르거나, [문항 직접 붙여넣기]로 지원서 문항을 넣어 주세요.<br>경험 지도의 기본 항목으로 쓰려면 [경험 데이터 불러오기]를 누르세요.</div></div>';
     app.innerHTML = h; window.BCKit && BCKit.place && BCKit.place(); return;
   }
-  h += '<div class="card"><div class="row"><p class="eyebrow" style="margin:0">STEP 2 · 문항별 경험 연결</p><span class="sp"></span><span class="tag n">' + done + ' / ' + S.items.length + ' 작성</span>' + (grp.some(i => i.result) && rest ? '<button class="btn s" data-act="rest">' + (it.group === 'corp' ? '기업 문항' : '기본 항목') + ' 남은 ' + rest + '개 이어서 요청</button>' : '') + '<button class="btn s" data-act="add">+ 문항 추가</button><details class="more"><summary>내려받기 ▾</summary><div class="mm" style="top:calc(100% + 6px);right:0"><button class="btn" data-act="doc">Word (.doc)</button><button class="btn" data-act="txt">텍스트 (.txt)</button></div></details><span id="bcKitHost"></span></div>' +
-    '<p style="margin:6px 0 0;color:var(--muted);font-size:13.5px">기본 경험 ' + (S.exps.length || 0) + '개 중 문항마다 맞는 경험을 연결했어요. 문항을 누르면 아래에 경험 정리와 작성한 글이 나옵니다.</p>' + tableRows() + '</div>';
-  h += '<div class="card"><div class="qbox">' + esc(it.question || it.name) + '<small>' + esc(it.name) + ' · ' + it.limit + '자 이내 · 공백 포함</small></div>' +
-    (it.prompt ? '<span class="pill pr" style="margin-top:10px">● ' + (it.sample ? '예시 ' : '') + '기업 프롬프트로 작성</span>' : '<span class="pill fit0" style="margin-top:10px">방코치 기본 기준(' + esc(it.type) + ')으로 작성</span>') +
+  h += '<div class="card wshead"><div class="row"><p class="eyebrow" style="margin:0">STEP 2 · 문항별 작성</p><span class="sp"></span><span class="tag n">' + done + ' / ' + S.items.length + ' 작성</span>' + (grp.some(i => i.result) && rest ? '<button class="btn s" data-act="rest">' + (it.group === 'corp' ? '기업 문항' : '기본 항목') + ' 남은 ' + rest + '개 이어서 요청</button>' : '') + '<details class="more"><summary>내려받기 ▾</summary><div class="mm" style="top:calc(100% + 6px);right:0"><button class="btn" data-act="doc">Word (.doc)</button><button class="btn" data-act="txt">텍스트 (.txt)</button></div></details><span id="bcKitHost"></span></div></div>';
+  h += '<div class="ws">' + navList() + '<div class="wsmain">';
+  h += '<div class="card qcard"><div class="qbox"><span class="qno">' + String(S.items.indexOf(it) + 1).padStart(2, '0') + '</span>' + esc(it.question || it.name) + '<small>' + esc(it.name) + ' · ' + it.limit + '자 이내 · 공백 포함</small></div>' +
+    '<div class="row qmeta">' + (it.prompt ? '<span class="pill pr">● ' + (it.sample ? '예시 ' : '') + '기업 프롬프트로 작성</span>' : '<span class="pill fit0">방코치 기본 기준(' + esc(it.type) + ')으로 작성</span>') + fitPill(it) + '<span class="xpn">' + (((it.match && it.match.exps) || []).map(esc).join(' + ') || '연결할 경험 확인 필요') + '</span></div>' +
     '<details class="qedit"' + (QOPEN ? ' open' : '') + '><summary>문항 수정</summary><div class="row" style="align-items:flex-end;margin-top:8px"><label class="f">항목 이름<input type="text" data-f="name" value="' + esc(it.name) + '"></label><label class="f" style="flex:0 0 170px;min-width:150px">작성 기준<select data-f="type">' + Object.keys(TYPES).map(t => '<option' + (t === it.type ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label><label class="f" style="flex:0 0 110px;min-width:100px">글자 수<input type="number" min="100" step="50" data-f="limit" value="' + it.limit + '"></label><button class="btn danger" data-act="del">문항 삭제</button></div>' +
     '<label class="f" style="margin-top:8px">문항 원문<textarea rows="2" data-f="question">' + esc(it.question) + '</textarea></label><label class="f" style="margin-top:8px">기업 프롬프트 (비우면 방코치 기본 기준)<textarea rows="3" data-f="prompt" placeholder="기업별 자소서 가이드의 문항 프롬프트를 붙여넣을 수 있어요">' + esc(it.prompt) + '</textarea></label></details></div>';
-  h += '<div class="stephead"><i>1</i><h2>이 문항에 쓸 경험 정리</h2><span class="sp"></span>' + fitPill(it) + '</div>' + expSection(it);
-  h += '<div class="stephead"><i>2</i><h2>작성된 자기소개서</h2><span class="sp"></span>' + (it.prev ? '<button class="btn s" data-act="undo">이전 글로 되돌리기</button>' : '') + (it.result ? '<div class="seg"><button data-view="mark" class="' + (VIEW === 'mark' ? 'on' : '') + '">첨삭 보기</button><button data-view="fixed" class="' + (VIEW === 'fixed' ? 'on' : '') + '">고친 글 보기</button><button data-view="edit" class="' + (VIEW === 'edit' ? 'on' : '') + '">직접 고치기</button></div>' : '') + '</div>' + essaySection(it);
-  h += '<div class="bot"><button class="btn p" data-act="copyone">' + (it.result ? '이 문항 다시 요청' : '이 문항 요청문 복사') + '</button><button class="btn p" data-act="paste">AI 답변 붙여넣기</button><span class="sp"></span><button class="btn" data-act="copy">' + (it.group === 'corp' ? '기업 문항 ' : '기본 항목 ') + S.items.filter(i => (i.group === 'corp') === (it.group === 'corp')).length + '개 한 번에 요청</button><small>요청문에는 ' + (it.prompt ? '기업 프롬프트' : '방코치 작성 기준') + ' + AI 티 제거 규칙 + 글자 수 기준이 함께 들어갑니다.</small></div>';
+  h += '<div class="stephead"><h2>자기소개서</h2><span class="sp"></span>' + (it.prev ? '<button class="btn s" data-act="undo">이전 글로 되돌리기</button>' : '') + (it.result ? '<div class="seg"><button data-view="mark" class="' + (VIEW === 'mark' ? 'on' : '') + '">첨삭 보기</button><button data-view="fixed" class="' + (VIEW === 'fixed' ? 'on' : '') + '">고친 글 보기</button><button data-view="edit" class="' + (VIEW === 'edit' ? 'on' : '') + '">직접 고치기</button></div>' : '') + '</div>' + essaySection(it);
+  h += '<details class="xpwrap"' + (it.result ? '' : ' open') + '><summary>이 문항에 쓸 경험 정리 ' + fitPill(it) + '</summary>' + expSection(it) + '</details>';
+  h += '<div class="bot"><button class="btn p" data-act="copyone">' + (it.result ? '이 문항 다시 요청' : '이 문항 요청문 복사') + '</button><button class="btn p" data-act="paste">AI 답변 붙여넣기</button><span class="sp"></span><button class="btn" data-act="copy">' + (it.group === 'corp' ? '기업 문항 ' : '기본 항목 ') + S.items.filter(i => (i.group === 'corp') === (it.group === 'corp')).length + '개 한 번에 요청</button><small>요청문에는 ' + (it.prompt ? '기업 프롬프트' : '방코치 작성 기준') + ' + AI 티 제거 규칙 + 글자 수 기준이 함께 들어갑니다.</small></div></div></div>';
   app.innerHTML = h;
   window.BCKit && BCKit.place && BCKit.place();
 }
@@ -819,8 +849,8 @@ function loadSample() {
   S.sel = corp[0].id; VIEW = 'mark'; save(); render();
 }
 document.addEventListener('click', e => {
-  const tr = e.target.closest('tr[data-sel]');
-  if (tr) { S.sel = tr.dataset.sel; VIEW = 'mark'; save(); render(); const q = $('.qbox'); if (q && window.innerWidth < 760) q.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  const tr = e.target.closest('[data-sel]');
+  if (tr) { S.sel = tr.dataset.sel; VIEW = 'mark'; save(); render(); const q = $('.qcard'); if (q && q.getBoundingClientRect().top < 0) q.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   const mk = e.target.closest('.mk[data-i]');
   if (mk) { const c = $('.fx[data-c="' + mk.dataset.i + '"]'); if (c) { const on = !c.classList.contains('on'); c.classList.toggle('on', on); mk.classList.toggle('open', on); } return; }
   const b = e.target.closest('button'); if (!b) return;
