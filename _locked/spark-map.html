@@ -3163,7 +3163,7 @@ function render(){
   if(claude&&step!=="done")hasE=false;
   var top=hasE?hero():intro();
   var w=(claude?(step==="done"&&hasE?"":work()):(hasE?"":work()));
-  app.innerHTML=top+w+(hasE?review()+compBoard()+(hasI?flowMap():'')+experiences()+repSection()+(hasI?board()+finalMap():'<section id="map"><p class="eyebrow">01 · 연결 지도</p><h2>지도를 그릴 항목 매칭이 없어요</h2><p class="lead">붙여넣은 데이터에 자소서 항목 매칭(items)이 비어 있습니다. 사용한 AI에게 <b>"STEP 4 항목 매칭까지 하고 내보내기 ②번 데이터를 다시 줘"</b>라고 요청한 뒤 다시 붙여넣어 주세요.</p></section>')+plan()+resumeSec()+(claude&&step==="done"?work():"")+saveBar():repSection())+'<footer>SPARK 경험 지도 · 정리 시점의 스냅샷입니다.</footer>';
+  app.innerHTML=top+w+(hasE?review()+compBoard()+(hasI?flowMap():'')+experiences()+(hasI?board()+finalMap():'<section id="map"><p class="eyebrow">01 · 연결 지도</p><h2>지도를 그릴 항목 매칭이 없어요</h2><p class="lead">붙여넣은 데이터에 자소서 항목 매칭(items)이 비어 있습니다. 사용한 AI에게 <b>"STEP 4 항목 매칭까지 하고 내보내기 ②번 데이터를 다시 줘"</b>라고 요청한 뒤 다시 붙여넣어 주세요.</p></section>')+plan()+resumeSec()+(claude&&step==="done"?work():"")+saveBar():'')+'<footer>SPARK 경험 지도 · 정리 시점의 스냅샷입니다.</footer>';
   if(document.getElementById("flow"))bindMap();if(document.getElementById("btnSave"))bindChecks();updBadge();
   document.querySelectorAll("#nav a").forEach(function(a){a.hidden=!document.getElementById(a.getAttribute("href").slice(1));});
   var wb=document.getElementById("btnWipe");if(wb){wb.hidden=(EMB&&AI.state!=="claude")||!(arr(D0.experiences).length||String(inp().raw||"").trim());wb.onclick=wipeAll;}
