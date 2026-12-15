@@ -58,6 +58,13 @@ textarea{line-height:1.85;resize:vertical}
 .tag.w{background:#fef3c7;color:#92400e}.tag.n{background:#eff4f0;color:var(--muted)}
 .found{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--tint);border-radius:12px;padding:10px 14px;font-size:14px}
 .found b{color:var(--blue)}
+.post{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 16px;border:1px solid #eee;border-radius:12px;font-size:13.5px}
+.post>div>b{display:block;font-size:13px;margin-bottom:6px}.post-t{display:block;color:#555;margin:-2px 0 6px}.post-n{display:block;color:#777;font-size:12px;margin:-2px 0 8px}
+.post ul{list-style:none;margin:0;padding:0}.post li{padding:3px 0}.post li span{display:inline-block;min-width:76px;color:#c41a1f;font-weight:700;margin-right:6px}
+.post-c{display:flex;flex-wrap:wrap;gap:6px}.post-c .chip{padding:6px 12px;border:1px solid #ddd;border-radius:99px;background:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.post-c .chip:hover{border-color:#c41a1f;color:#c41a1f}.post-c .chip.on{background:#c41a1f;border-color:#c41a1f;color:#fff}
+.post-f{grid-column:1/-1;margin:0;color:#888;font-size:12px}.post:has(>div:only-of-type){grid-template-columns:1fr}
+@media(max-width:700px){.post{grid-template-columns:1fr}}
 .pill{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:2px 9px;white-space:nowrap}
 .fit1{background:#e2f3c9;color:#3c6610}.fit2{background:#fff1b3;color:#8a6200}.fit3{background:#ffe0e0;color:#b4232c}.fit0{background:#eff4f0;color:var(--muted)}
 .pr{background:var(--tint2);color:var(--blue)}
@@ -549,6 +556,7 @@ document.addEventListener('click', e => {
   it.prev = r; it.result = { title: a.title, body: a.body, type: a.type, alts, marks: [], coach: (a.type ? '[' + a.type + '] 유형 버전입니다. ' : '') + '첨삭은 이 화면의 자동 점검만 표시됩니다. AI 첨삭을 받으려면 [이 문항 다시 요청]을 누르세요.', feedback: [] };
   save(); render(); toast((a.type || '다른 유형') + ' 버전으로 바꿨습니다');
 });
+document.addEventListener('click', e => { const b = e.target.closest('[data-pickjob]'); if (!b) return; S.job = b.dataset.pickjob; save(); render(); toast('지원 직무를 ' + S.job + '(으)로 정했습니다'); });
 document.addEventListener('input', e => { if (e.target.id === 'coQ') { CO_Q = e.target.value; coRender(); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-cof]'); if (!b) return; CO_F = b.dataset.cof; coRender(); });
 async function loadCompany(c) {
@@ -567,9 +575,32 @@ async function loadCompany(c) {
     return { question, limit: limitOf(question), prompt: String(s.prompt || '').trim(), guide: tmp.textContent.replace(/\s+/g, ' ').trim().slice(0, 1200), year: y ? y[1] : (c.subCategory || '') };
   }).filter(x => x.question);
   if (!qs.length) return toast('이 기업 가이드에 문항이 아직 없습니다. 직접 붙여넣어 주세요.');
+  const info = postInfo(data.intro, c.description);
   if (dlg.open) dlg.close();
   if (!S.ctypeSet) { if (c.category === '공공기관') S.ctype = 'pub'; else if (c.category === '대기업' || c.category === '중견기업') S.ctype = 'pri'; }
-  setCompanyQuestions(qs, { name: c.title, year: c.subCategory || '', n: qs.length, prompts: qs.filter(x => x.prompt).length });
+  setCompanyQuestions(qs, { name: c.title, year: c.subCategory || '', n: qs.length, prompts: qs.filter(x => x.prompt).length, sched: info.sched, jobs: info.jobs, post: info.post });
+  if (!S.job && info.jobs.length === 1) { S.job = info.jobs[0]; save(); render(); }
+}
+/* 가이드 첫머리(공고 요약)에서 채용 일정과 모집 직무를 꺼낸다
+   노션 형식: 글머리 목록 '**접수기간**: …', '**서류발표**: …', '**모집직무**: 기획관리, 재경' */
+function postBox() {
+  const c = S.co || {}, sc = arr(c.sched), jb = arr(c.jobs); if (!sc.length && !jb.length) return '';
+  return '<div class="post">' + (sc.length ? '<div class="post-s"><b>채용 일정</b>' + (c.post ? '<span class="post-t">' + esc(c.post) + '</span>' : '') + '<ul>' + sc.map(r => '<li><span>' + esc(r[0]) + '</span>' + esc(r[1]) + '</li>').join('') + '</ul></div>' : '') +
+    (jb.length ? '<div class="post-j"><b>공고 직무</b><span class="post-n">눌러서 지원 직무로 선택</span><div class="post-c">' + jb.map(j => '<button type="button" class="chip' + (norm(S.job) === norm(j) ? ' on' : '') + '" data-pickjob="' + esc(j) + '">' + esc(j) + '</button>').join('') + '</div></div>' : '') +
+    '<p class="post-f">지원 전 원문 공고에서 일정과 직무를 다시 확인하세요.</p></div>';
+}
+function postInfo(html, desc) {
+  const box = document.createElement('div'); box.innerHTML = html || '';
+  const rows = [...box.querySelectorAll('li')].map(li => { const t = li.textContent.replace(/\s+/g, ' ').trim(), m = t.match(/^([^:：]{1,14})[:：]\s*(.+)$/); return m ? [m[1].trim(), m[2].trim()] : null; }).filter(Boolean);
+  const SCH = /접수|기간|마감|발표|면접|전형|일정|시험|입사|합격/;
+  const sched = rows.filter(r => SCH.test(r[0])).slice(0, 8);
+  const split = v => v.replace(/\s*(모집|채용|등)\s*$/, '').split(/\s*[,·\/|]\s*|\s+및\s+/).map(x => x.trim()).filter(x => x && x.length <= 30);
+  let jobs = [];
+  rows.forEach(r => { if (/모집\s*직무|모집\s*분야|채용\s*직무|직무|분야/.test(r[0]) && !/주요\s*업무/.test(r[0])) jobs = jobs.concat(split(r[1])); });
+  if (!jobs.length) rows.forEach(r => { if (/주요\s*업무/.test(r[0])) jobs = jobs.concat(split(r[1])); });
+  const d = String(desc || '').split(' · ')[0].trim(); if (d && !jobs.includes(d)) jobs.unshift(d);
+  const post = (rows.find(r => /공고/.test(r[0])) || [])[1] || '';
+  return { sched, jobs: [...new Set(jobs)].slice(0, 12), post };
 }
 let PENDING = null;
 function setCompanyQuestions(qs, co, force) {
@@ -873,7 +904,7 @@ function render() {
   const done = S.items.filter(i => i.result).length, grp = it ? S.items.filter(i => (i.group === 'corp') === (it.group === 'corp')) : [], rest = grp.filter(i => !i.result).length;
   let h = '<div class="hero"><h1>자기소개서 작성</h1><p>경험 지도에서 정리한 기본 경험을 기업 문항에 연결하고, 방코치 기준으로 쓰고 첨삭합니다. 입력한 내용은 이 브라우저에만 저장됩니다.</p><div class="steps"><span>① 기업 문항 찾기</span><span>② 문항별 경험 연결 확인</span><span>③ 요청문 → AI → 답변 붙여넣기</span><span>④ 첨삭 보고 고치기</span><a href="/tools/guide.html#cover" target="_blank" rel="noopener" style="color:#fff;font-weight:700;margin-left:auto">📘 사용 가이드</a></div></div>';
   h += '<div class="card"><p class="eyebrow">STEP 1 · 기업과 문항</p><div class="row" style="align-items:flex-end"><label class="f">지원 기업<input type="text" data-top="company" value="' + esc(S.company) + '" placeholder="예: CJ제일제당"></label><label class="f">지원 직무<input type="text" data-top="job" value="' + esc(S.job) + '" placeholder="예: 마케팅"></label><span class="f ctype" role="group" aria-label="기업 구분"><b>기업 구분</b><span class="seg"><button type="button" data-ctype="pri" class="' + (isPub() ? '' : 'on') + '">사기업</button><button type="button" data-ctype="pub" class="' + (isPub() ? 'on' : '') + '">공기업</button></span></span><button class="btn p" data-act="findco">기업 문항 찾기 · 검색</button><button class="btn" data-act="pasteq">문항 직접 붙여넣기</button></div>' +
-    (S.co && norm(S.co.name) === norm(S.company) ? '<div class="found"><span>✓</span><span>' + (S.co.sample ? '<b>예시</b>로 문항 ' + S.co.n + '개를 넣었어요 (실제 기출 아님).' : '<b>기업별 자소서 가이드</b>에서 ' + esc(S.co.name) + (S.co.year ? ' ' + esc(S.co.year) : '') + ' 문항 ' + S.co.n + '개를 가져왔어요.') + '</span><span class="sp"></span>' + (S.co.prompts ? '<span class="pill pr">기업 프롬프트 ' + S.co.prompts + '개</span>' : '<span class="pill fit0">기본 프롬프트로 작성</span>') + '</div>' : '') +
+    (S.co && norm(S.co.name) === norm(S.company) ? '<div class="found"><span>✓</span><span>' + (S.co.sample ? '<b>예시</b>로 문항 ' + S.co.n + '개를 넣었어요 (실제 기출 아님).' : '<b>기업별 자소서 가이드</b>에서 ' + esc(S.co.name) + (S.co.year ? ' ' + esc(S.co.year) : '') + ' 문항 ' + S.co.n + '개를 가져왔어요.') + '</span><span class="sp"></span>' + (S.co.prompts ? '<span class="pill pr">기업 프롬프트 ' + S.co.prompts + '개</span>' : '<span class="pill fit0">기본 프롬프트로 작성</span>') + '</div>' + postBox() : '') +
     (isPub() ? '<div class="pubnote"><b>공기업 기준 적용</b> 블라인드(학교·지역·가족·나이·성별 금지), NCS 직업기초능력, 직무기술서 연결, 공공성 규칙이 요청문에 들어가고, 블라인드 위반은 자동으로 표시됩니다. 직무기술서를 [분석 자료 올리기]로 넣으면 더 정확해집니다.</div>' : '') +
     '<div class="row" style="margin-top:12px"><button class="btn" data-act="import">' + (S.exps.length ? '경험 데이터 다시 불러오기 (지금 ' + S.exps.length + '개)' : '경험 데이터 불러오기') + '</button><button class="btn" data-act="upload">기업·직무 분석 자료 올리기</button><span class="sp"></span><button class="btn" data-act="sample">예시로 체험하기</button></div>' +
     S.mats.map((m, i) => '<div class="mat"><select data-kind="' + i + '">' + ['기업', '직무', '산업', '채용 공고', '직무기술서'].map(k => '<option' + (m.kind === k ? ' selected' : '') + '>' + k + '</option>').join('') + '</select><span>' + esc(m.name) + '</span>' + (m.full < 50 ? '<span class="tag w">글자를 읽지 못함 · AI에 파일 직접 첨부</span>' : m.full > m.text.length ? '<span class="tag w">길어서 앞 ' + m.text.length.toLocaleString() + '자만 · AI에 파일도 첨부</span>' : '<span class="tag">' + m.text.length.toLocaleString() + '자</span>') + '<span class="sp"></span><button class="btn s" data-delmat="' + i + '">삭제</button></div>').join('') +
