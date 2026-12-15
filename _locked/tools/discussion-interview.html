@@ -15,9 +15,9 @@
 <style>
 :root{
   color-scheme:light;
-  --paper:#fff; --desk:#e9edeb; --ink:#15211a; --ink-2:#374151; --muted:#6b7280; --soft:#9ca3af;
-  --rule:#d1d5db; --rule-2:#9aa1ab; --head:#f3f6f4; --blue:#1b4d38; --blue-tint:#eef6f1; --blue-2:#e4f2e9;
-  --c-c:#0369a1; --c-p:#2f9e66; --c-r:#0d9488; --c-e:#7c3aed; --c-p2:#ea580c; --c-f:#0891b2; --c-l:#be123c;
+  --paper:#fff; --desk:#ededed; --ink:#111111; --ink-2:#374151; --muted:#6b7280; --soft:#9ca3af;
+  --rule:#d1d5db; --rule-2:#9aa1ab; --head:#f5f5f5; --blue:#c41a1f; --blue-tint:#fcefef; --blue-2:#f8dcdd;
+  --c-c:#0369a1; --c-p:#e25c5f; --c-r:#0d9488; --c-e:#7c3aed; --c-p2:#ea580c; --c-f:#0891b2; --c-l:#be123c;
   --ok:#15803d; --warn:#b45309; --bad:#dc2626; --as:#fef3c7;
   --font:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
@@ -37,7 +37,7 @@ button{font-family:inherit}
 .btn:hover{border-color:var(--blue);color:var(--blue)}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.primary:hover{color:#fff;opacity:.92}
-.btn.dark{background:#15211a;border-color:#15211a;color:#fff}
+.btn.dark{background:#111111;border-color:#111111;color:#fff}
 .btn.big{font-size:14.5px;padding:10px 18px}
 .btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
 
@@ -164,12 +164,12 @@ mark.as{background:linear-gradient(transparent 55%,var(--as) 55%);color:inherit;
 .legend span{display:inline-flex;gap:6px;align-items:center}
 .cmp td.me{white-space:pre-wrap;color:var(--ink-2);width:40%}
 .cmp td.me.empty{color:var(--soft);font-style:italic}
-.cmp td.ai{background:#f8faf9;width:42%}
+.cmp td.ai{background:#f7f7f7;width:42%}
 .cmp td.st{width:18%;font-weight:700;font-size:13px}
 .cmp td.st .pill{margin-bottom:4px}
 .cmp td.st{display:table-cell;width:130px;min-width:120px;padding-top:12px}
 .cmp td.st>div{word-break:keep-all;line-height:1.4}
-@media(max-width:760px){.cmp,.cmp tbody,.cmp tr,.cmp td{display:block!important;width:auto!important;min-width:0!important}.cmp thead{display:none}.cmp tr{border:1px solid var(--rule);margin-bottom:12px}.cmp td{border:0!important;border-top:1px solid var(--rule)!important}.cmp td.st{display:flex!important;align-items:center;gap:8px;border-top:0!important;background:#f6f8f5}.cmp td.st .pill{margin:0}.cmp td.me::before,.cmp td.ai::before{display:block;font-style:normal;font-size:11.5px;font-weight:800;color:var(--soft);margin-bottom:4px}.cmp td.me::before{content:"내 답안"}.cmp td.ai::before{content:"AI 모범답안";color:#1b4d38}}
+@media(max-width:760px){.cmp,.cmp tbody,.cmp tr,.cmp td{display:block!important;width:auto!important;min-width:0!important}.cmp thead{display:none}.cmp tr{border:1px solid var(--rule);margin-bottom:12px}.cmp td{border:0!important;border-top:1px solid var(--rule)!important}.cmp td.st{display:flex!important;align-items:center;gap:8px;border-top:0!important;background:#f6f8f5}.cmp td.st .pill{margin:0}.cmp td.me::before,.cmp td.ai::before{display:block;font-style:normal;font-size:11.5px;font-weight:800;color:var(--soft);margin-bottom:4px}.cmp td.me::before{content:"내 답안"}.cmp td.ai::before{content:"AI 모범답안";color:#c41a1f}}
 .hit{font-size:12.5px;font-weight:700;white-space:nowrap}
 .hit.y{color:var(--ok)}.hit.n{color:var(--warn)}
 .chk{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:10px 14px;border-bottom:1px solid var(--rule);font-size:14px;cursor:pointer}
@@ -220,8 +220,8 @@ details.pv pre{max-height:380px;overflow:auto;background:#f6f8f5;border:1px soli
 details.faq{border-bottom:1px solid var(--rule);padding:8px 0}
 details.faq summary{cursor:pointer;font-weight:700}
 details.faq p{margin:6px 0 0;color:var(--ink-2)}
-dialog{border:0;border-radius:10px;padding:0;width:min(720px,calc(100% - 32px));box-shadow:0 20px 60px rgba(21,33,26,.3)}
-dialog::backdrop{background:rgba(21,33,26,.4)}
+dialog{border:0;border-radius:10px;padding:0;width:min(720px,calc(100% - 32px));box-shadow:0 20px 60px rgba(17,17,17,.3)}
+dialog::backdrop{background:rgba(17,17,17,.4)}
 .dlg{padding:22px}
 .dlg h3{margin:0 0 4px}
 .dlg p{margin:0 0 10px;color:var(--muted);font-size:13.5px}
@@ -263,7 +263,7 @@ dialog::backdrop{background:rgba(21,33,26,.4)}
 .fuq-t em{font-style:normal;font-weight:700;margin-right:6px}
 .fuq .note{margin-top:6px}
 .fua{width:100%;min-height:70px;margin-top:10px;padding:10px;border:1px solid var(--rule,#ddd);border-radius:8px;font:inherit;font-size:14px;resize:vertical}
-.fuq-d{margin-top:8px}.fuq-d>summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--accent,#2b7a55)}
+.fuq-d{margin-top:8px}.fuq-d>summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--accent,#c41a1f)}
 .fuq-d[open]>summary{margin-bottom:8px}.fuq-again{margin-top:22px}
 @media print{.fua{display:none}}
 .sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
@@ -306,18 +306,18 @@ dialog::backdrop{background:rgba(21,33,26,.4)}
   var CSS =
     '.bcx-wrap{position:relative;display:inline-block;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}' +
     '.bcx-float{position:fixed;right:18px;bottom:18px;z-index:2147482000}' +
-    '.bcx-btn{font:inherit;font-size:13px;font-weight:700;border:1px solid #1b4d38;background:#1b4d38;color:#fff;padding:7px 13px;border-radius:6px;cursor:pointer;white-space:nowrap}' +
+    '.bcx-btn{font:inherit;font-size:13px;font-weight:700;border:1px solid #c41a1f;background:#c41a1f;color:#fff;padding:7px 13px;border-radius:6px;cursor:pointer;white-space:nowrap}' +
     '.bcx-btn:hover{opacity:.92}' +
-    '.bcx-menu{position:absolute;right:0;bottom:calc(100% + 6px);min-width:250px;background:#fff;border:1px solid #cfdad2;border-radius:10px;box-shadow:0 12px 32px rgba(21,33,26,.18);padding:6px;display:none;z-index:2147482001;text-align:left}' +
+    '.bcx-menu{position:absolute;right:0;bottom:calc(100% + 6px);min-width:250px;background:#fff;border:1px solid #d6d6d6;border-radius:10px;box-shadow:0 12px 32px rgba(17,17,17,.18);padding:6px;display:none;z-index:2147482001;text-align:left}' +
     '.bcx-wrap.down .bcx-menu{bottom:auto;top:calc(100% + 6px)}' +
     '.bcx-wrap.open .bcx-menu{display:block}' +
-    '.bcx-menu p{margin:4px 8px 6px;font-size:12px;color:#55665b;font-weight:600}' +
-    '.bcx-menu button{display:flex;width:100%;gap:10px;align-items:center;border:0;background:none;padding:9px 10px;border-radius:7px;cursor:pointer;font:inherit;text-align:left;color:#15211a}' +
-    '.bcx-menu button:hover{background:#eef6f1}' +
+    '.bcx-menu p{margin:4px 8px 6px;font-size:12px;color:#5f5f5f;font-weight:600}' +
+    '.bcx-menu button{display:flex;width:100%;gap:10px;align-items:center;border:0;background:none;padding:9px 10px;border-radius:7px;cursor:pointer;font:inherit;text-align:left;color:#111111}' +
+    '.bcx-menu button:hover{background:#fcefef}' +
     '.bcx-menu b{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:24px;border-radius:5px;font-size:11.5px;color:#fff}' +
     '.bcx-menu span{display:flex;flex-direction:column;font-size:13.5px;font-weight:700}' +
-    '.bcx-menu small{font-size:12px;color:#55665b;font-weight:500}' +
-    '.bcx-busy{position:fixed;inset:0;background:rgba(21,33,26,.35);z-index:2147482500;display:flex;align-items:center;justify-content:center;font:600 14px/1.5 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:#15211a}' +
+    '.bcx-menu small{font-size:12px;color:#5f5f5f;font-weight:500}' +
+    '.bcx-busy{position:fixed;inset:0;background:rgba(17,17,17,.35);z-index:2147482500;display:flex;align-items:center;justify-content:center;font:600 14px/1.5 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:#111111}' +
     '.bcx-busy div{background:#fff;border-radius:12px;padding:18px 22px;box-shadow:0 20px 50px rgba(0,0,0,.25)}' +
     '.bcx-answer{border:1px solid #9aa1ab;padding:8px 10px;white-space:pre-wrap;margin:4px 0 8px;min-height:36px;background:#fff}' +
     '.bcx-input{border-bottom:1px solid #111;padding:0 6px}' +
@@ -544,8 +544,8 @@ dialog::backdrop{background:rgba(21,33,26,.4)}
     var btn = el('button', { type: 'button', 'class': 'bcx-btn' + (o.btnClass ? ' ' + o.btnClass : ''), 'aria-haspopup': 'true' }, o.label || '다운로드 ▾');
     var menu = el('div', { 'class': 'bcx-menu', role: 'menu' });
     menu.appendChild(el('p', null, '어떤 파일로 내려받을까요?'));
-    [['md', 'MD', '#33443a', 'Markdown (.md)', '노션·메모장에 붙여 넣기 좋아요'],
-     ['doc', 'WORD', '#143d2c', 'Word (.doc)', '워드·한글에서 열어 고쳐 쓸 수 있어요'],
+    [['md', 'MD', '#333333', 'Markdown (.md)', '노션·메모장에 붙여 넣기 좋아요'],
+     ['doc', 'WORD', '#9e1418', 'Word (.doc)', '워드·한글에서 열어 고쳐 쓸 수 있어요'],
      ['pdf', 'PDF', '#dc2626', 'PDF (.pdf)', '제출·인쇄·공유용']].forEach(function (it) {
       var b = el('button', { type: 'button', role: 'menuitem' }, '<b style="background:' + it[2] + '">' + it[1] + '</b><span>' + it[3] + '<small>' + it[4] + '</small></span>');
       b.addEventListener('click', function () { wrap.classList.remove('open'); run(it[0], o); });
@@ -1065,9 +1065,9 @@ window.addEventListener('hashchange', () => { render(); if (!location.hash) setT
 render();
 
 </script>
-<a class="bc-back" href="/#prompts">← 방영황 사이트</a><style>.bc-back{position:fixed;left:14px;bottom:14px;z-index:2147483000;padding:9px 14px;border-radius:999px;background:#0a0a0a;color:#fff!important;font:700 13px/1 'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}.bc-back:hover{background:#2b7a55}@media print{.bc-back{display:none}}</style><script src="/js/tool-kit.js" data-prefix="dc1" data-name="토론·토의면접"></script>
+<a class="bc-back" href="/#prompts">← 방영황 사이트</a><style>.bc-back{position:fixed;left:14px;bottom:14px;z-index:2147483000;padding:9px 14px;border-radius:999px;background:#0a0a0a;color:#fff!important;font:700 13px/1 'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}.bc-back:hover{background:#c41a1f}@media print{.bc-back{display:none}}</style><script src="/js/tool-kit.js" data-prefix="dc1" data-name="토론·토의면접"></script>
 <!-- seo-about:start -->
-<style>.seo-about{max-width:960px;margin:48px auto 32px;padding:28px 24px;border-top:1px solid #e2e9e3;font-family:inherit;color:#33443a;font-size:15px;line-height:1.7}.seo-about h2{font-size:20px;color:#15211a;margin:0 0 8px}.seo-about h3{font-size:16px;color:#15211a;margin:20px 0 6px}.seo-about ol,.seo-about ul{margin:0;padding-left:20px}.seo-about nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}.seo-about nav a{display:inline-block;padding:6px 12px;border:1px solid #cfdad2;border-radius:999px;color:#1b4d38;text-decoration:none;font-size:14px}.seo-about nav a[aria-current]{background:#1b4d38;color:#fff;border-color:#1b4d38}@media print{.seo-about{display:none}}</style>
+<style>.seo-about{max-width:960px;margin:48px auto 32px;padding:28px 24px;border-top:1px solid #e6e6e6;font-family:inherit;color:#333333;font-size:15px;line-height:1.7}.seo-about h2{font-size:20px;color:#111111;margin:0 0 8px}.seo-about h3{font-size:16px;color:#111111;margin:20px 0 6px}.seo-about ol,.seo-about ul{margin:0;padding-left:20px}.seo-about nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}.seo-about nav a{display:inline-block;padding:6px 12px;border:1px solid #d6d6d6;border-radius:999px;color:#c41a1f;text-decoration:none;font-size:14px}.seo-about nav a[aria-current]{background:#c41a1f;color:#fff;border-color:#c41a1f}@media print{.seo-about{display:none}}</style>
 <section class="seo-about" aria-labelledby="seo-about-h"><h2 id="seo-about-h">토론·토의면접 모의 연습과 피드백</h2><p>지원 기업·직무·산업에 맞춘 현업 과제 토의, 인문·사회 토의, 찬반 토론 주제를 만들고, 내가 쓰는 AI가 진행자와 가상 지원자 4명이 되어 실제처럼 토의한 뒤 6가지 역량 피드백과 꼬리질문을 받는 무료 토론면접 준비 도구입니다.</p><h3>이렇게 씁니다</h3><ol><li>기업·직무·전공·산업, 출제 유형, 준비·토의 시간을 답하고 주제 은행을 받습니다.</li><li>주제를 고르면 상황·팀 미션·자료·가상 지원자 정보가 열립니다.</li><li>타이머를 켜고 쟁점·내 입장·예상 반론·합의안·첫 발언을 준비합니다.</li><li>모의 토의 요청문을 AI에 보내 가상 지원자 4명과 토의하고, 같은 채팅에서 피드백과 꼬리질문을 받습니다.</li></ol><h3>알아 두세요</h3><ul><li>회원가입·로그인 없이 무료로 씁니다. 평소 쓰는 ChatGPT·Claude·Gemini 어디서든 됩니다.</li><li>입력한 내용은 서버가 아니라 지금 쓰는 브라우저에 저장됩니다. 다른 기기에서 이어 하려면 💾 내 기록 → 기록 파일로 저장을 쓰세요.</li></ul><h3>방코치 취업 도구</h3><nav aria-label="취업 도구 목록"><ul><li><a href="/spark-map.html">SPARK 경험 지도</a></li><li><a href="/tools/cover-letter.html">자기소개서 작성</a></li><li><a href="/tools/self-intro.html">1분 자기소개</a></li><li><a href="/tools/personality-interview.html">인성면접</a></li><li><a href="/tools/experience-interview.html">경험면접</a></li><li><a href="/tools/situational-interview.html">상황면접</a></li><li><a href="/tools/pt-interview.html">PT면접</a></li><li><a href="/tools/discussion-interview.html" aria-current="page">토론·토의면접</a></li><li><a href="/tools/guide.html">사용 가이드</a></li><li><a href="/">방코치 홈</a></li></ul></nav></section>
 <!-- seo-about:end -->
 <script src="/js/howto-motion.js" defer></script>
