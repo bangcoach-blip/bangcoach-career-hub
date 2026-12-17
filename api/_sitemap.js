@@ -1,6 +1,6 @@
 // /sitemap.xml: 고정 페이지 + 발행된 블로그 글을 자동으로 담습니다.
 // 노션 조회가 실패해도 고정 페이지 목록은 항상 내보냅니다.
-const { listPosts } = require("./_blog");
+const { listPosts, postPath } = require("./_blog");
 
 const SITE = "https://bangcoach-ai-career-site.vercel.app";
 const STATIC = [
@@ -23,6 +23,7 @@ const STATIC = [
   ["/tools/discussion-interview.html", "monthly", "0.7"],
   ["/tools/portfolio-interview.html", "monthly", "0.7"],
   ["/tools/guide.html", "monthly", "0.6"],
+  ["/apply.html", "monthly", "0.6"],
 ];
 
 module.exports = async function handler(req, res) {
@@ -31,7 +32,7 @@ module.exports = async function handler(req, res) {
     const posts = await listPosts();
     posts.forEach((p) => {
       const mod = (p.edited || p.date || "").slice(0, 10);
-      urls.push(`  <url><loc>${SITE}/blog/${p.id}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ""}<changefreq>monthly</changefreq><priority>0.6</priority></url>`);
+      urls.push(`  <url><loc>${SITE}${postPath(p)}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ""}<changefreq>monthly</changefreq><priority>0.6</priority></url>`);
     });
   } catch (_) {}
   res.status(200).setHeader("Content-Type", "application/xml; charset=utf-8");

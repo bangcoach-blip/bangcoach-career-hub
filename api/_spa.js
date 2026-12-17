@@ -12,6 +12,14 @@ const TABS = {
   prompts: ["취업 솔루션", "무료로 신청해 30일 동안 쓰는 AI 취업 솔루션 9종과 자기소개서·면접·이력서 프롬프트 모음."],
   contact: ["강의 문의", "대학·공공기관·기업 맞춤 자기소개서·면접·AI 취업 강의 문의와 출강 가능한 일정을 확인하세요."],
 };
+// 탭별 검색 제목(홈 제목과 겹치지 않게 따로 짓습니다). js/site.js의 TAB_FULL_TITLE과 같게 유지
+const FULL_TITLE = {
+  about: "방영황(방코치) 소개 · 취업 교육 17년 강의 이력",
+  videos: "취업 강의 영상 · 자소서·면접·AI 활용 | 방코치",
+  materials: "취업·AI 교육 자료 무료 공유 | 방코치",
+  prompts: "AI 취업 솔루션 · 자소서·면접 연습 | 방코치",
+  contact: "취업 강의 문의 · 대학·기관 맞춤 출강 | 방코치",
+};
 let BASE = null;
 const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
@@ -32,10 +40,10 @@ module.exports = function spa(req, res) {
   }
   const [name, desc] = TABS[t];
   const baseTitle = (BASE.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
-  const title = `${name} | ${baseTitle}`;
+  const title = FULL_TITLE[t] || `${name} | ${baseTitle}`;
   const url = `${SITE}/${t}`;
   const html = BASE
-    .replace(/<title>[^<]*<\/title>/, `<title>${attr(title)}</title>`)
+    .replace(/<title>[^<]*<\/title>/, `<title data-home="${attr(baseTitle)}">${attr(title)}</title>`)
     .replace(/<meta name="description" content="([^"]*)"/, (m, home) => `<meta name="description" data-home="${home}" content="${attr(desc)}"`) // 홈 설명은 data-home에 보관(탭 이동 시 site.js가 사용)
     .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${attr(title)}$2`)
     .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${attr(desc)}$2`)

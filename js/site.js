@@ -45,7 +45,14 @@ const TAB_TITLES = {
   prompts: "취업 솔루션",
   contact: "강의 문의",
 };
-const BASE_TITLE = document.title.replace(/^(소개|블로그|강의 영상|자료 공유|취업 솔루션|강의 문의) \| /, ""); // /about 등은 서버가 제목 앞에 탭 이름을 붙여 보냄
+const TAB_FULL_TITLE = {
+  about: "방영황(방코치) 소개 · 취업 교육 17년 강의 이력",
+  videos: "취업 강의 영상 · 자소서·면접·AI 활용 | 방코치",
+  materials: "취업·AI 교육 자료 무료 공유 | 방코치",
+  prompts: "AI 취업 솔루션 · 자소서·면접 연습 | 방코치",
+  contact: "취업 강의 문의 · 대학·기관 맞춤 출강 | 방코치",
+}; // api/_spa.js FULL_TITLE과 같게
+const BASE_TITLE = (document.querySelector("title") || {}).dataset?.home || document.title.replace(/^(소개|블로그|강의 영상|자료 공유|취업 솔루션|강의 문의) \| /, ""); // /about 등은 서버가 제목 앞에 탭 이름을 붙여 보냄
 
 // 탭마다 따로 주소를 씁니다(/about, /prompts …). 블로그는 검색용 글 페이지(/blog)가 따로 있어 #blog를 씁니다.
 const PATH_TABS = ["about", "videos", "materials", "prompts", "contact"];
@@ -75,7 +82,7 @@ function switchTab(tabName, { push = true } = {}) {
     const url = tabUrl(tabName);
     if (location.pathname + location.hash !== url) history.pushState(null, "", url + location.search);
   }
-  document.title = TAB_TITLES[tabName] ? `${TAB_TITLES[tabName]} | ${BASE_TITLE}` : BASE_TITLE;
+  document.title = TAB_FULL_TITLE[tabName] || (TAB_TITLES[tabName] ? `${TAB_TITLES[tabName]} | ${BASE_TITLE}` : BASE_TITLE);
   setTabMeta(tabName);
   document.body.dataset.tab = tabName; // 메뉴별 색상(css의 body[data-tab=...])
   navTabs.forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabName));

@@ -43,4 +43,18 @@ async function getPost(id) {
   return { ...pageMeta(page), edited: page.last_edited_time, html };
 }
 
-module.exports = { listPosts, getPost };
+// 검색용 글 주소: /blog/<제목-글자>-<노션ID>. 제목이 바뀌어도 ID로 찾고, 옛 주소(/blog/<ID>)는 새 주소로 옮겨 줍니다.
+function postSlug(title) {
+  return String(title || "").replace(/[^0-9A-Za-z가-힣\s-]/g, " ").trim().split(/[\s-]+/).filter(Boolean).slice(0, 8).join("-").slice(0, 60);
+}
+function postPath(p) {
+  const s = postSlug(p.title);
+  return `/blog/${s ? encodeURIComponent(s) + "-" : ""}${p.id}`;
+}
+const ID_RE = /([0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12})$/i;
+function idFromParam(v) {
+  const m = String(v || "").trim().match(ID_RE);
+  return m ? m[1] : "";
+}
+
+module.exports = { listPosts, getPost, postPath, idFromParam };

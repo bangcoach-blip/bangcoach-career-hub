@@ -125,7 +125,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--g)}
     },
     interview: {
       name: "면접",
-      lead: "면접 도구는 한 번 승인으로 7개를 모두 쓸 수 있어요.",
+      lead: "면접 솔루션은 한 번 승인으로 7개를 모두 쓸 수 있어요.",
       tools: [
         { slug: "self-intro", title: "1분 자기소개", img: "intro", get: "경험 1~3개를 이어 말하기 좋은 1분 자기소개 원고가 나와요.", does: ["경험 골라 연결 멘트로 잇기", "격식 문체로 고쳐 쓰기", "1분 타이머 연습"], ex: [{ name: "마케팅 예시", href: "/tools/samples/self-intro-marketing.html" }] },
         { slug: "personality-interview", title: "인성면접 연습", img: "insung", get: "영역별 인성 질문과 질문 의도, 베스트 답변이 담긴 시험지가 나와요.", does: ["영역별 인성 질문", "5WHY 의도 분석", "베스트 답변과 리포트"], ex: [{ name: "유통영업 예시", href: "/tools/samples/personality-interview-retail-sales.html" }] },
@@ -137,7 +137,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--g)}
       ],
     },
   };
-  const q = new URLSearchParams(location.search);
+  const q = new URLSearchParams(window.__APPLY || location.search);
   let g = G[q.get("g")] ? q.get("g") : "resume";
   const pick = q.get("t") || "";
   let granted = {};
@@ -149,10 +149,10 @@ input:focus,textarea:focus{outline:none;border-color:var(--g)}
     const k = G[g];
     document.querySelectorAll(".tabs button").forEach((b) => { b.classList.toggle("on", b.dataset.g === g); b.setAttribute("aria-selected", b.dataset.g === g); });
     const t0 = k.tools.find((t) => t.slug === pick);
-    $("hTitle").textContent = t0 ? `${t0.title}, 이런 결과를 얻어요` : `${k.name} 도구로 이런 결과를 얻어요`;
+    $("hTitle").textContent = t0 ? `${t0.title}, 이런 결과를 얻어요` : `${k.name} 솔루션으로 이런 결과를 얻어요`;
     $("gLead").textContent = k.lead + " 사진을 누르면 크게 볼 수 있어요.";
     $("gNote").textContent = granted[g] ? (granted[g].free ? "지금은 누구나 사용" : `승인됨 · ${day(granted[g].until)}까지`) : "";
-    $("fLead").textContent = `${k.name} 도구 ${k.tools.length}개를 한 번에 신청해요. 승인되면 메일로 30일 사용 코드를 보내 드려요.`;
+    $("fLead").textContent = `${k.name} 솔루션 ${k.tools.length}개를 한 번에 신청해요. 승인되면 메일로 30일 사용 코드를 보내 드려요.`;
     const gr = $("granted");
     gr.classList.toggle("on", Boolean(granted[g]));
     gr.innerHTML = granted[g] ? (granted[g].free ? "<b>지금은 신청 없이 누구나 쓸 수 있어요.</b> 아래 카드의 [도구 열기]를 누르세요." : `<b>이미 승인됐어요.</b> ${day(granted[g].until)}까지 쓸 수 있어요. 아래 카드의 [도구 열기]를 누르세요.`) : "";

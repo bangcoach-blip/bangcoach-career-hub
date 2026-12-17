@@ -1,6 +1,6 @@
 // 검색 엔진이 읽을 수 있는 블로그 페이지: /blog (목록), /blog/<글ID> (본문)
 // 사이트 안에서는 기존처럼 블로그 탭으로 보고, 이 주소는 검색 노출과 공유용입니다.
-const { listPosts, getPost } = require("./_blog");
+const { listPosts, getPost, postPath, idFromParam } = require("./_blog");
 
 const SITE = "https://bangcoach-ai-career-site.vercel.app";
 const esc = (s) =>
@@ -61,11 +61,12 @@ module.exports = async function handler(req, res) {
       body: '<h1>글을 찾을 수 없어요</h1><p><a href="/blog">블로그 전체 글 보기 →</a></p>' }), "no-store");
 
   try {
-    const id = String(req.query.id || "").trim();
-    if (!id) {
+    const raw = String(req.query.id || "").trim();
+    const id = idFromParam(raw);
+    if (!raw) {
       const posts = await listPosts();
       const items = posts.map((p) =>
-        `<li><a href="/blog/${esc(p.id)}"><b>${esc(p.title)}</b><span>${esc([p.date, p.category].filter(Boolean).join(" · "))}</span>${p.summary ? `<p>${esc(p.summary)}</p>` : ""}</a></li>`).join("");
+        `<li><a href="${esc(postPath(p))}"><b>${esc(p.title)}</b><span>${esc([p.date, p.category].filter(Boolean).join(" · "))}</span>${p.summary ? `<p>${esc(p.summary)}</p>` : ""}</a></li>`).join("");
       return send(200, layout({
         title: "취업 준비 블로그 | 자소서·면접·AI 활용 · 방코치",
         description: "취업 강사 방코치가 현장에서 느낀 취업 트렌드와 자기소개서·면접·AI 활용 노하우를 기록해요.",
@@ -73,21 +74,29 @@ module.exports = async function handler(req, res) {
         body: `<h1>취업 준비 블로그</h1><p class="meta">현장에서 느낀 취업 트렌드와 AI 활용 노하우를 기록해요.</p>${items ? `<ul class="list">${items}</ul>` : "<p>아직 등록된 글이 없어요.</p>"}`,
       }));
     }
-    if (!/^[0-9a-fA-F-]{32,36}$/.test(id)) return notFound();
+    if (!id) return notFound();
     const post = await getPost(id);
     if (!post) return notFound();
+    const path = postPath(post);
+    if (raw !== path.slice(6) && raw !== decodeURIComponent(path.slice(6))) {
+      res.statusCode = 301; // 옛 주소·제목이 바뀐 주소는 지금 주소로
+      res.setHeader("Location", path);
+      res.setHeader("Cache-Control", "s-maxage=600");
+      return res.end();
+    }
     const desc = post.summary || `${post.title} · 방코치 취업 준비 블로그`;
     return send(200, layout({
       title: `${post.title} | 방코치 블로그`,
       description: desc,
-      path: `/blog/${post.id}`,
+      path,
       image: post.cover && !/amazonaws\.com/.test(post.cover) ? post.cover : "",
       body: `<article><h1>${esc(post.title)}</h1><p class="meta">${esc([post.date, post.category, "방영황(방코치)"].filter(Boolean).join(" · "))}</p>${post.html}</article><p><a href="/blog">← 블로그 전체 글</a></p>`,
       jsonld: {
         "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: desc,
         datePublished: post.date, dateModified: post.edited, inLanguage: "ko",
         author: { "@type": "Person", name: "방영황", url: SITE + "/" },
-        mainEntityOfPage: `${SITE}/blog/${post.id}`,
+        mainEntityOfPage: SITE + path, image: `${SITE}/img/og-image.png`,
+        publisher: { "@type": "Person", name: "방영황(방코치)", url: SITE + "/" },
       },
     }));
   } catch (e) {

@@ -1,5 +1,5 @@
 // /rss.xml: 발행된 블로그 글을 RSS 2.0으로 내보냅니다 (구독기·검색 수집용).
-const { listPosts } = require("./_blog");
+const { listPosts, postPath } = require("./_blog");
 
 const SITE = "https://bangcoach-ai-career-site.vercel.app";
 const esc = (v) =>
@@ -19,8 +19,8 @@ module.exports = async function handler(req, res) {
     .map(
       (p) => `    <item>
       <title>${esc(p.title)}</title>
-      <link>${SITE}/blog/${p.id}</link>
-      <guid isPermaLink="true">${SITE}/blog/${p.id}</guid>
+      <link>${SITE}${postPath(p)}</link>
+      <guid isPermaLink="false">${p.id}</guid>
       <pubDate>${rfc822(p.date)}</pubDate>${p.category ? `\n      <category>${esc(p.category)}</category>` : ""}
       <description>${esc(p.summary)}</description>
     </item>`

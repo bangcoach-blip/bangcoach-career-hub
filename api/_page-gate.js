@@ -40,6 +40,31 @@ function readPage(file) {
   return cache.get(file);
 }
 
+// 승인 전에는 신청 화면을 이 주소 그대로(200) 보여 줍니다. 검색엔진이 302 이동 대신
+// 솔루션별 제목·설명·대표 주소·구조화 데이터(잠긴 파일 머리글에서 가져옴)를 읽게 하려는 것입니다.
+const landing = new Map();
+function landingPage(group, slug, file) {
+  const key = `${group}:${slug}`;
+  if (landing.has(key)) return landing.get(key);
+  const apply = fs.readFileSync(path.join(process.cwd(), "apply.html"), "utf8");
+  const head = (readPage(file).split("</head>")[0]) || "";
+  const pick = (re) => (head.match(re) || [])[0] || "";
+  const title = pick(/<title>[^<]*<\/title>/);
+  const desc = pick(/<meta name="description"[^>]*>/);
+  const extra = [
+    pick(/<link rel="canonical"[^>]*>/),
+    ...(head.match(/<meta property="og:[^>]*>/g) || []),
+    ...(head.match(/<meta name="twitter:[^>]*>/g) || []),
+    pick(/<script type="application\/ld\+json">[\s\S]*?<\/script>/),
+  ].filter(Boolean).join("\n");
+  let html = apply;
+  if (title) html = html.replace(/<title>[^<]*<\/title>/, title);
+  if (desc) html = html.replace(/<meta name="description"[^>]*>/, desc);
+  html = html.replace("</head>", `${extra}\n<script>window.__APPLY = ${JSON.stringify(`g=${group}&t=${slug}`)};</script>\n</head>`);
+  landing.set(key, html);
+  return html;
+}
+
 module.exports = async function pageGate(req, res) {
   const slug = String(req.query.t || "");
   const page = PAGES[slug];
@@ -53,8 +78,14 @@ module.exports = async function pageGate(req, res) {
     pass = Boolean(mine && (mine.id === "admin" || (await stillOk(mine.id, group)))); // admin 쿠키는 관리자 로그인으로만 발급
   }
   if (!pass) {
-    res.setHeader("Location", `/apply.html?g=${group}&t=${slug}`);
-    return res.status(302).end();
+    try {
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      return res.status(200).send(landingPage(group, slug, file));
+    } catch (e) {
+      console.error("landing", e.message);
+      res.setHeader("Location", `/apply.html?g=${group}&t=${slug}`);
+      return res.status(302).end();
+    }
   }
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("X-Robots-Tag", "noindex");
