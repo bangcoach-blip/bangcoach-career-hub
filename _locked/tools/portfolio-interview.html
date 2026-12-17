@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>포트폴리오 면접 연습 솔루션 | IT·디자인·이공계 포트폴리오 질문과 베스트 답변 · 방코치</title>
-<meta name="description" content="포트폴리오를 첨부하면 왼쪽에 내 포트폴리오, 오른쪽에 그 내용에서 뽑은 면접 질문과 베스트 답변이 나옵니다. 사고 흐름·문제 해결·트레이드오프·직무 매칭까지 IT 개발·디자인·이공계 포트폴리오 면접을 준비하세요.">
+<title>포트폴리오면접 연습 솔루션 | IT·디자인·이공계 포트폴리오 질문과 베스트 답변 · 방코치</title>
+<meta name="description" content="포트폴리오를 첨부하면 왼쪽에 내 포트폴리오, 오른쪽에 그 내용에서 뽑은 면접 질문과 베스트 답변이 나와요. 사고 흐름·문제 해결·트레이드오프·직무 매칭까지 IT 개발·디자인·이공계 포트폴리오 면접을 준비하세요.">
 <link rel="canonical" href="https://bangcoach-ai-career-site.vercel.app/tools/portfolio-interview.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="포트폴리오 면접 연습 솔루션 · 방코치">
-<meta property="og:description" content="내 포트폴리오를 보면서, 그 내용에서 나온 면접 질문과 베스트 답변으로 연습합니다.">
+<meta property="og:title" content="포트폴리오면접 연습 솔루션 · 방코치">
+<meta property="og:description" content="내 포트폴리오를 보면서, 그 내용에서 나온 면접 질문과 베스트 답변으로 연습해요.">
 <meta property="og:url" content="https://bangcoach-ai-career-site.vercel.app/tools/portfolio-interview.html">
 <meta property="og:image" content="https://bangcoach-ai-career-site.vercel.app/img/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
@@ -246,7 +246,7 @@ th{background:#f7f9f8;font-weight:700;font-size:12.5px;white-space:nowrap}
 </head>
 <body>
 <header class="top">
-  <div class="brand">포트폴리오 면접 연습<small>IT 개발 · 디자인 · 이공계</small></div>
+  <div class="brand">포트폴리오면접 연습<small>IT 개발 · 디자인 · 이공계</small></div>
   <nav class="steps" aria-label="단계">
     <button type="button" class="step on" data-step="1"><b>1</b>준비</button>
     <button type="button" class="step" data-step="2" disabled><b>2</b>프로젝트 확인</button>
@@ -322,7 +322,7 @@ th{background:#f7f9f8;font-weight:700;font-size:12.5px;white-space:nowrap}
     const fence = t.match(/```(?:json)?\s*([\s\S]*?)```/);
     if (fence) t = fence[1];
     const a = t.indexOf("{"), b = t.lastIndexOf("}");
-    if (a < 0 || b < a) throw new Error("JSON을 찾지 못했어요. AI 답변 전체를 복사해 붙여 넣어 주세요.");
+    if (a < 0 || b < a) throw new Error("결과 코드를 찾지 못했어요. AI 답변 전체를 복사해 붙여 넣어 주세요.");
     try { return JSON.parse(t.slice(a, b + 1)); }
     catch (e) { throw new Error("AI 답변이 중간에 끊긴 것 같아요. AI에게 '이어서 출력해 주세요'라고 한 뒤, 앞뒤를 합쳐 붙여 넣어 주세요."); }
   }
@@ -597,8 +597,8 @@ ${body}${cut}`;
     if (!files.length) return "";
     if (textState === "reading") return `<p class="tnote">포트폴리오 글자를 읽는 중이에요…</p>`;
     if (textState === "ocr") return `<p class="tnote">그림으로 된 쪽의 글자를 읽는 중이에요 (${ocrProg || "준비 중"}쪽). 처음에는 글자 인식 도구를 받느라 조금 걸려요.</p>`;
-    if (textState === "ok" && pfText.some((x) => x.ocr)) { const i = textInfo(); return `<p class="tnote ok">${i.pages}쪽에서 글자 ${i.total.toLocaleString()}자를 읽었어요(그림 속 글자 ${pfText.filter((x) => x.ocr).length}쪽 자동 인식). 요청문에 내용이 함께 들어갑니다. <b>디자인 시안의 색·레이아웃까지 보게 하려면 AI 채팅에 파일도 함께 첨부</b>하면 더 정확해요.</p>`; }
-    if (textState === "ok") { const i = textInfo(); return `<p class="tnote ok">PDF ${i.pages}쪽에서 글자 ${i.total.toLocaleString()}자를 읽었어요. 요청문에 포트폴리오 내용이 함께 들어가서 <b>AI에 파일을 따로 첨부하지 않아도 됩니다.</b>${i.thin.length ? ` 그림 위주 쪽(${i.thin.slice(0, 8).join(", ")}${i.thin.length > 8 ? "…" : ""})까지 보게 하려면 파일도 함께 첨부하세요.` : ""}</p>`; }
+    if (textState === "ok" && pfText.some((x) => x.ocr)) { const i = textInfo(); return `<p class="tnote ok">${i.pages}쪽에서 글자 ${i.total.toLocaleString()}자를 읽었어요(그림 속 글자 ${pfText.filter((x) => x.ocr).length}쪽 자동 인식). 요청문에 내용이 함께 들어가요. <b>디자인 시안의 색·레이아웃까지 보게 하려면 AI 채팅에 파일도 함께 첨부</b>하면 더 정확해요.</p>`; }
+    if (textState === "ok") { const i = textInfo(); return `<p class="tnote ok">PDF ${i.pages}쪽에서 글자 ${i.total.toLocaleString()}자를 읽었어요. 요청문에 포트폴리오 내용이 함께 들어가서 <b>AI에 파일을 따로 첨부하지 않아도 돼요.</b>${i.thin.length ? ` 그림 위주 쪽(${i.thin.slice(0, 8).join(", ")}${i.thin.length > 8 ? "…" : ""})까지 보게 하려면 파일도 함께 첨부하세요.` : ""}</p>`; }
     if (textState === "thin") return `<p class="tnote warn">그림 속 글자까지 읽어 봤지만 글자가 거의 없어요(사진·그림 위주). <b>AI 채팅에 파일을 직접 첨부</b>하고 요청문을 보내 주세요.</p>`;
     if (textState === "image") return `<p class="tnote warn">이미지 파일은 글자를 뽑을 수 없어요. <b>AI 채팅에 이미지 파일을 직접 첨부</b>하고 요청문을 보내 주세요.</p>`;
     if (textState === "fail") return `<p class="tnote warn">PDF 글자를 읽지 못했어요. <b>AI 채팅에 PDF 파일을 직접 첨부</b>하고 요청문을 보내 주세요.</p>`;
@@ -889,7 +889,7 @@ ${(mine[q.id] || "").trim()}
     return `
       <p class="kicker">1단계 · 준비</p>
       <h1>내 포트폴리오로 면접 질문 받기</h1>
-      <p class="lead">왼쪽에 포트폴리오를 올리고 지원 정보를 채운 뒤, 요청문을 복사해 내 AI에 포트폴리오 파일과 함께 보내세요. 질문은 포트폴리오에 실제로 있는 내용에서만 나옵니다.</p>
+      <p class="lead">왼쪽에 포트폴리오를 올리고 지원 정보를 채운 뒤, 요청문을 복사해 내 AI에 포트폴리오 파일과 함께 보내세요. 질문은 포트폴리오에 실제로 있는 내용에서만 나와요.</p>
       ${!cards ? `<div class="welcome"><b>처음이라면 샘플로 먼저 둘러보세요</b><p>백엔드 신입 지원자의 포트폴리오로 만든 프로젝트 카드와 질문·베스트 답변 화면을 미리 볼 수 있어요.</p><div class="actions"><button type="button" class="btn" data-act="sample">샘플 화면 보기</button></div></div>` : ""}
       <div class="formats">
         ${Object.entries(FIELDS).map(([k, v]) => `<div class="fmt"><b>${esc(k)}</b><span>${esc(v.fmt)}</span></div>`).join("")}
@@ -902,14 +902,14 @@ ${(mine[q.id] || "").trim()}
         <div class="field"><label for="i-job">지원 직무</label><input class="inp" id="i-job" data-key="job" value="${esc(S.job)}" placeholder="예: 백엔드 개발"></div>
       </div>
       <div class="field"><span class="lab">면접 형식</span><div class="chips" data-key="format">${["발표 후 질의응답", "질의응답만"].map((k) => `<button type="button" class="chip${S.format === k ? " on" : ""}" data-v="${esc(k)}">${esc(k)}</button>`).join("")}</div></div>
-      <div class="field"><label for="i-posting">채용공고<em>있으면 붙여 넣기, 요구 역량과의 매칭도를 봅니다</em></label><textarea class="ta" id="i-posting" data-key="posting" placeholder="주요 업무, 자격 요건, 우대 사항">${esc(S.posting)}</textarea></div>
+      <div class="field"><label for="i-posting">채용공고<em>있으면 붙여 넣기, 요구 역량과의 매칭도를 봐요</em></label><textarea class="ta" id="i-posting" data-key="posting" placeholder="주요 업무, 자격 요건, 우대 사항">${esc(S.posting)}</textarea></div>
       <div class="field"><label for="i-link">포트폴리오 링크<em>GitHub·노션·Behance 등, 선택</em></label><input class="inp" id="i-link" data-key="link" value="${esc(S.link)}" placeholder="https://"></div>
       ${textNote()}
       <button type="button" class="btn primary big" data-act="copy1">1단계 요청문 복사</button>
       <div class="how"><b>이렇게 하세요</b><ol>
-        <li>ChatGPT·Claude·Gemini 새 채팅을 엽니다. 글자로 된 PDF를 왼쪽에 올렸다면 내용이 요청문에 들어가니 <b>파일 첨부 없이</b> 바로 붙여 넣으면 됩니다. 이미지 위주 포트폴리오는 <b>파일을 첨부</b>하세요.</li>
-        <li>복사한 요청문을 붙여 넣고 보냅니다.</li>
-        <li>AI 답변 전체를 복사해 아래 <b>AI 답변 붙여넣기</b>에 넣으면 프로젝트 카드가 나옵니다.</li>
+        <li>ChatGPT·Claude·Gemini 새 채팅을 열어요. 글자로 된 PDF를 왼쪽에 올렸다면 내용이 요청문에 들어가니 <b>파일 첨부 없이</b> 바로 붙여 넣으면 돼요. 이미지 위주 포트폴리오는 <b>파일을 첨부</b>하세요.</li>
+        <li>복사한 요청문을 붙여 넣고 보내요.</li>
+        <li>AI 답변 전체를 복사해 아래 <b>AI 답변 붙여넣기</b>에 넣으면 프로젝트 카드가 나와요.</li>
       </ol></div>
       <div class="actions"><button type="button" class="btn" data-act="open-paste" data-box="p1">AI 답변 붙여넣기</button>${cards ? `<button type="button" class="btn ghost" data-act="reset">처음부터 다시</button>` : ""}</div>
       ${pasteBox("p1", "프로젝트 카드 답변(또는 질문 답변)을 붙여 넣으세요")}`;
@@ -923,12 +923,12 @@ ${(mine[q.id] || "").trim()}
     return `
       <p class="kicker">2단계 · 프로젝트 확인</p>
       <h1>AI가 읽은 내 프로젝트가 맞나요?</h1>
-      <p class="lead">질문은 이 카드에서만 나옵니다. 쪽수를 누르면 포트폴리오에서 그 쪽이 열려요. 틀렸거나 빠진 곳은 카드 아래 칸에 적어 주세요.</p>
+      <p class="lead">질문은 이 카드에서만 나와요. 쪽수를 누르면 포트폴리오에서 그 쪽이 열려요. 틀렸거나 빠진 곳은 카드 아래 칸에 적어 주세요.</p>
       ${read}${ask}${cand}
       ${(c.projects || []).map(pcard).join("")}
       <div class="field memo"><label for="m-all">전체에 덧붙일 내용<em>AI가 물어본 것에 대한 답, 강조하고 싶은 점</em></label><textarea class="ta" id="m-all" data-memo="_all" placeholder="예: 팀은 4명이었고 저는 결제 API 전체를 맡았습니다.">${esc(memo._all || "")}</textarea></div>
       <button type="button" class="btn primary big" data-act="copy2">확인 완료, 2단계 질문 요청문 복사</button>
-      <div class="how"><b>같은 채팅에 이어서 보내세요</b><ol><li>요청문을 붙여 넣고 보냅니다(새 채팅이면 포트폴리오 파일을 다시 첨부).</li><li>질문 10개 답변이 끊기면 "이어서"라고 보내고, 앞뒤를 모두 붙여 넣으세요.</li></ol></div>
+      <div class="how"><b>같은 채팅에 이어서 보내세요</b><ol><li>요청문을 붙여 넣고 보내요(새 채팅이면 포트폴리오 파일을 다시 첨부).</li><li>질문 10개 답변이 끊기면 "이어서"라고 보내고, 앞뒤를 모두 붙여 넣으세요.</li></ol></div>
       <div class="actions"><button type="button" class="btn" data-act="open-paste" data-box="p2">AI 답변 붙여넣기</button></div>
       ${pasteBox("p2", "질문 10개 답변을 붙여 넣으세요")}`;
   }
@@ -958,8 +958,8 @@ ${(mine[q.id] || "").trim()}
     const pr = qs.presentation;
     return `
       <p class="kicker">3단계 · 질문과 베스트 답변</p>
-      <h1>포트폴리오 면접 질문 ${list.length}개</h1>
-      <p class="lead">질문이 나온 문장은 <b>왼쪽 포트폴리오에 형광펜과 번호</b>로 표시돼요. 번호를 누르면 그 질문이 열리고, 질문을 누르면 포트폴리오가 그 자리로 이동합니다. 그림·도표에서 나온 질문은 그 쪽 오른쪽 위에 번호만 붙어요.</p>
+      <h1>포트폴리오면접 질문 ${list.length}개</h1>
+      <p class="lead">질문이 나온 문장은 <b>왼쪽 포트폴리오에 형광펜과 번호</b>로 표시돼요. 번호를 누르면 그 질문이 열리고, 질문을 누르면 포트폴리오가 그 자리로 이동해요. 그림·도표에서 나온 질문은 그 쪽 오른쪽 위에 번호만 붙어요.</p>
       ${pr && (pr.flow || []).length ? `<details class="present"><summary>발표 흐름 제안 · ${esc(pr.minutes || "")}분 <span class="pg" style="pointer-events:none">펼치기</span></summary><ol>${pr.flow.map((f) => `<li><b>${esc(f.part)}</b> <span style="color:var(--muted)">${esc(f.time || "")}</span> ${pageChip(f.page)}<br>${esc(f.say)}</li>`).join("")}</ol></details>` : ""}
       ${list.map(qcard).join("")}
       <div class="actions" style="margin-top:24px"><button type="button" class="btn" data-act="open-paste" data-box="p3">AI 답변 붙여넣기</button><button type="button" class="btn ghost" data-act="go2">프로젝트 카드 다시 보기</button></div>

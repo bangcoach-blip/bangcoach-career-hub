@@ -1,6 +1,6 @@
 /* 방코치 연습 도구 공통: 내 기록 저장·불러오기·처음부터 다시 하기, 목록 버튼 크게
    사용: <script src="/js/tool-kit.js" data-prefix="ins3:" data-name="인성면접"></script>
-   data-prefix는 쉼표로 여러 개를 줄 수 있습니다(이 글자로 시작하는 저장값을 한 묶음으로 다룹니다). */
+   data-prefix는 쉼표로 여러 개를 줄 수 있어요(이 글자로 시작하는 저장값을 한 묶음으로 다뤄요). */
 (function () {
   var me = document.currentScript;
   var PRE = String(me.dataset.prefix || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
@@ -19,12 +19,12 @@
 
   function backup(silent) {
     var s = ls(), data = {}; keys().forEach(function (k) { data[k] = s.getItem(k); });
-    if (!Object.keys(data).length) { if (!silent) say('아직 저장된 기록이 없습니다'); return false; }
+    if (!Object.keys(data).length) { if (!silent) say('아직 저장된 기록이 없어요'); return false; }
     var blob = new Blob([JSON.stringify({ kind: 'bangcoach-backup', tool: NAME, prefix: PRE, savedAt: new Date().toISOString(), data: data }, null, 1)], { type: 'application/json' });
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '방코치_' + NAME + '_기록_' + stamp() + '.json';
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     try { s.setItem(LAST, String(Date.now())); } catch (e) {}
-    if (!silent) say('기록 파일을 내려받았습니다');
+    if (!silent) say('기록 파일을 내려받았어요');
     return true;
   }
 
@@ -33,21 +33,21 @@
     r.onload = function () {
       try {
         var d = JSON.parse(r.result);
-        if (d.kind !== 'bangcoach-backup' || !d.data) throw new Error('방코치 기록 파일이 아닙니다.');
+        if (d.kind !== 'bangcoach-backup' || !d.data) throw new Error('방코치 기록 파일이 아니에요.');
         var ks = Object.keys(d.data).filter(mine);
-        if (!ks.length) throw new Error((d.tool || '다른') + ' 솔루션의 기록 파일입니다. 해당 솔루션에서 불러오세요.');
-        if (keys().length && !confirm('지금 이 브라우저에 있는 ' + NAME + ' 기록을 파일 내용으로 바꿉니다. 계속할까요?')) return;
+        if (!ks.length) throw new Error((d.tool || '다른') + ' 솔루션의 기록 파일이에요. 해당 솔루션에서 불러오세요.');
+        if (keys().length && !confirm('지금 이 브라우저에 있는 ' + NAME + ' 기록을 파일 내용으로 바꿔요. 계속할까요?')) return;
         var s = ls(); keys().forEach(function (k) { s.removeItem(k); });
         ks.forEach(function (k) { s.setItem(k, d.data[k]); });
         location.hash = ''; location.reload();
-      } catch (e) { alert('불러올 수 없습니다: ' + e.message); }
+      } catch (e) { alert('불러올 수 없어요: ' + e.message); }
     };
     r.readAsText(file);
   }
 
   function reset() {
-    if (!keys().length) { say('지울 기록이 없습니다'); return; }
-    if (!confirm('처음부터 다시 시작할까요?\n\n지금까지 만든 질문과 답변이 이 브라우저에서 모두 지워집니다.\n지우기 전에 기록 파일을 자동으로 내려받아 두니, 나중에 ‘기록 불러오기’로 되살릴 수 있습니다.')) return;
+    if (!keys().length) { say('지울 기록이 없어요'); return; }
+    if (!confirm('처음부터 다시 시작할까요?\n\n지금까지 만든 질문과 답변이 이 브라우저에서 모두 지워져요.\n지우기 전에 기록 파일을 자동으로 내려받아 두니, 나중에 ‘기록 불러오기’로 되살릴 수 있어요.')) return;
     backup(true);
     setTimeout(function () { var s = ls(); keys().forEach(function (k) { s.removeItem(k); }); location.hash = ''; location.reload(); }, 600);
   }
@@ -88,17 +88,17 @@
 
   function mount() {
     var box = document.createElement('div'); box.id = 'bcKit'; place.box = box;
-    box.innerHTML = '<button type="button" class="tg" aria-expanded="false">💾 내 기록 ▾</button><button type="button" class="rs" title="기록 파일을 자동으로 받은 뒤 모두 지우고 처음부터 시작합니다">↺ 처음부터 다시</button><div class="m" hidden>' +
-      '<button type="button" data-k="save">기록 파일로 저장<small>지금까지 만든 내용을 파일로 남깁니다. 다른 컴퓨터에서도 이어 할 수 있습니다.</small></button>' +
-      '<button type="button" data-k="load">기록 불러오기<small>저장해 둔 기록 파일을 열어 이어서 합니다.</small></button>' +
-      '<button type="button" data-k="reset" class="r">처음부터 다시 하기<small>기록 파일을 자동으로 받은 뒤 모두 지웁니다.</small></button>' +
+    box.innerHTML = '<button type="button" class="tg" aria-expanded="false">💾 내 기록 ▾</button><button type="button" class="rs" title="기록 파일을 자동으로 받은 뒤 모두 지우고 처음부터 시작해요">↺ 처음부터 다시</button><div class="m" hidden>' +
+      '<button type="button" data-k="save">기록 파일로 저장<small>지금까지 만든 내용을 파일로 남겨요. 다른 컴퓨터에서도 이어 할 수 있어요.</small></button>' +
+      '<button type="button" data-k="load">기록 불러오기<small>저장해 둔 기록 파일을 열어 이어서 해요.</small></button>' +
+      '<button type="button" data-k="reset" class="r">처음부터 다시 하기<small>기록 파일을 자동으로 받은 뒤 모두 지워요.</small></button>' +
       '<p>마지막 파일 저장: <b data-k="last"></b></p><input type="file" accept=".json,application/json" hidden></div>';
     /* 왼쪽 메뉴가 있는 화면이면 메뉴 맨 아래에 넣는다 */
     var side = document.getElementById('side');
     if (side) {
       var foot = document.createElement('div'); foot.className = 'sb-foot';
       foot.appendChild(box);
-      var slug = { '인성면접': 'insung', '경험면접': 'exp', '상황면접': 'sit', '1분자기소개': 'intro', 'PT면접': 'pt', '자기소개서': 'cover' }[NAME] || 'start';
+      var slug = { '인성면접': 'insung', '경험면접': 'exp', '상황면접': 'sit', '1분자기소개': 'intro', 'PT면접': 'pt', '자기소개서': 'cover', '토론·토의면접': 'discussion', '포트폴리오면접': 'portfolio' }[NAME] || 'start';
       var gd = document.createElement('a'); gd.className = 'sb-link'; gd.href = '/tools/guide.html#' + slug; gd.target = '_blank'; gd.rel = 'noopener';
       gd.innerHTML = '<span>📘 사용 가이드 · 막혔을 때</span>'; foot.appendChild(gd);
       var back = document.querySelector('.bc-back'); if (back) foot.appendChild(back);

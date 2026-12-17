@@ -1,4 +1,4 @@
-/* 방코치 다운로드 모듈 — 화면의 결과물을 Markdown(.md) / Word(.doc) / PDF(.pdf)로 내려받습니다.
+/* 방코치 다운로드 모듈 — 화면의 결과물을 Markdown(.md) / Word(.doc) / PDF(.pdf)로 내려받아요.
    사용: BCExport.mount({ host: '.tools', target: '#app', name: () => '파일이름', title: () => '문서 제목', exclude: '.top,#work' })
    - host: 버튼을 넣을 자리(없으면 화면 오른쪽 아래에 떠 있는 버튼)
    - target: 내려받을 영역
@@ -47,7 +47,7 @@
   /* 내려받을 복사본: 입력값은 글자로 바꾸고, 버튼·숨김 요소는 뺀다 */
   function prepare(o) {
     var src = val(o.target); if (typeof src === 'string') src = document.querySelector(src);
-    if (!src) throw new Error('내려받을 내용을 찾지 못했습니다.');
+    if (!src) throw new Error('내려받을 내용을 찾지 못했어요.');
     var c = src.cloneNode(true);
     var sa = src.querySelectorAll('textarea,input,select'), ca = c.querySelectorAll('textarea,input,select');
     for (var i = 0; i < ca.length; i++) {
@@ -190,7 +190,7 @@
     box.style.cssText = 'position:absolute;left:0;top:0;width:' + W + 'px;background:#fff;z-index:-1;pointer-events:none';
     box.appendChild(c); document.body.appendChild(box);
     var sx = window.scrollX, sy = window.scrollY;
-    busy(true, 'PDF를 만드는 중입니다… (내용이 길면 10초 정도 걸려요)');
+    busy(true, 'PDF를 만드는 중이에요… (내용이 길면 10초 정도 걸려요)');
     var avoid = ['tr', 'h1', 'h2', 'h3', 'h4', 'li', 'p', 'img', 'figure', 'blockquote', '.bcx-answer', '.bcx-avoid'].concat(o.avoid || []).join(',');
     return loadPdfLib().then(function () {
       return (document.fonts && document.fonts.ready) || null;
@@ -204,7 +204,7 @@
       function step() {
         if (p >= cuts.length - 1) return;
         var from = cuts[p], last = Math.min(p + PER, cuts.length - 1), to = cuts[last];
-        busy(true, 'PDF를 만드는 중입니다… (' + Math.min(last, cuts.length - 1) + ' / ' + (cuts.length - 1) + '쪽)');
+        busy(true, 'PDF를 만드는 중이에요… (' + Math.min(last, cuts.length - 1) + ' / ' + (cuts.length - 1) + '쪽)');
         return window.html2canvas(c, {
           scale: scale, useCORS: true, backgroundColor: '#ffffff', logging: false,
           x: ox, y: oy + from, width: W, height: to - from,
@@ -224,7 +224,7 @@
       return Promise.resolve(step()).then(function () { pdf.save(name + '.pdf'); });
     }).catch(function (e) {
       if (window.console) console.error(e);
-      alert('PDF 파일을 바로 만들지 못해 인쇄 창을 엽니다. 대상(프린터)에서 ‘PDF로 저장’을 고르세요.');
+      alert('PDF 파일을 바로 만들지 못해 인쇄 창을 열어요. 대상(프린터)에서 ‘PDF로 저장’을 고르세요.');
       window.print();
     }).then(function () { window.scrollTo(sx, sy); busy(false); box.remove(); });
   }

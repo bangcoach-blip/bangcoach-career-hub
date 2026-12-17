@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>토론·토의면접 연습 솔루션 | AI 가상 지원자와 모의 토의 · 방코치</title>
-<meta name="description" content="현업 과제 토의·인문 토의·찬반 토론 주제를 만들고, AI 진행자와 가상 지원자 4명과 모의 토의한 뒤 피드백과 꼬리질문을 받는 취업 준비 솔루션입니다.">
+<meta name="description" content="현업 과제 토의·인문 토의·찬반 토론 주제를 만들고, AI 진행자와 가상 지원자 4명과 모의 토의한 뒤 피드백과 꼬리질문을 받는 취업 준비 솔루션이에요.">
 <link rel="canonical" href="https://bangcoach-ai-career-site.vercel.app/tools/discussion-interview.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="토론·토의면접 연습 솔루션 | AI 가상 지원자와 모의 토의 · 방코치">
-<meta property="og:description" content="현업 과제 토의·인문 토의·찬반 토론 주제를 만들고, AI 진행자와 가상 지원자 4명과 모의 토의한 뒤 피드백과 꼬리질문을 받는 취업 준비 솔루션입니다.">
+<meta property="og:description" content="현업 과제 토의·인문 토의·찬반 토론 주제를 만들고, AI 진행자와 가상 지원자 4명과 모의 토의한 뒤 피드백과 꼬리질문을 받는 취업 준비 솔루션이에요.">
 <meta property="og:url" content="https://bangcoach-ai-career-site.vercel.app/tools/discussion-interview.html">
 <meta property="og:image" content="https://bangcoach-ai-career-site.vercel.app/img/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
@@ -291,14 +291,14 @@ dialog::backdrop{background:rgba(17,17,17,.4)}
 <div class="shell paper"><aside id="side" aria-label="메뉴"><div id="sideNav"></div></aside><main id="app"></main></div>
 <dialog id="dlg"><div class="dlg">
   <h3>AI 답변 붙여넣기</h3>
-  <p>주제 은행·피드백·꼬리질문 JSON 코드 블록 전체를 붙여 넣으세요. 어떤 데이터인지 자동으로 알아봅니다. 이 브라우저에만 저장됩니다.</p>
+  <p>주제 은행·피드백·꼬리질문 JSON 코드 블록 전체를 붙여 넣으세요. 어떤 데이터인지 자동으로 알아봐요. 이 브라우저에만 저장돼요.</p>
   <textarea id="ta" spellcheck="false" placeholder='{"kind": "dc-bank", ...}  또는  {"kind": "dc-feedback", ...}'></textarea>
   <div class="row"><span class="err" id="err"></span><span><button class="btn" id="dlgClose">닫기</button> <button class="btn primary" id="dlgOk">불러오기</button></span></div>
 </div></dialog>
 <div class="toast" id="toast"></div>
 <noscript>이 페이지는 자바스크립트가 켜진 브라우저에서 열어주세요.</noscript>
 
-<script>/* 방코치 다운로드 모듈 — 화면의 결과물을 Markdown(.md) / Word(.doc) / PDF(.pdf)로 내려받습니다.
+<script>/* 방코치 다운로드 모듈 — 화면의 결과물을 Markdown(.md) / Word(.doc) / PDF(.pdf)로 내려받아요.
    사용: BCExport.mount({ host: '.tools', target: '#app', name: () => '파일이름', title: () => '문서 제목', exclude: '.top,#work' })
    - host: 버튼을 넣을 자리(없으면 화면 오른쪽 아래에 떠 있는 버튼)
    - target: 내려받을 영역
@@ -347,7 +347,7 @@ dialog::backdrop{background:rgba(17,17,17,.4)}
   /* 내려받을 복사본: 입력값은 글자로 바꾸고, 버튼·숨김 요소는 뺀다 */
   function prepare(o) {
     var src = val(o.target); if (typeof src === 'string') src = document.querySelector(src);
-    if (!src) throw new Error('내려받을 내용을 찾지 못했습니다.');
+    if (!src) throw new Error('내려받을 내용을 찾지 못했어요.');
     var c = src.cloneNode(true);
     var sa = src.querySelectorAll('textarea,input,select'), ca = c.querySelectorAll('textarea,input,select');
     for (var i = 0; i < ca.length; i++) {
@@ -490,7 +490,7 @@ dialog::backdrop{background:rgba(17,17,17,.4)}
     box.style.cssText = 'position:absolute;left:0;top:0;width:' + W + 'px;background:#fff;z-index:-1;pointer-events:none';
     box.appendChild(c); document.body.appendChild(box);
     var sx = window.scrollX, sy = window.scrollY;
-    busy(true, 'PDF를 만드는 중입니다… (내용이 길면 10초 정도 걸려요)');
+    busy(true, 'PDF를 만드는 중이에요… (내용이 길면 10초 정도 걸려요)');
     var avoid = ['tr', 'h1', 'h2', 'h3', 'h4', 'li', 'p', 'img', 'figure', 'blockquote', '.bcx-answer', '.bcx-avoid'].concat(o.avoid || []).join(',');
     return loadPdfLib().then(function () {
       return (document.fonts && document.fonts.ready) || null;
@@ -504,7 +504,7 @@ dialog::backdrop{background:rgba(17,17,17,.4)}
       function step() {
         if (p >= cuts.length - 1) return;
         var from = cuts[p], last = Math.min(p + PER, cuts.length - 1), to = cuts[last];
-        busy(true, 'PDF를 만드는 중입니다… (' + Math.min(last, cuts.length - 1) + ' / ' + (cuts.length - 1) + '쪽)');
+        busy(true, 'PDF를 만드는 중이에요… (' + Math.min(last, cuts.length - 1) + ' / ' + (cuts.length - 1) + '쪽)');
         return window.html2canvas(c, {
           scale: scale, useCORS: true, backgroundColor: '#ffffff', logging: false,
           x: ox, y: oy + from, width: W, height: to - from,
@@ -524,7 +524,7 @@ dialog::backdrop{background:rgba(17,17,17,.4)}
       return Promise.resolve(step()).then(function () { pdf.save(name + '.pdf'); });
     }).catch(function (e) {
       if (window.console) console.error(e);
-      alert('PDF 파일을 바로 만들지 못해 인쇄 창을 엽니다. 대상(프린터)에서 ‘PDF로 저장’을 고르세요.');
+      alert('PDF 파일을 바로 만들지 못해 인쇄 창을 열어요. 대상(프린터)에서 ‘PDF로 저장’을 고르세요.');
       window.print();
     }).then(function () { window.scrollTo(sx, sy); busy(false); box.remove(); });
   }
@@ -621,7 +621,7 @@ async function copyText(t) {
 function parseLoose(t) {
   t = String(t || '').trim();
   const m = t.match(/```(?:json)?\s*([\s\S]*?)```/); if (m) t = m[1].trim();
-  const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b <= a) throw new Error('JSON을 찾지 못했습니다.');
+  const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b <= a) throw new Error('결과 코드를 찾지 못했어요.');
   return JSON.parse(t.slice(a, b + 1));
 }
 
@@ -667,8 +667,8 @@ const fuOf = id => fixGroups(jget(K('fu', id), null));
 function setBank(b, src) { BANK = b; SRC = src; if (src === 'user') jset('dc1:bank', b); if (!AUTO) store.set('dc1:src', src); }
 function validBank(d) {
   fixBankAll(d);
-  if (!d || !Array.isArray(d.areas) || !d.areas.length) throw new Error('"areas"(영역 목록)가 없습니다.');
-  d.areas.forEach(a => { if (!Array.isArray(a.topics)) throw new Error('영역 "' + (a.name || a.id) + '"에 topics(주제 목록)가 없습니다.'); });
+  if (!d || !Array.isArray(d.areas) || !d.areas.length) throw new Error('"areas"(영역 목록)가 없어요.');
+  d.areas.forEach(a => { if (!Array.isArray(a.topics)) throw new Error('영역 "' + (a.name || a.id) + '"에 topics(주제 목록)가 없어요.'); });
   d.meta = d.meta || {}; return d;
 }
 /* AI가 키 이름을 바꿔 줘도 읽도록 정리 */
@@ -692,11 +692,11 @@ function findScores(o, depth) {
 }
 const arrOf = (o, ks) => { const v = pick(o, ks); return Array.isArray(v) ? v : []; };
 function validFb(d0) {
-  if (!d0 || typeof d0 !== 'object') throw new Error('피드백 데이터를 읽을 수 없습니다.');
+  if (!d0 || typeof d0 !== 'object') throw new Error('피드백 데이터를 읽을 수 없어요.');
   const inner = ['feedback', 'result', 'data', 'report'].map(k => d0[k]).find(v => v && typeof v === 'object' && !Array.isArray(v));
   const d = inner ? Object.assign({}, inner, { kind: d0.kind, topicId: d0.topicId || inner.topicId }) : Object.assign({}, d0);
   const sc = findScores(d, 0);
-  if (!sc || !sc.length) throw new Error('피드백 데이터에서 역량 점수(scores)를 찾지 못했습니다. AI에게 ‘[피드백 형식] 그대로 다시 출력해 줘’라고 보내 주세요.');
+  if (!sc || !sc.length) throw new Error('피드백 데이터에서 역량 점수(scores)를 찾지 못했어요. AI에게 ‘[피드백 형식] 그대로 다시 출력해 줘’라고 보내 주세요.');
   d.scores = sc;
   d.summary = d.summary || pick(d, ['overall', 'overview', 'total', 'comment', '총평']) || '';
   if (typeof d.summary === 'object') d.summary = JSON.stringify(d.summary);
@@ -709,7 +709,7 @@ function validFb(d0) {
   d.phrases = d.phrases.filter(x => x && typeof x === 'object');
   return d;
 }
-function validFu(d) { fixGroups(d); if (!d || !Array.isArray(d.groups) || !d.groups.some(g => Array.isArray(g.questions) && g.questions.length)) throw new Error('"groups"(꼬리질문 묶음)가 없습니다.'); return d; }
+function validFu(d) { fixGroups(d); if (!d || !Array.isArray(d.groups) || !d.groups.some(g => Array.isArray(g.questions) && g.questions.length)) throw new Error('"groups"(꼬리질문 묶음)가 없어요.'); return d; }
 function kindOf(d) {
   if (d.kind === 'dc-feedback' || (d.kind && /feedback/i.test(d.kind)) || (!d.kind && !Array.isArray(d.areas) && !Array.isArray(d.groups) && findScores(d, 0))) return 'dc-feedback';
   if (d.kind === 'dc-followup' || (!d.kind && Array.isArray(d.groups))) return 'dc-followup';
@@ -718,7 +718,7 @@ function kindOf(d) {
 /* 피드백·꼬리질문 저장 → [주제 id, 열 탭] */
 function saveResult(d) {
   if (!BANK) throw new Error('먼저 주제 은행을 붙여 넣어 주세요.');
-  const t = findT(d.topicId); if (!t) throw new Error('현재 주제 은행에 ' + d.topicId + ' 주제가 없습니다. 같은 주제 은행을 열어 둔 상태에서 붙여 넣어 주세요.');
+  const t = findT(d.topicId); if (!t) throw new Error('현재 주제 은행에 ' + d.topicId + ' 주제가 없어요. 같은 주제 은행을 열어 둔 상태에서 붙여 넣어 주세요.');
   if (d.kind === 'dc-feedback') { d = validFb(d); jset(K('fb', t.id), d); return [t.id, 'fb']; }
   validFu(d); jset(K('fu', t.id), d); return [t.id, 'fu'];
 }
@@ -734,9 +734,9 @@ $('#dlgOk').onclick = () => {
     const d = parseLoose($('#ta').value), kind = kindOf(d);
     if (kind !== 'dc-bank') {
       d.kind = kind; const [id, tab] = saveResult(d); dlg.close();
-      toast(id + (kind === 'dc-feedback' ? ' 피드백을' : ' 꼬리질문을') + ' 불러왔습니다'); goTopic(id, tab);
+      toast(id + (kind === 'dc-feedback' ? ' 피드백을' : ' 꼬리질문을') + ' 불러왔어요'); goTopic(id, tab);
     } else {
-      setBank(validBank(d), 'user'); dlg.close(); toast('주제 은행을 불러왔습니다');
+      setBank(validBank(d), 'user'); dlg.close(); toast('주제 은행을 불러왔어요');
       if (location.hash) location.hash = ''; else render();
       setTimeout(() => { const s = $('#bank'); if (s) s.scrollIntoView(); }, 80);
     }
@@ -761,9 +761,9 @@ function mountDownload(name, title) { if (DL) DL.remove(); if (!window.BCExport)
 const statusTag = s => { s = s || '확인 필요'; return h('span', { class: 'tag ' + (s.includes('필요') ? 'warn' : (s.includes('상식') || s.includes('개념')) ? 'ok' : 'gray') }, s); };
 const typeKey = t => { const s = (t && t.type) || ''; return s.includes('찬반') ? 'debate' : (s.includes('인문') || s.includes('사회')) ? 'hum' : 'work'; };
 const TYPE_INFO = [
-  ['현업 과제 토의형', '회사에서 실제로 생길 법한 문제를 자료로 분석하고, 팀이 합의안과 실행 순서를 만들어 1분 발표합니다. 요즘 가장 많이 나옵니다.', '자료 근거 · 협력 · 합의 기여'],
-  ['인문·사회 토의형', '정답 없는 열린 질문을 두고 개념을 정의하고, 서로의 관점을 넓혀 팀의 기준과 직무 시사점을 찾습니다.', '창의적 관점 · 경청 · 연결하는 힘'],
-  ['찬반 토론형', '배정된 입장에서 입론 → 반론 → 재반론 → 최종 발언을 하고, 마지막에 양측의 공통점을 찾습니다.', '논리·근거 · 반론 대응 · 상대 존중']
+  ['현업 과제 토의형', '회사에서 실제로 생길 법한 문제를 자료로 분석하고, 팀이 합의안과 실행 순서를 만들어 1분 발표해요. 요즘 가장 많이 나와요.', '자료 근거 · 협력 · 합의 기여'],
+  ['인문·사회 토의형', '정답 없는 열린 질문을 두고 개념을 정의하고, 서로의 관점을 넓혀 팀의 기준과 직무 시사점을 찾아요.', '창의적 관점 · 경청 · 연결하는 힘'],
+  ['찬반 토론형', '배정된 입장에서 입론 → 반론 → 재반론 → 최종 발언을 하고, 마지막에 양측의 공통점을 찾아요.', '논리·근거 · 반론 대응 · 상대 존중']
 ];
 const ABILITY = [
   ['경청·요약', '앞사람 말을 요약하고 이어 받아 말한다', '남의 말 자르기, 같은 말 반복'],
@@ -782,7 +782,7 @@ const PREP_FIELDS = {
     ['open', '첫 발언 1분', '쟁점 정리 → 내 입장 → 함께 정할 것 제안 순서로, 말하듯이 쓰세요.']
   ],
   hum: [
-    ['issue', '핵심 개념 정의', '주제의 핵심 단어를 내 말로 정의하세요. 정의가 토의의 출발점이 됩니다.'],
+    ['issue', '핵심 개념 정의', '주제의 핵심 단어를 내 말로 정의하세요. 정의가 토의의 출발점이 돼요.'],
     ['stance', '내 관점과 논점 3개', '내 생각과 그 이유를 ①②③으로 쓰고, 사례·경험·개념을 근거로 붙이세요.'],
     ['rebut', '다른 관점과 연결', '나와 반대되는 관점의 좋은 점은 무엇인지, 내 생각과 어떻게 이을지 쓰세요.'],
     ['deal', '팀 기준·시사점 아이디어', '팀이 동의할 만한 판단 기준과, 지원 직무·회사에 주는 시사점을 쓰세요.'],
@@ -803,12 +803,12 @@ const FU_TYPES = [
   ['job', '④ 직무 역량 · 인성', '토의 주제와 직무의 연결, 협업 강점']
 ];
 const TIPS = [
-  ['첫 발언', '쟁점을 한 문장으로 정리하고 진행 순서(정의 → 기준 → 대안 → 결론)를 제안하면 토의를 이끄는 사람이 됩니다.'],
+  ['첫 발언', '쟁점을 한 문장으로 정리하고 진행 순서(정의 → 기준 → 대안 → 결론)를 제안하면 토의를 이끄는 사람이 돼요.'],
   ['이어 받기', '‘○○님 말씀처럼 ~ 여기에 ~를 더하면’처럼 앞사람 말을 요약한 뒤 내 의견을 붙이세요.'],
   ['반박', '사람이 아니라 근거를 반박하세요. ‘좋은 지적입니다. 다만 자료 2를 보면 ~’'],
-  ['조용한 사람', '말이 없는 지원자에게 ‘○○님은 어떻게 보세요?’라고 넘기면 협력 점수를 받습니다.'],
+  ['조용한 사람', '말이 없는 지원자에게 ‘○○님은 어떻게 보세요?’라고 넘기면 협력 점수를 받아요.'],
   ['시간', '절반쯤 지나면 ‘지금까지 정리하면 ~, 남은 시간에는 ~를 정하면 어떨까요?’'],
-  ['마무리', '합의안을 정리해 발표를 자원하세요. 내 의견이 채택되지 않아도 팀 결론을 정리하는 사람이 돋보입니다.']
+  ['마무리', '합의안을 정리해 발표를 자원하세요. 내 의견이 채택되지 않아도 팀 결론을 정리하는 사람이 돋보여요.']
 ];
 
 /* ======================= 홈 ======================= */
@@ -819,22 +819,22 @@ function renderHome() {
   app.append(h('header', { class: 'doc-head' },
     h('div', { class: 'doc-top' }, h('span', {}, '방코치 토론·토의면접 연습'), h('span', {}, '주제 은행 · 모의 토의 · 피드백')),
     h('h1', {}, '토론·토의면접 연습'),
-    h('p', { class: 'sub' }, '내가 쓰는 AI가 진행자와 가상 지원자 4명이 되어 실제처럼 토의하고, 끝나면 피드백과 꼬리질문까지 받는 연습장입니다.'),
+    h('p', { class: 'sub' }, '내가 쓰는 AI가 진행자와 가상 지원자 4명이 되어 실제처럼 토의하고, 끝나면 피드백과 꼬리질문까지 받는 연습장이에요.'),
     BANK ? null : h('table', { class: 'steps-t' }, h('tbody', {},
-      [['1', '아래 ‘프롬프트 복사’를 눌러 ChatGPT·Claude·Gemini 등 내 AI의 새 채팅에 붙여 넣고 보냅니다.'],
-       ['2', 'AI가 묻는 대로 기업·직무·전공·계열·산업, 출제 유형, 준비·토의 시간을 답합니다.'],
-       ['3', 'AI가 준 주제 은행 JSON을 ‘AI 답변 붙여넣기’에 넣으면 유형별 주제 목록이 나타납니다.'],
-       ['4', '주제를 골라 자료를 읽고, 타이머를 켜고 ‘내 준비’를 씁니다.'],
-       ['5', '‘모의 토의 시작 요청문’을 AI 채팅에 보내 가상 지원자 4명과 토의합니다.'],
-       ['6', '토의가 끝나면 같은 채팅에서 피드백과 꼬리질문을 받아 사이트에 붙여 넣습니다.']
+      [['1', '아래 ‘프롬프트 복사’를 눌러 ChatGPT·Claude·Gemini 등 내 AI의 새 채팅에 붙여 넣고 보내요.'],
+       ['2', 'AI가 묻는 대로 기업·직무·전공·계열·산업, 출제 유형, 준비·토의 시간을 답해요.'],
+       ['3', 'AI가 준 주제 은행 결과 코드를 ‘AI 답변 붙여넣기’에 넣으면 유형별 주제 목록이 나타나요.'],
+       ['4', '주제를 골라 자료를 읽고, 타이머를 켜고 ‘내 준비’를 써요.'],
+       ['5', '‘모의 토의 시작 요청문’을 AI 채팅에 보내 가상 지원자 4명과 토의해요.'],
+       ['6', '토의가 끝나면 같은 채팅에서 피드백과 꼬리질문을 받아 사이트에 붙여 넣어요.']
       ].map(([a, b]) => h('tr', {}, h('td', {}, a), h('td', {}, b))))),
     h('div', { class: 'acts' },
-      h('button', { class: 'btn primary big', 'data-act': 'prompt', onclick: async () => toast(await copyText(window.BCDocs ? BCDocs.wrap(PROMPT) : PROMPT) ? '프롬프트를 복사했습니다. AI 새 채팅에 붙여 넣으세요' : '복사 실패: 아래 프롬프트 전문을 직접 복사하세요') }, '프롬프트 복사'),
+      h('button', { class: 'btn primary big', 'data-act': 'prompt', onclick: async () => toast(await copyText(window.BCDocs ? BCDocs.wrap(PROMPT) : PROMPT) ? '프롬프트를 복사했어요. AI 새 채팅에 붙여 넣으세요' : '복사 실패: 아래 프롬프트 전문을 직접 복사하세요') }, '프롬프트 복사'),
       h('button', { class: 'btn dark big', 'data-act': 'paste', onclick: openDlg }, 'AI 답변 붙여넣기'),
-      Object.entries(SAMPLES).map(([k, s]) => h('button', { class: 'btn big', onclick: () => { setBank(s.bank, 'sample:' + k); location.hash = ''; render(); setTimeout(() => $('#bank').scrollIntoView(), 60); } }, '샘플 체험 · ' + s.name)))));
+      Object.entries(SAMPLES).map(([k, s]) => h('button', { class: 'btn big', onclick: () => { setBank(s.bank, 'sample:' + k); location.hash = ''; render(); setTimeout(() => $('#bank').scrollIntoView(), 60); } }, '예시 결과 보기 · ' + s.name)))));
   if (BANK) {
     const M = BANK.meta || {}, list = [];
-    if (isSample) list.push(h('div', { class: 'banner' }, h('span', {}, '샘플 주제 은행을 보고 있습니다. 실제 연습은 내 AI로 만든 JSON을 붙여 넣으세요.'), own && !AUTO ? h('button', { class: 'btn', onclick: () => { setBank(own, 'user'); render(); } }, '내 주제 은행으로') : null));
+    if (isSample) list.push(h('div', { class: 'banner' }, h('span', {}, '샘플 주제 은행을 보고 있어요. 실제 연습은 내 AI가 준 결과 코드를 붙여 넣으세요.'), own && !AUTO ? h('button', { class: 'btn', onclick: () => { setBank(own, 'user'); render(); } }, '내 주제 은행으로') : null));
     list.push(h('table', { class: 'info' }, h('tbody', {},
       h('tr', {}, h('th', {}, '기업'), h('td', {}, M.company || '—'), h('th', {}, '직무'), h('td', {}, M.job || '—')),
       h('tr', {}, h('th', {}, '전공·계열'), h('td', {}, [M.major, M.field].filter(Boolean).join(' · ') || '—'), h('th', {}, '시간'), h('td', {}, '준비 ' + (M.prepTime || 10) + '분 · 토의 ' + (M.discussTime || 30) + '분')))));
@@ -850,16 +850,16 @@ function renderHome() {
             h('button', { class: 'btn' }, '이 주제로 연습 →'));
         }))));
     });
-    app.append(sec('bank', isSample ? '샘플 주제 은행' : '내 주제 은행', '유형별로 주제를 고르세요. 자료와 가상 지원자의 역할이 서로 엇갈리게 만들어져 있어, 실제처럼 의견이 갈립니다.', ...list));
+    app.append(sec('bank', isSample ? '샘플 주제 은행' : '내 주제 은행', '유형별로 주제를 고르세요. 자료와 가상 지원자의 역할이 서로 엇갈리게 만들어져 있어, 실제처럼 의견이 갈려요.', ...list));
   }
-  app.append(sec('types', '세 가지 유형', '요즘 토론면접은 찬반을 겨루기보다, 팀이 함께 현업 문제를 풀거나 열린 질문을 논의하는 토의 방식이 많습니다.',
+  app.append(sec('types', '세 가지 유형', '요즘 토론면접은 찬반을 겨루기보다, 팀이 함께 현업 문제를 풀거나 열린 질문을 논의하는 토의 방식이 많아요.',
     h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, '유형'), h('th', {}, '진행 방식'), h('th', {}, '주로 보는 것'))),
       h('tbody', {}, TYPE_INFO.map(r => h('tr', {}, h('td', { style: 'font-weight:700;white-space:nowrap' }, r[0]), h('td', {}, r[1]), h('td', {}, r[2])))))));
-  app.append(sec('eval', '면접관은 무엇을 보나요', '말을 많이 한 사람이 아니라, 논의를 앞으로 나아가게 한 사람이 좋은 평가를 받습니다. 피드백도 이 6가지 역량으로 받습니다.',
+  app.append(sec('eval', '면접관은 무엇을 보나요', '말을 많이 한 사람이 아니라, 논의를 앞으로 나아가게 한 사람이 좋은 평가를 받아요. 피드백도 이 6가지 역량으로 받아요.',
     h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, '역량'), h('th', {}, '좋은 행동'), h('th', {}, '감점 행동'))),
       h('tbody', {}, ABILITY.map(r => h('tr', {}, h('td', { style: 'font-weight:700;white-space:nowrap' }, r[0]), h('td', {}, r[1]), h('td', { style: 'color:var(--warn)' }, r[2])))))));
   { const box = h('div', {}); box.innerHTML = SB.saveCard('주제 화면의 다운로드(MD/Word/PDF)') + SB.helpCard('discussion', PROMPT); app.append(box); }
-  app.append(h('footer', {}, '방코치 토론·토의면접 연습 · 연습용 솔루션입니다.'));
+  app.append(h('footer', {}, '방코치 토론·토의면접 연습 · 연습용 솔루션이에요.'));
 }
 
 /* ======================= 주제 화면 ======================= */
@@ -896,8 +896,8 @@ function renderTopic(id) {
   const mockText = () => ['[토의 모의 진행 요청]', '아래 주제로 모의 토의를 시작해 주세요. 진행자와 가상 지원자 4명(panel)을 맡아 실제 토의면접처럼 한 라운드씩 진행하고, 내 차례에서 멈춰 주세요. 토의 시간은 ' + DISC + '분입니다.', ''].concat(base()).join('\n');
   const fbText = () => ['[토의 피드백 요청]', '이 채팅 위쪽의 모의 토의 대화 전체와 아래 주제·내 준비를 바탕으로 피드백 데이터(dc-feedback JSON)를 만들어 주세요.', ''].concat(base()).join('\n');
   const fuText = () => ['[토의 꼬리질문 요청]', '이 채팅 위쪽의 모의 토의 대화와 아래 주제·내 준비를 바탕으로, 토의가 끝난 뒤 면접관이 던질 꼬리질문 데이터(dc-followup JSON)를 만들어 주세요.', ''].concat(base()).join('\n');
-  const copyBtn = (label, fn, primary) => h('button', { class: 'btn' + (primary ? ' primary' : ''), onclick: async () => toast(await copyText(fn()) ? label + '을 복사했습니다. AI 채팅에 붙여 넣으세요' : '복사에 실패했습니다') }, label + ' 복사');
-  const promptBtn = () => h('button', { class: 'btn', onclick: async () => toast(await copyText(window.BCDocs ? BCDocs.wrap(PROMPT) : PROMPT) ? '프롬프트를 복사했습니다 (새 채팅일 때 먼저 보내세요)' : '복사 실패') }, '프롬프트 복사(새 채팅용)');
+  const copyBtn = (label, fn, primary) => h('button', { class: 'btn' + (primary ? ' primary' : ''), onclick: async () => toast(await copyText(fn()) ? label + '을 복사했어요. AI 채팅에 붙여 넣으세요' : '복사에 실패했어요') }, label + ' 복사');
+  const promptBtn = () => h('button', { class: 'btn', onclick: async () => toast(await copyText(window.BCDocs ? BCDocs.wrap(PROMPT) : PROMPT) ? '프롬프트를 복사했어요 (새 채팅일 때 먼저 보내세요)' : '복사 실패') }, '프롬프트 복사(새 채팅용)');
   function pasteBox(kind, steps, label, fn) {
     const ta = h('textarea', { placeholder: kind === 'dc-feedback' ? 'AI가 준 피드백 JSON(dc-feedback)을 여기에 붙여 넣으세요' : 'AI가 준 꼬리질문 JSON(dc-followup)을 여기에 붙여 넣으세요', 'aria-label': label + ' JSON' });
     const er = h('span', { class: 'err' });
@@ -906,9 +906,9 @@ function renderTopic(id) {
       h('div', { class: 'acts', style: 'margin:0;align-items:center' }, h('button', { class: 'btn dark', onclick: () => {
         try {
           const d = parseLoose(ta.value);
-          if (kindOf(d) !== kind) throw new Error(kind === 'dc-feedback' ? '피드백 데이터(dc-feedback)가 아닙니다. 꼬리질문이면 ‘꼬리질문’ 탭에 붙여 넣으세요.' : '꼬리질문 데이터(dc-followup)가 아닙니다. 피드백이면 ‘피드백’ 탭에 붙여 넣으세요.');
-          if (d.topicId && d.topicId !== id) throw new Error('이 데이터는 ' + d.topicId + ' 주제용입니다. 지금은 ' + id + ' 주제입니다.');
-          d.kind = kind; d.topicId = id; const [, tab] = saveResult(d); toast('불러왔습니다'); render(); setTimeout(() => dcTab(tab), 30);
+          if (kindOf(d) !== kind) throw new Error(kind === 'dc-feedback' ? '피드백 데이터(dc-feedback)가 아니에요. 꼬리질문이면 ‘꼬리질문’ 탭에 붙여 넣으세요.' : '꼬리질문 데이터(dc-followup)가 아니에요. 피드백이면 ‘피드백’ 탭에 붙여 넣으세요.');
+          if (d.topicId && d.topicId !== id) throw new Error('이 데이터는 ' + d.topicId + ' 주제용이에요. 지금은 ' + id + ' 주제예요.');
+          d.kind = kind; d.topicId = id; const [, tab] = saveResult(d); toast('불러왔어요'); render(); setTimeout(() => dcTab(tab), 30);
         } catch (e) { er.textContent = SB.pasteErr(e, ta.value); } } }, kind === 'dc-feedback' ? '피드백 열기' : '꼬리질문 열기'), er));
   }
 
@@ -932,14 +932,14 @@ function renderTopic(id) {
     tp.push(h('p', { class: 'k' }, '함께 토의할 가상 지원자 ' + panel.length + '명'));
     tp.push(h('div', { class: 'tw' }, h('table', {}, h('thead', {}, h('tr', {}, ['이름', '역할·입장', '성향', '처음 입장'].map(x => h('th', {}, x)))),
       h('tbody', {}, panel.map(p => h('tr', {}, h('td', { style: 'font-weight:700;white-space:nowrap' }, p.name || ''), h('td', {}, p.role || ''), h('td', {}, h('span', { class: 'tag' }, p.style || '')), h('td', {}, p.opening || '')))))));
-    tp.push(h('p', { class: 'note' }, '모의 토의에서 AI가 이 4명을 연기합니다. 성향이 서로 달라서 끼어들기·논점 이탈·침묵 같은 장면이 실제처럼 나옵니다.'));
+    tp.push(h('p', { class: 'note' }, '모의 토의에서 AI가 이 4명을 연기해요. 성향이 서로 달라서 끼어들기·논점 이탈·침묵 같은 장면이 실제처럼 나와요.'));
   }
   tp.push(h('div', { class: 'acts' }, h('button', { class: 'btn primary', onclick: () => { dcTab('prep'); if (!prepTimer.running) prepTimer.toggle(); } }, '준비 시작 (' + PREP + '분 타이머) →')));
   const secTopic = sec('topic', '주제·자료', '주제와 팀 미션을 먼저 확인하고, 자료와 가상 지원자들의 입장이 어디서 엇갈리는지 살펴보세요.', ...tp);
 
   /* Ⅱ 내 준비 */
   const pv = [];
-  if (mySide) pv.push(h('div', { class: 'hint' }, '배정된 입장 · ', h('b', {}, mySide), ' — 개인 생각과 달라도 배정된 입장에서 준비하세요. 면접관은 입장보다 논리와 태도를 봅니다.'));
+  if (mySide) pv.push(h('div', { class: 'hint' }, '배정된 입장 · ', h('b', {}, mySide), ' — 개인 생각과 달라도 배정된 입장에서 준비하세요. 면접관은 입장보다 논리와 태도를 봐요.'));
   if (T.myRole) pv.push(h('div', { class: 'hint' }, '내 역할 카드 · ', T.myRole));
   FIELDS.forEach(([k, n, ph]) => {
     const ta = h('textarea', { placeholder: ph, 'aria-label': n, style: k === 'stance' || k === 'open' ? 'min-height:150px' : null });
@@ -948,26 +948,26 @@ function renderTopic(id) {
     ta.oninput = () => { S.ans[k] = ta.value; cnt.textContent = ta.value.length + '자'; save(); };
     pv.push(h('div', { class: 'fld' }, h('label', {}, n), ta, cnt));
   });
-  pv.push(h('p', { class: 'note' }, '작성 내용은 이 브라우저에 자동 저장되고, 모의 토의·피드백 요청문에 함께 들어갑니다.'));
+  pv.push(h('p', { class: 'note' }, '작성 내용은 이 브라우저에 자동 저장되고, 모의 토의·피드백 요청문에 함께 들어가요.'));
   pv.push(h('div', { class: 'acts' }, h('button', { class: 'btn primary', onclick: () => dcTab('mock') }, '모의 토의로 →')));
-  const secPrep = sec('prep', '내 준비', '실제 토의에서는 메모 한 장만 들고 들어갑니다. 길게 쓰기보다 말할 순서와 근거를 정리하세요.', ...pv);
+  const secPrep = sec('prep', '내 준비', '실제 토의에서는 메모 한 장만 들고 들어가요. 길게 쓰기보다 말할 순서와 근거를 정리하세요.', ...pv);
 
   /* Ⅲ 모의 토의 */
   const mk = [];
   mk.push(h('div', { class: 'req' }, h('ol', {},
-    h('li', {}, '‘모의 토의 시작 요청문 복사’를 누릅니다. 주제·자료·가상 지원자·내 준비가 함께 복사됩니다.'),
-    h('li', {}, '주제 은행을 만든 AI 채팅에 붙여 넣고 보냅니다. AI가 진행자와 가상 지원자 4명이 되어 한 라운드씩 말하고, ‘▶ 나의 차례’에서 멈춥니다.'),
-    h('li', {}, '내 발언을 실제로 말하듯 입력하며 토의를 이어 갑니다. 시간이 끝나거나 ‘/끝’을 입력하면 마무리됩니다.'),
-    h('li', {}, '같은 채팅에서 ‘피드백’ 탭의 요청문을 보내 피드백을 받습니다.')),
+    h('li', {}, '‘모의 토의 시작 요청문 복사’를 눌러요. 주제·자료·가상 지원자·내 준비가 함께 복사돼요.'),
+    h('li', {}, '주제 은행을 만든 AI 채팅에 붙여 넣고 보내요. AI가 진행자와 가상 지원자 4명이 되어 한 라운드씩 말하고, ‘▶ 나의 차례’에서 멈춰요.'),
+    h('li', {}, '내 발언을 실제로 말하듯 입력하며 토의를 이어 가요. 시간이 끝나거나 ‘/끝’을 입력하면 마무리돼요.'),
+    h('li', {}, '같은 채팅에서 ‘피드백’ 탭의 요청문을 보내 피드백을 받아요.')),
     h('div', { class: 'acts', style: 'margin:0' }, copyBtn('모의 토의 시작 요청문', mockText, true), promptBtn()),
     h('div', { class: 'cmds' }, [['/힌트', '막힐 때 한 줄 힌트'], ['/사회', '내가 사회자 역할 맡기'], ['/끝', '토의 마치기']].map(([c, d]) => h('span', {}, h('code', {}, c), d)))));
-  if (!hasPrep()) mk.push(h('div', { class: 'warnbox', style: 'margin-top:12px' }, '아직 ‘내 준비’가 비어 있습니다. 준비 없이 바로 토의해도 되지만, 첫 발언만이라도 적어 두면 훨씬 수월합니다.'));
+  if (!hasPrep()) mk.push(h('div', { class: 'warnbox', style: 'margin-top:12px' }, '아직 ‘내 준비’가 비어 있어요. 준비 없이 바로 토의해도 되지만, 첫 발언만이라도 적어 두면 훨씬 수월해요.'));
   mk.push(h('p', { class: 'k' }, '토의 중에 기억할 6가지'));
   mk.push(h('table', {}, h('tbody', {}, TIPS.map(([a, b]) => h('tr', {}, h('th', { style: 'width:20%;white-space:nowrap' }, a), h('td', {}, b))))));
-  const secMock = sec('mock', '모의 토의', 'AI가 진행자와 가상 지원자 4명을 맡습니다. 토의 중에는 코칭 없이 실전처럼 진행되니, 말로 하듯 짧고 분명하게 입력하세요.', ...mk);
+  const secMock = sec('mock', '모의 토의', 'AI가 진행자와 가상 지원자 4명을 맡아요. 토의 중에는 코칭 없이 실전처럼 진행되니, 말로 하듯 짧고 분명하게 입력하세요.', ...mk);
 
   /* Ⅳ 피드백 */
-  const fbSteps = ['모의 토의를 마친 같은 AI 채팅에 ‘피드백 요청문’을 붙여 넣고 보냅니다. 위쪽 토의 대화를 바탕으로 평가합니다.', 'AI가 준 JSON을 아래 칸에 붙여 넣고 ‘피드백 열기’를 누릅니다.'];
+  const fbSteps = ['모의 토의를 마친 같은 AI 채팅에 ‘피드백 요청문’을 붙여 넣고 보내요. 위쪽 토의 대화를 바탕으로 평가해요.', 'AI가 준 결과 코드를 아래 칸에 붙여 넣고 ‘피드백 열기’를 눌러요.'];
   const fb = [];
   if (!FB) fb.push(pasteBox('dc-feedback', fbSteps, '피드백 요청문', fbText));
   else {
@@ -990,10 +990,10 @@ function renderTopic(id) {
     if (FB.roleTip) fb.push(h('div', { class: 'hint', style: 'margin-top:12px' }, '역할 조언 · ' + FB.roleTip));
     fb.push(h('details', { class: 'fuq-d fuq-again', 'data-noexport': '' }, h('summary', {}, '다시 토의했다면 피드백 다시 받기'), pasteBox('dc-feedback', fbSteps, '피드백 요청문', fbText)));
   }
-  const secFb = sec('fb', '피드백', FB ? '6가지 역량 점수와 내 실제 발언에 대한 첨삭입니다. 아쉬웠던 발언은 ‘→’ 문장으로 소리 내어 다시 말해 보세요.' : '모의 토의를 마친 뒤, 같은 채팅에서 피드백을 받으세요. 내 실제 발언을 인용해 평가합니다.', ...fb);
+  const secFb = sec('fb', '피드백', FB ? '6가지 역량 점수와 내 실제 발언에 대한 첨삭이에요. 아쉬웠던 발언은 ‘→’ 문장으로 소리 내어 다시 말해 보세요.' : '모의 토의를 마친 뒤, 같은 채팅에서 피드백을 받으세요. 내 실제 발언을 인용해 평가해요.', ...fb);
 
   /* Ⅴ 꼬리질문 */
-  const fuSteps = ['모의 토의를 마친 같은 AI 채팅에 ‘꼬리질문 요청문’을 붙여 넣고 보냅니다.', 'AI가 준 JSON을 아래 칸에 붙여 넣고 ‘꼬리질문 열기’를 누릅니다.'];
+  const fuSteps = ['모의 토의를 마친 같은 AI 채팅에 ‘꼬리질문 요청문’을 붙여 넣고 보내요.', 'AI가 준 결과 코드를 아래 칸에 붙여 넣고 ‘꼬리질문 열기’를 눌러요.'];
   const fu = [];
   if (!FU) fu.push(pasteBox('dc-followup', fuSteps, '꼬리질문 요청문', fuText));
   else {
@@ -1021,13 +1021,13 @@ function renderTopic(id) {
     });
     fu.push(h('details', { class: 'fuq-d fuq-again', 'data-noexport': '' }, h('summary', {}, '꼬리질문 다시 받기'), pasteBox('dc-followup', fuSteps, '꼬리질문 요청문', fuText)));
   }
-  const secFu = sec('fu', '꼬리질문', FU ? '토의가 끝나면 면접관은 내 역할과 판단을 묻습니다. 먼저 소리 내어 답해 보고, 답변 방향과 비교하세요.' : '토의 직후 면접관이 던질 질문입니다. 토의 기여·역할, 논점·근거, 갈등·압박 대응, 직무 역량·인성으로 나눠 받습니다.', ...fu);
+  const secFu = sec('fu', '꼬리질문', FU ? '토의가 끝나면 면접관은 내 역할과 판단을 물어요. 먼저 소리 내어 답해 보고, 답변 방향과 비교하세요.' : '토의 직후 면접관이 던질 질문이에요. 토의 기여·역할, 논점·근거, 갈등·압박 대응, 직무 역량·인성으로 나눠 받아요.', ...fu);
 
   /* 탭 묶기 */
   const secs = { topic: secTopic, prep: secPrep, mock: secMock, fb: secFb, fu: secFu };
   const head = app.querySelector('.doc-head');
   head.after(...TABS.map(([k]) => { const p = h('div', { class: 'tp', 'data-tp': k }, secs[k]); if (k !== 'topic') p.hidden = true; return p; }));
-  app.append(h('footer', {}, '연습용 솔루션입니다. 자료의 수치·사례는 면접 전 반드시 직접 확인하세요.'));
+  app.append(h('footer', {}, '연습용 솔루션이에요. 자료의 수치·사례는 면접 전 반드시 직접 확인하세요.'));
 }
 
 /* ---------- 왼쪽 메뉴 ---------- */
@@ -1035,11 +1035,11 @@ function sidebar() {
   const cur = (location.hash.match(/^#t=([A-Za-z0-9_-]+)/) || [])[1] || '';
   let s = SB.top('방코치 토론·토의면접 연습', '토론·토의면접 연습', [['data-sb="prompt"', '① 프롬프트 복사'], ['data-sb="paste"', '② AI 답변 붙여넣기']]);
   if (!BANK) {
-    s += SB.btns(Object.entries(SAMPLES).map(([k, x]) => ['data-sb="sample" data-k="' + k + '"', '샘플 체험 · ' + x.name]));
-    s += SB.note('내 AI에서 받은 주제 은행 JSON을 붙여넣으면 이 자리에 유형별 주제 목록이 생깁니다.');
+    s += SB.btns(Object.entries(SAMPLES).map(([k, x]) => ['data-sb="sample" data-k="' + k + '"', '예시 결과 보기 · ' + x.name]));
+    s += SB.note('내 AI에서 받은 주제 은행 결과 코드를 붙여넣으면 이 자리에 유형별 주제 목록이 생겨요.');
   } else {
     const M = BANK.meta || {}, all = allTopics(), ok = all.filter(t => fbOf(t.id)).length;
-    if (SRC.startsWith('sample:')) s += SB.note('샘플 주제 은행을 보고 있습니다.', true) + (jget('dc1:bank', null) && !AUTO ? SB.btns([['data-sb="mine"', '내 주제 은행으로 돌아가기']]) : '');
+    if (SRC.startsWith('sample:')) s += SB.note('샘플 주제 은행을 보고 있어요.', true) + (jget('dc1:bank', null) && !AUTO ? SB.btns([['data-sb="mine"', '내 주제 은행으로 돌아가기']]) : '');
     s += SB.link('href="#"', '🏠 ' + ([M.company, M.job].filter(Boolean).join(' · ') || '주제 은행'), !cur) + SB.prog(ok, all.length, '피드백 받음');
     let first = true;
     BANK.areas.forEach(a => {
@@ -1052,7 +1052,7 @@ function sidebar() {
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-sb]'); if (!b) return; const a = b.dataset.sb;
-  if (a === 'prompt') toast(await copyText(window.BCDocs ? BCDocs.wrap(PROMPT) : PROMPT) ? '프롬프트를 복사했습니다. AI 새 채팅에 붙여 넣으세요' : '복사 실패: 프롬프트 전문을 직접 복사하세요');
+  if (a === 'prompt') toast(await copyText(window.BCDocs ? BCDocs.wrap(PROMPT) : PROMPT) ? '프롬프트를 복사했어요. AI 새 채팅에 붙여 넣으세요' : '복사 실패: 프롬프트 전문을 직접 복사하세요');
   else if (a === 'paste') openDlg();
   else if (a === 'sample') { setBank(SAMPLES[b.dataset.k].bank, 'sample:' + b.dataset.k); location.hash = ''; render(); }
   else if (a === 'mine') { setBank(jget('dc1:bank', null), 'user'); location.hash = ''; render(); }
@@ -1073,7 +1073,7 @@ render();
 <a class="bc-back" href="/#prompts">← 방영황 사이트</a><style>.bc-back{position:fixed;left:14px;bottom:14px;z-index:2147483000;padding:9px 14px;border-radius:999px;background:#0a0a0a;color:#fff!important;font:700 13px/1 'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}.bc-back:hover{background:#c41a1f}@media print{.bc-back{display:none}}</style><script src="/js/tool-kit.js" data-prefix="dc1" data-name="토론·토의면접"></script>
 <!-- seo-about:start -->
 <style>.seo-about{max-width:960px;margin:48px auto 32px;padding:28px 24px;border-top:1px solid #e6e6e6;font-family:inherit;color:#333333;font-size:15px;line-height:1.7}.seo-about h2{font-size:20px;color:#111111;margin:0 0 8px}.seo-about h3{font-size:16px;color:#111111;margin:20px 0 6px}.seo-about ol,.seo-about ul{margin:0;padding-left:20px}.seo-about nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}.seo-about nav a{display:inline-block;padding:6px 12px;border:1px solid #d6d6d6;border-radius:999px;color:#c41a1f;text-decoration:none;font-size:14px}.seo-about nav a[aria-current]{background:#c41a1f;color:#fff;border-color:#c41a1f}@media print{.seo-about{display:none}}</style>
-<section class="seo-about" aria-labelledby="seo-about-h"><h2 id="seo-about-h">토론·토의면접 모의 연습과 피드백</h2><p>지원 기업·직무·산업에 맞춘 현업 과제 토의, 인문·사회 토의, 찬반 토론 주제를 만들고, 내가 쓰는 AI가 진행자와 가상 지원자 4명이 되어 실제처럼 토의한 뒤 6가지 역량 피드백과 꼬리질문을 받는 무료 토론면접 준비 솔루션입니다.</p><h3>이렇게 씁니다</h3><ol><li>기업·직무·전공·산업, 출제 유형, 준비·토의 시간을 답하고 주제 은행을 받습니다.</li><li>주제를 고르면 상황·팀 미션·자료·가상 지원자 정보가 열립니다.</li><li>타이머를 켜고 쟁점·내 입장·예상 반론·합의안·첫 발언을 준비합니다.</li><li>모의 토의 요청문을 AI에 보내 가상 지원자 4명과 토의하고, 같은 채팅에서 피드백과 꼬리질문을 받습니다.</li></ol><h3>알아 두세요</h3><ul><li>회원가입·로그인 없이 무료로 씁니다. 평소 쓰는 ChatGPT·Claude·Gemini 어디서든 됩니다.</li><li>입력한 내용은 서버가 아니라 지금 쓰는 브라우저에 저장됩니다. 다른 기기에서 이어 하려면 💾 내 기록 → 기록 파일로 저장을 쓰세요.</li></ul><h3>방코치 취업 솔루션</h3><nav aria-label="취업 솔루션 목록"><ul><li><a href="/spark-map.html">SPARK 경험 지도</a></li><li><a href="/tools/cover-letter.html">자기소개서 작성</a></li><li><a href="/tools/self-intro.html">1분 자기소개</a></li><li><a href="/tools/personality-interview.html">인성면접</a></li><li><a href="/tools/experience-interview.html">경험면접</a></li><li><a href="/tools/situational-interview.html">상황면접</a></li><li><a href="/tools/pt-interview.html">PT면접</a></li><li><a href="/tools/discussion-interview.html" aria-current="page">토론·토의면접</a></li><li><a href="/tools/guide.html">사용 가이드</a></li><li><a href="/">방코치 홈</a></li></ul></nav></section>
+<section class="seo-about" aria-labelledby="seo-about-h"><h2 id="seo-about-h">토론·토의면접 모의 연습과 피드백</h2><p>지원 기업·직무·산업에 맞춘 현업 과제 토의, 인문·사회 토의, 찬반 토론 주제를 만들고, 내가 쓰는 AI가 진행자와 가상 지원자 4명이 되어 실제처럼 토의한 뒤 6가지 역량 피드백과 꼬리질문을 받는 무료 토론면접 준비 솔루션이에요.</p><h3>이렇게 써요</h3><ol><li>기업·직무·전공·산업, 출제 유형, 준비·토의 시간을 답하고 주제 은행을 받아요.</li><li>주제를 고르면 상황·팀 미션·자료·가상 지원자 정보가 열려요.</li><li>타이머를 켜고 쟁점·내 입장·예상 반론·합의안·첫 발언을 준비해요.</li><li>모의 토의 요청문을 AI에 보내 가상 지원자 4명과 토의하고, 같은 채팅에서 피드백과 꼬리질문을 받아요.</li></ol><h3>알아 두세요</h3><ul><li>회원가입·로그인 없이 무료로 써요. 평소 쓰는 ChatGPT·Claude·Gemini 어디서든 돼요.</li><li>입력한 내용은 서버가 아니라 지금 쓰는 브라우저에 저장돼요. 다른 기기에서 이어 하려면 💾 내 기록 → 기록 파일로 저장을 쓰세요.</li></ul><h3>방코치 취업 솔루션</h3><nav aria-label="취업 솔루션 목록"><ul><li><a href="/spark-map.html">SPARK 경험 지도</a></li><li><a href="/tools/cover-letter.html">자기소개서 작성</a></li><li><a href="/tools/self-intro.html">1분 자기소개</a></li><li><a href="/tools/personality-interview.html">인성면접</a></li><li><a href="/tools/experience-interview.html">경험면접</a></li><li><a href="/tools/situational-interview.html">상황면접</a></li><li><a href="/tools/pt-interview.html">PT면접</a></li><li><a href="/tools/discussion-interview.html" aria-current="page">토론·토의면접</a></li><li><a href="/tools/guide.html">사용 가이드</a></li><li><a href="/">방코치 홈</a></li></ul></nav></section>
 <!-- seo-about:end -->
 <script src="/js/howto-motion.js" defer></script>
 </body>

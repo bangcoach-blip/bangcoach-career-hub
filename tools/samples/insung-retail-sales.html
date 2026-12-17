@@ -561,7 +561,7 @@ function home() {
     ['AI가 JSON 말고 글로만 답해요', '“JSON 코드블록으로 다시 출력해줘”라고 요청하세요. 코드블록의 복사 버튼으로 전체를 복사하면 됩니다.'],
     ['붙여넣기에서 ‘읽을 수 없습니다’가 나와요', 'JSON이 중간에 끊긴 경우가 많습니다. AI에게 “이어서”라고 말한 뒤 이어진 부분까지 합쳐 붙이거나, “JSON을 처음부터 다시 출력해줘”라고 요청하세요.'],
     ['다른 영역은 새 채팅에서 만들어도 되나요?', '처음 쓰던 채팅에서 “회사관련 만들어줘”라고 하면 서류 정보가 이어집니다. 새 채팅이라면 프롬프트를 다시 붙여넣고 시작하세요.'],
-    ['말로 입력은 어디서 되나요?', '크롬·엣지에서 마이크를 허용하면 됩니다. 말한 내용이 글로 들어가고 타이머가 함께 돌아갑니다.'],
+    ['말로 답하기는 어디서 되나요?', '크롬·엣지에서 마이크를 허용하면 됩니다. 말한 내용이 글로 들어가고 타이머가 함께 돌아갑니다.'],
     ['내 답변은 어디에 저장되나요? (꼭 읽어 주세요)', '쓰는 즉시 지금 쓰는 컴퓨터의 이 브라우저에 자동 저장됩니다. 새로고침하거나 창을 닫았다 다시 열어도, 탭을 두 개 열어도 그대로 남습니다. 다만 다른 컴퓨터·다른 브라우저(크롬↔엣지)·휴대폰에서는 보이지 않고, 시크릿 창은 창을 닫으면 지워지며, 브라우저의 방문 기록·쿠키를 지우면 사라집니다. 수업이 끝나면 리포트의 다운로드(MD/Word/PDF)로 꼭 파일을 남겨 두세요.']
   ].map(([q, a]) => '<details><summary>' + q + '</summary><p class="note">' + a + '</p></details>').join('') + '<details class="pv" data-noexport><summary>프롬프트 전문 보기 (' + PROMPT.length.toLocaleString() + '자)</summary><pre>' + esc(PROMPT) + '</pre></details></div>';
   $('#app').innerHTML = h;
@@ -582,7 +582,7 @@ function qpage(id) {
   if (q.outline && q.outline.length) h += '<div class="card"><h3><span class="n">3</span>답변 방향</h3><div class="ol">' + q.outline.map(o => '<div><div><b>' + esc(o.label) + '</b><span>' + esc(o.frame) + '</span><i>' + esc(o.hint) + '</i></div></div>').join('') + '</div>' + (q.trap ? '<div class="box trap">⚠️ <b>함정</b> ' + esc(q.trap) + '</div>' : '') + (q.act ? '<div class="box act">🎭 <b>비언어·상황 대응</b> ' + esc(q.act) + '</div>' : '') + '</div>';
   h += '<div class="card"><h3><span class="n">4</span>' + (q.best ? '내 경험 맞춤 베스트 답변' : '내 답변') + '</h3><p class="note" style="margin:-4px 0 10px">' + (q.exp ? '활용 경험 <b>' + esc(q.exp) + '</b> · ' : '') + '소리 내어 읽으며 내 말투로 고치세요. 고친 내용이 내 답변으로 저장됩니다. [예: …]는 내 사실로 바꾸세요.</p>' +
     '<textarea id="ta" placeholder="여기에 쓰거나 🎙 버튼으로 말해 보세요">' + esc(fin(q)) + '</textarea>' +
-    '<div class="tools"><span id="cc"></span><span class="sp"></span><span class="timer" id="tm">' + fmt(tsec) + '</span><button class="btn s" id="tmb" data-act="tm">⏱ 타이머</button><button class="btn s" data-act="tz" title="타이머 초기화">↺</button><button class="btn s" id="recb" data-act="rec">🎙 말로 입력</button><select id="rm" style="font:inherit;font-size:12.5px;border:1px solid #cbd5e1;border-radius:8px;padding:4px 6px"><option value="o">덮어쓰기</option><option value="a">이어쓰기</option></select></div>' +
+    '<div class="tools"><span id="cc"></span><span class="sp"></span><span class="timer" id="tm">' + fmt(tsec) + '</span><button class="btn s" id="tmb" data-act="tm">⏱ 타이머</button><button class="btn s" data-act="tz" title="타이머 초기화">↺</button><button class="btn s" id="recb" data-act="rec">🎙 말로 답하기</button><select id="rm" style="font:inherit;font-size:12.5px;border:1px solid #cbd5e1;border-radius:8px;padding:4px 6px"><option value="o">덮어쓰기</option><option value="a">이어쓰기</option></select></div>' +
     '<div class="chk" id="chk"></div><div class="tools"><button class="btn s" data-act="rst">원본으로 되돌리기</button><span class="sp"></span><button class="btn p" data-act="ok">' + (st().ok[id] ? '✓ 확정됨' : '이 답변으로 확정') + '</button></div></div>';
   if (q.tails && q.tails.length) h += '<div class="card"><h3><span class="n">5</span>꼬리질문에 답해 보기</h3><p class="note" style="margin:-4px 0 12px">면접관이 내 답변을 듣고 바로 이어서 묻는 질문입니다. 먼저 답을 쓰고 방향을 확인하세요.</p>' + q.tails.map((t, j) => { const kk = id + '|' + j; return '<div class="tq"><span class="tag">' + esc(t.type || '꼬리') + '</span><div class="q">' + esc(t.q) + '</div><textarea data-tl="' + kk + 'a" placeholder="내 답변">' + esc(st().tl[kk + 'a'] || '') + '</textarea>' + (t.a ? '<details><summary>답변 방향 보기</summary><div class="dir">' + esc(t.a) + '</div></details>' : '') + (t.q2 ? '<div class="re"><span class="tag g">이어서</span><div class="q">' + esc(t.q2) + '</div><textarea data-tl="' + kk + 'b" placeholder="내 답변">' + esc(st().tl[kk + 'b'] || '') + '</textarea><details><summary>답변 방향 보기</summary><div class="dir">' + esc(t.a2) + '</div></details></div>' : '') + '</div>'; }).join('') + '</div>';
   h += '<div class="nav"><button class="btn" data-act="prev"' + (i < 1 ? ' disabled' : '') + '>← 이전 질문</button><button class="btn p" data-act="next"' + (i >= A.length - 1 ? ' disabled' : '') + '>다음 질문 →</button></div>';
@@ -598,7 +598,7 @@ function chk() {
 function tmStart() { if (tint) return; tint = setInterval(() => { tsec++; const e = $('#tm'); if (e) e.textContent = fmt(tsec); if (tsec % 5 === 0) { const id = curId(); if (id) { st().sec[id] = tsec; saveST(); } } }, 1000); const b = $('#tmb'); if (b) b.textContent = '⏸ 멈춤'; }
 function tmStop() { clearInterval(tint); tint = null; const id = curId(); if (id) { st().sec[id] = tsec; saveST(); } const b = $('#tmb'); if (b) b.textContent = '⏱ 타이머'; }
 function recToggle() {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return toast('말로 입력은 크롬·엣지에서 쓸 수 있어요');
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return toast('말로 답하기는 크롬·엣지에서 쓸 수 있어요');
   if (recOn) { recOn = false; rec && rec.stop(); return; }
   const ta = $('#ta'), q = findQ(curId());
   if ($('#rm').value === 'o') { if (ta.value && ta.value !== (q.best || '') && !confirm('지금 쓴 내용을 지우고 말하는 내용으로 바꿀까요? (원본으로 되돌릴 수 있어요)')) return; ta.value = ''; }
@@ -606,7 +606,7 @@ function recToggle() {
   const go = () => { rec = new SR(); rec.lang = 'ko-KR'; rec.continuous = true; rec.interimResults = true;
     rec.onresult = e => { let s = ''; for (let i = 0; i < e.results.length; i++) s += e.results[i][0].transcript; ta.value = base + (base && !/\s$/.test(base) ? ' ' : '') + s; ta.dispatchEvent(new Event('input', { bubbles: true })); };
     rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { recOn = false; toast('마이크 권한을 허용해 주세요'); } };
-    rec.onend = () => { if (recOn) { base = ta.value; try { go(); } catch (e) { recOn = false; } } else { tmStop(); const r = $('#recb'); if (r) { r.textContent = '🎙 말로 입력'; r.classList.remove('rec'); } } };
+    rec.onend = () => { if (recOn) { base = ta.value; try { go(); } catch (e) { recOn = false; } } else { tmStop(); const r = $('#recb'); if (r) { r.textContent = '🎙 말로 답하기'; r.classList.remove('rec'); } } };
     rec.start(); };
   go();
 }

@@ -47,7 +47,7 @@
     if (LIST) return Promise.resolve(LIST);
     return fetch('/api/items?type=' + encodeURIComponent('기업면접'), { cache: 'no-store' }).then(function (r) { return r.json(); })
       .then(function (j) { LIST = (j.items || []); return LIST; })
-      .catch(function () { LIST = []; ERR = '기업 면접 정보를 불러오지 못했습니다.'; return LIST; });
+      .catch(function () { LIST = []; ERR = '기업 면접 정보를 불러오지 못했어요.'; return LIST; });
   }
   function loadDet(id) {
     if (DET[id]) return Promise.resolve(DET[id]);
@@ -85,7 +85,7 @@
     }).filter(Boolean);
     return (flow.length ? '<div class="flow">' + flow.map(function (r) { return '<div><span>' + esc(r[0]) + '</span>' + esc(r[1]) + '</div>'; }).join('') + '</div>' : '') +
       '<h4>' + esc(ME.name) + ' 기출질문 ' + qs.length + '개</h4>' +
-      (qs.length ? '<ol>' + qs.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>' : '<p class="empty">이 기업은 ' + esc(ME.name) + ' 기출질문이 아직 없습니다.</p>') +
+      (qs.length ? '<ol>' + qs.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>' : '<p class="empty">이 기업은 ' + esc(ME.name) + ' 기출질문이 아직 없어요.</p>') +
       (tips.length ? '<details><summary>' + esc(c.title) + ' 면접 준비 전략</summary>' + tips.map(function (s) { return '<div class="tip"><b>' + esc(s.title) + '</b>' + s.tip + '</div>'; }).join('') + '</details>' : '') +
       (files.length ? '<div class="files">' + files.map(function (f) { return '<a href="' + esc(f.href) + '" target="_blank" rel="noopener">📄 ' + esc(f.name) + '</a>'; }).join('') + '</div>' : '') +
       (others.length ? '<div class="other">' + others.join('') + '</div>' : '');
@@ -93,7 +93,7 @@
   function card(id, inner) {
     var on = get(ON) !== '0';
     return '<div class="bci" data-bci-card><h3>기업별 면접 정보</h3>' +
-      '<p class="s">지원 기업을 고르면 면접 전형, ' + esc(ME.name) + ' 기출질문, 준비 전략을 보여 주고 프롬프트에 같이 붙입니다.</p>' +
+      '<p class="s">지원 기업을 고르면 면접 전형, ' + esc(ME.name) + ' 기출질문, 준비 전략을 보여 주고 프롬프트에 같이 붙여요.</p>' +
       '<div class="row"><select data-bci="cur" aria-label="면접 볼 기업"><option value="">기업 선택 (' + LIST.length + '곳)</option>' +
       LIST.map(function (c) { return '<option value="' + esc(c.id) + '"' + (c.id === id ? ' selected' : '') + '>' + esc(c.title + (c.category ? ' · ' + c.category : '')) + '</option>'; }).join('') + '</select>' +
       (id ? '<label><input type="checkbox" data-bci="on"' + (on ? ' checked' : '') + '> 프롬프트에 기출질문·전략 붙이기</label>' : '') + '</div>' +
@@ -111,7 +111,7 @@
   function fill(id) {
     var c = LIST.filter(function (x) { return x.id === id; })[0], b = document.querySelector('[data-bci-body]'); if (!c || !b) return;
     loadDet(id).then(function (info) { var bb = document.querySelector('[data-bci-body]'); if (bb) bb.innerHTML = body(info, c); })
-      .catch(function (e) { var bb = document.querySelector('[data-bci-body]'); if (bb) bb.innerHTML = '<p class="empty">' + (e.message === 'locked' ? '코드가 필요한 자료입니다. 사이트에서 코드를 입력한 뒤 다시 열어 주세요.' : '면접 정보를 불러오지 못했습니다.') + '</p>'; });
+      .catch(function (e) { var bb = document.querySelector('[data-bci-body]'); if (bb) bb.innerHTML = '<p class="empty">' + (e.message === 'locked' ? '코드가 필요한 자료예요. 사이트에서 코드를 입력한 뒤 다시 열어 주세요.' : '면접 정보를 불러오지 못했어요.') + '</p>'; });
   }
   function redraw() { var c = document.querySelector('[data-bci-card]'); if (c) c.remove(); draw(); }
 

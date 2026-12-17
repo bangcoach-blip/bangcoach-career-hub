@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>경험면접 연습 솔루션 | 역량별 질문 준비 · 방코치</title>
-<meta name="description" content="경험을 바탕으로 역량별 경험면접 질문에 답하는 연습을 하는 취업 준비 솔루션입니다.">
+<meta name="description" content="경험을 바탕으로 역량별 경험면접 질문에 답하는 연습을 하는 취업 준비 솔루션이에요.">
 <link rel="canonical" href="https://bangcoach-ai-career-site.vercel.app/tools/experience-interview.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="경험면접 연습 솔루션 | 역량별 질문 준비 · 방코치">
-<meta property="og:description" content="경험을 바탕으로 역량별 경험면접 질문에 답하는 연습을 하는 취업 준비 솔루션입니다.">
+<meta property="og:description" content="경험을 바탕으로 역량별 경험면접 질문에 답하는 연습을 하는 취업 준비 솔루션이에요.">
 <meta property="og:url" content="https://bangcoach-ai-career-site.vercel.app/tools/experience-interview.html">
 <meta property="og:image" content="https://bangcoach-ai-career-site.vercel.app/img/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
@@ -188,12 +188,12 @@ dialog::backdrop{background:rgba(17,17,17,.5)}
 <div class="dock" id="dock" hidden><a class="btn s" href="#">← 처음</a><span id="dlHost"></span></div>
 <dialog id="dlg"><div class="dlg">
   <h3>AI 답변 붙여넣기</h3>
-  <p class="note">AI 답변의 코드블록 오른쪽 위 복사 버튼으로 전체를 복사해 붙여넣으세요. 질문 목록, 질문 상세, 평가 모두 여기에 넣으면 됩니다.</p>
+  <p class="note">AI 답변의 코드블록 오른쪽 위 복사 버튼으로 전체를 복사해 붙여넣으세요. 질문 목록, 질문 상세, 평가 모두 여기에 넣으면 돼요.</p>
   <textarea id="ta2" spellcheck="false" placeholder='{"kind": "exp-set", ...}'></textarea>
   <div class="row"><span class="err" id="err"></span><span><button class="btn" id="dlgClose">닫기</button> <button class="btn p" id="dlgOk">불러오기</button></span></div>
 </div></dialog>
 <div class="toast" id="toast"></div>
-<script>/* 방코치 다운로드 모듈 — 화면의 결과물을 Markdown(.md) / Word(.doc) / PDF(.pdf)로 내려받습니다.
+<script>/* 방코치 다운로드 모듈 — 화면의 결과물을 Markdown(.md) / Word(.doc) / PDF(.pdf)로 내려받아요.
    사용: BCExport.mount({ host: '.tools', target: '#app', name: () => '파일이름', title: () => '문서 제목', exclude: '.top,#work' })
    - host: 버튼을 넣을 자리(없으면 화면 오른쪽 아래에 떠 있는 버튼)
    - target: 내려받을 영역
@@ -242,7 +242,7 @@ dialog::backdrop{background:rgba(17,17,17,.5)}
   /* 내려받을 복사본: 입력값은 글자로 바꾸고, 버튼·숨김 요소는 뺀다 */
   function prepare(o) {
     var src = val(o.target); if (typeof src === 'string') src = document.querySelector(src);
-    if (!src) throw new Error('내려받을 내용을 찾지 못했습니다.');
+    if (!src) throw new Error('내려받을 내용을 찾지 못했어요.');
     var c = src.cloneNode(true);
     var sa = src.querySelectorAll('textarea,input,select'), ca = c.querySelectorAll('textarea,input,select');
     for (var i = 0; i < ca.length; i++) {
@@ -385,7 +385,7 @@ dialog::backdrop{background:rgba(17,17,17,.5)}
     box.style.cssText = 'position:absolute;left:0;top:0;width:' + W + 'px;background:#fff;z-index:-1;pointer-events:none';
     box.appendChild(c); document.body.appendChild(box);
     var sx = window.scrollX, sy = window.scrollY;
-    busy(true, 'PDF를 만드는 중입니다… (내용이 길면 10초 정도 걸려요)');
+    busy(true, 'PDF를 만드는 중이에요… (내용이 길면 10초 정도 걸려요)');
     var avoid = ['tr', 'h1', 'h2', 'h3', 'h4', 'li', 'p', 'img', 'figure', 'blockquote', '.bcx-answer', '.bcx-avoid'].concat(o.avoid || []).join(',');
     return loadPdfLib().then(function () {
       return (document.fonts && document.fonts.ready) || null;
@@ -399,7 +399,7 @@ dialog::backdrop{background:rgba(17,17,17,.5)}
       function step() {
         if (p >= cuts.length - 1) return;
         var from = cuts[p], last = Math.min(p + PER, cuts.length - 1), to = cuts[last];
-        busy(true, 'PDF를 만드는 중입니다… (' + Math.min(last, cuts.length - 1) + ' / ' + (cuts.length - 1) + '쪽)');
+        busy(true, 'PDF를 만드는 중이에요… (' + Math.min(last, cuts.length - 1) + ' / ' + (cuts.length - 1) + '쪽)');
         return window.html2canvas(c, {
           scale: scale, useCORS: true, backgroundColor: '#ffffff', logging: false,
           x: ox, y: oy + from, width: W, height: to - from,
@@ -419,7 +419,7 @@ dialog::backdrop{background:rgba(17,17,17,.5)}
       return Promise.resolve(step()).then(function () { pdf.save(name + '.pdf'); });
     }).catch(function (e) {
       if (window.console) console.error(e);
-      alert('PDF 파일을 바로 만들지 못해 인쇄 창을 엽니다. 대상(프린터)에서 ‘PDF로 저장’을 고르세요.');
+      alert('PDF 파일을 바로 만들지 못해 인쇄 창을 열어요. 대상(프린터)에서 ‘PDF로 저장’을 고르세요.');
       window.print();
     }).then(function () { window.scrollTo(sx, sy); busy(false); box.remove(); });
   }
@@ -479,11 +479,11 @@ async function copyText(t) {
   const a = document.createElement('textarea'); a.style.cssText = 'position:fixed;opacity:0'; a.value = t; document.body.append(a); a.select();
   let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); return ok;
 }
-async function copy(t, m) { if (await copyText(t)) toast(m || '복사했습니다'); else { $('#ta2').value = t; $('#err').textContent = '자동 복사가 막혀 있습니다. 위 내용을 직접 복사(Ctrl+A, Ctrl+C)해 주세요.'; dlg.showModal(); } }
+async function copy(t, m) { if (await copyText(t)) toast(m || '복사했어요'); else { $('#ta2').value = t; $('#err').textContent = '자동 복사가 막혀 있어요. 위 내용을 직접 복사(Ctrl+A, Ctrl+C)해 주세요.'; dlg.showModal(); } }
 function parseLoose(t) {
   t = String(t || '').trim(); const f = String.fromCharCode(96).repeat(3);
   if (t.includes(f)) { const p = t.split(f); t = p.find(x => x.includes('{')) || t; t = t.replace(/^json/i, ''); }
-  const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b <= a) throw new Error('JSON을 찾지 못했습니다.');
+  const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b <= a) throw new Error('결과 코드를 찾지 못했어요.');
   return JSON.parse(t.slice(a, b + 1));
 }
 
@@ -534,7 +534,7 @@ function normIn(d) {
   if (Array.isArray(d)) d = d.some(x => x && x.questions) ? d.find(x => x.questions) : { answers: d };
   let k = String(d.kind || '').toLowerCase().replace(/[_\s]/g, '-');
   if (!KINDS.includes(k)) k = d.questions ? 'exp-set' : Array.isArray(d.answers) ? 'exp-answer-set' : (d.scores || d.evaluation || /eval|평가/.test(k)) ? 'exp-eval' : (d.whys || d.best || d.followups || /answer|상세/.test(k)) ? 'exp-answer' : '';
-  if (!k) throw new Error('질문 목록·상세·평가 중 어떤 JSON인지 알 수 없습니다. AI 답변의 코드블록 전체를 복사했는지 확인해 주세요.');
+  if (!k) throw new Error('질문 목록·상세·평가 중 어떤 결과 코드인지 알 수 없어요. AI 답변의 코드블록 전체를 복사했는지 확인해 주세요.');
   d.kind = k;
   if (k === 'exp-eval') { d.scores = normScores(d.scores || d.evaluation); d.improve = [].concat(d.improve || d.improvements || []); d.revised = d.revised || d.revisedAnswer || ''; }
   if (k === 'exp-eval' || k === 'exp-answer') d.id = fixId(d.id);
@@ -555,34 +555,34 @@ $('#dlgOk').onclick = () => {
   try {
     const n = normIn(parseLoose($('#ta2').value)), d = n.d, k = n.k;
     if (k === 'exp-set') {
-      if (!Array.isArray(d.questions) || !d.questions.length) throw new Error('"questions"(질문 목록)가 없습니다.');
+      if (!Array.isArray(d.questions) || !d.questions.length) throw new Error('"questions"(질문 목록)가 없어요.');
       d.meta = d.meta || {}; d.talent = d.talent || [];
       d.questions.forEach((q, i) => { q.id = String(q.id || 'q' + (i + 1)); q.cat = [1, 2, 3, 4, 5].includes(Number(q.cat)) ? Number(q.cat) : 3; q.q = String(q.q || '').trim(); });
-      d.questions = d.questions.filter(q => q.q); if (!d.questions.length) throw new Error('질문 내용이 모두 비어 있습니다.');
+      d.questions = d.questions.filter(q => q.q); if (!d.questions.length) throw new Error('질문 내용이 모두 비어 있어요.');
       const same = SRC === 'user' && D && [D.set.meta.company, D.set.meta.job].join('|') === [d.meta.company, d.meta.job].join('|');
       if (same && D.set.questions.length && d.questions.every(q => !D.set.questions.some(o => o.id === q.id))) { d.questions = D.set.questions.concat(d.questions); }
       setData({ set: d, details: same ? D.details : {}, evals: same ? D.evals : {} }, 'user');
-      dlg.close(); toast('질문 ' + d.questions.length + '개를 불러왔습니다'); nav('');
+      dlg.close(); toast('질문 ' + d.questions.length + '개를 불러왔어요'); nav('');
     } else if (k === 'exp-answer-set') {
       if (SRC.startsWith('sample:') || !D) throw new Error('먼저 질문 목록(exp-set)을 붙여넣어 주세요.');
-      const arr = Array.isArray(d.answers) ? d.answers : []; if (!arr.length) throw new Error('"answers"가 비어 있습니다.');
+      const arr = Array.isArray(d.answers) ? d.answers : []; if (!arr.length) throw new Error('"answers"가 비어 있어요.');
       let ok = 0, miss = [];
       arr.forEach(a => { try { applyAns(a); ok++; } catch (e) { miss.push(String(a && a.id)); } });
-      if (!ok) throw new Error('목록에 있는 질문 id가 없습니다. 같은 채팅의 질문 목록을 사용했는지 확인해 주세요.');
+      if (!ok) throw new Error('목록에 있는 질문 id가 없어요. 같은 채팅의 질문 목록을 사용했는지 확인해 주세요.');
       const holes = arr.filter(x => x && D.details[String(x.id)] && missAns(D.details[String(x.id)]).length).length;
-      saveD(); dlg.close(); toast('상세 ' + ok + '개를 불러왔습니다' + (miss.length ? ' (건너뜀: ' + miss.join(', ') + ')' : '') + (holes ? ' · 빈 칸 있는 질문 ' + holes + '개' : '')); nav('');
+      saveD(); dlg.close(); toast('상세 ' + ok + '개를 불러왔어요' + (miss.length ? ' (건너뜀: ' + miss.join(', ') + ')' : '') + (holes ? ' · 빈 칸 있는 질문 ' + holes + '개' : '')); nav('');
     } else if (k === 'exp-answer' || k === 'exp-eval') {
       if (SRC.startsWith('sample:') || !D) throw new Error('먼저 질문 목록(exp-set)을 붙여넣어 주세요.');
-      if (!d.id || !QF(String(d.id))) throw new Error('질문 id(' + d.id + ')가 목록에 없습니다. 같은 채팅의 질문 목록을 사용했는지 확인해 주세요.');
+      if (!d.id || !QF(String(d.id))) throw new Error('질문 id(' + d.id + ')가 목록에 없어요. 같은 채팅의 질문 목록을 사용했는지 확인해 주세요.');
       const id = String(d.id);
-      if (k === 'exp-eval') { if (!EVK.some(x => d.scores[x])) throw new Error('평가 점수(설득력·진정성·구체성·조직적합성)를 찾지 못했습니다.'); D.evals[id] = fixEvalLoad(d); } else applyAns(d);
-      saveD(); dlg.close(); toast(k === 'exp-eval' ? '평가를 불러왔습니다' : (missAns(D.details[id]).length ? '상세를 불러왔습니다 · 빈 칸이 있어 다시 요청할 수 있습니다' : '상세를 불러왔습니다')); nav('q:' + id);
-    } else throw new Error('kind가 exp-set / exp-answer / exp-eval 이어야 합니다.');
+      if (k === 'exp-eval') { if (!EVK.some(x => d.scores[x])) throw new Error('평가 점수(설득력·진정성·구체성·조직적합성)를 찾지 못했어요.'); D.evals[id] = fixEvalLoad(d); } else applyAns(d);
+      saveD(); dlg.close(); toast(k === 'exp-eval' ? '평가를 불러왔어요' : (missAns(D.details[id]).length ? '상세를 불러왔어요 · 빈 칸이 있어 다시 요청할 수 있어요' : '상세를 불러왔어요')); nav('q:' + id);
+    } else throw new Error('kind가 exp-set / exp-answer / exp-eval 이어야 해요.');
   } catch (e) { $('#err').textContent = SB.pasteErr(e); }
 };
 
 /* ---------- 요청문 ---------- */
-const TPL = ['[내 정보 입력 양식] 아래 내용을 채워서 경험면접 프롬프트를 붙여넣은 새 채팅에 보내세요.','','1) 지원 기업 / 직무:','','2) 내 경험 정리 (아는 만큼 한 줄씩: 언제 / 무엇을 / 내 역할 / 결과·숫자)','- ','- ','- ','','3) 이력서·자기소개서 (붙여넣거나 첨부. 없으면 없음)','','4) 기업 인재상·핵심가치 (모르면 비워도 됩니다)',''].join(String.fromCharCode(10));
+const TPL = ['[내 정보 입력 양식] 아래 내용을 채워서 경험면접 프롬프트를 붙여넣은 새 채팅에 보내세요.','','1) 지원 기업 / 직무:','','2) 내 경험 정리 (아는 만큼 한 줄씩: 언제 / 무엇을 / 내 역할 / 결과·숫자)','- ','- ','- ','','3) 이력서·자기소개서 (붙여넣거나 첨부. 없으면 없음)','','4) 기업 인재상·핵심가치 (모르면 비워도 돼요)',''].join(String.fromCharCode(10));
 const reqDetail = q => '[질문 상세] ' + q.id + '번 질문의 exp-answer JSON을 만들어줘. 질문: ' + q.q + (M().resume ? ' (이력서 기반 My Answer 포함, guide는 null)' : ' (이력서가 없으므로 my는 null, guide 포함)');
 const reqBatch = qs => '[질문 상세 여러 개] 아래 ' + qs.length + '개 질문의 exp-answer를 answers 배열에 담은 exp-answer-set JSON 하나로 만들어줘. 각 항목의 id를 지켜 줘.' + (M().resume ? ' (이력서 기반 My Answer 포함, guide는 null)' : ' (이력서가 없으므로 my는 null, guide 포함)') + String.fromCharCode(10) + qs.map(q => q.id + '번 ' + q.q).join(String.fromCharCode(10));
 const reqFollow = q => '[꼬리질문] ' + q.id + '번 질문의 꼬리질문 3개를 앞 답변의 표현을 인용해 followups만 담은 exp-answer JSON으로 새로 만들어줘. 질문: ' + q.q;
@@ -594,11 +594,11 @@ function mountDL(name, title) { if (DL) { DL.remove(); DL = null; } if (!name ||
 function home() {
   $('#dock').hidden = true; mountDL(null);
   const own = jget('exp1:data', null);
-  $('#app').innerHTML = '<section class="hero"><div class="eyebrow">방코치 경험면접</div><h1>내 경험으로 준비하는<br>경험역량면접</h1><p>내 AI가 기업·직무에 맞는 경험질문을 카테고리별로 만들고, 질문마다 면접관 의도(5Whys)와 SPARK 답변을 JSON으로 정리합니다. 이 페이지에서 질문을 고르고, 내 답변을 쓰고, 평가와 꼬리질문까지 연습합니다.</p>' +
+  $('#app').innerHTML = '<section class="hero"><div class="eyebrow">방코치 경험면접</div><h1>내 경험으로 준비하는<br>경험역량면접</h1><p>내 AI가 기업·직무에 맞는 경험질문을 카테고리별로 만들고, 질문마다 면접관 의도(5Whys)와 SPARK 답변을 결과 코드로 정리해요. 이 페이지에서 질문을 고르고, 내 답변을 쓰고, 평가와 꼬리질문까지 연습해요.</p>' +
     '<div class="acts"><button class="btn big w" data-act="prompt">① 프롬프트 복사</button><button class="btn big g" data-act="tpl">② 내 정보 입력 양식 복사</button><button class="btn big g" data-act="paste">③ AI 답변 붙여넣기</button>' + (own ? '<button class="btn big g" data-act="mine">내 질문 열기</button>' : '') + '</div>' +
     '<div class="smp"><span>샘플로 먼저 보기</span>' + Object.entries(SAMPLES).map(([k, s]) => '<button type="button" data-act="sample" data-k="' + k + '">' + esc(s.name) + '</button>').join('') + '</div>' +
-    '<div class="flow"><div><b>STEP 1</b>프롬프트를 내 AI 새 채팅에 붙여넣기</div><div><b>STEP 2</b>내 경험 정리·이력서·자소서를 먼저 알려 주고 질문 목록 JSON 받기</div><div><b>STEP 3</b>JSON을 여기에 붙여넣고 질문 고르기</div><div><b>STEP 4</b>상세 요청문을 AI에 보내 5Whys·SPARK 받기</div></div></section>' +
-    '<div class="card"><h3>이 페이지에서 할 수 있는 것</h3><div class="feat"><div><b>5가지 카테고리 질문</b>인재상, 직무, 보편 경험, 감정·정서, 이력서 심층 탐색. 긍정형·부정형 쌍으로 만들어집니다.</div><div><b>5Whys 의도 분석</b>면접관이 왜 묻는지 꼬리를 물어 파고들고, 흔한 함정까지 짚어 줍니다.</div><div><b>SPARK 답변</b>두괄식 베스트 답변과 내 이력서 기반 답변. 이력서가 없으면 작성 가이드라인으로 대신합니다.</div><div><b>말하기 연습 · 면접관 모드</b>타이머를 켜고 말로 답하면 글자로 적어 줍니다. 면접관 목소리로 질문과 꼬리질문을 이어서 들으며 실전처럼 연습합니다.</div></div></div>';
+    '<div class="flow"><div><b>STEP 1</b>프롬프트를 내 AI 새 채팅에 붙여넣기</div><div><b>STEP 2</b>내 경험 정리·이력서·자소서를 먼저 알려 주고 질문 목록 결과 코드 받기</div><div><b>STEP 3</b>결과 코드를 여기에 붙여넣고 질문 고르기</div><div><b>STEP 4</b>상세 요청문을 AI에 보내 5Whys·SPARK 받기</div></div></section>' +
+    '<div class="card"><h3>이 페이지에서 할 수 있는 것</h3><div class="feat"><div><b>5가지 카테고리 질문</b>인재상, 직무, 보편 경험, 감정·정서, 이력서 심층 탐색. 긍정형·부정형 쌍으로 만들어져요.</div><div><b>5WHY 의도 분석</b>면접관이 왜 묻는지 꼬리를 물어 파고들고, 흔한 함정까지 짚어 줘요.</div><div><b>SPARK 답변</b>두괄식 베스트 답변과 내 이력서 기반 답변. 이력서가 없으면 작성 가이드라인으로 대신해요.</div><div><b>말하기 연습 · 면접관 모드</b>타이머를 켜고 말로 답하면 글자로 적어 줘요. 면접관 목소리로 질문과 꼬리질문을 이어서 들으며 실전처럼 연습해요.</div></div></div>';
   $('#app').insertAdjacentHTML('beforeend', SB.saveCard() + SB.helpCard('exp', PROMPT));
 }
 function qStatus(id) { return D.evals[id] ? '평가 완료' : D.details[id] ? (missAns(D.details[id]).length ? '빈 칸 있음' : '상세 있음') : '상세 요청 전'; }
@@ -610,7 +610,7 @@ function list() {
   $('#dock').hidden = false; mountDL([m.company, m.job].filter(Boolean).join('_') || '내것', '경험면접 질문 · ' + [m.company, m.job].filter(Boolean).join(' · '));
   const nd = Object.keys(D.details).length, ne = Object.keys(D.evals).length;
   let h = '';
-  if (isS) h += '<div class="banner noprint"><span>샘플을 보고 있습니다. 실제 연습은 내 AI로 만든 JSON을 붙여넣으세요.</span>' + (own ? '<button class="btn s" data-act="mine">내 질문으로 돌아가기</button>' : '') + '</div>';
+  if (isS) h += '<div class="banner noprint"><span>샘플을 보고 있어요. 실제 연습은 내 AI가 준 결과 코드를 붙여넣으세요.</span>' + (own ? '<button class="btn s" data-act="mine">내 질문으로 돌아가기</button>' : '') + '</div>';
   h += '<div class="card"><div class="eyebrow">경험면접 질문</div><h2>' + esc([m.company, m.job].filter(Boolean).join(' · ') || '내 질문') + '</h2>' +
     '<div class="info" style="margin-top:8px">' + (m.company ? '<span>기업 <b>' + esc(m.company) + '</b></span>' : '') + '<span>직무 <b>' + esc(m.job || '—') + '</b></span><span>유형 <b>' + esc(m.type || '일반') + '</b></span><span>이력서 <b>' + (m.resume ? '있음' : '없음 (가이드라인 모드)') + '</b></span><span>기출 확인 <b>' + esc(m.searched || '미확인') + '</b></span></div>' +
     (s.note ? '<p class="note" style="margin:8px 0 0">' + esc(s.note) + '</p>' : '') +
@@ -620,16 +620,16 @@ function list() {
   if ((s.talent || []).length) h += '<div class="card"><h3>기업 인재상 요약</h3><ul style="margin:0;padding-left:18px">' + s.talent.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>';
   const need = [1, 2, 3, 4].concat(m.resume ? [5] : []), lack = need.filter(c => !QS().some(q => q.cat === c));
   if (lack.length && !isS) h += '<div class="banner noprint"><span>질문이 없는 영역: <b>' + esc(lack.map(c => CATS[c][1]).join(', ')) + '</b></span><button class="btn s p" data-act="addcat" data-t="' + esc('[추가 질문] 아래 영역의 질문을 3개씩 더 만들어 exp-set JSON으로 줘. id는 지금 목록 다음 번호부터 이어서 쓰고, 모든 값을 비우지 마. 영역: ' + lack.map(c => c + '번 ' + CATS[c][1]).join(', ')) + '">빠진 영역 질문 요청문 복사</button></div>';
-  if (!(s.talent || []).filter(filled).length && !isS) h += '<p class="note noprint">인재상 요약이 비어 있습니다. 질문 목록을 다시 받을 때 "인재상 요약도 채워줘"라고 덧붙여 보세요.</p>';
+  if (!(s.talent || []).filter(filled).length && !isS) h += '<p class="note noprint">인재상 요약이 비어 있어요. 질문 목록을 다시 받을 때 "인재상 요약도 채워줘"라고 덧붙여 보세요.</p>';
   [1, 2, 3, 4, 5].forEach(c => {
     const qs = QS().filter(q => q.cat === c); if (!qs.length) return;
     const todo = qs.filter(q => !D.details[q.id]).slice(0, 5);
     h += '<div class="cat">' + CATS[c][0] + ' ' + CATS[c][1] + ' <small>' + qs.length + '문항</small><span class="sp"></span>' + (todo.length && !isS ? '<button class="btn s noprint" data-act="batch" data-ids="' + esc(todo.map(q => q.id).join(',')) + '">상세 ' + todo.length + '개 한 번에 요청</button>' : '') + '</div>' + qs.map(q => '<button class="qrow ' + (D.details[q.id] ? 'done' : '') + '" data-act="open" data-id="' + esc(q.id) + '"><span class="qn">' + esc(q.id.replace(/^q/i, '')) + '</span><span class="qt">' + tags(q) + esc(q.q) + '</span><span class="qs">' + qStatus(q.id) + '</span></button>').join('');
   });
-  h += '<p class="note" style="margin-top:14px">총 ' + QS().length + '개 질문을 준비했습니다. 더 보강하고 싶은 영역이 있으면 위의 "AI에게 추가 요청"을 사용하세요.</p>';
+  h += '<p class="note" style="margin-top:14px">총 ' + QS().length + '개 질문을 준비했어요. 더 보강하고 싶은 영역이 있으면 위의 "AI에게 추가 요청"을 사용하세요.</p>';
   $('#app').innerHTML = h;
 }
-const EMPTY = '<span class="muted">(AI가 비워 둔 칸입니다. 위의 "빈 칸 채우기 요청문"으로 다시 받으세요)</span>';
+const EMPTY = '<span class="muted">(AI가 비워 둔 칸이에요. 위의 "빈 칸 채우기 요청문"으로 다시 받으세요)</span>';
 const filled = v => String(v == null ? '' : v).trim().length > 0;
 function spark(o) {
   o = o || {};
@@ -639,7 +639,7 @@ const sparkText = o => o ? [o.one].concat(SP.map(([k]) => o[k])).filter(filled).
 function missAns(d) {
   if (!d) return [];
   const m = [], sp = o => !o || !filled(o.one) || SP.some(([k]) => !filled(o[k]));
-  if ((d.whys || []).filter(w => w && filled(w.w) && filled(w.a)).length < 3) m.push('5Whys');
+  if ((d.whys || []).filter(w => w && filled(w.w) && filled(w.a)).length < 3) m.push('5WHY');
   if ((d.intent || []).filter(filled).length < 3) m.push('질문 의도');
   if (!filled(d.trap)) m.push('함정 경고');
   if (sp(d.best)) m.push('Best Answer');
@@ -650,7 +650,7 @@ function missAns(d) {
   return m;
 }
 const reqFill = (q, m) => '[질문 상세] ' + q.id + '번 질문의 exp-answer JSON을 처음부터 다시 만들어줘. 지난번에 비어 있던 항목: ' + m.join(', ') + '. 모든 값을 빈 문자열 없이 채우고, whys 5개, intent 3개, check 긍정·부정 각 5개, followups 3개를 꼭 지켜줘.' + (M().resume ? ' My Answer는 이력서 기반으로 쓰고, 이력서에 없는 내용은 [확인 필요: …]로 표시해줘.' : ' 이력서가 없으므로 my는 null, guide는 모든 칸을 채워줘.') + ' 질문: ' + q.q;
-const cnt = t => { const n = String(t || '').replace(/\n/g, '').length; const c = n === 0 ? '' : n > 320 ? 'over' : n < 120 ? 'low' : 'good'; const msg = n === 0 ? '' : n > 320 ? '조금 깁니다' : n < 120 ? '조금 짧습니다' : '적정 분량입니다'; return '<span>공백 포함 <b>' + n + '</b>자</span><span>예상 <b>약 ' + Math.round(n / 5.5) + '초</b></span><span class="' + c + '">' + msg + '</span>'; };
+const cnt = t => { const n = String(t || '').replace(/\n/g, '').length; const c = n === 0 ? '' : n > 320 ? 'over' : n < 120 ? 'low' : 'good'; const msg = n === 0 ? '' : n > 320 ? '조금 길어요' : n < 120 ? '조금 짧아요' : '적정 분량이에요'; return '<span>공백 포함 <b>' + n + '</b>자</span><span>예상 <b>약 ' + Math.round(n / 5.5) + '초</b></span><span class="' + c + '">' + msg + '</span>'; };
 const practiceBar = (tid, extra) => '<div class="pbar noprint"><button class="btn s" data-act="rec" data-t="' + tid + '">🎙 말로 답하기</button>' + (extra || '') + '</div>';
 function detail(id) {
   const q = QF(id); if (!q) { nav(''); return; }
@@ -662,7 +662,7 @@ function detail(id) {
   h += '<div class="card qhead"><div class="eyebrow">' + CATS[q.cat][0] + ' ' + CATS[q.cat][1] + '</div><h2 class="qbig">Q' + esc(id.replace(/^q/i, '')) + '. ' + esc(q.q) + '</h2><div>' + tags(q) + '</div>';
   const menu = extra => '<details class="more"><summary>⋯ 연습 솔루션</summary><div class="mm"><button class="btn s" id="tmb" data-act="tm">▶ 타이머</button><button class="btn s" data-act="tz">타이머 처음부터</button><button class="btn s" data-act="rec" data-t="ta">🎙 말로 답하기</button>' + (extra || '') + '</div></details><button class="btn s rec" id="recstop" data-act="rec" data-t="ta" hidden>⏹ 말하기 끝</button>';
   if (!dt) {
-    h += '</div><div class="card"><h3>이 질문의 상세가 아직 없습니다</h3><p class="note">목록 화면의 "상세 N개 한 번에 요청"을 쓰면 영역별로 한 번에 받을 수 있습니다. 이 질문만 받으려면 아래 요청문을 처음 쓰던 AI 채팅창에 보내세요.</p><div class="nb">' + esc(reqDetail(q)) + '</div><div class="acts noprint" style="margin-top:12px"><button class="btn p" data-act="cpq" data-w="d" data-id="' + esc(id) + '">상세 요청문 복사</button><button class="btn" data-act="paste">AI 답변 붙여넣기</button></div></div>';
+    h += '</div><div class="card"><h3>이 질문의 상세가 아직 없어요</h3><p class="note">목록 화면의 "상세 N개 한 번에 요청"을 쓰면 영역별로 한 번에 받을 수 있어요. 이 질문만 받으려면 아래 요청문을 처음 쓰던 AI 채팅창에 보내세요.</p><div class="nb">' + esc(reqDetail(q)) + '</div><div class="acts noprint" style="margin-top:12px"><button class="btn p" data-act="cpq" data-w="d" data-id="' + esc(id) + '">상세 요청문 복사</button><button class="btn" data-act="paste">AI 답변 붙여넣기</button></div></div>';
     const my0 = st().ans[id] || '';
     h += '<div class="card"><h3>먼저 내 답변부터 말해 보기</h3>' + timerView() + '<textarea id="ta" data-qa="' + esc(id) + '" spellcheck="false" style="min-height:140px" placeholder="내 답변을 적거나 ⋯ 연습 솔루션의 🎙 말로 답하기를 눌러 말해 보세요">' + esc(my0) + '</textarea><div class="stats" id="cnt" style="margin:8px 0 0">' + cnt(my0) + '</div>' +
       '<div class="qact noprint">' + menu() + '<span class="sp"></span>' + nextBtn + '</div></div>';
@@ -670,12 +670,12 @@ function detail(id) {
   }
   const fus = (dt.followups || []).filter(f => f && filled(f.q)), miss = missAns(dt);
   h += '<div class="qtabs noprint" role="tablist"><button role="tab" data-tab="ans" aria-selected="true">답변</button><button role="tab" data-tab="why" aria-selected="false">해설</button><button role="tab" data-tab="tail" aria-selected="false">꼬리질문' + (fus.length ? ' <em>' + fus.length + '</em>' : '') + '</button><button role="tab" data-tab="ev" aria-selected="false">평가' + (ev ? ' <em>✓</em>' : '') + '</button></div></div>';
-  if (miss.length) h += '<div class="banner noprint"><span>AI가 비워 둔 항목이 있습니다: <b>' + esc(miss.join(', ')) + '</b></span><button class="btn s" data-act="cpq" data-w="fill" data-id="' + esc(id) + '">빈 칸 채우기 요청문 복사</button></div>';
+  if (miss.length) h += '<div class="banner noprint"><span>AI가 비워 둔 항목이 있어요: <b>' + esc(miss.join(', ')) + '</b></span><button class="btn s" data-act="cpq" data-w="fill" data-id="' + esc(id) + '">빈 칸 채우기 요청문 복사</button></div>';
   /* 답변 탭 */
   const hasMy = dt.my && sparkText(dt.my), hasBest = sparkText(dt.best);
-  h += '<div class="tp" data-tp="ans"><div class="card"><h3>' + (hasMy ? '모범 답변' : '베스트 답변') + ' <small>SPARK 순서 · 40초~1분</small></h3>';
-  if (hasMy) h += '<div class="swt noprint"><button data-sw="my" aria-pressed="true">내 경험 답변</button><button data-sw="best" aria-pressed="false">베스트 답변</button></div><div class="swp" data-swp="my">' + spark(dt.my) + '<p class="note">[ ] 표시는 이력서에 없어 추정하거나 확인이 필요한 부분입니다. 사실과 다르면 고쳐 쓰세요.</p></div><div class="swp" data-swp="best" hidden>' + spark(dt.best) + '</div>';
-  else if (dt.guide) { const g = dt.guide; h += spark(dt.best) + '<details class="gd"><summary>📝 내 경험으로 답하는 가이드</summary><p style="margin-top:8px"><b>보려는 역량</b> · ' + (filled(g.see) ? esc(g.see) : EMPTY) + '</p><div class="sp5">' + SP.map(([k, L, n]) => '<div class="l">' + L + '<i>' + n + '</i></div><p>' + (filled((g.hint || {})[L]) ? esc(g.hint[L]) : EMPTY) + '</p>').join('') + '</div>' + ((g.types || []).filter(filled).length ? '<p><b>떠올려볼 경험</b> · ' + g.types.filter(filled).map(esc).join(' / ') + '</p>' : '') + '<p class="note">' + esc(g.hintNote || '힌트 사용은 평가에 불이익이 없습니다') + '</p></details>'; }
+  h += '<div class="tp" data-tp="ans"><div class="card"><h3>' + (hasMy ? '베스트 답변' : '베스트 답변') + ' <small>SPARK 순서 · 40초~1분</small></h3>';
+  if (hasMy) h += '<div class="swt noprint"><button data-sw="my" aria-pressed="true">내 경험 답변</button><button data-sw="best" aria-pressed="false">베스트 답변</button></div><div class="swp" data-swp="my">' + spark(dt.my) + '<p class="note">[ ] 표시는 이력서에 없어 추정하거나 확인이 필요한 부분이에요. 사실과 다르면 고쳐 쓰세요.</p></div><div class="swp" data-swp="best" hidden>' + spark(dt.best) + '</div>';
+  else if (dt.guide) { const g = dt.guide; h += spark(dt.best) + '<details class="gd"><summary>📝 내 경험으로 답하는 가이드</summary><p style="margin-top:8px"><b>보려는 역량</b> · ' + (filled(g.see) ? esc(g.see) : EMPTY) + '</p><div class="sp5">' + SP.map(([k, L, n]) => '<div class="l">' + L + '<i>' + n + '</i></div><p>' + (filled((g.hint || {})[L]) ? esc(g.hint[L]) : EMPTY) + '</p>').join('') + '</div>' + ((g.types || []).filter(filled).length ? '<p><b>떠올려볼 경험</b> · ' + g.types.filter(filled).map(esc).join(' / ') + '</p>' : '') + '<p class="note">' + esc(g.hintNote || '힌트 사용은 평가에 불이익이 없어요') + '</p></details>'; }
   else h += spark(dt.best);
   h += '</div>';
   const my = st().ans[id] || '';
@@ -687,15 +687,15 @@ function detail(id) {
     '<span class="sp"></span>' + nextBtn + '</div></div></div>';
   /* 해설 탭 */
   const whys = (dt.whys || []).filter(w => w && (filled(w.w) || filled(w.a)));
-  h += '<div class="tp" data-tp="why" hidden><div class="card"><h3><span class="n">1</span>5Whys 의도 분석</h3>' + (whys.length ? '<div class="tl">' + whys.map((w, k) => '<div class="st"><b>Why ' + (k + 1) + '. ' + (filled(w.w) ? esc(w.w) : '') + '</b><span>' + (filled(w.a) ? esc(w.a) : EMPTY) + '</span></div>').join('') + '</div>' : '<p>' + EMPTY + '</p>') + '</div>' +
+  h += '<div class="tp" data-tp="why" hidden><div class="card"><h3><span class="n">1</span>5WHY 의도 분석</h3>' + (whys.length ? '<div class="tl">' + whys.map((w, k) => '<div class="st"><b>Why ' + (k + 1) + '. ' + (filled(w.w) ? esc(w.w) : '') + '</b><span>' + (filled(w.a) ? esc(w.a) : EMPTY) + '</span></div>').join('') + '</div>' : '<p>' + EMPTY + '</p>') + '</div>' +
     '<div class="card"><h3><span class="n">2</span>질문 의도와 함정</h3>' + ((dt.intent || []).filter(filled).length ? '<ul style="margin:0 0 6px;padding-left:18px;font-size:14px">' + dt.intent.filter(filled).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '<p style="margin:0">' + EMPTY + '</p>') +
     '<div class="warn" style="margin-top:8px">⚠️ 함정 경고 · ' + (filled(dt.trap) ? esc(dt.trap) : EMPTY) + '</div></div></div>';
   /* 꼬리질문 탭 */
   h += '<div class="tp" data-tp="tail" hidden><div class="card"><h3>꼬리질문</h3><p class="note" style="margin-top:-4px">🔊 듣기로 면접관 목소리를 듣고, 🎙 말로 답해 보세요.</p>' + (fus.length ? fus.map((f, k) => '<div class="tq"><div class="q">Q' + (k + 1) + '. ' + esc(f.q) + '</div>' + practiceBar('fa-' + k, '<button class="btn s" data-act="say" data-k="' + k + '">🔊 듣기</button>') + '<textarea id="fa-' + k + '" data-fa="' + esc(id + ':' + k) + '" placeholder="내 답변을 적거나 말로 답해 보세요">' + esc(st().fans[id + ':' + k] || '') + '</textarea><details><summary>답변 방향</summary><div class="dir">' + (filled(f.dir) ? esc(f.dir) : EMPTY) + '</div></details></div>').join('') : '<p>' + EMPTY + '</p>') + '<div class="acts noprint"><button class="btn s" data-act="cpq" data-w="f" data-id="' + esc(id) + '">꼬리질문 더 받기 (요청문 복사)</button></div></div></div>';
   /* 평가 탭: 스스로 점검 + AI 평가 */
   h += '<div class="tp" data-tp="ev" hidden>';
-  if (dt.check && ((dt.check.pos || []).length || (dt.check.neg || []).length)) { const c = st().chk[id] || {}; const row = (t, sg) => (dt.check[t] || []).map((x, j) => filled(x) ? '<label class="ck ' + sg + '"><input type="checkbox" data-ck="' + id + '|' + t + j + '"' + (c[t + j] ? ' checked' : '') + '><span>' + esc(x) + '</span></label>' : '').join(''); h += '<div class="card"><h3>스스로 점검 <span class="sp"></span><span class="role" id="ckn">' + ckScore(id) + '</span></h3><p class="note" style="margin-top:-4px">내 답변이 해당하는 항목에 체크하세요. 긍정 +1, 부정 -1로 계산합니다.</p><p style="margin:8px 0 4px"><b style="color:#166534">이렇게 말했다면 +1</b></p>' + row('pos', 'p') + '<p style="margin:12px 0 4px"><b style="color:#991b1b">이렇게 말했다면 -1</b></p>' + row('neg', 'n') + '</div>'; }
-  h += '<div class="card"><h3>AI 평가 받기</h3><p class="note" style="margin-top:-4px">① 요청문을 처음 프롬프트를 넣었던 AI 채팅창에 보내고, ② AI가 준 코드블록을 복사해 붙여넣으면 아래에 평가가 나옵니다.</p><div class="acts noprint"><button class="btn p" data-act="cpq" data-w="e" data-id="' + esc(id) + '">① 평가 요청문 복사</button><button class="btn" data-act="paste">② AI 답변 붙여넣기</button></div>';
+  if (dt.check && ((dt.check.pos || []).length || (dt.check.neg || []).length)) { const c = st().chk[id] || {}; const row = (t, sg) => (dt.check[t] || []).map((x, j) => filled(x) ? '<label class="ck ' + sg + '"><input type="checkbox" data-ck="' + id + '|' + t + j + '"' + (c[t + j] ? ' checked' : '') + '><span>' + esc(x) + '</span></label>' : '').join(''); h += '<div class="card"><h3>스스로 점검 <span class="sp"></span><span class="role" id="ckn">' + ckScore(id) + '</span></h3><p class="note" style="margin-top:-4px">내 답변이 해당하는 항목에 체크하세요. 긍정 +1, 부정 -1로 계산해요.</p><p style="margin:8px 0 4px"><b style="color:#166534">이렇게 말했다면 +1</b></p>' + row('pos', 'p') + '<p style="margin:12px 0 4px"><b style="color:#991b1b">이렇게 말했다면 -1</b></p>' + row('neg', 'n') + '</div>'; }
+  h += '<div class="card"><h3>AI 평가 받기</h3><p class="note" style="margin-top:-4px">① 요청문을 처음 프롬프트를 넣었던 AI 채팅창에 보내고, ② AI가 준 코드블록을 복사해 붙여넣으면 아래에 평가가 나와요.</p><div class="acts noprint"><button class="btn p" data-act="cpq" data-w="e" data-id="' + esc(id) + '">① 평가 요청문 복사</button><button class="btn" data-act="paste">② AI 답변 붙여넣기</button></div>';
   if (ev) h += '<div class="ev" style="margin-top:14px">' + EVK.map(k => { const x = (ev.scores || {})[k] || {}, n = Number(x.n) || 0; return '<div><b>' + k + '<span class="n">' + n + ' / 5</span></b><div class="bar"><i style="width:' + n * 20 + '%"></i></div>' + (filled(x.c) ? esc(x.c) : '<span class="muted">코멘트 없음</span>') + '</div>'; }).join('') + '</div>' + ((ev.improve || []).filter(filled).length ? '<div class="warn" style="margin-top:12px"><b>개선점</b><ul style="margin:6px 0 0;padding-left:18px">' + ev.improve.filter(filled).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '') + (filled(ev.revised) ? '<div class="pz"><b style="font-size:13px;color:var(--blue)">고친 답변 예시</b><p class="pr" style="margin-top:6px">' + esc(ev.revised) + '</p></div>' : '');
   h += '</div></div>';
   $('#app').innerHTML = h; mountDL(dlName, '경험면접 · ' + q.q); fillVsel(); SB.toTop();
@@ -707,12 +707,12 @@ function report() {
   const avg = k => ids.length ? (tot[k] / ids.length) : 0, ord = EVK.slice().sort((a, b) => avg(b) - avg(a));
   $('#dock').hidden = false; mountDL((m.company || m.job || '내것') + '_리포트', '경험면접 종합 리포트');
   let h = '<div class="card"><div class="acts noprint" style="margin-bottom:10px"><button class="btn s" data-act="back">← 질문 목록</button></div><div class="eyebrow">경험면접 종합 리포트</div><h2>' + esc([m.company, m.job].filter(Boolean).join(' · ') || '내 질문') + '</h2><div class="stats" style="margin-top:8px"><span>전체 질문 <b>' + QS().length + '</b>개</span><span>상세 정리 <b>' + Object.keys(D.details).length + '</b>개</span><span>평가 <b>' + ids.length + '</b>개</span></div></div>';
-  if (!ids.length) h += '<div class="card"><p class="note">아직 평가된 답변이 없습니다. 질문에서 내 답변을 쓰고 "평가 요청문"으로 받은 JSON을 붙여넣으면 항목별 평균과 보완 포인트가 나옵니다.</p></div>';
+  if (!ids.length) h += '<div class="card"><p class="note">아직 평가된 답변이 없어요. 질문에서 내 답변을 쓰고 "평가 요청문"으로 받은 결과 코드를 붙여넣으면 항목별 평균과 보완 포인트가 나와요.</p></div>';
   else {
     h += '<div class="card"><h3>항목별 평균</h3><div class="ev">' + EVK.map(k => '<div><b>' + k + '<span class="n">' + avg(k).toFixed(1) + ' / 5</span></b><div class="bar"><i style="width:' + avg(k) * 20 + '%"></i></div></div>').join('') + '</div></div>';
     h += '<div class="card"><h3>강점과 보완 포인트</h3><p style="margin-top:0"><b>강점 항목</b> · ' + esc(ord.slice(0, 2).join(', ')) + '</p><p><b>보완 항목</b> · ' + esc(ord[ord.length - 1]) + '</p><p class="note">질문별 개선점</p><ul style="margin:0;padding-left:18px">' + ids.map(id => '<li><b>Q' + esc(id.replace(/^q/i, '')) + '</b> ' + esc(((D.evals[id].improve || [])[0]) || '') + '</li>').join('') + '</ul></div>';
   }
-  h += '<div class="card noprint" data-noexport><h3>코치의 최종 메시지 요청</h3><p class="note">AI에게 아래 요청문을 보내면 강점 역량 Top 3, 보완 포인트, 다음 준비 추천, 코치의 최종 메시지(5~7문장)를 받을 수 있습니다.</p><button class="btn p" data-act="cprep">리포트 요청문 복사</button></div>';
+  h += '<div class="card noprint" data-noexport><h3>코치의 최종 메시지 요청</h3><p class="note">AI에게 아래 요청문을 보내면 강점 역량 Top 3, 보완 포인트, 다음 준비 추천, 코치의 최종 메시지(5~7문장)를 받을 수 있어요.</p><button class="btn p" data-act="cprep">리포트 요청문 복사</button></div>';
   $('#app').innerHTML = h;
 }
 
@@ -727,13 +727,13 @@ function paintT() {
 function tmStart() { if (tint) return; tint = setInterval(() => { tsec++; paintT(); }, 1000); const b = $('#tmb'); if (b) b.textContent = '■ 멈춤'; }
 function tmStop() {
   clearInterval(tint); tint = null; const b = $('#tmb'); if (b) b.textContent = '▶ 타이머';
-  const r = $('#tres'); if (r && tsec > 0) r.textContent = tsec + '초 · ' + (tsec < 30 ? '조금 짧습니다. 행동과 결과를 보강해 보세요' : tsec <= 70 ? '적정한 길이입니다' : '조금 깁니다. 상황 설명을 줄여 보세요');
+  const r = $('#tres'); if (r && tsec > 0) r.textContent = tsec + '초 · ' + (tsec < 30 ? '조금 짧아요. 행동과 결과를 보강해 보세요' : tsec <= 70 ? '적정한 길이예요' : '조금 길어요. 상황 설명을 줄여 보세요');
 }
 function tmReset() { tmStop(); tsec = 0; paintT(); const r = $('#tres'); if (r) r.textContent = '목표 40초~1분'; }
 const SRC_ = () => window.SpeechRecognition || window.webkitSpeechRecognition;
 function recLabel(on) { document.querySelectorAll('[data-act="rec"]').forEach(b => { const me = on && recTa && b.dataset.t === recTa.id; b.textContent = me ? '⏹ 말하기 끝' : '🎙 말로 답하기'; b.classList.toggle('rec', !!me); }); const rs = document.getElementById('recstop'); if (rs) rs.hidden = !(on && recTa && recTa.id === 'ta'); }
 function recStart(ta, opts) {
-  const SR = SRC_(); if (!SR) { toast('말로 답하기는 크롬·엣지에서 쓸 수 있습니다'); return false; }
+  const SR = SRC_(); if (!SR) { toast('말로 답하기는 크롬·엣지에서 쓸 수 있어요'); return false; }
   if (recOn) recStop();
   if (!ta) return false;
   if (ta.id === 'ta' && $('#rm') && $('#rm').value === 'o' && !(opts && opts.keep)) ta.value = '';
@@ -759,10 +759,10 @@ const vLabel = v => (MALE.test(v.name) ? '남성 · ' : '') + v.name.replace(/^M
 function fillVsel() {
   const e = $('#vsel'); if (!e) return; const vs = koVoices(), cur = pickVoice();
   e.innerHTML = vs.length ? vs.map(v => '<option value="' + esc(v.name) + '"' + (cur && v.name === cur.name ? ' selected' : '') + '>' + esc(vLabel(v)) + '</option>').join('') : '<option>기본 목소리</option>';
-  const n = $('#vnote'); if (n) n.textContent = vs.some(v => MALE.test(v.name)) ? '' : '이 브라우저에는 남성 한국어 음성이 없습니다. 엣지(Edge)에서 열면 자연스러운 남성 음성(InJoon)을 고를 수 있습니다.';
+  const n = $('#vnote'); if (n) n.textContent = vs.some(v => MALE.test(v.name)) ? '' : '이 브라우저에는 남성 한국어 음성이 없어요. 엣지(Edge)에서 열면 자연스러운 남성 음성(InJoon)을 고를 수 있어요.';
 }
 function speak(text, done) {
-  if (!('speechSynthesis' in window)) { toast('이 브라우저는 음성 읽기를 지원하지 않습니다'); done && done(); return; }
+  if (!('speechSynthesis' in window)) { toast('이 브라우저는 음성 읽기를 지원하지 않아요'); done && done(); return; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text), v = pickVoice(); u.lang = 'ko-KR';
   if (v) u.voice = v; u.rate = v && NAT.test(v.name) ? 1 : 0.95; u.pitch = 1;
@@ -783,11 +783,11 @@ function ivStep() {
   if (!IV) return; const s = IV.steps[IV.i]; recStop(); tmReset();
   const ta = document.getElementById(s.ta); if (ta) ta.scrollIntoView({ behavior: 'smooth', block: 'center' });
   const head = '<div class="ivh"><b>🔊 면접관 모드</b><span>' + (IV.i + 1) + ' / ' + IV.steps.length + ' · ' + esc(s.label) + '</span></div><div class="ivq">' + esc(s.q) + '</div>';
-  ivPanel(head + '<div class="ivs">면접관이 질문하는 중입니다…</div><div class="ivb"><button class="btn s" data-act="ivx">종료</button></div>');
+  ivPanel(head + '<div class="ivs">면접관이 질문하는 중이에요…</div><div class="ivb"><button class="btn s" data-act="ivx">종료</button></div>');
   speak((IV.i === 0 ? '질문 드리겠습니다. ' : '') + s.q, () => {
     if (!IV) return;
     const ok = recStart(document.getElementById(s.ta), { keep: true });
-    ivPanel(head + '<div class="ivs">' + (ok ? '<span class="dot"></span> 답변을 듣고 있습니다. 다 말했으면 아래 버튼을 누르세요.' : '말로 답하기를 쓸 수 없어 직접 입력해 주세요.') + ' <span class="timer" id="ivt" style="font-size:16px;padding:2px 10px">00:00</span></div><div class="ivb"><button class="btn s" data-act="ivr">다시 듣기</button><button class="btn s" data-act="ivx">종료</button><button class="btn s p" data-act="ivn">' + (IV.i < IV.steps.length - 1 ? '답변 끝 · 다음 꼬리질문 →' : '답변 끝 · 연습 마치기') + '</button></div>');
+    ivPanel(head + '<div class="ivs">' + (ok ? '<span class="dot"></span> 답변을 듣고 있어요. 다 말했으면 아래 버튼을 누르세요.' : '말로 답하기를 쓸 수 없어 직접 입력해 주세요.') + ' <span class="timer" id="ivt" style="font-size:16px;padding:2px 10px">00:00</span></div><div class="ivb"><button class="btn s" data-act="ivr">다시 듣기</button><button class="btn s" data-act="ivx">종료</button><button class="btn s p" data-act="ivn">' + (IV.i < IV.steps.length - 1 ? '답변 끝 · 다음 꼬리질문 →' : '답변 끝 · 연습 마치기') + '</button></div>');
     if (!ok) tmStart();
   });
 }
@@ -795,7 +795,7 @@ function ivNext() {
   if (!IV) return; recStop(); tmStop();
   if (IV.i < IV.steps.length - 1) { IV.i++; ivStep(); return; }
   IV = null; speak('수고하셨습니다. 답변을 확인하고 평가 요청문으로 평가를 받아 보세요.');
-  ivPanel('<div class="ivh"><b>🔊 면접관 모드</b><span>연습 끝</span></div><div class="ivs">본 질문과 꼬리질문 답변이 각 칸에 적혔습니다. 다듬은 뒤 "평가 요청문 복사"로 평가를 받아 보세요.</div><div class="ivb"><button class="btn s p" data-act="ivx">닫기</button></div>');
+  ivPanel('<div class="ivh"><b>🔊 면접관 모드</b><span>연습 끝</span></div><div class="ivs">본 질문과 꼬리질문 답변이 각 칸에 적혔어요. 다듬은 뒤 "평가 요청문 복사"로 평가를 받아 보세요.</div><div class="ivb"><button class="btn s p" data-act="ivx">닫기</button></div>');
 }
 function stopAll() { IV = null; recStop(); clearInterval(tint); tint = null; tsec = 0; try { speechSynthesis.cancel(); } catch (e) {} ivClose(); }
 
@@ -804,14 +804,14 @@ function stopAll() { IV = null; recStop(); clearInterval(tint); tint = null; tse
 function sidebar() {
   const cur = ROUTE.startsWith('q:') ? ROUTE.slice(2) : '';
   let s = SB.top('방코치 경험면접', '경험면접 연습장', [['data-act="prompt"', '① 프롬프트 복사'], ['data-act="tpl"', '② 내 정보 입력 양식'], ['data-act="paste"', '③ AI 답변 붙여넣기']]);
-  if (window.CASE_SAMPLE) s += SB.btns([['data-act="case"', '사례로 체험 · ' + CASE_SAMPLE.name]]) + SB.note('가상 취준생의 <a href="' + CASE_SAMPLE.map + '" target="_blank" rel="noopener">완성된 경험 지도</a> 자료를 복사합니다. 프롬프트를 보낸 AI 채팅에 붙여넣으세요.');
+  if (window.CASE_SAMPLE) s += SB.btns([['data-act="case"', '가상 사례 넣어 보기 · ' + CASE_SAMPLE.name]]) + SB.note('가상 취준생의 <a href="' + CASE_SAMPLE.map + '" target="_blank" rel="noopener">완성된 경험 지도</a> 자료를 복사해요. 프롬프트를 보낸 AI 채팅에 붙여넣으세요.');
   if (!D || !D.set) {
     s += SB.btns(Object.entries(SAMPLES).map(([k, x]) => ['data-act="sample" data-k="' + k + '"', '샘플 · ' + x.name]));
     if (jget('exp1:data', null)) s += SB.btns([['data-act="mine"', '내 질문 열기']]);
-    s += SB.note('내 AI에서 받은 JSON을 붙여넣으면 이 자리에 질문 목록이 생깁니다.');
+    s += SB.note('내 AI에서 받은 결과 코드를 붙여넣으면 이 자리에 질문 목록이 생겨요.');
   } else {
     const m = M(), Q = QS(), ok = Q.filter(q => D.evals[q.id]).length;
-    if (SRC.startsWith('sample:')) s += SB.note('샘플을 보고 있습니다.', true) + (jget('exp1:data', null) ? SB.btns([['data-act="mine"', '내 질문으로 돌아가기']]) : '');
+    if (SRC.startsWith('sample:')) s += SB.note('샘플을 보고 있어요.', true) + (jget('exp1:data', null) ? SB.btns([['data-act="mine"', '내 질문으로 돌아가기']]) : '');
     s += SB.link('data-act="back"', '🏠 ' + ([m.company, m.job].filter(Boolean).join(' · ') || '질문 목록'), !ROUTE) + SB.prog(ok, Q.length, '평가 완료') + SB.link('data-act="report"', '📊 종합 리포트', ROUTE === 'report') + SB.link('href="#"', '📖 사용법', ROUTE === 'home');
     const curQ = cur && Q.find(q => q.id === cur);
     let first = true;
@@ -831,13 +831,13 @@ function draw() { if (!D || !D.set || ROUTE === 'home') return home(); if (ROUTE
 document.addEventListener('click', e => {
   const ln = e.target.closest('a[href="#"]'); if (ln) { e.preventDefault(); nav('home'); return; }
   const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
-  if (a === 'prompt') copy(window.BCDocs ? BCDocs.wrap(PROMPT) : PROMPT, '프롬프트를 복사했습니다. 내 AI 새 채팅에 붙여넣으세요');
+  if (a === 'prompt') copy(window.BCDocs ? BCDocs.wrap(PROMPT) : PROMPT, '프롬프트를 복사했어요. 내 AI 새 채팅에 붙여넣으세요');
   else if (a === 'paste') openDlg();
   else if (a === 'case' && window.CASE_SAMPLE) copy(CASE_SAMPLE.exp, '사례 입력 자료를 복사했어요. 프롬프트를 보낸 AI 채팅에 붙여넣으세요');
-  else if (a === 'tpl') copy(TPL, '입력 양식을 복사했습니다. 채워서 프롬프트를 붙여넣은 AI 채팅에 보내세요');
+  else if (a === 'tpl') copy(TPL, '입력 양식을 복사했어요. 채워서 프롬프트를 붙여넣은 AI 채팅에 보내세요');
   else if (a === 'sample') { setData(dataOf('sample:' + b.dataset.k), 'sample:' + b.dataset.k); nav(''); }
   else if (a === 'mine') { const o = jget('exp1:data', null); if (o) { setData(o, 'user'); nav(''); } }
-  else if (a === 'batch') { const qs = b.dataset.ids.split(',').map(QF).filter(Boolean); copy(reqBatch(qs), '요청문을 복사했습니다. 처음 쓰던 AI 채팅창에 보내고, 받은 JSON을 붙여넣으세요'); }
+  else if (a === 'batch') { const qs = b.dataset.ids.split(',').map(QF).filter(Boolean); copy(reqBatch(qs), '요청문을 복사했어요. 처음 쓰던 AI 채팅창에 보내고, 받은 결과 코드를 붙여넣으세요'); }
   else if (a === 'tm') tint ? tmStop() : tmStart();
   else if (a === 'tz') tmReset();
   else if (a === 'rec') { const ta = document.getElementById(b.dataset.t); if (recOn && recTa === ta) recStop(); else recStart(ta); }
@@ -847,14 +847,14 @@ document.addEventListener('click', e => {
   else if (a === 'ivn') ivNext();
   else if (a === 'ivr') ivStep();
   else if (a === 'ivx') stopAll();
-  else if (a === 'load') { const dt = D.details[ROUTE.slice(2)], t = sparkText(b.dataset.w === 'my' ? dt.my : dt.best), ta = $('#ta'); if (!t || !ta) return; if (ta.value.trim() && !confirm('지금 쓴 답변을 지우고 불러올까요?')) return; ta.value = t; ta.dispatchEvent(new Event('input', { bubbles: true })); toast('불러왔습니다. 내 말투로 고쳐 말해 보세요'); }
-  else if (a === 'addcat') copy(b.dataset.t, '요청문을 복사했습니다. 처음 쓰던 AI 채팅창에 보내세요');
+  else if (a === 'load') { const dt = D.details[ROUTE.slice(2)], t = sparkText(b.dataset.w === 'my' ? dt.my : dt.best), ta = $('#ta'); if (!t || !ta) return; if (ta.value.trim() && !confirm('지금 쓴 답변을 지우고 불러올까요?')) return; ta.value = t; ta.dispatchEvent(new Event('input', { bubbles: true })); toast('불러왔어요. 내 말투로 고쳐 말해 보세요'); }
+  else if (a === 'addcat') copy(b.dataset.t, '요청문을 복사했어요. 처음 쓰던 AI 채팅창에 보내세요');
   else if (a === 'open') nav('q:' + b.dataset.id);
   else if (a === 'back') nav('');
   else if (a === 'report') nav('report');
-  else if (a === 'addq') copy(b.dataset.t, '요청 문구를 복사했습니다. 처음 쓰던 AI 채팅창에 보내세요');
-  else if (a === 'cpq') { const q = QF(b.dataset.id), w = b.dataset.w; if (w === 'fill') copy(reqFill(q, missAns(D.details[q.id])), '빈 칸 채우기 요청문을 복사했습니다. 처음 쓰던 AI 채팅창에 보내세요'); else if (w === 'd') copy(reqDetail(q), '상세 요청문을 복사했습니다. 처음 쓰던 AI 채팅창에 보내세요'); else if (w === 'f') copy(reqFollow(q), '꼬리질문 요청문을 복사했습니다'); else { const t = (st().ans[q.id] || '').trim(); if (!t) { toast('먼저 내 답변을 적어 주세요'); return; } copy(reqEval(q, t), '평가 요청문을 복사했습니다. 처음 쓰던 AI 채팅창에 보내세요'); } }
-  else if (a === 'cprep') copy('[리포트] 지금까지 다룬 질문 기준으로 세션 종합 리포트를 써줘: 다룬 질문 수, 항목별 평균 평가, 강점 역량 Top 3, 보완 포인트, 다음 준비 추천, 코치의 최종 메시지(5~7문장, 합쇼체). 이력서에 없는 경험은 만들지 마.', '리포트 요청문을 복사했습니다');
+  else if (a === 'addq') copy(b.dataset.t, '요청 문구를 복사했어요. 처음 쓰던 AI 채팅창에 보내세요');
+  else if (a === 'cpq') { const q = QF(b.dataset.id), w = b.dataset.w; if (w === 'fill') copy(reqFill(q, missAns(D.details[q.id])), '빈 칸 채우기 요청문을 복사했어요. 처음 쓰던 AI 채팅창에 보내세요'); else if (w === 'd') copy(reqDetail(q), '상세 요청문을 복사했어요. 처음 쓰던 AI 채팅창에 보내세요'); else if (w === 'f') copy(reqFollow(q), '꼬리질문 요청문을 복사했어요'); else { const t = (st().ans[q.id] || '').trim(); if (!t) { toast('먼저 내 답변을 적어 주세요'); return; } copy(reqEval(q, t), '평가 요청문을 복사했어요. 처음 쓰던 AI 채팅창에 보내세요'); } }
+  else if (a === 'cprep') copy('[리포트] 지금까지 다룬 질문 기준으로 세션 종합 리포트를 써줘: 다룬 질문 수, 항목별 평균 평가, 강점 역량 Top 3, 보완 포인트, 다음 준비 추천, 코치의 최종 메시지(5~7문장, 합쇼체). 이력서에 없는 경험은 만들지 마.', '리포트 요청문을 복사했어요');
 });
 document.addEventListener('change', e => { if (e.target.id === 'vsel') { store.set('exp1:voice', e.target.value); speak('이 목소리로 질문하겠습니다.'); } });
 document.addEventListener('input', e => {
@@ -869,7 +869,7 @@ render();
 <a class="bc-back" href="/#prompts">← 방영황 사이트</a><style>.bc-back{position:fixed;left:14px;bottom:14px;z-index:2147483000;padding:9px 14px;border-radius:999px;background:#0a0a0a;color:#fff!important;font:700 13px/1 'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}.bc-back:hover{background:#c41a1f}@media print{.bc-back{display:none}}</style><script src="/js/tool-kit.js" data-prefix="exp1:" data-name="경험면접"></script>
 <!-- seo-about:start -->
 <style>.seo-about{max-width:960px;margin:48px auto 32px;padding:28px 24px;border-top:1px solid #e6e6e6;font-family:inherit;color:#333333;font-size:15px;line-height:1.7}.seo-about h2{font-size:20px;color:#111111;margin:0 0 8px}.seo-about h3{font-size:16px;color:#111111;margin:20px 0 6px}.seo-about ol,.seo-about ul{margin:0;padding-left:20px}.seo-about nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}.seo-about nav a{display:inline-block;padding:6px 12px;border:1px solid #d6d6d6;border-radius:999px;color:#c41a1f;text-decoration:none;font-size:14px}.seo-about nav a[aria-current]{background:#c41a1f;color:#fff;border-color:#c41a1f}@media print{.seo-about{display:none}}</style>
-<section class="seo-about" aria-labelledby="seo-about-h"><h2 id="seo-about-h">경험면접 역량별 질문과 SPARK 답변 준비하기</h2><p>인재상·직무·보편 경험·감정·이력서 심층 다섯 카테고리의 경험면접 질문을 받고, 질문마다 5Whys 의도와 SPARK 답변, 꼬리질문으로 준비하는 무료 면접 준비 솔루션입니다.</p><h3>이렇게 씁니다</h3><ol><li>내 정보 입력 양식을 채워 프롬프트와 함께 내 AI에 보냅니다.</li><li>AI 답변을 붙여넣으면 카테고리별 질문 목록이 생깁니다.</li><li>상세 요청으로 5Whys·SPARK 베스트 답변·꼬리질문을 채웁니다.</li><li>내 답변을 쓰거나 말한 뒤 평가를 받고, 면접관 모드로 목소리 질문을 이어서 연습합니다.</li></ol><h3>알아 두세요</h3><ul><li>회원가입·로그인 없이 무료로 씁니다. 평소 쓰는 ChatGPT·Claude·Gemini 어디서든 됩니다.</li><li>입력한 내용은 서버가 아니라 지금 쓰는 브라우저에 저장됩니다. 다른 기기에서 이어 하려면 💾 내 기록 → 기록 파일로 저장을 쓰세요.</li></ul><h3>방코치 취업 솔루션</h3><nav aria-label="취업 솔루션 목록"><ul><li><a href="/spark-map.html">SPARK 경험 지도</a></li><li><a href="/tools/cover-letter.html">자기소개서 작성</a></li><li><a href="/tools/self-intro.html">1분 자기소개</a></li><li><a href="/tools/personality-interview.html">인성면접</a></li><li><a href="/tools/experience-interview.html" aria-current="page">경험면접</a></li><li><a href="/tools/situational-interview.html">상황면접</a></li><li><a href="/tools/pt-interview.html">PT면접</a></li><li><a href="/tools/discussion-interview.html">토론·토의면접</a></li><li><a href="/tools/guide.html">사용 가이드</a></li><li><a href="/">방코치 홈</a></li></ul></nav></section>
+<section class="seo-about" aria-labelledby="seo-about-h"><h2 id="seo-about-h">경험면접 역량별 질문과 SPARK 답변 준비하기</h2><p>인재상·직무·보편 경험·감정·이력서 심층 다섯 카테고리의 경험면접 질문을 받고, 질문마다 5Whys 의도와 SPARK 답변, 꼬리질문으로 준비하는 무료 면접 준비 솔루션이에요.</p><h3>이렇게 써요</h3><ol><li>내 정보 입력 양식을 채워 프롬프트와 함께 내 AI에 보내요.</li><li>AI 답변을 붙여넣으면 카테고리별 질문 목록이 생겨요.</li><li>상세 요청으로 5Whys·SPARK 베스트 답변·꼬리질문을 채워요.</li><li>내 답변을 쓰거나 말한 뒤 평가를 받고, 면접관 모드로 목소리 질문을 이어서 연습해요.</li></ol><h3>알아 두세요</h3><ul><li>회원가입·로그인 없이 무료로 써요. 평소 쓰는 ChatGPT·Claude·Gemini 어디서든 돼요.</li><li>입력한 내용은 서버가 아니라 지금 쓰는 브라우저에 저장돼요. 다른 기기에서 이어 하려면 💾 내 기록 → 기록 파일로 저장을 쓰세요.</li></ul><h3>방코치 취업 솔루션</h3><nav aria-label="취업 솔루션 목록"><ul><li><a href="/spark-map.html">SPARK 경험 지도</a></li><li><a href="/tools/cover-letter.html">자기소개서 작성</a></li><li><a href="/tools/self-intro.html">1분 자기소개</a></li><li><a href="/tools/personality-interview.html">인성면접</a></li><li><a href="/tools/experience-interview.html" aria-current="page">경험면접</a></li><li><a href="/tools/situational-interview.html">상황면접</a></li><li><a href="/tools/pt-interview.html">PT면접</a></li><li><a href="/tools/discussion-interview.html">토론·토의면접</a></li><li><a href="/tools/guide.html">사용 가이드</a></li><li><a href="/">방코치 홈</a></li></ul></nav></section>
 <!-- seo-about:end -->
 <script src="/js/howto-motion.js" defer></script>
 </body>

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1분 자기소개 만들기 솔루션 | 면접 1분 자기소개 준비 · 방코치</title>
-<meta name="description" content="내 경험으로 면접용 1분 자기소개를 만들고 다듬는 취업 준비 솔루션입니다.">
+<meta name="description" content="내 경험으로 면접용 1분 자기소개를 만들고 다듬는 취업 준비 솔루션이에요.">
 <link rel="canonical" href="https://bangcoach-ai-career-site.vercel.app/tools/self-intro.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="1분 자기소개 만들기 솔루션 | 면접 1분 자기소개 준비 · 방코치">
-<meta property="og:description" content="내 경험으로 면접용 1분 자기소개를 만들고 다듬는 취업 준비 솔루션입니다.">
+<meta property="og:description" content="내 경험으로 면접용 1분 자기소개를 만들고 다듬는 취업 준비 솔루션이에요.">
 <meta property="og:url" content="https://bangcoach-ai-career-site.vercel.app/tools/self-intro.html">
 <meta property="og:image" content="https://bangcoach-ai-career-site.vercel.app/img/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
@@ -143,12 +143,12 @@ dialog::backdrop{background:rgba(17,17,17,.5)}
 <div class="dock" id="dock" hidden><a class="btn s" href="#">← 처음</a><span id="dlHost"></span></div>
 <dialog id="dlg"><div class="dlg">
   <h3>AI 답변 붙여넣기</h3>
-  <p class="note">AI 답변의 코드블록 오른쪽 위 복사 버튼으로 전체를 복사해 붙여넣으세요. 새 자기소개, 추가 버전, 수정본 모두 여기에 넣으면 됩니다.</p>
+  <p class="note">AI 답변의 코드블록 오른쪽 위 복사 버튼으로 전체를 복사해 붙여넣으세요. 새 자기소개, 추가 버전, 수정본 모두 여기에 넣으면 돼요.</p>
   <textarea id="ta2" spellcheck="false" placeholder='{"kind": "intro-set", ...}'></textarea>
   <div class="row"><span class="err" id="err"></span><span><button class="btn" id="dlgClose">닫기</button> <button class="btn p" id="dlgOk">불러오기</button></span></div>
 </div></dialog>
 <div class="toast" id="toast"></div>
-<script>/* 방코치 다운로드 모듈 — 화면의 결과물을 Markdown(.md) / Word(.doc) / PDF(.pdf)로 내려받습니다.
+<script>/* 방코치 다운로드 모듈 — 화면의 결과물을 Markdown(.md) / Word(.doc) / PDF(.pdf)로 내려받아요.
    사용: BCExport.mount({ host: '.tools', target: '#app', name: () => '파일이름', title: () => '문서 제목', exclude: '.top,#work' })
    - host: 버튼을 넣을 자리(없으면 화면 오른쪽 아래에 떠 있는 버튼)
    - target: 내려받을 영역
@@ -197,7 +197,7 @@ dialog::backdrop{background:rgba(17,17,17,.5)}
   /* 내려받을 복사본: 입력값은 글자로 바꾸고, 버튼·숨김 요소는 뺀다 */
   function prepare(o) {
     var src = val(o.target); if (typeof src === 'string') src = document.querySelector(src);
-    if (!src) throw new Error('내려받을 내용을 찾지 못했습니다.');
+    if (!src) throw new Error('내려받을 내용을 찾지 못했어요.');
     var c = src.cloneNode(true);
     var sa = src.querySelectorAll('textarea,input,select'), ca = c.querySelectorAll('textarea,input,select');
     for (var i = 0; i < ca.length; i++) {
@@ -340,7 +340,7 @@ dialog::backdrop{background:rgba(17,17,17,.5)}
     box.style.cssText = 'position:absolute;left:0;top:0;width:' + W + 'px;background:#fff;z-index:-1;pointer-events:none';
     box.appendChild(c); document.body.appendChild(box);
     var sx = window.scrollX, sy = window.scrollY;
-    busy(true, 'PDF를 만드는 중입니다… (내용이 길면 10초 정도 걸려요)');
+    busy(true, 'PDF를 만드는 중이에요… (내용이 길면 10초 정도 걸려요)');
     var avoid = ['tr', 'h1', 'h2', 'h3', 'h4', 'li', 'p', 'img', 'figure', 'blockquote', '.bcx-answer', '.bcx-avoid'].concat(o.avoid || []).join(',');
     return loadPdfLib().then(function () {
       return (document.fonts && document.fonts.ready) || null;
@@ -354,7 +354,7 @@ dialog::backdrop{background:rgba(17,17,17,.5)}
       function step() {
         if (p >= cuts.length - 1) return;
         var from = cuts[p], last = Math.min(p + PER, cuts.length - 1), to = cuts[last];
-        busy(true, 'PDF를 만드는 중입니다… (' + Math.min(last, cuts.length - 1) + ' / ' + (cuts.length - 1) + '쪽)');
+        busy(true, 'PDF를 만드는 중이에요… (' + Math.min(last, cuts.length - 1) + ' / ' + (cuts.length - 1) + '쪽)');
         return window.html2canvas(c, {
           scale: scale, useCORS: true, backgroundColor: '#ffffff', logging: false,
           x: ox, y: oy + from, width: W, height: to - from,
@@ -374,7 +374,7 @@ dialog::backdrop{background:rgba(17,17,17,.5)}
       return Promise.resolve(step()).then(function () { pdf.save(name + '.pdf'); });
     }).catch(function (e) {
       if (window.console) console.error(e);
-      alert('PDF 파일을 바로 만들지 못해 인쇄 창을 엽니다. 대상(프린터)에서 ‘PDF로 저장’을 고르세요.');
+      alert('PDF 파일을 바로 만들지 못해 인쇄 창을 열어요. 대상(프린터)에서 ‘PDF로 저장’을 고르세요.');
       window.print();
     }).then(function () { window.scrollTo(sx, sy); busy(false); box.remove(); });
   }
@@ -433,11 +433,11 @@ async function copyText(t) {
   const a = document.createElement('textarea'); a.style.cssText = 'position:fixed;opacity:0'; a.value = t; document.body.append(a); a.select();
   let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); return ok;
 }
-async function copy(t, m) { if (await copyText(t)) toast(m || '복사했습니다'); else { $('#ta2').value = t; $('#err').textContent = '자동 복사가 막혀 있습니다. 위 내용을 직접 복사(Ctrl+A, Ctrl+C)해 주세요.'; dlg.showModal(); } }
+async function copy(t, m) { if (await copyText(t)) toast(m || '복사했어요'); else { $('#ta2').value = t; $('#err').textContent = '자동 복사가 막혀 있어요. 위 내용을 직접 복사(Ctrl+A, Ctrl+C)해 주세요.'; dlg.showModal(); } }
 function parseLoose(t) {
   t = String(t || '').trim(); const f = String.fromCharCode(96).repeat(3);
   if (t.includes(f)) { const p = t.split(f); t = p.find(x => x.includes('{')) || t; t = t.replace(/^json/i, ''); }
-  const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b <= a) throw new Error('JSON을 찾지 못했습니다.');
+  const a = t.indexOf('{'), b = t.lastIndexOf('}'); if (a < 0 || b <= a) throw new Error('결과 코드를 찾지 못했어요.');
   return JSON.parse(t.slice(a, b + 1));
 }
 
@@ -475,7 +475,7 @@ const cur = v => st().edit[v.id] != null ? st().edit[v.id] : base(v);
 function stat(t) { const inc = t.replace(/\n/g, '').length, ns = t.replace(/\s/g, '').length; return { inc, ns, sec: Math.round(ns / 6.5) }; }
 function statHtml(t) {
   const s = stat(t), c = s.inc > 560 ? 'over' : s.inc < 400 ? 'low' : 'good';
-  const m = s.inc > 560 ? '조금 깁니다. 연결 문단이나 부연부터 줄여 보세요' : s.inc < 400 ? '조금 짧습니다. 경험 한 장면을 보강해도 좋습니다' : '적정 분량입니다';
+  const m = s.inc > 560 ? '조금 길어요. 연결 문단이나 부연부터 줄여 보세요' : s.inc < 400 ? '조금 짧아요. 경험 한 장면을 보강해도 좋아요' : '적정 분량이에요';
   return '<span>공백 포함 <b>' + s.inc + '</b>자</span><span>공백 제외 <b>' + s.ns + '</b>자</span><span>예상 시간 <b>약 ' + s.sec + '초</b></span><span class="' + c + '">' + m + '</span>';
 }
 const POL = /(?:해|예|에|어|아|거든|네|군|잖아|래|세|였어|했어|할게|줘)요(?=[\s.,!?…]|$)|죠(?=[\s.,!?…]|$)/g;
@@ -484,15 +484,15 @@ const DAILY = [[/알았습니다/g, '알게 되었습니다'], [/됐(?=습니다
 function lint(t) {
   const out = [], seen = new Set(), add = (k, w, tip) => { const key = k + w; if (!seen.has(key)) { seen.add(key); out.push({ k, w, tip }); } };
   let m; const re = new RegExp(POL.source, 'g');
-  while ((m = re.exec(t))) add('r', t.slice(Math.max(0, m.index - 4), m.index + m[0].length).trim(), '해요체는 쓰지 않습니다');
-  AIW.forEach(w => { if (t.includes(w)) add('a', w, 'AI 말투처럼 들릴 수 있습니다'); });
+  while ((m = re.exec(t))) add('r', t.slice(Math.max(0, m.index - 4), m.index + m[0].length).trim(), '해요체는 쓰지 않아요');
+  AIW.forEach(w => { if (t.includes(w)) add('a', w, 'AI 말투처럼 들릴 수 있어요'); });
   DAILY.forEach(([r, s]) => { const mm = t.match(r); if (mm) add('d', mm[0], '→ ' + s); });
   const n = (t.match(/저는/g) || []).length; if (n > 3) add('w', '저는 ' + n + '회', '주어는 오프닝과 전환점에서만');
   const ss = t.split(/[.!?]\s*/).map(x => x.trim()).filter(Boolean); if (ss.length) { const av = Math.round(ss.reduce((a, b) => a + b.length, 0) / ss.length); if (av > 58) add('w', '문장 평균 ' + av + '자', '문장을 더 끊어 보세요'); }
   return out;
 }
 function lintHtml(t) {
-  const L = lint(t); if (!L.length) return '<span class="okm">문체 점검 통과: 해요체·AI 말투·일상 표현이 없습니다</span>';
+  const L = lint(t); if (!L.length) return '<span class="okm">문체 점검 통과: 해요체·AI 말투·일상 표현이 없어요</span>';
   return L.map(x => '<span class="' + x.k + '" title="' + esc(x.tip) + '">' + esc(x.w) + (x.k === 'd' ? ' ' + esc(x.tip) : '') + '</span>').join('') + '<div class="legend">빨강 해요체 · 노랑 AI 말투 · 파랑 일상 표현(→ 면접 표현으로) · 회색 호흡</div>';
 }
 
@@ -503,10 +503,10 @@ $('#dlgClose').onclick = () => dlg.close();
 $('#dlgOk').onclick = () => {
   try {
     const d = parseLoose($('#ta2').value);
-    if (!Array.isArray(d.versions) || !d.versions.length) throw new Error('"versions"(자기소개 목록)가 없습니다.');
+    if (!Array.isArray(d.versions) || !d.versions.length) throw new Error('"versions"(자기소개 목록)가 없어요.');
     fixIntro(d);
-    if (!Array.isArray(d.versions) || !d.versions.length) throw new Error('"versions"(자기소개 목록)가 없습니다.');
-    d.versions.forEach((v, i) => { if (!v.id) v.id = String.fromCharCode(97 + i); if (!Array.isArray(v.paras) || !v.paras.length) throw new Error('"paras"(문단)가 없는 버전이 있습니다.'); v.paras.forEach(p => { p.text = String(p.text || ''); }); v.followups = v.followups || []; v.checks = v.checks || []; v.label = v.label || '버전 ' + v.id; });
+    if (!Array.isArray(d.versions) || !d.versions.length) throw new Error('"versions"(자기소개 목록)가 없어요.');
+    d.versions.forEach((v, i) => { if (!v.id) v.id = String.fromCharCode(97 + i); if (!Array.isArray(v.paras) || !v.paras.length) throw new Error('"paras"(문단)가 없는 버전이 있어요.'); v.paras.forEach(p => { p.text = String(p.text || ''); }); v.followups = v.followups || []; v.checks = v.checks || []; v.label = v.label || '버전 ' + v.id; });
     d.meta = d.meta || {}; fixIntro(d); d.picks = d.picks || [];
     const key = x => [x.name, x.company, x.job].join('|');
     let out = d, last = d.versions[d.versions.length - 1].id;
@@ -517,7 +517,7 @@ $('#dlgOk').onclick = () => {
     const keepEdit = (SRC === 'user' && D) ? Object.assign({}, st().edit) : {};
     d.versions.forEach(v => delete keepEdit[v.id]);
     setData(out, 'user'); st().edit = keepEdit; saveST(); VID = last;
-    dlg.close(); toast('자기소개 ' + d.versions.length + '개 버전을 불러왔습니다'); nav('');
+    dlg.close(); toast('자기소개 ' + d.versions.length + '개 버전을 불러왔어요'); nav('');
   } catch (e) { $('#err').textContent = SB.pasteErr(e); }
 };
 
@@ -527,11 +527,11 @@ function mountDL(name, title) { if (DL) { DL.remove(); DL = null; } if (!name ||
 function home() {
   $('#dock').hidden = true; mountDL(null);
   const own = jget('intro1:data', null);
-  $('#app').innerHTML = '<section class="hero"><div class="eyebrow">방코치 1분 자기소개</div><h1>내 경험으로 만드는<br>1분 자기소개</h1><p>내 AI가 경험 중에서 쓸 것을 고르고, 연결 멘트로 이어진 말하듯 단정한 자기소개를 JSON으로 만듭니다. 이 페이지에서 고쳐 쓰고, 문체를 점검하고, 1분 타이머로 말하기 연습까지 합니다.</p>' +
+  $('#app').innerHTML = '<section class="hero"><div class="eyebrow">방코치 1분 자기소개</div><h1>내 경험으로 만드는<br>1분 자기소개</h1><p>내 AI가 경험 중에서 쓸 것을 고르고, 연결 멘트로 이어진 말하듯 단정한 자기소개를 결과 코드로 만들어요. 이 페이지에서 고쳐 쓰고, 문체를 점검하고, 1분 타이머로 말하기 연습까지 해요.</p>' +
     '<div class="acts"><button class="btn big w" data-act="prompt">① 프롬프트 복사</button><button class="btn big g" data-act="paste">② AI 답변 붙여넣기</button>' + (own ? '<button class="btn big g" data-act="mine">내 자기소개 열기</button>' : '') + '</div>' +
     '<div class="smp"><span>샘플로 먼저 보기</span>' + Object.entries(SAMPLES).map(([k, s]) => '<button type="button" data-act="sample" data-k="' + k + '">' + esc(s.name) + '</button>').join('') + '</div>' +
-    '<div class="flow"><div><b>STEP 1</b>프롬프트를 내 AI 새 채팅에 붙여넣기</div><div><b>STEP 2</b>기업·직무·면접 단계와 경험을 아는 만큼 적기</div><div><b>STEP 3</b>AI가 준 JSON을 여기에 붙여넣기</div><div><b>STEP 4</b>고쳐 쓰고 타이머로 말해 보기</div></div></section>' +
-    '<div class="card"><h3>이 페이지에서 할 수 있는 것</h3><div class="feat"><div><b>경험 고르기</b>무작위 경험 중 쓸 것 1~3개를 고르고 제외한 이유까지 보여 줍니다. 직무와 무관한 경험도 업무로 연결합니다.</div><div><b>연결 멘트와 설계</b>문단 사이를 앞 결론이 다음 이유가 되도록 잇고, 문단마다 역할과 암기 키워드를 보여 줍니다.</div><div><b>문체 자동 점검</b>해요체, AI 말투, 일상 표현을 찾아 면접 표현으로 바꿀 곳을 알려 줍니다.</div><div><b>말하기 연습</b>1분 타이머와 키워드 카드로 외우지 않고 말하는 연습을 합니다. 꼬리질문 답변 칸도 있습니다.</div></div></div>';
+    '<div class="flow"><div><b>STEP 1</b>프롬프트를 내 AI 새 채팅에 붙여넣기</div><div><b>STEP 2</b>기업·직무·면접 단계와 경험을 아는 만큼 적기</div><div><b>STEP 3</b>AI가 준 결과 코드를 여기에 붙여넣기</div><div><b>STEP 4</b>고쳐 쓰고 타이머로 말해 보기</div></div></section>' +
+    '<div class="card"><h3>이 페이지에서 할 수 있는 것</h3><div class="feat"><div><b>경험 고르기</b>무작위 경험 중 쓸 것 1~3개를 고르고 제외한 이유까지 보여 줘요. 직무와 무관한 경험도 업무로 연결해요.</div><div><b>연결 멘트와 설계</b>문단 사이를 앞 결론이 다음 이유가 되도록 잇고, 문단마다 역할과 암기 키워드를 보여 줘요.</div><div><b>문체 자동 점검</b>해요체, AI 말투, 일상 표현을 찾아 면접 표현으로 바꿀 곳을 알려 줘요.</div><div><b>말하기 연습</b>1분 타이머와 키워드 카드로 외우지 않고 말하는 연습을 해요. 꼬리질문 답변 칸도 있어요.</div></div></div>';
   $('#app').insertAdjacentHTML('beforeend', SB.saveCard() + SB.helpCard('intro', PROMPT));
 }
 function view() {
@@ -540,12 +540,12 @@ function view() {
   const stg = m.stage || '';
   const reqs = ['1차 실무진용 버전도 만들어줘', '2차 임원진용 버전도 만들어줘', '다른 경험으로 하나 더 만들어줘', '더 짧게 만들어줘'];
   let h = '';
-  if (isS) h += '<div class="banner noprint"><span>샘플을 보고 있습니다. 실제 연습은 내 AI로 만든 JSON을 붙여넣으세요.</span>' + (own && !AUTO ? '<button class="btn s" data-act="mine">내 자기소개로 돌아가기</button>' : '') + '</div>';
+  if (isS) h += '<div class="banner noprint"><span>샘플을 보고 있어요. 실제 연습은 내 AI가 준 결과 코드를 붙여넣으세요.</span>' + (own && !AUTO ? '<button class="btn s" data-act="mine">내 자기소개로 돌아가기</button>' : '') + '</div>';
   h += '<div class="topbar noprint"><span>1분 자기소개 · ' + esc(v.label) + '</span><span class="sp"></span><span id="qdl"></span></div>';
   h += '<div class="card qhead"><div class="eyebrow">1분 자기소개</div><h2>' + esc([m.name, m.company, m.job].filter(Boolean).join(' · ') || '내 자기소개') + '</h2>' +
     '<div class="info" style="margin-top:8px">' + (m.company ? '<span>기업 <b>' + esc(m.company) + '</b></span>' : '') + '<span>직무 <b>' + esc(m.job || '—') + '</b></span>' + (m.major ? '<span>전공 <b>' + esc(m.major) + '</b></span>' : '') + '<span>면접 단계 <b>' + esc(stg || '—') + '</b></span></div>' +
     '<div class="vtabs noprint">' + (D.versions.length > 1 ? D.versions.map(x => '<button class="btn s' + (x.id === v.id ? ' on' : '') + '" data-act="ver" data-id="' + esc(x.id) + '">' + esc(x.label) + '</button>').join('') : '') +
-      '<details class="more"><summary>+ 다른 버전 요청</summary><div class="mm" style="top:calc(100% + 6px);bottom:auto">' + reqs.map(x => '<button class="btn s" data-act="addver" data-t="' + esc(x) + '">' + esc(x) + '</button>').join('') + '<span class="note" style="font-size:12px">요청 문구가 복사됩니다. 처음 쓰던 AI 채팅창에 보내세요.</span></div></details></div>' +
+      '<details class="more"><summary>+ 다른 버전 요청</summary><div class="mm" style="top:calc(100% + 6px);bottom:auto">' + reqs.map(x => '<button class="btn s" data-act="addver" data-t="' + esc(x) + '">' + esc(x) + '</button>').join('') + '<span class="note" style="font-size:12px">요청 문구가 복사돼요. 처음 쓰던 AI 채팅창에 보내세요.</span></div></details></div>' +
     '<div class="qtabs noprint" role="tablist"><button role="tab" data-tab="ans" aria-selected="true">원고</button><button role="tab" data-tab="prac" aria-selected="false">말하기 연습</button><button role="tab" data-tab="tail" aria-selected="false">꼬리질문' + (v.followups.length ? ' <em>' + v.followups.length + '</em>' : '') + '</button><button role="tab" data-tab="why" aria-selected="false">설계 보기</button></div></div>';
   /* 원고 탭: 바로 읽고 고치는 원고 */
   h += '<div class="tp" data-tp="ans"><div class="card"><h3>1분 자기소개 원고 <small>내 말투로 바로 고치세요 · 이 브라우저에 저장</small></h3>' +
@@ -556,9 +556,9 @@ function view() {
   /* 말하기 연습 탭 */
   h += '<div class="tp" data-tp="prac" hidden><div class="card noprint" data-noexport><h3>말하기 연습<span class="sp"></span><span class="seg"><button data-act="pm" data-m="full" class="' + (PM === 'full' ? 'on' : '') + '">전체 보기</button><button data-act="pm" data-m="first" class="' + (PM === 'first' ? 'on' : '') + '">첫 문장 힌트</button><button data-act="pm" data-m="kw" class="' + (PM === 'kw' ? 'on' : '') + '">키워드만</button></span></h3>' +
     '<div class="tools" style="margin-top:0"><span class="timer" id="tm">00:00</span><button class="btn p" id="tmb" data-act="tm">▶ 시작</button><button class="btn" data-act="tz">처음부터</button><span class="sp"></span><span id="tres" class="note">' + (st().sec[v.id] ? '지난 연습 ' + st().sec[v.id] + '초' : '목표 60초 안팎') + '</span></div><div class="tbar" id="tbar"><i></i></div>' +
-    '<div class="pz" id="pz">' + pz(v, t) + '</div><p class="note" style="margin:10px 0 0">외우지 말고 키워드만 보고 말해 보세요. 막히면 전체 보기로 바꿔 확인하면 됩니다.</p></div></div>';
+    '<div class="pz" id="pz">' + pz(v, t) + '</div><p class="note" style="margin:10px 0 0">외우지 말고 키워드만 보고 말해 보세요. 막히면 전체 보기로 바꿔 확인하면 돼요.</p></div></div>';
   /* 꼬리질문 탭 */
-  h += '<div class="tp" data-tp="tail" hidden><div class="card"><h3>예상 꼬리질문</h3>' + (v.followups.length ? v.followups.map((f, i) => '<div class="tq"><div class="q">Q' + (i + 1) + '. ' + esc(f.q) + '</div><details><summary>답변 방향</summary><div class="dir">' + esc(f.dir) + '</div></details><textarea data-ans="' + esc(v.id + ':' + i) + '" placeholder="내 답변을 적어 보세요">' + esc(st().ans[v.id + ':' + i] || '') + '</textarea></div>').join('') : '<p class="note">AI가 꼬리질문을 주지 않았습니다. "꼬리질문 3개 만들어줘"라고 요청해 보세요.</p>') + '</div></div>';
+  h += '<div class="tp" data-tp="tail" hidden><div class="card"><h3>예상 꼬리질문</h3>' + (v.followups.length ? v.followups.map((f, i) => '<div class="tq"><div class="q">Q' + (i + 1) + '. ' + esc(f.q) + '</div><details><summary>답변 방향</summary><div class="dir">' + esc(f.dir) + '</div></details><textarea data-ans="' + esc(v.id + ':' + i) + '" placeholder="내 답변을 적어 보세요">' + esc(st().ans[v.id + ':' + i] || '') + '</textarea></div>').join('') : '<p class="note">AI가 꼬리질문을 주지 않았어요. "꼬리질문 3개 만들어줘"라고 요청해 보세요.</p>') + '</div></div>';
   /* 설계 보기 탭: 경험 선정 + 문단 설계 + AI 원문 */
   h += '<div class="tp" data-tp="why" hidden>';
   if ((D.picks || []).length) h += '<div class="card"><h3><span class="n">1</span>경험 선정</h3>' + D.picks.map(p => '<div class="pk ' + (p.use ? 'on' : 'off') + '"><span class="dot">' + (p.use ? '사용' : '제외') + '</span><b>' + esc(p.exp) + '</b><span>' + esc(p.why) + '</span></div>').join('') +
@@ -571,7 +571,7 @@ function view() {
 }
 function pz(v, t) {
   const ps = t.split(/\n{2,}/).map(x => x.trim()).filter(Boolean), ks = v.paras.map(p => p.kw).filter(Boolean);
-  if (PM === 'kw') return ks.length ? '<div class="kws">' + ks.map((k, i) => '<div class="kwc"><i>' + (i + 1) + '</i>' + esc(k) + '</div>').join('') + '</div>' : '<p class="note">키워드가 없습니다.</p>';
+  if (PM === 'kw') return ks.length ? '<div class="kws">' + ks.map((k, i) => '<div class="kwc"><i>' + (i + 1) + '</i>' + esc(k) + '</div>').join('') + '</div>' : '<p class="note">키워드가 없어요.</p>';
   if (PM === 'first') return ps.map((p, i) => '<p class="pr">' + esc((p.match(/^[^.!?]*[.!?]/) || [p])[0]) + ' <span class="muted">…</span> ' + (v.paras[i] && v.paras[i].kw ? '<span class="role k">' + esc(v.paras[i].kw) + '</span>' : '') + '</p>').join('');
   return ps.map(p => '<p class="pr">' + esc(p) + '</p>').join('');
 }
@@ -584,7 +584,7 @@ function paintT() { const e = $('#tm'); if (!e) return; e.textContent = fmt(tsec
 function tmStart() { if (tint) return; tint = setInterval(() => { tsec++; paintT(); }, 1000); const b = $('#tmb'); if (b) b.textContent = '■ 멈춤'; }
 function tmStop() {
   clearInterval(tint); tint = null; const b = $('#tmb'); if (b) b.textContent = '▶ 시작';
-  if (tsec > 0 && D) { st().sec[V().id] = tsec; saveST(); const r = $('#tres'); if (r) r.textContent = tsec + '초에 마쳤습니다. ' + (tsec <= 50 ? '조금 여유가 있습니다' : tsec <= 70 ? '1분 안팎으로 적정합니다' : '조금 깁니다. 문장을 줄여 보세요'); }
+  if (tsec > 0 && D) { st().sec[V().id] = tsec; saveST(); const r = $('#tres'); if (r) r.textContent = tsec + '초에 마쳤어요. ' + (tsec <= 50 ? '조금 여유가 있어요' : tsec <= 70 ? '1분 안팎으로 적정해요' : '조금 길어요. 문장을 줄여 보세요'); }
 }
 function stopAll() { if (tint) tmStop(); tsec = 0; }
 
@@ -595,10 +595,10 @@ function sidebar() {
   let s = SB.top('방코치 1분 자기소개', '1분 자기소개', [['data-act="prompt"', '① 프롬프트 복사'], ['data-act="paste"', '② AI 답변 붙여넣기']]);
   if (!AUTO) s += SB.btns(Object.entries(SAMPLES).map(([k, x]) => ['data-act="sample" data-k="' + k + '"', '샘플 · ' + x.name]));
   const has = D && D.versions && D.versions.length;
-  if (!has) s += SB.note('내 AI에서 받은 JSON을 붙여넣으면 이 자리에 자기소개 버전 목록이 생깁니다.');
+  if (!has) s += SB.note('내 AI에서 받은 결과 코드를 붙여넣으면 이 자리에 자기소개 버전 목록이 생겨요.');
   else {
     const m = M(), v = V();
-    if (SRC.startsWith('sample:')) s += SB.note('샘플을 보고 있습니다.', true) + (jget('intro1:data', null) && !AUTO ? SB.btns([['data-act="mine"', '내 자기소개로 돌아가기']]) : '');
+    if (SRC.startsWith('sample:')) s += SB.note('샘플을 보고 있어요.', true) + (jget('intro1:data', null) && !AUTO ? SB.btns([['data-act="mine"', '내 자기소개로 돌아가기']]) : '');
     s += SB.link('href="#"', '📖 사용법', ROUTE === 'home');
     s += SB.group([m.name, m.company, m.job].filter(Boolean).join(' · ') || '내 자기소개', D.versions.length + '개 버전', true,
       D.versions.map((x, i) => SB.item('data-act="ver" data-id="' + SB.esc(x.id) + '"', i + 1, x.label, ROUTE !== 'home' && x.id === v.id, false)).join(''));
@@ -611,18 +611,18 @@ function render() { stopAll(); if (D && D.versions && D.versions.length && ROUTE
 document.addEventListener('click', e => {
   const ln = e.target.closest('a[href="#"]'); if (ln) { e.preventDefault(); nav('home'); return; }
   const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
-  if (a === 'prompt') copy(window.BCDocs ? BCDocs.wrap(PROMPT) : PROMPT, '프롬프트를 복사했습니다. 내 AI 새 채팅에 붙여넣으세요');
+  if (a === 'prompt') copy(window.BCDocs ? BCDocs.wrap(PROMPT) : PROMPT, '프롬프트를 복사했어요. 내 AI 새 채팅에 붙여넣으세요');
   else if (a === 'paste') openDlg();
   else if (a === 'sample') { setData(SAMPLES[b.dataset.k].data, 'sample:' + b.dataset.k); nav(''); }
   else if (a === 'mine') { const o = jget('intro1:data', null); if (o) { setData(o, 'user'); nav(''); } }
   else if (a === 'ver') { VID = b.dataset.id; ROUTE = ''; render(); window.scrollTo(0, 0); }
-  else if (a === 'addver') copy(b.dataset.t, '요청 문구를 복사했습니다. 처음 쓰던 AI 채팅창에 보내세요');
+  else if (a === 'addver') copy(b.dataset.t, '요청 문구를 복사했어요. 처음 쓰던 AI 채팅창에 보내세요');
   else if (a === 'sm') { SM = b.dataset.m; render(); }
   else if (a === 'pm') { PM = b.dataset.m; render(); }
   else if (a === 'tm') tint ? tmStop() : tmStart();
   else if (a === 'tz') { stopAll(); paintT(); const r = $('#tres'); if (r) r.textContent = '목표 60초 안팎'; }
-  else if (a === 'rst') { delete st().edit[V().id]; saveST(); render(); toast('AI 원문으로 되돌렸습니다'); }
-  else if (a === 'rev') { const q = ($('#rq').value || '').trim() || '더 자연스럽게 다듬기'; copy('[수정 요청] 아래 1분 자기소개를 다음 요청대로 고쳐서, 같은 JSON 형식(versions 1개, id 유지)으로 다시 만들어줘. 요청: ' + q + '\n\n' + cur(V()), '수정 요청문을 복사했습니다. 처음 쓰던 AI 채팅창에 보내세요'); }
+  else if (a === 'rst') { delete st().edit[V().id]; saveST(); render(); toast('AI 원문으로 되돌렸어요'); }
+  else if (a === 'rev') { const q = ($('#rq').value || '').trim() || '더 자연스럽게 다듬기'; copy('[수정 요청] 아래 1분 자기소개를 다음 요청대로 고쳐서, 같은 JSON 형식(versions 1개, id 유지)으로 다시 만들어줘. 요청: ' + q + '\n\n' + cur(V()), '수정 요청문을 복사했어요. 처음 쓰던 AI 채팅창에 보내세요'); }
 });
 document.addEventListener('input', e => {
   const t = e.target;
@@ -634,7 +634,7 @@ render();
 <a class="bc-back" href="/#prompts">← 방영황 사이트</a><style>.bc-back{position:fixed;left:14px;bottom:14px;z-index:2147483000;padding:9px 14px;border-radius:999px;background:#0a0a0a;color:#fff!important;font:700 13px/1 'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}.bc-back:hover{background:#c41a1f}@media print{.bc-back{display:none}}</style><script src="/js/tool-kit.js" data-prefix="intro1:" data-name="1분자기소개"></script>
 <!-- seo-about:start -->
 <style>.seo-about{max-width:960px;margin:48px auto 32px;padding:28px 24px;border-top:1px solid #e6e6e6;font-family:inherit;color:#333333;font-size:15px;line-height:1.7}.seo-about h2{font-size:20px;color:#111111;margin:0 0 8px}.seo-about h3{font-size:16px;color:#111111;margin:20px 0 6px}.seo-about ol,.seo-about ul{margin:0;padding-left:20px}.seo-about nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}.seo-about nav a{display:inline-block;padding:6px 12px;border:1px solid #d6d6d6;border-radius:999px;color:#c41a1f;text-decoration:none;font-size:14px}.seo-about nav a[aria-current]{background:#c41a1f;color:#fff;border-color:#c41a1f}@media print{.seo-about{display:none}}</style>
-<section class="seo-about" aria-labelledby="seo-about-h"><h2 id="seo-about-h">1분 자기소개 만들고 말하기 연습하기</h2><p>면접에서 쓰는 1분 자기소개를 내 경험 1~3개로 만들고, 연결 멘트·문체 점검·1분 타이머·키워드 카드로 외우지 않고 말하는 연습을 하는 무료 면접 준비 솔루션입니다.</p><h3>이렇게 씁니다</h3><ol><li>기업·직무·면접 단계(실무진/임원)와 경험을 적어 프롬프트를 내 AI에 보냅니다.</li><li>AI 답변을 붙여넣으면 자기소개 버전이 만들어집니다.</li><li>문체 점검(해요체·AI 말투)을 보며 고쳐 씁니다.</li><li>1분 타이머로 소리 내어 말해 봅니다.</li></ol><h3>알아 두세요</h3><ul><li>회원가입·로그인 없이 무료로 씁니다. 평소 쓰는 ChatGPT·Claude·Gemini 어디서든 됩니다.</li><li>입력한 내용은 서버가 아니라 지금 쓰는 브라우저에 저장됩니다. 다른 기기에서 이어 하려면 💾 내 기록 → 기록 파일로 저장을 쓰세요.</li></ul><h3>방코치 취업 솔루션</h3><nav aria-label="취업 솔루션 목록"><ul><li><a href="/spark-map.html">SPARK 경험 지도</a></li><li><a href="/tools/cover-letter.html">자기소개서 작성</a></li><li><a href="/tools/self-intro.html" aria-current="page">1분 자기소개</a></li><li><a href="/tools/personality-interview.html">인성면접</a></li><li><a href="/tools/experience-interview.html">경험면접</a></li><li><a href="/tools/situational-interview.html">상황면접</a></li><li><a href="/tools/pt-interview.html">PT면접</a></li><li><a href="/tools/discussion-interview.html">토론·토의면접</a></li><li><a href="/tools/guide.html">사용 가이드</a></li><li><a href="/">방코치 홈</a></li></ul></nav></section>
+<section class="seo-about" aria-labelledby="seo-about-h"><h2 id="seo-about-h">1분 자기소개 만들고 말하기 연습하기</h2><p>면접에서 쓰는 1분 자기소개를 내 경험 1~3개로 만들고, 연결 멘트·문체 점검·1분 타이머·키워드 카드로 외우지 않고 말하는 연습을 하는 무료 면접 준비 솔루션이에요.</p><h3>이렇게 써요</h3><ol><li>기업·직무·면접 단계(실무진/임원)와 경험을 적어 프롬프트를 내 AI에 보내요.</li><li>AI 답변을 붙여넣으면 자기소개 버전이 만들어져요.</li><li>문체 점검(해요체·AI 말투)을 보며 고쳐 써요.</li><li>1분 타이머로 소리 내어 말해 봐요.</li></ol><h3>알아 두세요</h3><ul><li>회원가입·로그인 없이 무료로 써요. 평소 쓰는 ChatGPT·Claude·Gemini 어디서든 돼요.</li><li>입력한 내용은 서버가 아니라 지금 쓰는 브라우저에 저장돼요. 다른 기기에서 이어 하려면 💾 내 기록 → 기록 파일로 저장을 쓰세요.</li></ul><h3>방코치 취업 솔루션</h3><nav aria-label="취업 솔루션 목록"><ul><li><a href="/spark-map.html">SPARK 경험 지도</a></li><li><a href="/tools/cover-letter.html">자기소개서 작성</a></li><li><a href="/tools/self-intro.html" aria-current="page">1분 자기소개</a></li><li><a href="/tools/personality-interview.html">인성면접</a></li><li><a href="/tools/experience-interview.html">경험면접</a></li><li><a href="/tools/situational-interview.html">상황면접</a></li><li><a href="/tools/pt-interview.html">PT면접</a></li><li><a href="/tools/discussion-interview.html">토론·토의면접</a></li><li><a href="/tools/guide.html">사용 가이드</a></li><li><a href="/">방코치 홈</a></li></ul></nav></section>
 <!-- seo-about:end -->
 <script src="/js/howto-motion.js" defer></script>
 </body>

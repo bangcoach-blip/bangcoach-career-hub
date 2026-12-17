@@ -69,23 +69,23 @@ if (!document.querySelector('script[src="/js/motion-shot.js"]')) { const m = doc
   const TRACKS = [
     {
       id: "resume",
-      name: "자기소개서 작성",
+      name: "경험·자기소개서",
       steps: [
-        { label: "경험 정리", href: "/spark-map.html", img: "spark", chip: "경험 → 자소서 재료", does: ["흩어진 경험을 AI와 대화하며 정리", "SPARK 구조로 경험 카드 완성", "자소서 항목에 어떤 경험을 쓸지 연결"], title: "SPARK 경험 지도", desc: "내 경험을 정리하고 어느 항목에 쓸지 연결합니다.", next: "[자기소개서 작성하기]를 누르면 정리한 내용이 2단계로 넘어갑니다." },
-        { label: "자기소개서 작성", href: "/tools/cover-letter.html", img: "cover", chip: "1차 초안 → 완성본", does: ["항목별 요청문 복사해 내 AI에 보내기", "AI 답변 붙여넣고 방코치 기준으로 다듬기", "기업별 문항 추가와 분석 자료 반영"], title: "자기소개서 작성 도구", desc: "1차 초안을 바탕으로 기본 항목과 기업별 문항을 다듬습니다. 분석 자료도 올려 쓸 수 있습니다." },
+        { label: "SPARK 경험 지도", href: "/spark-map.html", img: "spark", chip: "경험 → 자소서 재료", does: ["흩어진 경험을 AI와 대화하며 정리", "SPARK 구조로 경험 카드 완성", "자소서 항목에 어떤 경험을 쓸지 연결"], title: "SPARK 경험 지도", desc: "내 경험을 정리하고 어느 항목에 쓸지 연결해요.", next: "[자기소개서 작성하기]를 누르면 정리한 내용이 2단계로 넘어가요." },
+        { label: "자기소개서", href: "/tools/cover-letter.html", img: "cover", chip: "1차 초안 → 완성본", does: ["항목별 요청문 복사해 내 AI에 보내기", "AI 답변 붙여넣고 방코치 기준으로 다듬기", "기업별 문항 추가와 분석 자료 반영"], title: "자기소개서 작성 솔루션", desc: "1차 초안을 바탕으로 기본 항목과 기업별 문항을 다듬어요. 분석 자료도 올려 쓸 수 있어요." },
       ],
     },
     {
       id: "interview",
       name: "면접 준비",
       steps: [
-        { label: "1분 자기소개", href: "/tools/self-intro.html", img: "intro", chip: "4단계로 끝나요", does: ["경험 1~3개 골라 연결 멘트로 잇기", "격식 문체로 고쳐 쓰고 점검", "1분 타이머로 말하기 연습"], title: "1분 자기소개 메이커", desc: "면접의 첫 답변을 먼저 만듭니다." },
-        { label: "인성면접", href: "/tools/personality-interview.html", img: "insung", chip: "질문 → 베스트 답변", does: ["영역별 인성 질문 받기", "5WHY로 질문 의도 분석", "베스트 답변 보고 말하기 연습·리포트"], title: "인성면접 연습", desc: "자주 묻는 인성 질문의 답변을 준비합니다." },
-        { label: "경험면접", href: "/tools/experience-interview.html", img: "exp", chip: "경험 → 꼬리질문 대비", does: ["5가지 카테고리 경험 질문", "5Whys 의도 분석과 SPARK 답변", "면접관 모드로 꼬리질문 연습"], title: "경험면접 연습", desc: "내 경험을 파고드는 꼬리 질문에 대비합니다." },
-        { label: "상황면접", href: "/tools/situational-interview.html", img: "sit", chip: "상황 → 판단 → 행동", does: ["6가지 상황 유형 질문", "3단계 답변 틀로 구조화", "꼬리질문과 30점 평가로 수정"], title: "상황면접 연습", desc: "상황형 질문에 판단과 행동으로 답하는 연습을 합니다." },
-        { label: "PT면접", href: "/tools/pt-interview.html", img: "pt", chip: "문제 → 발표 → 해설", does: ["영역별 PT 문제 받기", "실전처럼 풀고 답안 쓰기", "PREP 첨삭과 해설로 점검"], title: "PT면접 연습", desc: "발표 과제를 풀고 해설로 점검합니다." },
-        { label: "토론·토의면접", href: "/tools/discussion-interview.html", img: "disc", chip: "AI 지원자 4명과 토의", does: ["토론·토의 3가지 유형", "가상 지원자 4명과 모의 토의", "피드백과 꼬리질문 받기"], title: "토론·토의면접 연습", desc: "AI 가상 지원자 4명과 모의 토의합니다.", hint: "도구 안에서 샘플로 먼저 체험할 수 있습니다." },
-        { label: "포트폴리오면접", href: "/tools/portfolio-interview.html", img: "port", chip: "내 포트폴리오에서 질문", does: ["포트폴리오 파일 올리기", "근거 문장과 함께 질문 10개", "베스트 답변과 꼬리질문 사슬"], title: "포트폴리오 면접 연습", desc: "내 포트폴리오를 보며 그 내용에서 나온 질문과 베스트 답변으로 연습합니다.", hint: "IT·디자인·이공계용, 샘플 화면 먼저 보기" },
+        { label: "1분 자기소개", href: "/tools/self-intro.html", img: "intro", chip: "4단계로 끝나요", does: ["경험 1~3개 골라 연결 멘트로 잇기", "격식 문체로 고쳐 쓰고 점검", "1분 타이머로 말하기 연습"], title: "1분 자기소개 메이커", desc: "면접의 첫 답변을 먼저 만들어요." },
+        { label: "인성면접", href: "/tools/personality-interview.html", img: "insung", chip: "질문 → 베스트 답변", does: ["영역별 인성 질문 받기", "5WHY로 질문 의도 분석", "베스트 답변 보고 말하기 연습·리포트"], title: "인성면접 연습", desc: "자주 묻는 인성 질문의 답변을 준비해요." },
+        { label: "경험면접", href: "/tools/experience-interview.html", img: "exp", chip: "경험 → 꼬리질문 대비", does: ["5가지 카테고리 경험 질문", "5WHY 의도 분석과 SPARK 답변", "면접관 모드로 꼬리질문 연습"], title: "경험면접 연습", desc: "내 경험을 파고드는 꼬리 질문에 대비해요." },
+        { label: "상황면접", href: "/tools/situational-interview.html", img: "sit", chip: "상황 → 판단 → 행동", does: ["6가지 상황 유형 질문", "3단계 답변 틀로 구조화", "꼬리질문과 30점 평가로 수정"], title: "상황면접 연습", desc: "상황형 질문에 판단과 행동으로 답하는 연습을 해요." },
+        { label: "PT면접", href: "/tools/pt-interview.html", img: "pt", chip: "문제 → 발표 → 해설", does: ["영역별 PT 문제 받기", "실전처럼 풀고 답안 쓰기", "PREP 첨삭과 해설로 점검"], title: "PT면접 연습", desc: "발표 과제를 풀고 해설로 점검해요." },
+        { label: "토론·토의면접", href: "/tools/discussion-interview.html", img: "disc", chip: "AI 지원자 4명과 토의", does: ["토론·토의 3가지 유형", "가상 지원자 4명과 모의 토의", "피드백과 꼬리질문 받기"], title: "토론·토의면접 연습", desc: "AI 가상 지원자 4명과 모의 토의해요.", hint: "솔루션 안에서 예시 결과를 먼저 볼 수 있어요." },
+        { label: "포트폴리오면접", href: "/tools/portfolio-interview.html", img: "port", chip: "내 포트폴리오에서 질문", does: ["포트폴리오 파일 올리기", "근거 문장과 함께 질문 10개", "베스트 답변과 꼬리질문 사슬"], title: "포트폴리오 면접 연습", desc: "내 포트폴리오를 보며 그 내용에서 나온 질문과 베스트 답변으로 연습해요.", hint: "IT·디자인·이공계용, 샘플 화면 먼저 보기" },
       ],
     },
   ];

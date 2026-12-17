@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>자기소개서 작성 솔루션 | 경험 정리부터 항목별 첨삭까지 · 방코치</title>
-<meta name="description" content="경험 정리의 1차 초안을 바탕으로 지원동기, 성장과정, 기업별 문항을 항목별로 다듬는 자기소개서 작성 솔루션입니다.">
+<meta name="description" content="경험 정리의 1차 초안을 바탕으로 지원동기, 성장과정, 기업별 문항을 항목별로 다듬는 자기소개서 작성 솔루션이에요.">
 <link rel="canonical" href="https://bangcoach-ai-career-site.vercel.app/tools/cover-letter.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="자기소개서 작성 솔루션 | 경험 정리부터 항목별 첨삭까지 · 방코치">
-<meta property="og:description" content="경험 정리의 1차 초안을 바탕으로 지원동기, 성장과정, 기업별 문항을 항목별로 다듬는 자기소개서 작성 솔루션입니다.">
+<meta property="og:description" content="경험 정리의 1차 초안을 바탕으로 지원동기, 성장과정, 기업별 문항을 항목별로 다듬는 자기소개서 작성 솔루션이에요.">
 <meta property="og:url" content="https://bangcoach-ai-career-site.vercel.app/tools/cover-letter.html">
 <meta property="og:image" content="https://bangcoach-ai-career-site.vercel.app/img/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
@@ -352,7 +352,7 @@ function refPanel(it) {
   return '<details class="refx" open><summary>우수 자소서 참고 경험<small>' + esc(r.fam ? r.fam + ' 직무' : '전체 직무') + ' · ' + esc(it.type) + '</small></summary>' +
     (r.top.length ? '<p class="rx-kinds">이 유형 문항에 많이 쓴 경험 종류: <b>' + r.top.map(esc).join(' · ') + '</b></p>' : '') +
     '<div class="rx-list">' + r.cards.map(x => '<div class="rx"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span><span>' + esc(TIER[x[2]] || '참여') + '</span>' + (x[3] ? '<br><i>역할: ' + esc(x[3]) + '</i>' : '') + (x[4] && x[4].length ? '<br><i>' + x[4].map(esc).join(' · ') + '</i>' : '') + '</div>').join('') + '</div>' +
-    '<p class="rx-note">다른 지원자의 경험이에요. 그대로 쓰지 말고, 내 경험 중 이런 종류가 있는지 찾아보세요. 요청문에는 경험 종류만 들어갑니다.' + (r.fam ? '' : ' 지원 직무를 적으면 직무에 맞춰 보여 줘요.') + '</p></details>';
+    '<p class="rx-note">다른 지원자의 경험이에요. 그대로 쓰지 말고, 내 경험 중 이런 종류가 있는지 찾아보세요. 요청문에는 경험 종류만 들어가요.' + (r.fam ? '' : ' 지원 직무를 적으면 직무에 맞춰 보여 줘요.') + '</p></details>';
 }
 const BASEHINT = { '지원동기': ['지원동기'], '성장과정': ['성장'], '성격 장단점': ['장점', '단점', '성격'], '팀워크·협업': ['팀워크', '협업'], '갈등 해결': ['갈등'], '도전·목표 달성': ['도전', '열정'], '문제 해결': ['문제'], '직무 역량': ['직무'], '입사 후 포부': ['포부'] };
 
@@ -400,12 +400,12 @@ function saveApp() {
 function openApp(id) {
   save();
   let st; try { st = JSON.parse(store.get(APP(id))); } catch (e) { st = null; }
-  if (!st) return toast('이 기업 기록을 찾지 못했습니다');
+  if (!st) return toast('이 기업 기록을 찾지 못했어요');
   const isS = x => !!(x.co && x.co.sample);
   if (!isS(S) && !isS(st)) { st.exps = S.exps; st.base = S.base; }
   st.exps = st.exps || []; st.base = st.base || []; st.mats = st.mats || [];
   S = st; VIEW = 'mark'; QOPEN = false; save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
-  toast((S.company || '이 기업') + ' 기록을 열었습니다');
+  toast((S.company || '이 기업') + ' 기록을 열었어요');
 }
 function newApp() {
   save();
@@ -414,20 +414,20 @@ function newApp() {
   S = Object.assign(blank(), keep, { aid: appId() }); VIEW = 'mark'; QOPEN = false; save(); render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   setTimeout(() => { const i = document.querySelector('[data-top="company"]'); if (i) i.focus(); }, 350);
-  toast('새 기업을 시작합니다. 경험 데이터는 그대로 이어서 씁니다.');
+  toast('새 기업을 시작해요. 경험 데이터는 그대로 이어서 써요.');
 }
 function delApp(id) {
   const L = appList(), m = L.find(x => x.id === id); if (!m) return;
-  if (!confirm((m.company || '이름 없는 기업') + ' 기록을 지울까요?\n이 기업의 문항과 글만 지워지고, 다른 기업과 경험 데이터는 남습니다.')) return;
+  if (!confirm((m.company || '이름 없는 기업') + ' 기록을 지울까요?\n이 기업의 문항과 글만 지워지고, 다른 기업과 경험 데이터는 남아요.')) return;
   store.set(APPS, JSON.stringify(L.filter(x => x.id !== id)));
   try { localStorage.removeItem(APP(id)); } catch (e) {}
   if (S.aid === id) { const next = appList()[0]; if (next) { S.aid = null; openApp(next.id); return; } S = Object.assign(blank(), { exps: S.exps, base: S.base, aid: appId() }); save(); }
-  render(); toast('기록을 지웠습니다');
+  render(); toast('기록을 지웠어요');
 }
 function appsPanel() {
   const L = appList(); if (!L.length && !hasWork(S)) return '';
   const row = m => '<div class="ap' + (m.id === S.aid ? ' on' : '') + '"><button type="button" class="ap-go" data-app="' + m.id + '"><b>' + esc(m.company || '이름 없는 기업') + (m.sample ? ' <small class="ap-s">예시</small>' : '') + '</b><span>' + esc(m.job || '직무 미입력') + '</span><i>' + (m.total ? (m.done >= m.total ? '✓ ' + m.total + '개 완료' : m.done + ' / ' + m.total + ' 작성') : '문항 없음') + '</i></button><button type="button" class="ap-x" data-delapp="' + m.id + '" aria-label="' + esc(m.company || '이 기업') + ' 기록 지우기" title="이 기업만 지우기">×</button></div>';
-  return '<aside class="apps" aria-label="내가 쓴 기업"><p class="ap-h">내가 쓴 기업 <small>' + L.length + '</small></p>' + L.map(row).join('') + '<button type="button" class="btn ap-new" data-act="newapp">+ 새 기업 시작</button><p class="ap-n">기업을 누르면 바로 바뀝니다. 경험 데이터는 모든 기업이 함께 씁니다.</p></aside>';
+  return '<aside class="apps" aria-label="내가 쓴 기업"><p class="ap-h">내가 쓴 기업 <small>' + L.length + '</small></p>' + L.map(row).join('') + '<button type="button" class="btn ap-new" data-act="newapp">+ 새 기업 시작</button><p class="ap-n">기업을 누르면 바로 바뀌어요. 경험 데이터는 모든 기업이 함께 써요.</p></aside>';
 }
 function appSwitch() {
   const L = appList(); if (L.length < 1) return '<button class="btn s" data-act="newapp">+ 새 기업</button>';
@@ -435,7 +435,7 @@ function appSwitch() {
 }
 function save() {
   saveApp();
-  if (!store.set(KEY, JSON.stringify(S)) && !warned) { warned = true; toast('저장 공간이 부족해 이 창을 닫으면 내용이 사라질 수 있습니다. 내려받기로 보관하세요.'); }
+  if (!store.set(KEY, JSON.stringify(S)) && !warned) { warned = true; toast('저장 공간이 부족해 이 창을 닫으면 내용이 사라질 수 있어요. 내려받기로 보관하세요.'); }
 }
 const cur = () => S.items.find(i => i.id === S.sel) || S.items[0];
 function parseLoose(t) {
@@ -527,14 +527,14 @@ let CO_LIST = null;
 async function findCompany() {
   try {
     if (!CO_LIST) { toast('기업 목록을 불러오는 중'); const r = await fetch('/api/items?type=' + encodeURIComponent('기업자소서'), { cache: 'no-store' }); CO_LIST = arr((await r.json()).items); }
-  } catch (e) { CO_LIST = null; return toast('기업 목록을 불러오지 못했습니다. [문항 직접 붙여넣기]로 넣어 주세요.'); }
+  } catch (e) { CO_LIST = null; return toast('기업 목록을 불러오지 못했어요. [문항 직접 붙여넣기]로 넣어 주세요.'); }
   CO_Q = S.company || ''; CO_F = '';
   const q = norm(CO_Q), hit = q ? CO_LIST.filter(c => { const t = norm(c.title); return t && (t.includes(q) || q.includes(t)); }) : [];
   if (hit.length === 1) return loadCompany(hit[0]);
-  openDlg('<h3>기업 문항 찾기</h3><p class="note" style="margin:0 0 10px">방코치 기업별 자소서 가이드에 있는 기업 ' + CO_LIST.length + '곳입니다. 기업을 누르면 기출 문항이 들어갑니다.</p>' +
+  openDlg('<h3>기업 문항 찾기</h3><p class="note" style="margin:0 0 10px">방코치 기업별 자소서 가이드에 있는 기업 ' + CO_LIST.length + '곳이에요. 기업을 누르면 기출 문항이 들어가요.</p>' +
     '<input type="search" id="coQ" placeholder="기업 이름 검색 (예: 공단, 현대)" value="' + esc(CO_Q) + '" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line,#d7dfe9);border-radius:10px;font:inherit">' +
     '<div class="cofilter" id="coF"></div><div class="pick colist" id="coList"></div>' +
-    '<p class="note" style="margin:8px 0 0">찾는 기업이 없으면 지원서 문항을 [문항 직접 붙여넣기]로 넣어 주세요. 방코치 기본 기준으로 작성됩니다.</p>' +
+    '<p class="note" style="margin:8px 0 0">찾는 기업이 없으면 지원서 문항을 [문항 직접 붙여넣기]로 넣어 주세요. 방코치 기본 기준으로 작성돼요.</p>' +
     '<div class="row" style="justify-content:flex-end"><button class="btn" data-act="pasteq">문항 직접 붙여넣기</button><button class="btn" data-act="close">닫기</button></div>');
   coRender(); const qi = $('#coQ'); if (qi) { qi.focus(); qi.select(); }
 }
@@ -547,16 +547,16 @@ function coRender() {
   const groups = ['대기업', '중견기업', '공기업'].concat([...new Set(CO_LIST.map(coGroup))].filter(g => !['대기업', '중견기업', '공기업'].includes(g)));
   fb.innerHTML = ['', ...groups].map(g => { const n = byQ.filter(c => !g || coGroup(c) === g).length; return (g && !n && CO_F !== g) ? '' : '<button type="button" class="chip' + (CO_F === g ? ' on' : '') + '" data-cof="' + esc(g) + '">' + (g || '전체') + ' ' + n + '</button>'; }).join('');
   const list = byQ.filter(c => !CO_F || coGroup(c) === CO_F).sort((a, b) => groups.indexOf(coGroup(a)) - groups.indexOf(coGroup(b)) || String(a.title).localeCompare(String(b.title), 'ko'));
-  box.innerHTML = list.map(c => '<button class="btn" data-co="' + esc(c.id) + '"><b>' + esc(c.title) + '</b><span class="co-meta">' + esc(coGroup(c)) + (c.subCategory ? ' · ' + esc(c.subCategory) + ' 기출' : '') + (c.description ? ' · ' + esc(String(c.description).slice(0, 40)) : '') + '</span></button>').join('') || '<p class="note">"' + esc(CO_Q) + '"에 맞는 기업이 없습니다.</p>';
+  box.innerHTML = list.map(c => '<button class="btn" data-co="' + esc(c.id) + '"><b>' + esc(c.title) + '</b><span class="co-meta">' + esc(coGroup(c)) + (c.subCategory ? ' · ' + esc(c.subCategory) + ' 기출' : '') + (c.description ? ' · ' + esc(String(c.description).slice(0, 40)) : '') + '</span></button>').join('') || '<p class="note">"' + esc(CO_Q) + '"에 맞는 기업이 없어요.</p>';
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-alt]'); if (!b) return; const it = cur(); if (!it || !it.result || !it.result.alts) return;
   const r = it.result, k = +b.dataset.alt, a = r.alts[k];
   const alts = r.alts.slice(); alts[k] = { type: r.type, title: r.title, body: r.body };
-  it.prev = r; it.result = { title: a.title, body: a.body, type: a.type, alts, marks: [], coach: (a.type ? '[' + a.type + '] 유형 버전입니다. ' : '') + '첨삭은 이 화면의 자동 점검만 표시됩니다. AI 첨삭을 받으려면 [이 문항 다시 요청]을 누르세요.', feedback: [] };
-  save(); render(); toast((a.type || '다른 유형') + ' 버전으로 바꿨습니다');
+  it.prev = r; it.result = { title: a.title, body: a.body, type: a.type, alts, marks: [], coach: (a.type ? '[' + a.type + '] 유형 버전이에요. ' : '') + '첨삭은 이 화면의 자동 점검만 표시돼요. AI 첨삭을 받으려면 [이 문항 다시 요청]을 누르세요.', feedback: [] };
+  save(); render(); toast((a.type || '다른 유형') + ' 버전으로 바꿨어요');
 });
-document.addEventListener('click', e => { const b = e.target.closest('[data-pickjob]'); if (!b) return; S.job = b.dataset.pickjob; save(); render(); toast('지원 직무를 ' + S.job + '(으)로 정했습니다'); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-pickjob]'); if (!b) return; S.job = b.dataset.pickjob; save(); render(); toast('지원 직무를 ' + S.job + '(으)로 정했어요'); });
 document.addEventListener('input', e => { if (e.target.id === 'coQ') { CO_Q = e.target.value; coRender(); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-cof]'); if (!b) return; CO_F = b.dataset.cof; coRender(); });
 async function loadCompany(c) {
@@ -566,7 +566,7 @@ async function loadCompany(c) {
     if (r.status === 403) return toast(c.title + ' 가이드는 코드가 필요한 자료예요. 사이트에서 코드를 입력한 뒤 다시 찾거나, 문항을 직접 붙여넣어 주세요.');
     if (!r.ok) throw new Error('load');
     data = await r.json();
-  } catch (e) { return toast('가이드를 불러오지 못했습니다. 문항을 직접 붙여넣어 주세요.'); }
+  } catch (e) { return toast('가이드를 불러오지 못했어요. 문항을 직접 붙여넣어 주세요.'); }
   const tmp = document.createElement('div');
   const qs = arr(data.sections).map(s => {
     const y = String(s.title || '').match(/^\s*\[([^\]]+)\]\s*/);
@@ -574,7 +574,7 @@ async function loadCompany(c) {
     tmp.innerHTML = s.guide || '';
     return { question, limit: limitOf(question), prompt: String(s.prompt || '').trim(), guide: tmp.textContent.replace(/\s+/g, ' ').trim().slice(0, 1200), year: y ? y[1] : (c.subCategory || '') };
   }).filter(x => x.question);
-  if (!qs.length) return toast('이 기업 가이드에 문항이 아직 없습니다. 직접 붙여넣어 주세요.');
+  if (!qs.length) return toast('이 기업 가이드에 문항이 아직 없어요. 직접 붙여넣어 주세요.');
   const info = postInfo(data.intro, c.description);
   if (dlg.open) dlg.close();
   if (!S.ctypeSet) { if (c.category === '공공기관') S.ctype = 'pub'; else if (c.category === '대기업' || c.category === '중견기업') S.ctype = 'pri'; }
@@ -608,7 +608,7 @@ function setCompanyQuestions(qs, co, force) {
   const other = S.co && co.name && norm(S.co.name) !== norm(co.name);
   if (other && old.some(i => i.result) && !force) {
     PENDING = [qs, co];
-    return openDlg('<h3>다른 기업 문항으로 바꿀까요?</h3><p>' + esc(S.co.name) + ' 문항 ' + old.filter(i => i.result).length + '개에 쓴 글이 있습니다. 바꾸면 그 문항과 글이 지워집니다. 필요하면 먼저 내려받아 주세요.</p><div class="row" style="justify-content:flex-end"><button class="btn" data-act="doc">Word로 내려받기</button><button class="btn" data-act="close">취소</button><button class="btn p danger" data-act="doswap">바꾸기</button></div>');
+    return openDlg('<h3>다른 기업 문항으로 바꿀까요?</h3><p>' + esc(S.co.name) + ' 문항 ' + old.filter(i => i.result).length + '개에 쓴 글이 있어요. 바꾸면 그 문항과 글이 지워져요. 필요하면 먼저 내려받아 주세요.</p><div class="row" style="justify-content:flex-end"><button class="btn" data-act="doc">Word로 내려받기</button><button class="btn" data-act="close">취소</button><button class="btn p danger" data-act="doswap">바꾸기</button></div>');
   }
   /* 같은 기업이면 글을 쓴 문항은 남기고, 다른 기업이면 기업 문항을 모두 바꾼다 */
   const keep = other ? [] : old.filter(i => i.result);
@@ -625,7 +625,7 @@ function setCompanyQuestions(qs, co, force) {
   corp.forEach((i, k) => { if (/^문항 \d+$/.test(i.name)) i.name = '문항 ' + (k + 1); });
   S.co = co; if (co.name) S.company = co.name; S.sel = first ? first.id : S.sel;
   save(); render();
-  if (first) toast('문항 ' + qs.length + '개를 넣고, 경험을 1차로 연결했습니다');
+  if (first) toast('문항 ' + qs.length + '개를 넣고, 경험을 1차로 연결했어요');
 }
 function parseQuestions(text) {
   return String(text || '').split(/\n+/).map(l => l.replace(/^\s*(\d+[.)]|[-•·①-⑳])\s*/, '').trim()).filter(l => l.length > 4).map(question => ({ question, limit: limitOf(question) || 700, prompt: '' }));
@@ -740,24 +740,24 @@ function readResult(text) {
 
 /* ---------- 이 화면에서 바로 하는 점검 (AI 답변이 놓친 곳도 표시) ---------- */
 const LOCAL = [
-  [/[^.\n]*(단순히?[^.\n]{0,30}(?:아니라|아닌)|[가-힣]+(?:이|가) 아니라 [^.\n]*)[.]?/g, 'ai', 'CL-1 대조 공식', '"A가 아니라 B"는 AI 글에서 가장 흔한 구조입니다. B만 직접 쓰세요.'],
+  [/[^.\n]*(단순히?[^.\n]{0,30}(?:아니라|아닌)|[가-힣]+(?:이|가) 아니라 [^.\n]*)[.]?/g, 'ai', 'CL-1 대조 공식', '"A가 아니라 B"는 AI 글에서 가장 흔한 구조예요. B만 직접 쓰세요.'],
   [/[^.\n]*(?:사람|인재|[가-힣]{1,6}(?:자|터|가|원))(?:이|가) 되(?:겠|었|고 싶)습니다[.]?/g, 'ai', '자기 규정 문장', '"~하는 사람이 되겠습니다"는 다짐 선언이라 앞의 경험을 흐립니다. 실제로 할 일을 그대로 쓰세요.'],
-  [/[^.\n]*(?:맞닿아|비전과 일치|최적의 무대|가치관이 부합|일원이 되)[^.\n]*[.]?/g, 'ai', 'CL-5 지원동기 클리셰', '사람이 실제로 쓰지 않는 공식형 문장입니다. 어떤 점이 왜 끌렸는지 사실로 쓰세요.'],
-  [/[^.\n]*(?:얼마나 중요한지|소중함을|중요성을 (?:깨닫|배우|느끼))[^.\n]*[.]?/g, 'ai', '꾸민 깨달음', '깨달음을 말로 선언하면 근거가 보이지 않습니다. 그 깨달음을 보여 주는 사실이나 들은 말로 바꾸세요.'],
+  [/[^.\n]*(?:맞닿아|비전과 일치|최적의 무대|가치관이 부합|일원이 되)[^.\n]*[.]?/g, 'ai', 'CL-5 지원동기 클리셰', '사람이 실제로 쓰지 않는 공식형 문장이에요. 어떤 점이 왜 끌렸는지 사실로 쓰세요.'],
+  [/[^.\n]*(?:얼마나 중요한지|소중함을|중요성을 (?:깨닫|배우|느끼))[^.\n]*[.]?/g, 'ai', '꾸민 깨달음', '깨달음을 말로 선언하면 근거가 보이지 않아요. 그 깨달음을 보여 주는 사실이나 들은 말로 바꾸세요.'],
   [/[^.\n]*(?:결론적으로|요약하면|라고 할 수 있습니다|시사하는 바|간과할 수 없|혁신적인|획기적인|전례 없는|압도적)[^.\n]*[.]?/g, 'ai', 'AI 관용구', 'AI가 자주 쓰는 관용구입니다. 지우거나 구체적인 사실로 바꾸세요.'],
   [/[^.\n]*(?:에 있어서?|가지고 있습니다|되어지|에 기반하여)[^.\n]*[.]?/g, 'ai', '번역투', '영어식 구문입니다. "~에서", "~이 있습니다", "~로"처럼 짧게 쓰세요.'],
-  [/[^.\n]*(?:이식|체감|맞닿)[^.\n]*[.]?/g, 'ai', '어색한 표현', '자소서에서 어색하게 읽히는 단어입니다. 쉬운 말로 바꾸세요.'],
-  [/[^.\n]*\d+\s?년\s?차[^.\n]*\d+\s?년\s?차[^.\n]*[.]?/g, 'ln', '포부 연차 나열', '연차만 나열하면 무엇을 할지 보이지 않습니다. 첫해에 할 일 하나를 구체적으로 쓰세요.'],
-  [/[^.\n]*(?:습관이 생겼|습관을 갖게 되었|습관이 들었)[^.\n]*[.]?/g, 'fl', '습관 마무리', '"습관이 생겼습니다"로 끝나면 글이 과거에 머뭅니다. 배운 점을 앞으로 직무에서 할 구체적인 행동으로 바꿔 "앞으로도 ~하겠습니다"로 닫으세요.'],
+  [/[^.\n]*(?:이식|체감|맞닿)[^.\n]*[.]?/g, 'ai', '어색한 표현', '자소서에서 어색하게 읽히는 단어예요. 쉬운 말로 바꾸세요.'],
+  [/[^.\n]*\d+\s?년\s?차[^.\n]*\d+\s?년\s?차[^.\n]*[.]?/g, 'ln', '포부 연차 나열', '연차만 나열하면 무엇을 할지 보이지 않아요. 첫해에 할 일 하나를 구체적으로 쓰세요.'],
+  [/[^.\n]*(?:습관이 생겼|습관을 갖게 되었|습관이 들었)[^.\n]*[.]?/g, 'fl', '습관 마무리', '"습관이 생겼습니다"로 끝나면 글이 과거에 머물러요. 배운 점을 앞으로 직무에서 할 구체적인 행동으로 바꿔 "앞으로도 ~하겠습니다"로 닫으세요.'],
 
 ];
 const BLIND = [
-  [/[^.\n]*(?:[가-힣A-Za-z]+대학교|[가-힣]+대학[^원생]|대학원|고등학교|OO대|○○대)[^.\n]*[.]?/g, 'ev', '블라인드 위반', '공기업 자소서는 학교 이름을 쓰지 않습니다(가려 써도 감점될 수 있음). "교내 프로젝트", "전공 수업에서"처럼 바꾸세요.'],
-  [/[^.\n]*(?:[가-힣]{2,}(?:시|도|군|구) 출신|고향인|고향에서)[^.\n]*[.]?/g, 'ev', '블라인드 위반', '출신 지역은 블라인드 항목입니다. 지역이 꼭 필요하면 "지역 사회"처럼 일반화하세요.'],
-  [/[^.\n]*(?:아버지|어머니|부모님|아버님|어머님)(?:께서|의|는|가|이)[^.\n]*(?:직업|일하|근무|공무원|교사|사업|회사)[^.\n]*[.]?/g, 'ev', '블라인드 위반', '가족의 직업·배경은 쓰지 않습니다. 내가 겪은 일과 내 행동만 쓰세요.'],
-  [/[^.\n]*(?:\d{2}\s?살|\d{2}\s?세(?:의|에|때|인)|여성으로서|남성으로서|여자로서|남자로서)[^.\n]*[.]?/g, 'ev', '블라인드 위반', '나이·성별은 블라인드 항목입니다. 빼거나 "입학 후 첫 학기"처럼 바꾸세요.'],
-  [/[^.\n]*(?:학점|평점)\s?\d\.\d+[^.\n]*[.]?/g, 'ev', '블라인드 위반', '학점 같은 학력 정보는 쓰지 않습니다. 공부한 내용과 그 결과로 할 수 있게 된 일을 쓰세요.'],
-  [/[^.\n]*(?:안정적인 직장|안정성|정년|워라밸|복지가 좋)[^.\n]*[.]?/g, 'ai', '공기업 지원동기 금기', '안정성·복지는 공기업 지원동기에서 가장 흔한 감점 요인입니다. 기관 사업과 직무의 일로 이유를 쓰세요.']
+  [/[^.\n]*(?:[가-힣A-Za-z]+대학교|[가-힣]+대학[^원생]|대학원|고등학교|OO대|○○대)[^.\n]*[.]?/g, 'ev', '블라인드 위반', '공기업 자소서는 학교 이름을 쓰지 않아요(가려 써도 감점될 수 있음). "교내 프로젝트", "전공 수업에서"처럼 바꾸세요.'],
+  [/[^.\n]*(?:[가-힣]{2,}(?:시|도|군|구) 출신|고향인|고향에서)[^.\n]*[.]?/g, 'ev', '블라인드 위반', '출신 지역은 블라인드 항목이에요. 지역이 꼭 필요하면 "지역 사회"처럼 일반화하세요.'],
+  [/[^.\n]*(?:아버지|어머니|부모님|아버님|어머님)(?:께서|의|는|가|이)[^.\n]*(?:직업|일하|근무|공무원|교사|사업|회사)[^.\n]*[.]?/g, 'ev', '블라인드 위반', '가족의 직업·배경은 쓰지 않아요. 내가 겪은 일과 내 행동만 쓰세요.'],
+  [/[^.\n]*(?:\d{2}\s?살|\d{2}\s?세(?:의|에|때|인)|여성으로서|남성으로서|여자로서|남자로서)[^.\n]*[.]?/g, 'ev', '블라인드 위반', '나이·성별은 블라인드 항목이에요. 빼거나 "입학 후 첫 학기"처럼 바꾸세요.'],
+  [/[^.\n]*(?:학점|평점)\s?\d\.\d+[^.\n]*[.]?/g, 'ev', '블라인드 위반', '학점 같은 학력 정보는 쓰지 않아요. 공부한 내용과 그 결과로 할 수 있게 된 일을 쓰세요.'],
+  [/[^.\n]*(?:안정적인 직장|안정성|정년|워라밸|복지가 좋)[^.\n]*[.]?/g, 'ai', '공기업 지원동기 금기', '안정성·복지는 공기업 지원동기에서 가장 흔한 감점 요인이에요. 기관 사업과 직무의 일로 이유를 쓰세요.']
 ];
 function localMarks(body) {
   const out = [];
@@ -766,10 +766,10 @@ function localMarks(body) {
   const CONN = /^(이후|당시|그 결과|이를 통해|이를 바탕으로|이를 위해|먼저|그래서|그러자|또한|따라서|특히|하지만|이에|이때|그리고)/;
   sents.forEach((t, k) => {
     const c = (t.match(CONN) || [])[1];
-    if (c && sents.slice(Math.max(0, k - 2), k).some(x => x.startsWith(c))) out.push({ quote: t.slice(0, 80), kind: 'fl', rule: '연결어 반복', why: '"' + c + '"가 바로 앞 문장들에서도 쓰였습니다. 다른 연결어로 바꾸거나 두 문장을 합치세요.', fix: '', local: true });
+    if (c && sents.slice(Math.max(0, k - 2), k).some(x => x.startsWith(c))) out.push({ quote: t.slice(0, 80), kind: 'fl', rule: '연결어 반복', why: '"' + c + '"가 바로 앞 문장들에서도 쓰였어요. 다른 연결어로 바꾸거나 두 문장을 합치세요.', fix: '', local: true });
     const nt = t.replace(/\s/g, '');
     const dup = sents.slice(Math.max(0, k - 3), k).find(x => { const nx = x.replace(/\s/g, ''); for (let i = 0; i + 14 <= nt.length; i += 3) if (nx.includes(nt.slice(i, i + 14))) return true; return false; });
-    if (dup) out.push({ quote: t.slice(0, 80), kind: 'ln', rule: '같은 내용 반복', why: '바로 앞 문장과 같은 내용이 되풀이됩니다. 한 문장으로 합치세요.', fix: '', local: true });
+    if (dup) out.push({ quote: t.slice(0, 80), kind: 'ln', rule: '같은 내용 반복', why: '바로 앞 문장과 같은 내용이 되풀이돼요. 한 문장으로 합치세요.', fix: '', local: true });
   });
   LOCAL.forEach(([re, kind, rule, why]) => { re.lastIndex = 0; let m; while ((m = re.exec(body))) { const q = m[0].trim(); if (q.length >= 6) out.push({ quote: q, kind, rule, why, fix: '', local: true }); } });
   return out;
@@ -842,9 +842,9 @@ function expSection(it) {
       [['S', '상황'], ['P', '문제'], ['A', '행동'], ['R', '결과'], ['K', '배움']].filter(x => e.spark && e.spark[x[0]]).map(x => '<dt>' + x[1] + '</dt><dd>' + esc(e.spark[x[0]]) + '</dd>').join('') + '</dl>' +
       (e.nums && e.nums.length ? '<div class="nums">' + e.nums.map(n => '<span>' + esc(n) + '</span>').join('') + '</div>' : '') + '<button class="more" data-act="xopen">SPARK 전체 보기</button></div>').join('') + '</div>';
     if (f === 'good' && mt.why) h += '<p class="why">' + esc(mt.why) + '</p>';
-    if (f === 'auto') h += '<p class="why">경험 지도의 ' + (mt.from ? '"' + esc(mt.from) + '" 항목' : '기본 항목') + ' 매칭으로 1차 연결했어요. 요청문을 보내면 AI가 문항에 맞는지 다시 판단합니다.</p>';
+    if (f === 'auto') h += '<p class="why">경험 지도의 ' + (mt.from ? '"' + esc(mt.from) + '" 항목' : '기본 항목') + ' 매칭으로 1차 연결했어요. 요청문을 보내면 AI가 문항에 맞는지 다시 판단해요.</p>';
   } else if (!f || f === 'auto') {
-    h += '<div class="empty">' + (S.exps.length ? '이 문항에 바로 이어지는 기본 항목을 찾지 못했어요. 요청문을 보내면 AI가 경험 ' + S.exps.length + '개 중에서 골라 연결합니다.' : '연결된 경험이 없습니다. [경험 데이터 불러오기]로 경험 지도 결과를 넣거나, 아래 메모에 쓸 경험을 적어 주세요.') + '</div>';
+    h += '<div class="empty">' + (S.exps.length ? '이 문항에 바로 이어지는 기본 항목을 찾지 못했어요. 요청문을 보내면 AI가 경험 ' + S.exps.length + '개 중에서 골라 연결해요.' : '연결된 경험이 없어요. [경험 데이터 불러오기]로 경험 지도 결과를 넣거나, 아래 메모에 쓸 경험을 적어 주세요.') + '</div>';
   }
   if (it.src.length) h += '<details class="src"' + (xs.length ? '' : ' open') + '><summary>경험 지도의 1차 초안 보기</summary><div class="draft">' + it.src.map(p => '<p>' + esc(p.text) + (p.from ? '<span class="from">↳ ' + esc(p.from) + '</span>' : '') + '</p>').join('') + '</div></details>';
   if (!S.exps.length && !it.fromMap) h += '<textarea rows="4" data-f="memo" placeholder="이 문항에 쓸 경험을 직접 적어 주세요 (상황, 행동, 결과)" style="margin-top:10px">' + esc(it.src.map(p => p.text).join('\n')) + '</textarea>';
@@ -852,11 +852,11 @@ function expSection(it) {
 }
 function altBar(r) {
   if (!r.alts || !r.alts.length) return '';
-  return '<div class="altbar"><b>유형별 버전</b><span class="chip on">' + esc(r.type || '지금 글') + '</span>' + r.alts.map((a, k) => '<button type="button" class="chip" data-alt="' + k + '">' + esc(a.type || '다른 유형 ' + (k + 1)) + '</button>').join('') + '<small>다른 유형을 누르면 그 버전으로 바뀌고, 지금 글은 버전 목록에 남습니다.</small></div>';
+  return '<div class="altbar"><b>유형별 버전</b><span class="chip on">' + esc(r.type || '지금 글') + '</span>' + r.alts.map((a, k) => '<button type="button" class="chip" data-alt="' + k + '">' + esc(a.type || '다른 유형 ' + (k + 1)) + '</button>').join('') + '<small>다른 유형을 누르면 그 버전으로 바뀌고, 지금 글은 버전 목록에 남아요.</small></div>';
 }
 function essaySection(it) {
   const r = it.result;
-  if (!r) return '<div class="card"><div class="empty">아래 [이 문항 요청문 복사] → AI에 붙여넣기 → [AI 답변 붙여넣기]를 하면 여기에 글과 방코치 첨삭이 채워집니다.<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-act="write">직접 쓰기</button></div></div></div>';
+  if (!r) return '<div class="card"><div class="empty">아래 [이 문항 요청문 복사] → AI에 붙여넣기 → [AI 답변 붙여넣기]를 하면 여기에 글과 방코치 첨삭이 채워져요.<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-act="write">직접 쓰기</button></div></div></div>';
   const rs = VIEW === 'edit' ? [] : allMarks(it), cnt = { ai: 0, fl: 0, ev: 0, ln: 0 };
   rs.forEach(x => cnt[x.m.kind]++);
   const fixable = rs.filter(x => x.m.fix);
@@ -880,7 +880,7 @@ function essaySection(it) {
           h += '<span class="mk ' + x.m.kind + '" data-i="' + k + '">' + esc(text.slice(x.s, x.e)) + '<em class="n">' + n + '</em></span>';
           cards.push('<div class="fx ' + x.m.kind + '" data-c="' + k + '"><div class="tg">' + CIRC(n) + ' ' + KIND[x.m.kind] + (x.m.rule ? ' · ' + esc(x.m.rule) : '') + (x.m.local ? ' <span style="font-weight:600;color:var(--muted)">(자동 점검)</span>' : '') + '</div>' +
             (x.m.why ? '<div class="wy">' + esc(x.m.why) + '</div>' : '') +
-            (x.m.fix ? '<div class="to"><s>' + esc(x.m.quote) + '</s><br>→ <b>' + esc(x.m.fix) + '</b></div><div class="row"><button class="btn s p" data-fixi="' + k + '">이 고침 적용</button></div>' : '<div class="to">직접 고쳐 보세요. [직접 고치기]에서 이 문장을 바꾸면 표시가 사라집니다.</div>') + '</div>');
+            (x.m.fix ? '<div class="to"><s>' + esc(x.m.quote) + '</s><br>→ <b>' + esc(x.m.fix) + '</b></div><div class="row"><button class="btn s p" data-fixi="' + k + '">이 고침 적용</button></div>' : '<div class="to">직접 고쳐 보세요. [직접 고치기]에서 이 문장을 바꾸면 표시가 사라져요.</div>') + '</div>');
         }
         c = x.e;
       });
@@ -894,7 +894,7 @@ function essaySection(it) {
     '<span id="lenHost">' + lenBar(VIEW === 'fixed' ? applyFix(it, fixable).length : r.body.length, it.limit) + '</span></div>' +
     '<div class="essay' + hide + '" id="essay">' + body + '</div>' +
     (VIEW === 'fixed' && fixable.length ? '<div class="row" style="margin-top:12px"><button class="btn p" data-act="fixall">고친 글로 바꾸기 (' + fixable.length + '곳)</button><span class="wnote" style="font-size:13px;color:var(--muted)">바꾼 뒤에도 [이전 글로 되돌리기]로 돌아갈 수 있어요.</span></div>' : '') +
-    (r.coach || fb.length || rs.length ? '<div class="coach"><div class="av">방</div><div><b>방코치 한 줄 평</b>' + esc(r.coach || (rs.length ? '표시한 ' + rs.length + '곳을 고치면 글이 더 자연스러워집니다. 번호를 눌러 이유와 고칠 문장을 확인하세요.' : '')) + (fb.length ? '<ul>' + fb.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>' : '') + '</div></div>' : '') +
+    (r.coach || fb.length || rs.length ? '<div class="coach"><div class="av">방</div><div><b>방코치 한 줄 평</b>' + esc(r.coach || (rs.length ? '표시한 ' + rs.length + '곳을 고치면 글이 더 자연스러워져요. 번호를 눌러 이유와 고칠 문장을 확인하세요.' : '')) + (fb.length ? '<ul>' + fb.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>' : '') + '</div></div>' : '') +
     '</div>';
 }
 function render() {
@@ -902,15 +902,15 @@ function render() {
   const it = cur();
   if (it) S.sel = it.id;
   const done = S.items.filter(i => i.result).length, grp = it ? S.items.filter(i => (i.group === 'corp') === (it.group === 'corp')) : [], rest = grp.filter(i => !i.result).length;
-  let h = '<div class="hero"><h1>자기소개서 작성</h1><p>경험 지도에서 정리한 기본 경험을 기업 문항에 연결하고, 방코치 기준으로 쓰고 첨삭합니다. 입력한 내용은 이 브라우저에만 저장됩니다.</p><div class="steps"><span>① 기업 문항 찾기</span><span>② 문항별 경험 연결 확인</span><span>③ 요청문 → AI → 답변 붙여넣기</span><span>④ 첨삭 보고 고치기</span><a href="/tools/guide.html#cover" target="_blank" rel="noopener" style="color:#fff;font-weight:700;margin-left:auto">📘 사용 가이드</a></div></div>';
+  let h = '<div class="hero"><h1>자기소개서 작성</h1><p>경험 지도에서 정리한 기본 경험을 기업 문항에 연결하고, 방코치 기준으로 쓰고 첨삭해요. 입력한 내용은 이 브라우저에만 저장돼요.</p><div class="steps"><span>① 기업 문항 찾기</span><span>② 문항별 경험 연결 확인</span><span>③ 요청문 → AI → 답변 붙여넣기</span><span>④ 첨삭 보고 고치기</span><a href="/tools/guide.html#cover" target="_blank" rel="noopener" style="color:#fff;font-weight:700;margin-left:auto">📘 사용 가이드</a></div></div>';
   h += '<div class="card"><p class="eyebrow">STEP 1 · 기업과 문항</p><div class="row" style="align-items:flex-end"><label class="f">지원 기업<input type="text" data-top="company" value="' + esc(S.company) + '" placeholder="예: CJ제일제당"></label><label class="f">지원 직무<input type="text" data-top="job" value="' + esc(S.job) + '" placeholder="예: 마케팅"></label><span class="f ctype" role="group" aria-label="기업 구분"><b>기업 구분</b><span class="seg"><button type="button" data-ctype="pri" class="' + (isPub() ? '' : 'on') + '">사기업</button><button type="button" data-ctype="pub" class="' + (isPub() ? 'on' : '') + '">공기업</button></span></span><button class="btn p" data-act="findco">기업 문항 찾기 · 검색</button><button class="btn" data-act="pasteq">문항 직접 붙여넣기</button></div>' +
     (S.co && norm(S.co.name) === norm(S.company) ? '<div class="found"><span>✓</span><span>' + (S.co.sample ? '<b>예시</b>로 문항 ' + S.co.n + '개를 넣었어요 (실제 기출 아님).' : '<b>기업별 자소서 가이드</b>에서 ' + esc(S.co.name) + (S.co.year ? ' ' + esc(S.co.year) : '') + ' 문항 ' + S.co.n + '개를 가져왔어요.') + '</span><span class="sp"></span>' + (S.co.prompts ? '<span class="pill pr">기업 프롬프트 ' + S.co.prompts + '개</span>' : '<span class="pill fit0">기본 프롬프트로 작성</span>') + '</div>' + postBox() : '') +
-    (isPub() ? '<div class="pubnote"><b>공기업 기준 적용</b> 블라인드(학교·지역·가족·나이·성별 금지), NCS 직업기초능력, 직무기술서 연결, 공공성 규칙이 요청문에 들어가고, 블라인드 위반은 자동으로 표시됩니다. 직무기술서를 [분석 자료 올리기]로 넣으면 더 정확해집니다.</div>' : '') +
+    (isPub() ? '<div class="pubnote"><b>공기업 기준 적용</b> 블라인드(학교·지역·가족·나이·성별 금지), NCS 직업기초능력, 직무기술서 연결, 공공성 규칙이 요청문에 들어가고, 블라인드 위반은 자동으로 표시돼요. 직무기술서를 [분석 자료 올리기]로 넣으면 더 정확해져요.</div>' : '') +
     '<div class="row" style="margin-top:12px"><button class="btn" data-act="import">' + (S.exps.length ? '경험 데이터 다시 불러오기 (지금 ' + S.exps.length + '개)' : '경험 데이터 불러오기') + '</button><button class="btn" data-act="upload">기업·직무 분석 자료 올리기</button><span class="sp"></span><button class="btn" data-act="sample">예시로 체험하기</button></div>' +
     S.mats.map((m, i) => '<div class="mat"><select data-kind="' + i + '">' + ['기업', '직무', '산업', '채용 공고', '직무기술서'].map(k => '<option' + (m.kind === k ? ' selected' : '') + '>' + k + '</option>').join('') + '</select><span>' + esc(m.name) + '</span>' + (m.full < 50 ? '<span class="tag w">글자를 읽지 못함 · AI에 파일 직접 첨부</span>' : m.full > m.text.length ? '<span class="tag w">길어서 앞 ' + m.text.length.toLocaleString() + '자만 · AI에 파일도 첨부</span>' : '<span class="tag">' + m.text.length.toLocaleString() + '자</span>') + '<span class="sp"></span><button class="btn s" data-delmat="' + i + '">삭제</button></div>').join('') +
-    (S.mats.reduce((a, m) => a + m.text.length, 0) > MAT_TOTAL ? '<div class="mat"><span class="tag w">자료 합계가 ' + MAT_TOTAL.toLocaleString() + '자를 넘어 뒷부분은 요청문에서 빠집니다. AI에 파일을 직접 첨부해 주세요.</span></div>' : '') + '</div>';
+    (S.mats.reduce((a, m) => a + m.text.length, 0) > MAT_TOTAL ? '<div class="mat"><span class="tag w">자료 합계가 ' + MAT_TOTAL.toLocaleString() + '자를 넘어 뒷부분은 요청문에서 빠져요. AI에 파일을 직접 첨부해 주세요.</span></div>' : '') + '</div>';
   if (!S.items.length) {
-    h += '<div class="card"><div class="empty">아직 문항이 없습니다. 지원 기업을 적고 [기업 문항 찾기]를 누르거나, [문항 직접 붙여넣기]로 지원서 문항을 넣어 주세요.<br>경험 지도의 기본 항목으로 쓰려면 [경험 데이터 불러오기]를 누르세요.</div></div>';
+    h += '<div class="card"><div class="empty">아직 문항이 없어요. 지원 기업을 적고 [기업 문항 찾기]를 누르거나, [문항 직접 붙여넣기]로 지원서 문항을 넣어 주세요.<br>경험 지도의 기본 항목으로 쓰려면 [경험 데이터 불러오기]를 누르세요.</div></div>';
     const nc0 = document.getElementById('bcNextCard'); if (nc0) nc0.remove(); app.innerHTML = wrapApps(h); if (nc0) ($('.clw-main') || app).appendChild(nc0); window.BCKit && BCKit.place && BCKit.place(); return;
   }
   h += '<div class="card wshead"><div class="row"><p class="eyebrow" style="margin:0">STEP 2 · 문항별 작성</p><button class="btn s" data-act="top">↑ STEP 1로</button><span class="apsw">' + appSwitch() + '</span><span class="sp"></span><span class="tag n">' + grp.filter(i => i.result).length + ' / ' + grp.length + ' 작성</span>' + (grp.some(i => i.result) && rest ? '<button class="btn s" data-act="rest">' + (it.group === 'corp' ? '기업 문항' : '기본 항목') + ' 남은 ' + rest + '개 이어서 요청</button>' : '') + '<details class="more"><summary>내려받기 ▾</summary><div class="mm" style="top:calc(100% + 6px);right:0"><button class="btn" data-act="doc">Word (.doc)</button><button class="btn" data-act="txt">텍스트 (.txt)</button></div></details><span id="bcKitHost"></span></div></div>';
@@ -920,9 +920,9 @@ function render() {
     '<details class="qedit"' + (QOPEN ? ' open' : '') + '><summary>문항 수정</summary><div class="row" style="align-items:flex-end;margin-top:8px"><label class="f">항목 이름<input type="text" data-f="name" value="' + esc(it.name) + '"></label><label class="f" style="flex:0 0 170px;min-width:150px">작성 기준<select data-f="type">' + Object.keys(TYPES).map(t => '<option' + (t === it.type ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label><label class="f" style="flex:0 0 110px;min-width:100px">글자 수<input type="number" min="100" step="50" data-f="limit" value="' + it.limit + '"></label><button class="btn danger" data-act="del">문항 삭제</button></div>' +
     '<label class="f" style="margin-top:8px">문항 원문<textarea rows="2" data-f="question">' + esc(it.question) + '</textarea></label><label class="f" style="margin-top:8px">기업 프롬프트 (비우면 방코치 기본 기준)<textarea rows="3" data-f="prompt" placeholder="기업별 자소서 가이드의 문항 프롬프트를 붙여넣을 수 있어요">' + esc(it.prompt) + '</textarea></label></details></div>';
   h += '<div class="stephead"><h2>자기소개서</h2><span class="sp"></span>' + (it.prev ? '<button class="btn s" data-act="undo">이전 글로 되돌리기</button>' : '') + (it.result ? '<div class="seg"><button data-view="mark" class="' + (VIEW === 'mark' ? 'on' : '') + '">첨삭 보기</button><button data-view="fixed" class="' + (VIEW === 'fixed' ? 'on' : '') + '">고친 글 보기</button><button data-view="edit" class="' + (VIEW === 'edit' ? 'on' : '') + '">직접 고치기</button></div>' : '') + '</div>' + essaySection(it);
-  h += '<div class="bot"><button class="btn p" data-act="copyone">' + (it.result ? '이 문항 다시 요청' : '이 문항 요청문 복사') + '</button><button class="btn p" data-act="paste">AI 답변 붙여넣기</button><span class="sp"></span><button class="btn" data-act="copy">' + (it.group === 'corp' ? '기업 문항 ' : '기본 항목 ') + S.items.filter(i => (i.group === 'corp') === (it.group === 'corp')).length + '개 한 번에 요청</button><small>요청문에는 ' + (it.prompt ? '기업 프롬프트' : '방코치 작성 기준') + ' + AI 티 제거 규칙 + 글자 수 기준이 함께 들어갑니다.</small></div></div></div>';
+  h += '<div class="bot"><button class="btn p" data-act="copyone">' + (it.result ? '이 문항 다시 요청' : '이 문항 요청문 복사') + '</button><button class="btn p" data-act="paste">AI 답변 붙여넣기</button><span class="sp"></span><button class="btn" data-act="copy">' + (it.group === 'corp' ? '기업 문항 ' : '기본 항목 ') + S.items.filter(i => (i.group === 'corp') === (it.group === 'corp')).length + '개 한 번에 요청</button><small>요청문에는 ' + (it.prompt ? '기업 프롬프트' : '방코치 작성 기준') + ' + AI 티 제거 규칙 + 글자 수 기준이 함께 들어가요.</small></div></div></div>';
   const tot = grp.length, fin = grp.filter(i => i.result).length;
-  if (tot && fin === tot) h += '<div class="card nextc"><b>✓ ' + esc(S.company || '이 기업') + ' 문항을 모두 썼어요.</b><span>저장은 자동으로 됩니다. 다음으로 이어 가세요.</span><span class="sp"></span><button class="btn p" data-act="newapp">다른 기업 이어서 쓰기</button></div>';
+  if (tot && fin === tot) h += '<div class="card nextc"><b>✓ ' + esc(S.company || '이 기업') + ' 문항을 모두 썼어요.</b><span>저장은 자동으로 돼요. 다음으로 이어 가세요.</span><span class="sp"></span><button class="btn p" data-act="newapp">다른 기업 이어서 쓰기</button></div>';
   const nc = document.getElementById('bcNextCard'); if (nc) nc.remove();
   app.innerHTML = wrapApps(h);
   if (nc) ($('.clw-main') || app).appendChild(nc);
@@ -934,7 +934,7 @@ function wrapApps(h) { const p = appsPanel(); return p ? '<div class="clw"><div 
 
 function openDlg(html) { dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); }
 function copy(items) {
-  if (!items.length) return toast('요청할 문항이 없습니다');
+  if (!items.length) return toast('요청할 문항이 없어요');
   const text = buildRequest(items);
   S.lastReq = items.map(i => i.id); save();
   openDlg('<h3>요청문 (' + items.length + '개 문항 · ' + text.length.toLocaleString() + '자)</h3><p>복사해서 ChatGPT·제미나이·Claude에 붙여넣고, 답변 전체를 복사해 오세요.' + (items.length > 4 ? ' 문항이 많으면 답변이 중간에 끊길 수 있어요. 끊기면 [남은 문항 이어서 요청]을 누르세요.' : '') + (S.mats.some(m => m.full > m.text.length || m.full < 50) ? ' 일부 자료는 파일을 직접 첨부해 주세요.' : '') + '</p><textarea id="req" readonly>' + esc(text) + '</textarea><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" data-act="close">닫기</button><button class="btn p" data-act="docopy">복사하기</button></div>');
@@ -974,7 +974,7 @@ $('#matFile').addEventListener('change', async e => {
   for (const f of files) {
     toast(f.name + ' 읽는 중');
     let text = '';
-    try { text = (await readFile(f)).replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim(); } catch (err) { toast(f.name + ': 읽지 못했습니다. AI에 파일을 직접 첨부해 주세요.'); }
+    try { text = (await readFile(f)).replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim(); } catch (err) { toast(f.name + ': 읽지 못했어요. AI에 파일을 직접 첨부해 주세요.'); }
     const kind = /산업|시장|트렌드/.test(f.name) ? '산업' : /직무/.test(f.name) ? '직무' : '기업';
     S.mats.push({ name: f.name, kind, full: text.length, text: text.slice(0, MAT_MAX) });
     save(); render();
@@ -1000,7 +1000,7 @@ document.addEventListener('click', e => {
   if (b.dataset.co) { const c = (CO_LIST || []).find(x => x.id === b.dataset.co); if (c) loadCompany(c); return; }
   if (b.dataset.view) { VIEW = b.dataset.view; render(); return; }
   if (b.dataset.k) { HIDE[b.dataset.k] = !HIDE[b.dataset.k]; b.classList.toggle('off', HIDE[b.dataset.k]); $('#essay').classList.toggle('hide-' + b.dataset.k, HIDE[b.dataset.k]); return; }
-  if (b.dataset.fixi != null) { const rs = allMarks(it), r = rs[+b.dataset.fixi]; if (!r) return; it.prev = JSON.parse(JSON.stringify(it.result)); it.result.body = applyFix(it, [r]); it.result.marks = arr(it.result.marks).filter(m => m.quote !== r.m.quote); save(); render(); toast('고친 문장을 반영했습니다'); return; }
+  if (b.dataset.fixi != null) { const rs = allMarks(it), r = rs[+b.dataset.fixi]; if (!r) return; it.prev = JSON.parse(JSON.stringify(it.result)); it.result.body = applyFix(it, [r]); it.result.marks = arr(it.result.marks).filter(m => m.quote !== r.m.quote); save(); render(); toast('고친 문장을 반영했어요'); return; }
   if (b.dataset.app) { if (b.dataset.app !== S.aid) openApp(b.dataset.app); return; }
   if (b.dataset.delapp) { delApp(b.dataset.delapp); return; }
   if (b.dataset.act === 'newapp') { newApp(); return; }
@@ -1013,25 +1013,25 @@ document.addEventListener('click', e => {
   else if (a === 'doswap') { dlg.close(); if (PENDING) setCompanyQuestions(PENDING[0], PENDING[1], true); PENDING = null; }
   else if (a === 'findco') findCompany();
   else if (a === 'basic') { BASIC_OPEN = !BASIC_OPEN; if (!BASIC_OPEN) { const c = S.items.find(i => i.group === 'corp'); if (c && cur() && cur().group !== 'corp') S.sel = c.id; } render(); }
-  else if (a === 'pasteq') openDlg('<h3>문항 직접 붙여넣기</h3><p>지원서의 문항을 한 줄에 하나씩 붙여넣으세요. 줄에 "(700자)"처럼 글자 수가 있으면 그대로 씁니다. 지금 있는 빈 기업 문항은 새 문항으로 바뀝니다.</p><textarea id="qin" placeholder="예: 지원동기와 입사 후 포부를 작성해 주십시오. (800자)&#10;예: 협업으로 성과를 낸 경험을 작성해 주십시오. (600자)"></textarea><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" data-act="close">닫기</button><button class="btn p" data-act="doq">문항 넣기</button></div>');
+  else if (a === 'pasteq') openDlg('<h3>문항 직접 붙여넣기</h3><p>지원서의 문항을 한 줄에 하나씩 붙여넣으세요. 줄에 "(700자)"처럼 글자 수가 있으면 그대로 써요. 지금 있는 빈 기업 문항은 새 문항으로 바뀌어요.</p><textarea id="qin" placeholder="예: 지원동기와 입사 후 포부를 작성해 주십시오. (800자)&#10;예: 협업으로 성과를 낸 경험을 작성해 주십시오. (600자)"></textarea><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" data-act="close">닫기</button><button class="btn p" data-act="doq">문항 넣기</button></div>');
   else if (a === 'doq') { const qs = parseQuestions($('#qin').value); if (!qs.length) return toast('문항을 한 줄에 하나씩 적어 주세요'); dlg.close(); setCompanyQuestions(qs, { name: S.company, n: qs.length, prompts: 0 }); }
   else if (a === 'copy') copy(S.items.filter(i => (i.group === 'corp') === (it.group === 'corp')));
   else if (a === 'copyone') copy([it]);
   else if (a === 'rest') copy(S.items.filter(i => !i.result && (i.group === 'corp') === (it.group === 'corp')));
   else if (a === 'docopy') {
     const t = $('#req');
-    const fallback = () => { t.select(); toast(document.execCommand('copy') ? '복사했습니다' : '글을 선택해 Ctrl+C로 복사해 주세요'); };
-    const done = () => { toast('복사했습니다. AI에 붙여넣으세요'); dlg.close(); };
+    const fallback = () => { t.select(); toast(document.execCommand('copy') ? '복사했어요' : '글을 선택해 Ctrl+C로 복사해 주세요'); };
+    const done = () => { toast('복사했어요. AI에 붙여넣으세요'); dlg.close(); };
     if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(done, () => { fallback(); dlg.close(); }); else { fallback(); dlg.close(); }
   }
-  else if (a === 'paste') openDlg('<h3>AI 답변 붙여넣기</h3><p>답변 전체를 붙여넣으세요. 이미 쓴 글이 있는 문항은 새 글로 바뀌며, 한 번 되돌릴 수 있습니다.</p><textarea id="in"></textarea><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" data-act="close">닫기</button><button class="btn p" data-act="apply">반영하기</button></div>');
+  else if (a === 'paste') openDlg('<h3>AI 답변 붙여넣기</h3><p>답변 전체를 붙여넣으세요. 이미 쓴 글이 있는 문항은 새 글로 바뀌며, 한 번 되돌릴 수 있어요.</p><textarea id="in"></textarea><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" data-act="close">닫기</button><button class="btn p" data-act="apply">반영하기</button></div>');
   else if (a === 'apply') {
     const r = readResult($('#in').value);
-    if (!r.n) { toast(r.list ? '답변은 읽었지만 맞는 문항을 찾지 못했습니다. 이 화면에서 요청문을 다시 복사해 AI에 보내 주세요.' : '답변에서 JSON을 찾지 못했습니다. AI 답변의 코드 블록 전체를 붙여넣어 주세요.'); return; }
+    if (!r.n) { toast(r.list ? '답변은 읽었지만 맞는 문항을 찾지 못했어요. 이 화면에서 요청문을 다시 복사해 AI에 보내 주세요.' : '답변에서 결과 코드를 찾지 못했어요. AI 답변의 코드 블록 전체를 붙여넣어 주세요.'); return; }
     dlg.close(); VIEW = 'mark'; save(); render();
-    toast(r.n + '개 문항을 반영했습니다' + (r.cut ? ' · 답변이 중간에 잘렸으면 [남은 문항 이어서 요청]을 눌러 주세요' : ''));
+    toast(r.n + '개 문항을 반영했어요' + (r.cut ? ' · 답변이 중간에 잘렸으면 [남은 문항 이어서 요청]을 눌러 주세요' : ''));
   }
-  else if (a === 'fixall') { const rs = allMarks(it).filter(x => x.m.fix); it.prev = JSON.parse(JSON.stringify(it.result)); it.result.body = applyFix(it, rs); it.result.marks = []; VIEW = 'mark'; save(); render(); toast(rs.length + '곳을 반영했습니다'); }
+  else if (a === 'fixall') { const rs = allMarks(it).filter(x => x.m.fix); it.prev = JSON.parse(JSON.stringify(it.result)); it.result.body = applyFix(it, rs); it.result.marks = []; VIEW = 'mark'; save(); render(); toast(rs.length + '곳을 반영했어요'); }
   else if (a === 'write') { it.result = { title: '', body: '', marks: [], coach: '', feedback: [] }; VIEW = 'edit'; save(); render(); }
   else if (a === 'undo') { const t = it.result; it.result = it.prev; it.prev = t; save(); render(); }
   else if (a === 'add') openDlg('<h3>문항 추가</h3><p>기업 문항은 지원서의 문항을 그대로 옮겨 주세요.</p><div class="row"><label class="f">작성 기준<select id="nt">' + Object.keys(TYPES).reverse().map(t => '<option>' + t + '</option>').join('') + '</select></label><label class="f">항목 이름<input type="text" id="nn" placeholder="비우면 작성 기준 이름 사용"></label><label class="f" style="flex:0 0 110px;min-width:100px">글자 수<input type="number" id="nl" value="700" min="100" step="50"></label></div><label class="f" style="margin-top:8px">문항 원문<textarea id="nq" rows="3" style="height:auto"></textarea></label><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" data-act="close">닫기</button><button class="btn p" data-act="doadd">추가</button></div>');
@@ -1043,18 +1043,18 @@ document.addEventListener('click', e => {
     if (delArmed !== it.id) { delArmed = it.id; b.textContent = '한 번 더 누르면 삭제'; setTimeout(() => { delArmed = null; b.textContent = '문항 삭제'; }, 3000); return; }
     S.items = S.items.filter(i => i.id !== it.id); delArmed = null; S.sel = S.items[0] && S.items[0].id; save(); render();
   }
-  else if (a === 'import') openDlg('<h3>경험 데이터 불러오기</h3><p>SPARK 경험 지도의 데이터(JSON)를 붙여넣거나 파일을 선택하세요. 이미 쓴 글과 기업 문항은 유지됩니다.</p><textarea id="in"></textarea><div class="row" style="margin-top:12px"><label class="btn filebtn">📎 파일 선택<input type="file" id="expFile" accept=".json,.txt" hidden></label><span class="fname" id="expFname">JSON·TXT 파일</span><span class="sp"></span><button class="btn" data-act="close">닫기</button><button class="btn p" data-act="doimport">불러오기</button></div>');
-  else if (a === 'doimport') { try { importData(parseLoose($('#in').value)); dlg.close(); toast('경험을 불러왔습니다'); } catch (err) { toast('경험 데이터를 읽지 못했습니다. JSON 전체를 붙여넣어 주세요.'); } }
+  else if (a === 'import') openDlg('<h3>경험 데이터 불러오기</h3><p>SPARK 경험 지도의 데이터(결과 코드)를 붙여넣거나 파일을 선택하세요. 이미 쓴 글과 기업 문항은 유지돼요.</p><textarea id="in"></textarea><div class="row" style="margin-top:12px"><label class="btn filebtn">📎 파일 선택<input type="file" id="expFile" accept=".json,.txt" hidden></label><span class="fname" id="expFname">JSON·TXT 파일</span><span class="sp"></span><button class="btn" data-act="close">닫기</button><button class="btn p" data-act="doimport">불러오기</button></div>');
+  else if (a === 'doimport') { try { importData(parseLoose($('#in').value)); dlg.close(); toast('경험을 불러왔어요'); } catch (err) { toast('경험 데이터를 읽지 못했어요. JSON 전체를 붙여넣어 주세요.'); } }
   else if (a === 'sample') {
-    if (hasWork(S)) { save(); loadSample(); toast('예시 기업을 새로 열었습니다. 지금까지 쓴 기업은 오른쪽 목록에 그대로 있어요.'); }
-    else if (false) openDlg('<h3>예시로 체험하기</h3><p>지금 작성한 문항과 자료가 예시(CJ제일제당 마케팅)로 바뀝니다. 필요하면 먼저 내려받아 주세요.</p><div class="row" style="justify-content:flex-end"><button class="btn" data-act="close">취소</button><button class="btn p" data-act="dosample">예시로 바꾸기</button></div>');
+    if (hasWork(S)) { save(); loadSample(); toast('예시 기업을 새로 열었어요. 지금까지 쓴 기업은 오른쪽 목록에 그대로 있어요.'); }
+    else if (false) openDlg('<h3>예시로 체험하기</h3><p>지금 작성한 문항과 자료가 예시(CJ제일제당 마케팅)로 바뀌어요. 필요하면 먼저 내려받아 주세요.</p><div class="row" style="justify-content:flex-end"><button class="btn" data-act="close">취소</button><button class="btn p" data-act="dosample">예시로 바꾸기</button></div>');
     else loadSample();
   }
   else if (a === 'dosample') { dlg.close(); loadSample(); }
   else if (a === 'upload') $('#matFile').click();
   else if (a === 'doc' || a === 'txt') download(a);
 });
-document.addEventListener('click', e => { const b = e.target.closest('[data-ctype]'); if (!b) return; S.ctype = b.dataset.ctype; S.ctypeSet = true; save(); render(); toast(S.ctype === 'pub' ? '공기업 기준으로 씁니다' : '사기업 기준으로 씁니다'); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-ctype]'); if (!b) return; S.ctype = b.dataset.ctype; S.ctypeSet = true; save(); render(); toast(S.ctype === 'pub' ? '공기업 기준으로 써요' : '사기업 기준으로 써요'); });
 document.addEventListener('input', e => {
   const t = e.target, d = t.dataset, it = cur();
   if (d.top) { S[d.top] = t.value; if (d.top === 'company' && !S.ctypeSet) { S.ctype = null; document.querySelectorAll('[data-ctype]').forEach(x => x.classList.toggle('on', (x.dataset.ctype === 'pub') === isPub())); } }
@@ -1083,7 +1083,7 @@ render();
 function takeHandoff() {
   const raw = store.get(HANDOFF);
   if (!raw || raw === 'done') return;
-  try { importData(JSON.parse(raw)); store.set(HANDOFF, 'done'); toast('경험 정리 내용을 불러왔습니다. 지원 기업을 적고 [기업 문항 찾기]를 눌러 보세요.'); } catch (e) {}
+  try { importData(JSON.parse(raw)); store.set(HANDOFF, 'done'); toast('경험 정리 내용을 불러왔어요. 지원 기업을 적고 [기업 문항 찾기]를 눌러 보세요.'); } catch (e) {}
 }
 takeHandoff();
 window.addEventListener('storage', e => { if (e.key === HANDOFF) takeHandoff(); });
@@ -1092,7 +1092,7 @@ document.addEventListener('change', e => { const s = e.target.closest('[data-app
 <script src="/js/tool-kit.js" data-prefix="cover1:" data-name="자기소개서"></script>
 <!-- seo-about:start -->
 <style>.seo-about{max-width:960px;margin:48px auto 32px;padding:28px 24px;border-top:1px solid #e6e6e6;font-family:inherit;color:#333333;font-size:15px;line-height:1.7}.seo-about h2{font-size:20px;color:#111111;margin:0 0 8px}.seo-about h3{font-size:16px;color:#111111;margin:20px 0 6px}.seo-about ol,.seo-about ul{margin:0;padding-left:20px}.seo-about nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}.seo-about nav a{display:inline-block;padding:6px 12px;border:1px solid #d6d6d6;border-radius:999px;color:#c41a1f;text-decoration:none;font-size:14px}.seo-about nav a[aria-current]{background:#c41a1f;color:#fff;border-color:#c41a1f}@media print{.seo-about{display:none}}</style>
-<section class="seo-about" aria-labelledby="seo-about-h"><h2 id="seo-about-h">자기소개서 작성 솔루션으로 항목별 초안 다듬기</h2><p>경험 정리에서 만든 1차 초안을 바탕으로 지원동기·성장과정·직무 역량·입사 후 포부와 기업별 문항을 항목별로 다듬는 무료 자기소개서 작성 솔루션입니다. 기업·직무 분석 자료(PDF·Word·TXT)를 올려 함께 반영할 수 있습니다.</p><h3>이렇게 씁니다</h3><ol><li>경험 지도에서 넘어오거나 경험 데이터 불러오기로 기본 경험을 채웁니다.</li><li>지원 기업을 적고 기업 문항 찾기를 누르거나, 문항을 직접 붙여넣습니다. 문항마다 맞는 경험이 연결됩니다.</li><li>문항별 요청문을 복사해 내 AI에 보내고, AI 답변을 붙여넣습니다. 기업 프롬프트가 있으면 그 프롬프트로 씁니다.</li><li>글 위에 표시된 방코치 첨삭(AI 티·흐름·근거·나열)을 보고 고친 뒤 Word·TXT로 내려받습니다.</li></ol><h3>알아 두세요</h3><ul><li>회원가입·로그인 없이 무료로 씁니다. 평소 쓰는 ChatGPT·Claude·Gemini 어디서든 됩니다.</li><li>입력한 내용은 서버가 아니라 지금 쓰는 브라우저에 저장됩니다. 다른 기기에서 이어 하려면 💾 내 기록 → 기록 파일로 저장을 쓰세요.</li></ul><h3>방코치 취업 솔루션</h3><nav aria-label="취업 솔루션 목록"><ul><li><a href="/spark-map.html">SPARK 경험 지도</a></li><li><a href="/tools/cover-letter.html" aria-current="page">자기소개서 작성</a></li><li><a href="/tools/self-intro.html">1분 자기소개</a></li><li><a href="/tools/personality-interview.html">인성면접</a></li><li><a href="/tools/experience-interview.html">경험면접</a></li><li><a href="/tools/situational-interview.html">상황면접</a></li><li><a href="/tools/pt-interview.html">PT면접</a></li><li><a href="/tools/discussion-interview.html">토론·토의면접</a></li><li><a href="/tools/guide.html">사용 가이드</a></li><li><a href="/">방코치 홈</a></li></ul></nav></section>
+<section class="seo-about" aria-labelledby="seo-about-h"><h2 id="seo-about-h">자기소개서 작성 솔루션으로 항목별 초안 다듬기</h2><p>경험 정리에서 만든 1차 초안을 바탕으로 지원동기·성장과정·직무 역량·입사 후 포부와 기업별 문항을 항목별로 다듬는 무료 자기소개서 작성 솔루션이에요. 기업·직무 분석 자료(PDF·Word·TXT)를 올려 함께 반영할 수 있어요.</p><h3>이렇게 써요</h3><ol><li>경험 지도에서 넘어오거나 경험 데이터 불러오기로 기본 경험을 채워요.</li><li>지원 기업을 적고 기업 문항 찾기를 누르거나, 문항을 직접 붙여넣어요. 문항마다 맞는 경험이 연결돼요.</li><li>문항별 요청문을 복사해 내 AI에 보내고, AI 답변을 붙여넣어요. 기업 프롬프트가 있으면 그 프롬프트로 써요.</li><li>글 위에 표시된 방코치 첨삭(AI 티·흐름·근거·나열)을 보고 고친 뒤 Word·TXT로 내려받아요.</li></ol><h3>알아 두세요</h3><ul><li>회원가입·로그인 없이 무료로 써요. 평소 쓰는 ChatGPT·Claude·Gemini 어디서든 돼요.</li><li>입력한 내용은 서버가 아니라 지금 쓰는 브라우저에 저장돼요. 다른 기기에서 이어 하려면 💾 내 기록 → 기록 파일로 저장을 쓰세요.</li></ul><h3>방코치 취업 솔루션</h3><nav aria-label="취업 솔루션 목록"><ul><li><a href="/spark-map.html">SPARK 경험 지도</a></li><li><a href="/tools/cover-letter.html" aria-current="page">자기소개서 작성</a></li><li><a href="/tools/self-intro.html">1분 자기소개</a></li><li><a href="/tools/personality-interview.html">인성면접</a></li><li><a href="/tools/experience-interview.html">경험면접</a></li><li><a href="/tools/situational-interview.html">상황면접</a></li><li><a href="/tools/pt-interview.html">PT면접</a></li><li><a href="/tools/discussion-interview.html">토론·토의면접</a></li><li><a href="/tools/guide.html">사용 가이드</a></li><li><a href="/">방코치 홈</a></li></ul></nav></section>
 <!-- seo-about:end -->
 <script src="/js/howto-motion.js" defer></script>
 </body>

@@ -94,11 +94,11 @@
     }).join('') + '</select>' : '';
     var has = s.exps.length || s.apps.length || s.resume || s.ans.length;
     return '<div class="bcd" data-bcd-card><h3>내 취업 자료함</h3>' +
-      '<p class="s">' + (has ? '경험 정리·자기소개서·이력서를 프롬프트에 같이 붙여 복사합니다. AI가 같은 내용을 다시 묻지 않고 내 자료로 바로 만듭니다.' : '아직 모인 자료가 없습니다. <span class="empty"><a href="/tools/cover-letter.html">자기소개서 작성</a>에서 경험을 불러오고 문항을 쓰면 여기로 자동으로 이어집니다.</span>') + '</p>' +
+      '<p class="s">' + (has ? '경험 정리·자기소개서·이력서를 프롬프트에 같이 붙여 복사해요. AI가 같은 내용을 다시 묻지 않고 내 자료로 바로 만들어요.' : '아직 모인 자료가 없어요. <span class="empty"><a href="/tools/cover-letter.html">자기소개서 작성</a>에서 경험을 불러오고 문항을 쓰면 여기로 자동으로 이어져요.</span>') + '</p>' +
       '<div class="chips">' + chips + '</div>' +
       (has ? '<div class="row">' + sel + '<label><input type="checkbox" data-bcd="on"' + (s.on ? ' checked' : '') + '> 프롬프트에 내 자료 붙이기</label></div>' : '') +
-      '<details><summary>이력서 ' + (s.resume ? '고치기' : '붙여넣기') + '</summary><textarea data-bcd="res" placeholder="학력·경력·활동·자격증을 붙여넣으세요. 이 브라우저에만 저장되고, 모든 면접 솔루션에서 같이 씁니다.">' + esc(s.resume) + '</textarea></details>' +
-      (s.ans.length ? '<details><summary>쌓인 면접 답변 보기 (' + s.ans.length + ')</summary><p class="s" style="margin:8px 0">답변 칸에 30자 넘게 쓰면 질문별로 자동 저장됩니다. 최근 12개가 프롬프트에 같이 붙습니다.</p><ul class="ans">' +
+      '<details><summary>이력서 ' + (s.resume ? '고치기' : '붙여넣기') + '</summary><textarea data-bcd="res" placeholder="학력·경력·활동·자격증을 붙여넣으세요. 이 브라우저에만 저장되고, 모든 면접 솔루션에서 같이 써요.">' + esc(s.resume) + '</textarea></details>' +
+      (s.ans.length ? '<details><summary>쌓인 면접 답변 보기 (' + s.ans.length + ')</summary><p class="s" style="margin:8px 0">답변 칸에 30자 넘게 쓰면 질문별로 자동 저장돼요. 최근 12개가 프롬프트에 같이 붙어요.</p><ul class="ans">' +
         s.ans.map(function (x, i) { return '<li><b>' + esc(x.tool) + '</b> ' + esc(x.q) + '<p>' + esc(x.a.length > 160 ? x.a.slice(0, 160) + '…' : x.a) + '</p><button type="button" data-bcd-del="' + i + '" aria-label="이 답변 지우기">×</button></li>'; }).join('') + '</ul></details>' : '') + '</div>';
   }
   /* 시작 화면의 '프롬프트 복사' 큰 버튼 줄 */

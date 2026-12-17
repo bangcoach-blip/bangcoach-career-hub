@@ -65,12 +65,12 @@
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "접수 중 오류가 발생했습니다.");
+      if (!res.ok) throw new Error(data.error || "접수 중 오류가 생겼어요.");
       form.reset();
-      status.textContent = "신청이 접수되었습니다. 검토 후 추가해드릴게요.";
+      status.textContent = "신청이 접수됐어요. 검토 후 추가해드릴게요.";
       status.classList.add("ok");
     } catch (err) {
-      status.textContent = err.message || "접수 중 오류가 발생했습니다.";
+      status.textContent = err.message || "접수 중 오류가 생겼어요.";
       status.classList.add("err");
     } finally {
       submit.disabled = false;

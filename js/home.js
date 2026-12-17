@@ -95,7 +95,7 @@ function renderPrograms() {
   const list = programFilter ? PROGRAMS.filter((p) => groupsOf(p).includes(programFilter)) : PROGRAMS;
   programGridEl.innerHTML = "";
   if (list.length === 0) {
-    programGridEl.innerHTML = '<p class="empty-state">해당 프로그램을 준비 중입니다. 문의해 주시면 맞춤으로 제안드립니다.</p>';
+    programGridEl.innerHTML = '<p class="empty-state">해당 프로그램을 준비 중이에요. 문의해 주시면 맞춤으로 제안드려요.</p>';
     return;
   }
   list.forEach((p) => {
@@ -183,14 +183,14 @@ inquiryForm.addEventListener("submit", async (e) => {
       body: JSON.stringify(payload),
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || "접수 중 오류가 발생했습니다.");
+    if (!res.ok) throw new Error(data.error || "접수 중 오류가 생겼어요.");
     inquiryForm.reset();
-    inquiryStatus.textContent = "문의가 접수되었습니다. 확인 후 연락드리겠습니다. 급하시면 010-2587-3528로 연락해 주세요.";
+    inquiryStatus.textContent = "문의가 접수됐어요. 확인 후 연락드릴게요. 급하시면 010-2587-3528로 연락해 주세요.";
     inquiryStatus.classList.add("ok");
     celebrate("inquiry", inquiryStatus);
   } catch (err) {
     inquiryStatus.textContent =
-      (err.message || "접수 중 오류가 발생했습니다.") + " 전화(010-2587-3528)나 이메일(bang125@naver.com)로도 문의하실 수 있어요.";
+      (err.message || "접수 중 오류가 생겼어요.") + " 전화(010-2587-3528)나 이메일(bang125@naver.com)로도 문의하실 수 있어요.";
     inquiryStatus.classList.add("err");
   } finally {
     inquirySubmit.disabled = false;
@@ -236,12 +236,12 @@ if (questionForm) {
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "접수 중 오류가 발생했습니다.");
+      if (!res.ok) throw new Error(data.error || "접수 중 오류가 생겼어요.");
       questionForm.reset();
-      qStatus.textContent = "질문이 전달되었습니다. 확인 후 답변드리고, 소개할 만한 질문은 이름 없이 홈 화면에 올라갈 수 있어요.";
+      qStatus.textContent = "질문이 전달됐어요. 확인 후 답변드리고, 소개할 만한 질문은 이름 없이 홈 화면에 올라갈 수 있어요.";
       qStatus.classList.add("ok");
     } catch (err) {
-      qStatus.textContent = err.message || "접수 중 오류가 발생했습니다.";
+      qStatus.textContent = err.message || "접수 중 오류가 생겼어요.";
       qStatus.classList.add("err");
     } finally {
       qSubmit.disabled = false;

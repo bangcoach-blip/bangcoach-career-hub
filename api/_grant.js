@@ -12,11 +12,11 @@ const SITE = "https://bangcoach-ai-career-site.vercel.app";
 const DAYS = 30;
 const GROUPS = {
   resume: {
-    name: "경험·자소서",
+    name: "경험·자소서", label: "경험·자기소개서",
     start: "/spark-map.html",
     tools: [
       { href: "/spark-map.html", title: "SPARK 경험 지도" },
-      { href: "/tools/cover-letter.html", title: "자기소개서 작성 도구" },
+      { href: "/tools/cover-letter.html", title: "자기소개서 작성 솔루션" },
     ],
   },
   interview: {
@@ -121,7 +121,7 @@ function grantMailHtml(name, group, code, until) {
   const g = groupInfo(group);
   const link = `${SITE}/api/grant?g=${group}&c=${code}`;
   return `<div style="font-family:sans-serif;line-height:1.75;color:#15211a;max-width:520px">
-    <h2 style="margin:0 0 10px">${escHtml(name)}님, ${g.name} 도구 사용이 승인됐어요</h2>
+    <h2 style="margin:0 0 10px">${escHtml(name)}님, ${g.label || g.name} 솔루션 사용이 승인됐어요</h2>
     <p>아래 버튼을 누르면 바로 열립니다. ${kstDate(until)}까지 쓸 수 있어요.</p>
     <p><a href="${link}" style="display:inline-block;background:#1b4d38;color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:700">도구 열기</a></p>
     <p>다른 기기에서는 신청 화면의 [코드 입력]에 이 코드를 넣어 주세요.<br><b style="font-size:20px;letter-spacing:2px">${fmtCode(code)}</b></p>

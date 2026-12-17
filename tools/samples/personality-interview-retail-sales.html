@@ -1308,7 +1308,7 @@ function review(q,s){
   const tails=(q.tails||[]).map(t=>`<div class="tail"><i>꼬리</i> ${esc(t.q)}<br><span style="color:var(--muted)">→ ${esc(t.a)}</span>${t.q2?`<br><i>재꼬리</i> ${esc(t.q2)}<br><span style="color:var(--muted)">→ ${esc(t.a2)}</span>`:""}</div>`).join("");
   const lb=["설득력","진정성","창의성","조직적합성"];
   return `
-  <div class="panel"><h3>1. 면접관의 의도 (5Whys)</h3><table>${whys}</table></div>
+  <div class="panel"><h3>1. 면접관의 의도 (5WHY)</h3><table>${whys}</table></div>
   <div class="panel"><h3>2. 모범 답변 (참고용)</h3><div class="ans">${esc(q.best)}</div></div>
   <div class="panel"><h3>3. 내 경험 기반 맞춤 답변 (My Answer)</h3>${q.my?`<div class="ans">${esc(q.my)}</div><p style="font-size:13px;color:var(--muted);margin:8px 0 0">[ ] 로 비워 둔 곳은 본인 경험의 사실·수치로 채워 넣으세요.</p>`:`<p style="margin:0;color:var(--muted)">내 경험·이력사항을 넣어 다시 생성하면 이 칸에 맞춤 답변이 나옵니다.</p>`}</div>
   <div class="panel"><h3>4. 꼬리질문 대비</h3>${tails}</div>

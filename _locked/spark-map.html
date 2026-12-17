@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPARK 경험 지도 | 자소서에 쓸 경험 정리 솔루션 · 방코치</title>
-<meta name="description" content="내 경험을 SPARK 방식으로 정리하고, 지원 직무와 자기소개서 항목에 어떤 경험을 쓸지 한눈에 연결하는 취업 준비 솔루션입니다.">
+<meta name="description" content="내 경험을 SPARK 방식으로 정리하고, 지원 직무와 자기소개서 항목에 어떤 경험을 쓸지 한눈에 연결하는 취업 준비 솔루션이에요.">
 <link rel="canonical" href="https://bangcoach-ai-career-site.vercel.app/spark-map.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SPARK 경험 지도 | 자소서에 쓸 경험 정리 솔루션 · 방코치">
-<meta property="og:description" content="내 경험을 SPARK 방식으로 정리하고, 지원 직무와 자기소개서 항목에 어떤 경험을 쓸지 한눈에 연결하는 취업 준비 솔루션입니다.">
+<meta property="og:description" content="내 경험을 SPARK 방식으로 정리하고, 지원 직무와 자기소개서 항목에 어떤 경험을 쓸지 한눈에 연결하는 취업 준비 솔루션이에요.">
 <meta property="og:url" content="https://bangcoach-ai-career-site.vercel.app/spark-map.html">
 <meta property="og:image" content="https://bangcoach-ai-career-site.vercel.app/img/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
@@ -784,14 +784,14 @@ mark.ok:nth-of-type(4n){background:linear-gradient(transparent 55%,#e4d8ff 55%)}
   <nav class="nav" id="nav">
     <a href="#work">작업실</a><a href="#review">종합 평가</a><a href="#ready">지원 준비도</a><a href="#profile">이력 사항</a><a href="#comp">역량 증거표</a><a href="#map">연결 지도</a><a href="#exps">경험 카드</a><a href="#board">항목별 설계</a><a href="#final">최종 배치표</a><a href="#plan">부족한 곳</a><a href="#resume">이력서</a>
   </nav>
-  <div class="tools"><span class="aib" id="aiBadge">연결 확인 중</span><button class="btn" id="btnWipe" hidden>전체 초기화</button><a class="btn" href="/samples/spark-cj-marketing.html" target="_blank" rel="noopener">완성 사례 보기</a><button class="btn" id="btnLoad">데이터 불러오기</button><button class="btn primary" id="btnPrint" onclick="window.print()">PDF 저장</button></div>
+  <div class="tools"><span class="aib" id="aiBadge">연결 확인 중</span><button class="btn" id="btnWipe" hidden>처음부터 다시 하기</button><a class="btn" href="/samples/spark-cj-marketing.html" target="_blank" rel="noopener">완성 사례 보기</a><button class="btn" id="btnLoad">데이터 불러오기</button><button class="btn primary" id="btnPrint" onclick="window.print()">PDF 저장</button></div>
 </div></header>
 
 <main id="app" class="wrap"></main>
 
 <dialog id="dlg"><div class="dlg">
   <h3>경험 지도 데이터 붙여넣기</h3>
-  <p>코치가 STEP 5에서 준 JSON 코드 블록 전체를 붙여넣고 '지도 열기'를 누르세요. 이 브라우저에만 저장됩니다.</p>
+  <p>코치가 STEP 5에서 준 JSON 코드 블록 전체를 붙여넣고 '지도 열기'를 누르세요. 이 브라우저에만 저장돼요.</p>
   <textarea id="ta" spellcheck="false" placeholder='{"meta": {...}, "factors": [...], "experiences": [...], "items": [...]}'></textarea>
   <div class="row"><span class="err" id="err"></span><span><button class="btn" id="dlgClose">닫기</button> <button class="btn primary" id="dlgOk">지도 열기</button></span></div>
 </div></dialog>
@@ -1784,7 +1784,7 @@ function journey(){
     return '<button type="button" class="jr-stop '+L[1]+(i%2?" dn":"")+'" data-js="'+i+'" data-y="'+p[1]+'" style="left:'+(p[0]/W*100)+'%;top:'+(p[1]/H*100)+'%;animation-delay:'+(0.35+i*0.12)+'s" aria-label="'+esc((e.alias||e.title)+" "+sc[i]+"점 "+L[0])+'">'+(L[1]==="ok"?"✓":esc(e.no||String(i+1)))+'<span class="lb">'+esc(e.alias||e.title)+'<small>'+sc[i]+'점</small></span></button>';}).join("");
   setTimeout(jrMe,0);
   return '<div class="jr" id="journey" data-tot="'+tot+'"><svg class="jr-art" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">'+jrArt()+road+'</svg>'+
-    '<div class="jr-top"><small>EXPERIENCE JOURNEY</small><h3>'+who+'<em>'+esc(head)+' 여정</em></h3><p>출발부터 '+esc(goal)+'까지, 정리한 경험 '+N+'개가 한 길로 이어집니다. 지점을 누르면 점검표가 열려요.</p>'+
+    '<div class="jr-top"><small>EXPERIENCE JOURNEY</small><h3>'+who+'<em>'+esc(head)+' 여정</em></h3><p>출발부터 '+esc(goal)+'까지, 정리한 경험 '+N+'개가 한 길로 이어져요. 지점을 누르면 점검표가 열려요.</p>'+
     '<div class="jr-prog"><div class="row"><span>지원 준비도</span><b>'+tot+'%</b></div><div class="bar"><i style="width:'+tot+'%"></i></div></div>'+
     '</div>'+
     '<div class="jr-map"><div class="jr-end" style="left:'+(P[0][0]/W*100)+'%;top:'+((P[0][1]-26)/H*100)+'%">출발<small>경험 '+N+'개</small></div>'+stops+
@@ -1839,7 +1839,7 @@ function setups(){
     '</div></div>';}).join("");
   var gapItems=items.filter(function(q){return q.status==="공백";});
   if(gapItems.length)rows+='<div class="erow"><span class="ex" style="color:var(--bad)">쓸 경험 없음</span><div class="its">'+gapItems.map(function(q){return '<a class="ipill gap" href="#i-'+esc(q.id)+'">'+esc(q.name)+'</a>';}).join("")+'</div></div>';
-  return '<section id="setup"><p class="eyebrow">00 · 한눈에 보기</p><h2>내 경험을 이렇게 씁니다</h2>'+
+  return '<section id="setup"><p class="eyebrow">00 · 한눈에 보기</p><h2>내 경험을 이렇게 써요</h2>'+
    '<div class="panel setup">'+(story?'<p class="story"><small>내 경험으로 만든 한 줄 지원 스토리</small>'+mark(story)+'</p>':'')+
    '<div><div class="ileg" style="margin-bottom:6px"><span><span class="ipill" style="padding:1px 8px">항목</span> 이 경험을 가장 먼저 쓰는 항목</span><span><span class="ipill s2" style="padding:1px 8px">항목</span> 대신 쓸 수 있는 항목</span><span>아래 작은 이름표는 이 경험으로 보여줄 직무 역량</span></div>'+
    '<div class="erows">'+rows+'</div></div></div></section>';
@@ -1962,19 +1962,19 @@ function flowMap(){
   var gapN=items.filter(function(q){return q.status==="공백";}).map(function(q){return q.name;});
   var unused=(D.experiences||[]).filter(function(e){return e.spark&&!cnt[e.id]&&!items.some(function(q){return q.secondary.indexOf(e.id)>=0;});}).map(function(e){return nm(e);});
   var ins='<div class="insight"><b>지금 이 지도에서 보이는 것</b><ul>'+
-    (top1?'<li>파란 화살표가 가장 많이 나가는 경험은 <b>'+esc(nm(E[top1]))+'</b>('+cnt[top1]+'개 항목)입니다. 자소서의 주력 경험이에요. 여러 항목에 쓸 때는 항목마다 다른 장면을 꺼내 쓰세요.</li>':'')+
-    (gapN.length?'<li>빨간 점선 항목 <b>'+esc(gapN.join(", "))+'</b>은 지금 쓸 경험이 없습니다. 맨 아래 \'부족한 곳\'을 보세요.</li>':'<li>모든 항목에 쓸 경험이 있습니다.</li>')+
-    (unused.length?'<li>'+esc(unused.join(", "))+' 경험은 아직 어느 항목에도 쓰이지 않았습니다. 다른 기업 세팅이나 면접 답변 재료로 남겨 두세요.</li>':'')+
+    (top1?'<li>파란 화살표가 가장 많이 나가는 경험은 <b>'+esc(nm(E[top1]))+'</b>('+cnt[top1]+'개 항목)예요. 자소서의 주력 경험이에요. 여러 항목에 쓸 때는 항목마다 다른 장면을 꺼내 쓰세요.</li>':'')+
+    (gapN.length?'<li>빨간 점선 항목 <b>'+esc(gapN.join(", "))+'</b>은 지금 쓸 경험이 없어요. 맨 아래 \'부족한 곳\'을 보세요.</li>':'<li>모든 항목에 쓸 경험이 있어요.</li>')+
+    (unused.length?'<li>'+esc(unused.join(", "))+' 경험은 아직 어느 항목에도 쓰이지 않았어요. 다른 기업 세팅이나 면접 답변 재료로 남겨 두세요.</li>':'')+
     '</ul></div>';
   var readme='<div class="readme">'+
-    '<div><span class="hn">1</span><b>왼쪽 · 지원처가 원하는 것</b>산업 흐름, 기업 방향, 직무가 하는 일과 필요한 역량입니다. \'경험 → 항목만\'을 누르면 숨겨집니다.</div>'+
-    '<div><span class="hn">2</span><b>가운데 · 내 경험</b>정리한 경험입니다. 왼쪽에서 들어오는 선이 많을수록 지원처가 원하는 것을 많이 보여주는 경험입니다.</div>'+
-    '<div><span class="hn">3</span><b>오른쪽 · 자소서 항목</b>파란 화살표는 그 항목에 가장 먼저 쓸 경험(1순위), 회색 점선은 대신 쓸 수 있는 경험(2순위)입니다.</div>'+
+    '<div><span class="hn">1</span><b>왼쪽 · 지원처가 원하는 것</b>산업 흐름, 기업 방향, 직무가 하는 일과 필요한 역량이에요. \'경험 → 항목만\'을 누르면 숨겨져요.</div>'+
+    '<div><span class="hn">2</span><b>가운데 · 내 경험</b>정리한 경험이에요. 왼쪽에서 들어오는 선이 많을수록 지원처가 원하는 것을 많이 보여주는 경험이에요.</div>'+
+    '<div><span class="hn">3</span><b>오른쪽 · 자소서 항목</b>파란 화살표는 그 항목에 가장 먼저 쓸 경험(1순위), 회색 점선은 대신 쓸 수 있는 경험(2순위)예요.</div>'+
     '</div>';
-  var der=D0&&D0._derived?'<div class="warnbox" style="margin-bottom:12px">붙여넣은 데이터에 항목 매칭이 없어, 경험에 적힌 항목으로 간단히 그렸습니다. 항목별 분석까지 보려면 「데이터 요청문 복사」로 정해진 형식의 데이터를 다시 받아 주세요.</div>':'';
-  return '<section id="map"><p class="eyebrow">01 · 연결 지도</p><h2>어떤 경험을 어느 항목에 쓸까</h2>'+der+'<p class="lead">선은 \'이 경험이 이것을 보여준다\'는 뜻입니다. 경험이나 항목을 누르면 그 연결만 남고, 아래에 쓰는 법이 나옵니다.</p>'+readme+ins+
+  var der=D0&&D0._derived?'<div class="warnbox" style="margin-bottom:12px">붙여넣은 데이터에 항목 매칭이 없어, 경험에 적힌 항목으로 간단히 그렸어요. 항목별 분석까지 보려면 「데이터 요청문 복사」로 정해진 형식의 데이터를 다시 받아 주세요.</div>':'';
+  return '<section id="map"><p class="eyebrow">01 · 연결 지도</p><h2>어떤 경험을 어느 항목에 쓸까</h2>'+der+'<p class="lead">선은 \'이 경험이 이것을 보여준다\'는 뜻이에요. 경험이나 항목을 누르면 그 연결만 남고, 아래에 쓰는 법이 나와요.</p>'+readme+ins+
    '<div class="panel"><div class="mapbar"><div class="seg" id="seg"><button data-m="full" class="'+(showF?"on":"")+'">요인까지 보기</button><button data-m="simple" class="'+(showF?"":"on")+'">경험 → 항목만</button></div>'+legend+'</div>'+
-   compChips()+'<div class="scroll" style="padding:18px">'+s+'</div>'+mobileMap()+'<div class="detail" id="detail">항목이나 경험을 누르면 여기에 쓰는 법이 나옵니다.</div></div></section>';
+   compChips()+'<div class="scroll" style="padding:18px">'+s+'</div>'+mobileMap()+'<div class="detail" id="detail">항목이나 경험을 누르면 여기에 쓰는 법이 나와요.</div></div></section>';
 }
 /* ---------- v2: 역량이 보이는 장치 ---------- */
 var JOBG=["직무 과업","직무 역량"],ALLG=["직무 과업","직무 역량","산업 흐름","사회 이슈","기업 방향"];
@@ -2027,8 +2027,8 @@ function compBoard(){
       }).join('')+'</div>';
   }).join('');
   return '<section id="comp"><p class="eyebrow">00 · 역량 증거표</p><h2>내 역량, 어떤 경험이 증명하나</h2>'+
-    '<p class="lead">경험이 아니라 역량을 기준으로 다시 모았습니다. 숫자는 그 역량을 <b>직접 보여준 경험 수</b>입니다. 진한 경험은 직접, 연한 경험은 비슷한 경험입니다. 경험 이름을 누르면 그 카드로 갑니다.</p>'+
-    (empty.length?'<div class="insight"><b>보강할 곳</b> '+empty.map(function(f){return '<b>'+esc(f.name)+'</b>';}).join(', ')+'은(는) 아직 이어진 경험이 없어요. 아래 점선 줄에 채우는 방법을 적어 두었습니다.</div>':'')+
+    '<p class="lead">경험이 아니라 역량을 기준으로 다시 모았어요. 숫자는 그 역량을 <b>직접 보여준 경험 수</b>예요. 진한 경험은 직접, 연한 경험은 비슷한 경험이에요. 경험 이름을 누르면 그 카드로 가요.</p>'+
+    (empty.length?'<div class="insight"><b>보강할 곳</b> '+empty.map(function(f){return '<b>'+esc(f.name)+'</b>';}).join(', ')+'은(는) 아직 이어진 경험이 없어요. 아래 점선 줄에 채우는 방법을 적어 두었어요.</div>':'')+
     '<div class="panel cb">'+rows+'</div></section>';
 }
 function compChips(){
@@ -2042,7 +2042,7 @@ function mobileMap(){
     var p=items.filter(function(q){return q.primary.indexOf(e.id)>=0;}),s=items.filter(function(q){return q.secondary.indexOf(e.id)>=0;});
     var fl=(e.links||[]).slice().sort(function(a,b){return b.level-a.level;});
     return '<details class="mm-x" data-e="'+e.id+'"><summary><span class="mm-no">'+esc(e.no||"")+'</span><span class="mm-al">'+esc(e.alias||e.title)+'<small>1순위 '+p.length+' · 2순위 '+s.length+'</small></span><span class="mm-fd">'+fl.map(function(l){return F[l.factor]?'<i style="background:'+GC[F[l.factor].group]+';opacity:'+(.3+l.level*.23)+'"></i>':'';}).join('')+'</span></summary>'+
-      '<div class="mm-b"><p class="mm-h">이 항목에 씁니다</p><ul class="mm-q">'+p.map(function(q){return '<li class="p"><span>→</span>'+esc(q.name)+'</li>';}).join('')+s.map(function(q){return '<li class="s"><span>⇢</span>'+esc(q.name)+' <em>대신 쓸 때</em></li>';}).join('')+(p.length+s.length?'':'<li class="s">아직 쓰인 항목이 없어요</li>')+'</ul>'+
+      '<div class="mm-b"><p class="mm-h">이 항목에 써요</p><ul class="mm-q">'+p.map(function(q){return '<li class="p"><span>→</span>'+esc(q.name)+'</li>';}).join('')+s.map(function(q){return '<li class="s"><span>⇢</span>'+esc(q.name)+' <em>대신 쓸 때</em></li>';}).join('')+(p.length+s.length?'':'<li class="s">아직 쓰인 항목이 없어요</li>')+'</ul>'+
       '<p class="mm-h">보여주는 역량</p><div class="mm-f">'+fl.map(function(l){var f=F[l.factor];return f?'<span><i style="background:'+GC[f.group]+'"></i>'+esc(f.name)+' '+dots(l.level)+'</span>':'';}).join('')+'</div></div></details>';
   }).join('');
   var qs=items.map(function(q){
@@ -2084,8 +2084,8 @@ function focus(id){
 }
 function detail(id){
   var el=document.getElementById("detail");if(!el)return;
-  if(!id){el.innerHTML="항목이나 경험을 누르면 여기에 쓰는 법이 나옵니다.";return;}
-  if(Q[id]){var q=Q[id];el.innerHTML='<b>'+esc(q.name)+'</b> '+st(q.status)+' · '+(q.primary.length?q.primary.map(function(e){return esc(nm(E[e]));}).join(", ")+' → <b>'+esc(q.scene||"")+'</b>':'<span style="color:var(--bad)">연결할 경험이 없습니다</span>')+'<br>'+esc(q.angle||"");}
+  if(!id){el.innerHTML="항목이나 경험을 누르면 여기에 쓰는 법이 나와요.";return;}
+  if(Q[id]){var q=Q[id];el.innerHTML='<b>'+esc(q.name)+'</b> '+st(q.status)+' · '+(q.primary.length?q.primary.map(function(e){return esc(nm(E[e]));}).join(", ")+' → <b>'+esc(q.scene||"")+'</b>':'<span style="color:var(--bad)">연결할 경험이 없어요</span>')+'<br>'+esc(q.angle||"");}
   else if(E[id]){var e=E[id],us=(D.items||[]).filter(function(q){return q.primary.indexOf(id)>=0;}).map(function(q){return q.name;}),u2=(D.items||[]).filter(function(q){return q.secondary.indexOf(id)>=0;}).map(function(q){return q.name;});
     el.innerHTML='<b>'+esc(nm(e))+' 경험</b> '+st(e.status)+' · 1순위: <b>'+esc(us.join(", ")||"없음")+'</b>'+(u2.length?' · 2순위: '+esc(u2.join(", ")):"")+'<br>'+esc(e.apply||"");}
   else if(F[id]){var f=F[id];el.innerHTML='<b>〔'+esc(f.group)+'〕 '+esc(f.name)+'</b>'+(f.source==="추정"?' <span class="chip est">추정</span>':'')+'<br>'+esc(f.detail||"");}
@@ -2148,8 +2148,8 @@ function mindMap(){
    '<text x="'+cx+'" y="'+(cy+16)+'" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">'+esc(fit(t2,17,800,204))+'</text>';
   var vx=Math.floor(minX-12),vw=Math.ceil(maxX+12)-vx;
   var s='<svg viewBox="'+vx+' 0 '+vw+' '+H+'" style="min-width:'+Math.round(vw*0.78)+'px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="직무 중심 마인드맵">'+paths+nodes+'</svg>';
-  return '<section id="mind"><p class="eyebrow">02 · 직무 마인드맵</p><h2>지원 직무가 원하는 것과 내 증거</h2><p class="lead">가운데가 지원 직무입니다. 오른쪽 가지는 직무가 하는 일과 필요한 역량, 왼쪽 가지는 산업·기업이 가는 방향입니다. 가지 끝에 붙은 알약이 그것을 보여줄 수 있는 내 경험입니다.</p>'+
-   '<div class="readme"><div><b>색이 칠해진 알약 · 직접</b>그 일을 실제로 해 보고 결과까지 있는 경험입니다. 자소서에서 근거로 바로 씁니다.</div><div><b>테두리만 있는 알약 · 비슷</b>비슷한 일을 해 본 경험입니다. 직무와 어떻게 닮았는지 한 문장을 덧붙여 쓰세요.</div><div><b>점선 알약 · 맥락·가정</b>관련은 있지만 근거가 약하거나 AI가 짐작해 채운 부분에 기댄 연결입니다.</div><div><b>빨간 \'근거 경험 없음\'</b>아직 보여줄 경험이 없는 요인입니다. 경험을 더 떠올리거나 보완 계획으로 채웁니다.</div></div>'+
+  return '<section id="mind"><p class="eyebrow">02 · 직무 마인드맵</p><h2>지원 직무가 원하는 것과 내 증거</h2><p class="lead">가운데가 지원 직무예요. 오른쪽 가지는 직무가 하는 일과 필요한 역량, 왼쪽 가지는 산업·기업이 가는 방향이에요. 가지 끝에 붙은 알약이 그것을 보여줄 수 있는 내 경험이에요.</p>'+
+   '<div class="readme"><div><b>색이 칠해진 알약 · 직접</b>그 일을 실제로 해 보고 결과까지 있는 경험이에요. 자소서에서 근거로 바로 써요.</div><div><b>테두리만 있는 알약 · 비슷</b>비슷한 일을 해 본 경험이에요. 직무와 어떻게 닮았는지 한 문장을 덧붙여 쓰세요.</div><div><b>점선 알약 · 맥락·가정</b>관련은 있지만 근거가 약하거나 AI가 짐작해 채운 부분에 기댄 연결이에요.</div><div><b>빨간 \'근거 경험 없음\'</b>아직 보여줄 경험이 없는 요인이에요. 경험을 더 떠올리거나 보완 계획으로 채워요.</div></div>'+
    '<div class="panel scroll mm" style="padding:18px">'+s+'</div></section>';
 }
 
@@ -2185,7 +2185,7 @@ function board(){
     return '<article class="panel ic'+(gap?" gap":"")+'" id="i-'+esc(q.id)+'"><div class="hd"><div><h3>'+esc(q.name)+(q.extra?' <span class="extra" style="font-size:11px;font-weight:700;color:var(--blue);background:var(--blue-tint);padding:2px 7px;border-radius:5px;vertical-align:3px">기업 문항</span>':'')+'</h3>'+(q.asks?'<p class="q">'+esc(q.asks)+'</p>':'')+'</div>'+st(q.status)+'</div>'+
       '<div class="spark" style="gap:12px">'+body+'</div></article>';
   }).join("");
-  return '<section id="board"><p class="eyebrow">03 · 항목별 경험 설계</p><h2>항목마다 어떤 경험을 어떻게 쓸까</h2><p class="lead">항목마다 활용 경험, 그 경험이 항목에 맞는 이유(항목 매칭), 활용 장면, 문단 구조와 예시 글, 다른 경험으로 바꿔 쓸 때의 예시를 차례로 정리했습니다.'+(AI.state==="claude"&&arr(D.items).some(function(q){return q.status!=="공백"&&q.primary.length&&!draftOf(q);})?' <button class="btn" type="button" data-act="idraftall" style="margin-left:4px">빈 항목 예시 글 모두 만들기</button>':'')+' <span class="status s-warn" style="vertical-align:1px">각도 바꿔 사용</span>은 경험이 딱 맞지 않아도 쓰는 각도를 잡으면 쓸 수 있는 항목, 빨간 점선은 아직 쓸 경험이 없는 항목입니다.</p><div class="board">'+cards+'</div></section>';
+  return '<section id="board"><p class="eyebrow">03 · 항목별 경험 설계</p><h2>항목마다 어떤 경험을 어떻게 쓸까</h2><p class="lead">항목마다 활용 경험, 그 경험이 항목에 맞는 이유(항목 매칭), 활용 장면, 문단 구조와 예시 글, 다른 경험으로 바꿔 쓸 때의 예시를 차례로 정리했어요.'+(AI.state==="claude"&&arr(D.items).some(function(q){return q.status!=="공백"&&q.primary.length&&!draftOf(q);})?' <button class="btn" type="button" data-act="idraftall" style="margin-left:4px">빈 항목 예시 글 모두 만들기</button>':'')+' <span class="status s-warn" style="vertical-align:1px">각도 바꿔 사용</span>은 경험이 딱 맞지 않아도 쓰는 각도를 잡으면 쓸 수 있는 항목, 빨간 점선은 아직 쓸 경험이 없는 항목이에요.</p><div class="board">'+cards+'</div></section>';
 }
 function expScore(e){
   var g=String((e.depth||{}).grade||""),b=/800/.test(g)?78:/500/.test(g)?58:/300/.test(g)?36:48,c=e.check||{};
@@ -2246,14 +2246,14 @@ function rdLab(v){return v>=80?"잘 맞음":v>=65?"대체로 맞음":v>=50?"보�
 function rdBar(label,v,sub){return '<div class="rd-row"><span class="rd-n">'+label+'</span><span class="rd-t"><i style="width:'+Math.max(2,v)+'%"></i></span><b>'+v+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>';}
 function readySec(){
   var r=readiness();if(!r)return "";
-  var big=[["직무 요구 부합",r.fit,"산업·기업·직무 요인을 경험과 이력으로 증명한 정도"],["이력 경쟁력",r.spec,r.spec==null?"이력 사항을 넣으면 계산됩니다":"취업 자료 7,400여 건으로 만든 DB 기반 · 같은 직무군과 비교"],["경험 완성도",r.exp,"경험 깊이와 자소서 항목 준비도"]];
+  var big=[["직무 요구 부합",r.fit,"산업·기업·직무 요인을 경험과 이력으로 증명한 정도"],["이력 경쟁력",r.spec,r.spec==null?"이력 사항을 넣으면 계산돼요":"취업 자료 7,400여 건으로 만든 DB 기반 · 같은 직무군과 비교"],["경험 완성도",r.exp,"경험 깊이와 자소서 항목 준비도"]];
   return '<section id="ready"><p class="eyebrow">지원 준비도</p><h2>지원 직무에 얼마나 맞춰져 있을까</h2>'+
    '<div class="rd-top panel"><div class="rd-score"><b>'+r.tot+'</b><span>/ 100</span><em>'+rdLab(r.tot)+'</em></div><div class="rd-big">'+
    big.map(function(b){return '<div class="rd-k"><span>'+b[0]+'</span><b>'+(b[1]==null?'–':b[1])+'</b><small>'+b[2]+'</small></div>';}).join("")+'</div></div>'+
    '<div class="rd-grid"><div class="panel rd-box"><h4>직무 요구 부합 <small>요인 묶음별</small></h4>'+
    r.gs.map(function(g){return rdBar(g.g,g.v,g.miss?'근거 없는 요인 '+g.miss+'개':'');}).join("")+'</div>'+
    '<div class="panel rd-box"><h4>이력 경쟁력 <small>'+esc(r.fam)+' 직무군 안에서의 위치(백분위)</small></h4>'+
-   (r.ms.length?r.ms.map(function(m){return rdBar(m.label,m.pc,esc(m.show)+(m.base!==r.fam?' · 전체 기준':''))+(m.certs?'<div class="rd-certs">'+m.certs.map(function(c){return '<span class="'+(c[1]?'on':'')+'">'+(c[1]?'✓ ':'')+esc(c[0])+'</span>';}).join("")+'</div>':'');}).join(""):'<p class="pf-none">이력 사항을 넣으면 같은 직무군과 비교합니다.</p>')+
+   (r.ms.length?r.ms.map(function(m){return rdBar(m.label,m.pc,esc(m.show)+(m.base!==r.fam?' · 전체 기준':''))+(m.certs?'<div class="rd-certs">'+m.certs.map(function(c){return '<span class="'+(c[1]?'on':'')+'">'+(c[1]?'✓ ':'')+esc(c[0])+'</span>';}).join("")+'</div>':'');}).join(""):'<p class="pf-none">이력 사항을 넣으면 같은 직무군과 비교해요.</p>')+
    '</div></div></section>';
 }
 function profileSec(){
@@ -2271,7 +2271,7 @@ function profileSec(){
     ["교육 이수",rows(p.courses,function(x){return '<b>'+t(x.name)+'</b>'+sm([x.org,x.period,x.hours].filter(Boolean).join(" · "));})],
     ["경력",rows(p.career,function(x){return '<b>'+t(x.org)+'</b> '+t(x.position)+sm(x.period)+ex(x);})]
   ];
-  return '<section id="profile"><p class="eyebrow">이력 사항</p><h2>내 이력, 한눈에 보기</h2><p class="lead">학생이 적거나 첨부한 이력 사항을 그대로 정리했습니다. 지원 산업·기업·직무 요구사항과 비교하는 기준이 됩니다.</p>'+
+  return '<section id="profile"><p class="eyebrow">이력 사항</p><h2>내 이력, 한눈에 보기</h2><p class="lead">학생이 적거나 첨부한 이력 사항을 그대로 정리했어요. 지원 산업·기업·직무 요구사항과 비교하는 기준이 돼요.</p>'+
     '<div class="pf-grid">'+B.map(function(b){return '<div class="panel pf"><h4>'+b[0]+'</h4>'+b[1]+'</div>';}).join("")+'</div></section>';
 }
 function review(){
@@ -2282,9 +2282,9 @@ function review(){
   var ready=items.filter(function(q){return q.status==="바로 사용";}).length,gaps=items.filter(function(q){return q.status==="공백";}),na=0;exps.forEach(function(e){na+=arr(e.assumptions).length;});
   var cnt={};items.forEach(function(q){arr(q.primary).forEach(function(id){cnt[id]=(cnt[id]||0)+1;});});
   var best=exps.slice().sort(function(a,b){return (cnt[b.id]||0)-(cnt[a.id]||0);})[0];
-  var summary=R.summary||('정리한 경험 '+exps.length+'개의 평균 완성도는 '+avgE+'점이고, 자소서 항목 '+items.length+'개 중 '+ready+'개는 바로 쓸 수 있습니다. '+(best&&cnt[best.id]?nm(best)+'이 '+cnt[best.id]+'개 항목에서 가장 많이 쓰이는 중심 경험입니다. ':'')+(gaps.length?gaps.map(function(q){return q.name;}).join(", ")+' 항목은 아직 쓸 경험이 없습니다.':'모든 항목에 쓸 경험이 있습니다.'));
+  var summary=R.summary||('정리한 경험 '+exps.length+'개의 평균 완성도는 '+avgE+'점이고, 자소서 항목 '+items.length+'개 중 '+ready+'개는 바로 쓸 수 있어요. '+(best&&cnt[best.id]?nm(best)+'이 '+cnt[best.id]+'개 항목에서 가장 많이 쓰이는 중심 경험이에요. ':'')+(gaps.length?gaps.map(function(q){return q.name;}).join(", ")+' 항목은 아직 쓸 경험이 없어요.':'모든 항목에 쓸 경험이 있어요.'));
   var good=arr(R.good),lack=arr(R.lack),next=arr(R.next);
-  if(!lack.length&&gaps.length)lack=[gaps.map(function(q){return q.name;}).join(", ")+' 항목에 쓸 경험이 없습니다.'];
+  if(!lack.length&&gaps.length)lack=[gaps.map(function(q){return q.name;}).join(", ")+' 항목에 쓸 경험이 없어요.'];
   if(!next.length)next=[gaps.length?'아래 부족한 곳의 질문에 답해 빈 항목에 쓸 경험을 찾아보세요.':'','AI가 짐작해 채운 문장과 세어볼 숫자 '+na+'곳을 실제 내용으로 고치세요.'].filter(Boolean);
   function ul(t,a,c){return a.length?'<div class="rvw '+c+'"><b>'+t+'</b><ul>'+a.map(function(x){return '<li>'+mark(x)+'</li>';}).join("")+'</ul></div>':'';}
   var bars=sc.map(function(o){var l=scoreLab(o.v);return '<a class="cbar" href="#x-'+esc(o.e.id)+'"><span class="cn">'+esc(o.e.alias||o.e.title)+'</span><span class="ct"><i class="'+l[1]+'" style="width:'+o.v+'%"></i></span><span class="cv">'+o.v+'<small> · '+l[0]+'</small></span></a>';}).join("");
@@ -2292,13 +2292,13 @@ function review(){
     '<div class="revgrid"><div class="panel revscore"><div class="donut" style="--p:'+tot+'"><div><b>'+tot+'</b><small>/ 100</small></div></div><span class="status s-'+L[1]+'">'+L[0]+'</span>'+
       '<div class="revmini"><span>경험 완성도 <b>'+avgE+'</b></span><span>항목 준비도 <b>'+cov+'</b></span></div></div>'+
     '<div class="panel revtext"><p class="revsum">'+mark(summary)+'</p>'+ul("잘된 점",good,"good")+ul("부족한 점",lack,"lack")+ul("지금 할 일",next,"next")+'</div></div>'+
-    '<div class="panel revchart"><div class="rch"><b>경험별 완성도</b><span>재료 분량에 숫자 성과·생각과 감정·행동 단계·주고받은 말·어려움·직무 직접 증명을 더하고, 목표·결과 연결이 약하거나 AI가 짐작한 부분을 뺀 점수입니다. 막대를 누르면 경험 카드로 갑니다.</span></div>'+bars+'</div></section>';
+    '<div class="panel revchart"><div class="rch"><b>경험별 완성도</b><span>재료 분량에 숫자 성과·생각과 감정·행동 단계·주고받은 말·어려움·직무 직접 증명을 더하고, 목표·결과 연결이 약하거나 AI가 짐작한 부분을 뺀 점수예요. 막대를 누르면 경험 카드로 가요.</span></div>'+bars+'</div></section>';
 }
 function draftOf(q){var ds=(D.drafts||[]).filter(function(d){return d.item===q.id;});return ds[ds.length-1]||null;}
 function itemDraft(q){
   var d=draftOf(q),can=AI.state==="claude";
   if(!d){var fx=arr(q.flow).map(function(f){return f.example;}).filter(function(x){return x&&x!=="...";});
-    return '<div class="exdraft" style="margin:0"><p class="q">경험 구조의 문단별 예시 문장을 이은 초안입니다'+(can?'. 아래 버튼을 누르면 '+(q.chars||800)+'자 완성 예시 글로 바꿉니다':'')+'</p>'+(fx.length?fx.map(function(x){return '<p>'+mark(x)+'</p>';}).join(""):'<p>'+mark(q.scene||"")+'</p>')+(can?'<p style="margin-top:6px"><button class="btn primary" type="button" data-act="idraft" data-q="'+esc(q.id)+'">완성 예시 글 만들기</button></p>':'')+'</div>';}
+    return '<div class="exdraft" style="margin:0"><p class="q">경험 구조의 문단별 예시 문장을 이은 초안이에요'+(can?'. 아래 버튼을 누르면 '+(q.chars||800)+'자 완성 예시 글로 바꿔요':'')+'</p>'+(fx.length?fx.map(function(x){return '<p>'+mark(x)+'</p>';}).join(""):'<p>'+mark(q.scene||"")+'</p>')+(can?'<p style="margin-top:6px"><button class="btn primary" type="button" data-act="idraft" data-q="'+esc(q.id)+'">완성 예시 글 만들기</button></p>':'')+'</div>';}
   var len=(d.paras||[]).map(function(p){return p.text;}).join(" ").replace(/\s*\[(가정|추정)\]/g,"").replace(/\[수치 확인:?[^\]]*\]/g,"").length;
   return '<div class="exdraft" style="margin:0"><p class="q">'+esc((d.company?d.company+" · ":"")+(d.question||q.asks||q.name))+' · '+len+'자'+(d.limit?' / '+d.limit+'자':'')+'</p>'+(d.title?'<b>['+esc(d.title)+']</b>':'')+
     (d.paras||[]).map(function(p){return '<p>'+mark(p.text)+(p.from?'<span class="from">↳ '+esc(p.from)+'</span>':'')+'</p>';}).join("")+
@@ -2319,7 +2319,7 @@ function finalMap(){
   var many=exps.filter(function(e){return (cnt[e.id]||0)>=3;});
   return '<section id="final"><p class="eyebrow">04 · 최종 배치표</p><h2>어떤 경험이 어느 항목에 가장 맞을까</h2>'+
     (story?'<div class="panel setup" style="margin-bottom:14px"><p class="story"><small>내 경험으로 만든 한 줄 지원 스토리</small>'+mark(story)+'</p></div>':'')+
-    '<p class="lead">가로줄은 자소서 항목, 세로줄은 정리한 경험입니다. <span class="fm1">●</span> 그 항목에 가장 적합한 경험, <span class="fm2">○</span> 대신 쓸 수 있는 경험입니다. 항목 이름을 누르면 그 항목의 설계로 갑니다.</p>'+
+    '<p class="lead">가로줄은 자소서 항목, 세로줄은 정리한 경험이에요. <span class="fm1">●</span> 그 항목에 가장 적합한 경험, <span class="fm2">○</span> 대신 쓸 수 있는 경험이에요. 항목 이름을 누르면 그 항목의 설계로 가요.</p>'+
     '<div class="panel fmwrap"><table class="fmtab"><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div>'+
     (many.length?'<p class="fmnote">'+many.map(function(e){return '<b>'+esc(nm(e))+'</b>은 '+cnt[e.id]+'개 항목에서 가장 적합해요';}).join(", ")+'. 한 경험을 여러 항목에 쓰면 항목마다 다른 장면을 쓰고, 겹치지 않게 하려면 그 줄의 <span class="fm2">○</span> 경험으로 바꿔 쓰세요.</p>':'')+
   '</section>';
@@ -2327,20 +2327,20 @@ function finalMap(){
 function doItemDraft(qid){
   var q=Q[qid];if(!q)return Promise.resolve();
   return runTask("draft",{company:D0.meta.company,job:D0.meta.job,question:q.asks||q.name,limit:+q.chars||800,item:q.id,factors:facLite(),items:arr(D0.items).filter(function(x){return x.id===q.id;}).map(function(x){return {id:x.id,name:x.name,primary:x.primary,secondary:x.secondary,scene:x.scene,angle:x.angle,flow:x.flow,why:x.why||"",lesson:x.lesson||""};}),experiences:arr(D0.experiences).filter(function(e){return e.spark&&(q.primary.indexOf(e.id)>=0||q.secondary.indexOf(e.id)>=0);}).map(expFull)}).then(function(r){
-    var d=r.draft||r;if(!arr(d.paras).length)throw {msg:"예시 글이 비어 있습니다. 다시 눌러주세요"};
+    var d=r.draft||r;if(!arr(d.paras).length)throw {msg:"예시 글이 비어 있어요. 다시 눌러주세요"};
     d.item=q.id;d.company=d.company||D0.meta.company;d.job=d.job||D0.meta.job;d.question=d.question||q.asks||q.name;d.limit=d.limit||+q.chars||800;
     D0.drafts=arr(D0.drafts).filter(function(x){return x.item!==q.id;});D0.drafts.push(d);commit();
   });
 }
 document.addEventListener("click",function(ev){
   var b=ev.target.closest&&ev.target.closest('[data-act="idraft"],[data-act="idraftall"]');if(!b||b.closest("#work"))return;
-  if(b.getAttribute("data-act")==="idraft"){var id=b.getAttribute("data-q");doItemDraft(id).then(function(){toast("예시 글을 만들었습니다");var x=document.getElementById("i-"+id);if(x)x.scrollIntoView({behavior:"instant"});}).catch(fail);return;}
+  if(b.getAttribute("data-act")==="idraft"){var id=b.getAttribute("data-q");doItemDraft(id).then(function(){toast("예시 글을 만들었어요");var x=document.getElementById("i-"+id);if(x)x.scrollIntoView({behavior:"instant"});}).catch(fail);return;}
   draftAll();
 });
 function draftAll(){
   var list=arr(D0.items).filter(function(q){return q.status!=="공백"&&arr(q.primary).length&&!arr(D0.drafts).some(function(d){return d.item===q.id;});});
-  if(!list.length)return toast("모든 항목에 예시 글이 있습니다");
-  var i=0;(function next(){if(i>=list.length)return toast("항목별 예시 글 "+list.length+"개를 만들었습니다");toast("예시 글 "+(i+1)+" / "+list.length+" 만드는 중 · "+list[i].name);doItemDraft(list[i++].id).then(next).catch(fail);})();
+  if(!list.length)return toast("모든 항목에 예시 글이 있어요");
+  var i=0;(function next(){if(i>=list.length)return toast("항목별 예시 글 "+list.length+"개를 만들었어요");toast("예시 글 "+(i+1)+" / "+list.length+" 만드는 중 · "+list[i].name);doItemDraft(list[i++].id).then(next).catch(fail);})();
 }
 function overlap(q,PU){
   var rows=q.primary.map(function(id){var o=(PU[id]||[]).filter(function(x){return x!==q;});if(!o.length||!E[id])return "";
@@ -2360,7 +2360,7 @@ function gapHtml(g){
 /* ---------- 5. skeleton ---------- */
 function skeleton(){
   var sk=D.skeleton||[];if(!sk.length)return "";
-  return '<section id="skel"><p class="eyebrow">04 · 지원동기 · 포부 뼈대</p><h2>왜 이 산업, 왜 이 기업, 왜 이 직무</h2><p class="lead">위에서 아래로 한 줄씩 이어지면 지원동기가 됩니다. 빨간 점선 줄은 근거 경험이 비어 있는 곳입니다.</p><div class="panel skel">'+
+  return '<section id="skel"><p class="eyebrow">04 · 지원동기 · 포부 뼈대</p><h2>왜 이 산업, 왜 이 기업, 왜 이 직무</h2><p class="lead">위에서 아래로 한 줄씩 이어지면 지원동기가 돼요. 빨간 점선 줄은 근거 경험이 비어 있는 곳이에요.</p><div class="panel skel">'+
     sk.map(function(r,i){var miss=r.missing||!(r.exps||[]).length;
       return '<div class="st'+(miss?" miss":"")+'"><div class="lab"><b>'+(i+1)+'</b>'+esc(r.step)+'</div><div class="body"><div class="txt">'+(miss?"⚠️ ":"")+esc(r.text||"")+'</div>'+
       '<div class="chips">'+(r.factors||[]).map(function(id){return fchip(id);}).join("")+(r.exps||[]).map(function(id){return echip(id);}).join("")+'</div></div></div>';}).join("")+
@@ -2410,7 +2410,7 @@ function experiences(){
   var ex=expsList();if(!ex.length)return "";
   if(XP>=ex.length)XP=0;
   var tabs=ex.map(function(e,i){return '<button type="button" data-xp="'+i+'" class="'+(i===XP?"on":"")+'" aria-pressed="'+(i===XP)+'"><i class="'+scoreLab(expScore(e))[1]+'"></i>'+esc(e.no||String(i+1))+' '+esc(e.alias||e.title)+'</button>';}).join("");
-  return '<section id="exps"><p class="eyebrow">02 · 경험 카드</p><h2>깊게 정리한 경험</h2><p class="lead">경험을 한 장씩 넘겨 보세요. 고치고 싶은 칸이 있으면 카드 아래 <b>이 경험 고치기</b>에서 그 칸만 바꾸거나, 떠오른 장면을 덧붙이면 됩니다. 어느 항목에 어떻게 쓰는지는 아래 「항목별 경험 설계」에 있습니다.</p>'+
+  return '<section id="exps"><p class="eyebrow">02 · 경험 카드</p><h2>깊게 정리한 경험</h2><p class="lead">경험을 한 장씩 넘겨 보세요. 고치고 싶은 칸이 있으면 카드 아래 <b>이 경험 고치기</b>에서 그 칸만 바꾸거나, 떠오른 장면을 덧붙이면 돼요. 어느 항목에 어떻게 쓰는지는 아래 「항목별 경험 설계」에 있어요.</p>'+
     '<div class="xp-head"><div class="xp-tabs">'+tabs+'</div><div class="xp-nav"><button type="button" data-xpm="-1" aria-label="이전 경험">‹</button><span class="xp-cnt"><b>'+(XP+1)+'</b> / '+ex.length+'</span><button type="button" data-xpm="1" aria-label="다음 경험">›</button></div></div>'+
     '<div class="xp-stage">'+ex.map(function(e,i){return expCard(e,false,i===XP);}).join("")+'</div><div class="xp-dots">'+ex.map(function(e,i){return '<i class="'+(i===XP?"on":"")+'"></i>';}).join("")+'</div></section>';
 }
@@ -2430,8 +2430,8 @@ function xEditHtml(e){
   function ta(k,label,v,rows){return '<label>'+label+'<textarea data-xf="'+k+'" rows="'+(rows||3)+'">'+esc(v||"")+'</textarea></label>';}
   function inp(k,label,v){return '<label>'+label+'<input data-xf="'+k+'" value="'+esc(v||"")+'"></label>';}
   var steps=arr(o.steps);
-  return '<div class="xedit" data-xid="'+esc(e.id)+'"><div class="bar"><button type="button" class="btn" data-xe="open">✎ 이 경험 고치기 · 덧붙이기</button><span class="wnote">카드의 모든 칸을 고칠 수 있어요. 저장하면 카드와 이력서·자소서 재료에 반영됩니다.</span></div>'+
-    '<div class="xf"><p class="wnote" style="margin:0">바꾸고 싶은 칸만 고치고 저장하세요. 고친 칸은 [가정] 표시가 빠지고 내 사실로 남습니다.</p>'+
+  return '<div class="xedit" data-xid="'+esc(e.id)+'"><div class="bar"><button type="button" class="btn" data-xe="open">✎ 이 경험 고치기 · 덧붙이기</button><span class="wnote">카드의 모든 칸을 고칠 수 있어요. 저장하면 카드와 이력서·자소서 재료에 반영돼요.</span></div>'+
+    '<div class="xf"><p class="wnote" style="margin:0">바꾸고 싶은 칸만 고치고 저장하세요. 고친 칸은 [가정] 표시가 빠지고 내 사실로 남아요.</p>'+
     '<div class="xg">'+inp("alias","짧은 이름",o.alias)+inp("title","경험 제목",o.title)+'</div>'+inp("when","시기",o.when)+
     ta("S","상황",sp.S)+ta("P","문제와 목표",sp.P)+
     '<div class="xgrp">행동</div>'+(steps.length?'':ta("A","행동 요약",sp.A))+'<div data-steps class="xg2">'+steps.map(xStepHtml).join("")+'</div>'+
@@ -2502,7 +2502,7 @@ function draftHtml(d){
 /* ---------- 6b. drafts ---------- */
 function drafts(){
   var ds=D.drafts||[];if(!ds.length)return "";
-  return '<section id="drafts"><p class="eyebrow">06 · 기업·직무 맞춤 예시 사례</p><h2>정리한 경험이 완성된 글이 되면</h2><p class="lead">흐름과 재료 쓰는 법을 보는 참고용입니다. 그대로 제출하지 말고 오른쪽의 \'내 말로 고쳐 쓸 곳\'부터 바꾸세요. 문단 아래 파란 글씨는 그 문단이 어느 장면에서 왔는지입니다.</p><div class="drafts">'+
+  return '<section id="drafts"><p class="eyebrow">06 · 기업·직무 맞춤 예시 사례</p><h2>정리한 경험이 완성된 글이 되면</h2><p class="lead">흐름과 재료 쓰는 법을 보는 참고용이에요. 그대로 제출하지 말고 오른쪽의 \'내 말로 고쳐 쓸 곳\'부터 바꾸세요. 문단 아래 파란 글씨는 그 문단이 어느 장면에서 왔는지예요.</p><div class="drafts">'+
   ds.map(function(d,i){var q=Q[d.item]||{},len=(d.paras||[]).map(function(p){return p.text;}).join(" ").replace(/\s*\[(가정|추정)\]/g,"").replace(/\[수치 확인:?[^\]]*\]/g,"").length;
     return '<article class="panel dr" id="d-'+i+'"><div><div class="meta"><span class="chip exp">'+esc(d.company||"")+'</span><span class="chip">'+esc(d.job||"")+'</span><span class="chip">'+esc(q.name||"")+'</span></div>'+
       '<p class="q">"'+esc(d.question||"")+'"</p>'+(d.title?'<h3>['+esc(d.title)+']</h3>':'')+
@@ -2518,15 +2518,15 @@ function drafts(){
 function akey(e,a,i){return a.id||(e.id+"-"+i);}
 function checklist(){
   var rows=[];(D.experiences||[]).forEach(function(e){(e.assumptions||[]).forEach(function(a,i){rows.push({k:akey(e,a,i),no:nm(e),a:a});});});
-  function hitTxt(a){if(a._hits==null)return "";return a._hits?'<div class="hit">✓ 본문 '+a._hits+'곳 반영</div>':'<div class="hit miss">본문에서 같은 문장을 찾지 못했습니다. 데이터 복사 → 채팅에서 다시 쓰기</div>';}
+  function hitTxt(a){if(a._hits==null)return "";return a._hits?'<div class="hit">✓ 본문 '+a._hits+'곳 반영</div>':'<div class="hit miss">본문에서 같은 문장을 찾지 못했어요. 데이터 복사 → 채팅에서 다시 쓰기</div>';}
   var t1='<div class="panel tw"><table><thead><tr><th>경험</th><th>칸</th><th>구분</th><th>AI가 채운 문장</th><th style="min-width:220px">내 경험에 맞게 고쳐 쓰기</th><th>반영</th></tr></thead><tbody>'+
     (rows.length?rows.map(function(r){var a=r.a,num=a.type==="수치 확인",ed=ED["a:"+r.k]||{};
       if(a.confirmed&&a._hits==null)return '<tr class="done"><td><b>'+esc(r.no)+'</b></td><td>'+esc(a.part)+'</td><td><span class="tag-ok" style="margin:0">다듬음</span></td><td>'+esc(a.text)+'</td><td colspan="2">'+esc(a.actual||"")+'</td></tr>';
       return '<tr class="'+(ed.on&&ed.v?"done":"")+'"><td><b>'+esc(r.no)+'</b></td><td>'+esc(a.part)+'</td><td>'+(num?'<span class="num">수치 확인</span>':'<span class="tag-as" style="margin:0">가정</span>')+'</td><td>'+esc(a.text)+'</td>'+
-        '<td><input type="text" data-k="a:'+esc(r.k)+'" value="'+esc(ed.v!=null?ed.v:"")+'" placeholder="'+(num?"예: 하루 14개 → 5개":"실제로 있었던 일·한 생각으로 고쳐 쓰기")+'">'+hitTxt(a)+'</td><td><input type="checkbox" data-k="a:'+esc(r.k)+'"'+(ed.on?" checked":"")+'></td></tr>';}).join(""):'<tr><td colspan="6">가정이 없습니다.</td></tr>')+'</tbody></table></div>';
-  var save='<div class="panel savebar"><p>고쳐 쓴 내용은 경험 카드, 원고, 흐름 예시, 예시 사례에 바로 반영됩니다. 반영된 상태를 파일로 남기려면 새 HTML로 저장하세요. 문장을 다시 써야 하는 곳은 데이터를 복사해 채팅에 붙여넣으면 됩니다.</p>'+
+        '<td><input type="text" data-k="a:'+esc(r.k)+'" value="'+esc(ed.v!=null?ed.v:"")+'" placeholder="'+(num?"예: 하루 14개 → 5개":"실제로 있었던 일·한 생각으로 고쳐 쓰기")+'">'+hitTxt(a)+'</td><td><input type="checkbox" data-k="a:'+esc(r.k)+'"'+(ed.on?" checked":"")+'></td></tr>';}).join(""):'<tr><td colspan="6">가정이 없어요.</td></tr>')+'</tbody></table></div>';
+  var save='<div class="panel savebar"><p>고쳐 쓴 내용은 경험 카드, 원고, 흐름 예시, 예시 사례에 바로 반영돼요. 반영된 상태를 파일로 남기려면 새 HTML로 저장하세요. 문장을 다시 써야 하는 곳은 데이터를 복사해 채팅에 붙여넣으면 돼요.</p>'+
     '<button class="btn" id="btnReset">반영 되돌리기</button><button class="btn" id="btnCopy">데이터 복사</button><button class="btn primary" id="btnSave">반영된 상태로 새 HTML 저장</button></div>';
-  return '<section id="check"><p class="eyebrow">07 · 가정 다듬기</p><h2>AI가 짐작해 채운 부분 다듬기</h2><p class="lead">답하지 않은 빈 곳은 AI가 자연스럽게 이어지도록 짐작해 채웠습니다. 내 경험과 다르거나 더 정확히 쓸 수 있는 문장을 고쳐 쓰고 \'반영\'을 체크하면, 같은 문장이 들어 있는 모든 곳이 <mark class="ok">초록 밑줄</mark>로 바뀝니다. 맞는 내용이면 그대로 옮겨 적고 체크해도 됩니다. 입력 내용은 이 브라우저에만 저장되고 어디로도 전송되지 않습니다.</p>'+t1+save+'</section>';
+  return '<section id="check"><p class="eyebrow">07 · 가정 다듬기</p><h2>AI가 짐작해 채운 부분 다듬기</h2><p class="lead">답하지 않은 빈 곳은 AI가 자연스럽게 이어지도록 짐작해 채웠어요. 내 경험과 다르거나 더 정확히 쓸 수 있는 문장을 고쳐 쓰고 \'반영\'을 체크하면, 같은 문장이 들어 있는 모든 곳이 <mark class="ok">초록 밑줄</mark>로 바뀌어요. 맞는 내용이면 그대로 옮겨 적고 체크해도 돼요. 입력 내용은 이 브라우저에만 저장되고 어디로도 전송되지 않아요.</p>'+t1+save+'</section>';
 }
 function ekey(){return "spark-edit:"+((D0.meta&&D0.meta.name)||"")+":"+((D0.meta&&D0.meta.date)||"");}
 function loadEdits(){try{ED=JSON.parse(store(ekey())||"{}")||{};}catch(e){ED={};}}
@@ -2564,7 +2564,7 @@ function confirmBox(msg,ok){return new Promise(function(res){
   if(d.showModal)d.showModal();else d.setAttribute("open","");
 });}
 function copyText(t,msg){
-  function fb(){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(msg);}catch(e){toast("복사하지 못했습니다. 직접 선택해 복사해주세요");}ta.remove();}
+  function fb(){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(msg);}catch(e){toast("복사하지 못했어요. 직접 선택해 복사해주세요");}ta.remove();}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast(msg);},fb);else fb();
 }
 function toast(t){var el=document.getElementById("toast");if(!el){el=document.createElement("div");el.id="toast";el.className="toast";document.body.appendChild(el);}el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("on");},2200);}
@@ -2576,23 +2576,23 @@ function bindChecks(){
       i.addEventListener("change",function(){if((ED[k]||{}).on)rerender();});}
   });
   var b;
-  if(b=document.getElementById("btnReset"))b.onclick=function(){confirmBox("체크한 반영을 모두 되돌릴까요? 고쳐 쓴 내용도 지워집니다.","되돌리기").then(function(y){if(!y)return;ED={};saveEdits();rerender();toast("반영을 되돌렸습니다");});};
-  if(b=document.getElementById("btnCopy"))b.onclick=function(){copyText(JSON.stringify(cleanData()),"데이터를 복사했습니다. 채팅에 붙여넣으세요");};
+  if(b=document.getElementById("btnReset"))b.onclick=function(){confirmBox("체크한 반영을 모두 되돌릴까요? 고쳐 쓴 내용도 지워져요.","되돌리기").then(function(y){if(!y)return;ED={};saveEdits();rerender();toast("반영을 되돌렸어요");});};
+  if(b=document.getElementById("btnCopy"))b.onclick=function(){copyText(JSON.stringify(cleanData()),"데이터를 복사했어요. 채팅에 붙여넣으세요");};
   if(b=document.getElementById("btnSave"))b.onclick=function(){
     var json=JSON.stringify(cleanData(),null,1).replace(/</g,"\\u003c");
     var html=SRC.replace(/(<script id="spark-data" type="application\/json">)[\s\S]*?(<\/script>)/,function(m,a,c){return a+json+c;});
     var nm2=((D.meta&&D.meta.name)||"경험지도").replace(/[\\/:*?"<>|()\s]+/g,"_");
     var fn="경험지도_"+nm2+"_반영본.html";
-    if(AI.dl){AI.dl.save({filename:fn,data:html}).then(function(){toast("반영본을 저장했습니다");}).catch(function(e){if(e&&e.code!=="declined")toast("저장하지 못했습니다");});return;}
+    if(AI.dl){AI.dl.save({filename:fn,data:html}).then(function(){toast("반영본을 저장했어요");}).catch(function(e){if(e&&e.code!=="declined")toast("저장하지 못했어요");});return;}
     var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
-    toast("반영본을 내려받았습니다");};
+    toast("반영본을 내려받았어요");};
 }
 
 /* ---------- 8. plan + memos ---------- */
 function plan(){
   var g=(D.gaps||[]).filter(function(x){return arr(x.questions).length||x.question||arr(x.maybe).length;});
   if(!g.length)return "";
-  return '<section id="plan"><p class="eyebrow">05 · 부족한 곳</p><h2>비어 있는 곳은 이렇게 채워 보세요</h2><p class="lead">잊고 있던 장면이 떠오르면 \'경험 더 추가하기\'로 넣으면 됩니다. 새로 만들 필요 없이, 이미 한 일 안에서 먼저 찾아보세요.</p><div class="board">'+
+  return '<section id="plan"><p class="eyebrow">05 · 부족한 곳</p><h2>비어 있는 곳은 이렇게 채워 보세요</h2><p class="lead">잊고 있던 장면이 떠오르면 \'경험 더 추가하기\'로 넣으면 돼요. 새로 만들 필요 없이, 이미 한 일 안에서 먼저 찾아보세요.</p><div class="board">'+
     g.map(function(r){var q=Q[r.item]||(D.items||[]).filter(function(x){return x.name===r.item;})[0];
       return '<article class="panel ic"><div class="hd"><h3>'+esc(q?q.name:r.item)+'</h3>'+(q?st(q.status):'')+'</div>'+(r.why?'<p class="q" style="margin:0">'+esc(r.why)+'</p>':'')+gapHtml(r)+'</article>';}).join("")+'</div></section>';
 }
@@ -2694,13 +2694,13 @@ function rvEditHtml(k,i){
   var o=rvSrcObj(k,i);if(!o)return "";var h='',F;
   function inp(f,v){return '<label'+(f[1]==="contrib"?' class="wide"':'')+'>'+esc(f[0])+(f[1]==="contrib"?' <span class="hint">맡은 부분: 내가 한 일 (45%)처럼 적으세요</span>':'')+'<input data-f="'+f[1]+'" value="'+esc(v==null?"":v)+'"></label>';}
   if(k==="basic"){
-    h+='<div class="rvno"><span>기본정보 수정 중</span></div><div class="rvegrid" style="grid-template-columns:1fr">'+
+    h+='<div class="rvno"><span>기본 정보 수정 중</span></div><div class="rvegrid" style="grid-template-columns:1fr">'+
       '<label>자기소개 요약<textarea data-f="summary" style="min-height:110px">'+esc(o.summary||"")+'</textarea></label>'+
       '<label>핵심 역량 키워드 <span class="hint">쉼표(,)로 나눠 적으세요</span><input data-f="skills" value="'+esc(rvL(o.skills).join(", "))+'"></label></div>';
   }else{
     var K=RVK[k]||RVS[k];F=K[1].concat(RV_XF[k]||[]);
     h+='<div class="rvno"><span>'+esc(K[0]+" "+(i+1))+' 수정 중</span></div><div class="rvegrid">'+F.map(function(f){return inp(f,o[f[1]]);}).join("")+'</div>';
-    if(RVK[k])h+='<label>상세 내용 <span class="hint">한 줄씩 그대로 들어갑니다. "- "로 시작하면 글머리 줄, [성과]·[기여도]처럼 대괄호는 소제목입니다.</span><textarea data-f="_text">'+esc(rvText(k,o).join("\n"))+'</textarea></label>';
+    if(RVK[k])h+='<label>상세 내용 <span class="hint">한 줄씩 그대로 들어가요. "- "로 시작하면 글머리 줄, [성과]·[기여도]처럼 대괄호는 소제목이에요.</span><textarea data-f="_text">'+esc(rvText(k,o).join("\n"))+'</textarea></label>';
   }
   h+='<div class="rveact"><button class="btn primary" type="button" data-rv="esave" data-k="'+k+'" data-i="'+i+'">저장</button><button class="btn" type="button" data-rv="ecancel">취소</button>'+(o._text?'<button class="btn ghost" type="button" data-rv="ereset" data-k="'+k+'" data-i="'+i+'">상세 내용을 처음 만든 글로 되돌리기</button>':'')+'</div>';
   return '<div class="rvit rved" data-gen="'+esc(RVK[k]?rvText(k,o).join("\n"):"")+'">'+h+'</div>';
@@ -2723,7 +2723,7 @@ function rvEditSave(box,k,i){
       }
     }
   }
-  o._edited=true;commit();toast("이력서를 고쳤습니다");
+  o._edited=true;commit();toast("이력서를 고쳤어요");
 }
 function rvSec(k,R,tools){
   var rows=arr(R[k]).filter(Boolean);if(!rows.length)return "";var K=RVK[k];
@@ -2732,7 +2732,7 @@ function rvSec(k,R,tools){
 }
 function rvInner(R,tools){
   var m=D.meta||{},t=R.target||{},h='';
-  h+='<div><h3 class="rvh">기본정보</h3><div class="rvcard"><div class="rvit">'+(tools?rvNo("이름·요약·핵심 역량","basic",0,R,tools,false):'')+
+  h+='<div><h3 class="rvh">기본 정보</h3><div class="rvcard"><div class="rvit">'+(tools?rvNo("이름·요약·핵심 역량","basic",0,R,tools,false):'')+
     '<div class="rvmeta">'+[["이름",m.name],["지원분야",[t.company&&t.company!=="미정"?t.company:"",t.job].filter(Boolean).join(" · ")],["생년월일",""],["이메일",""],["휴대폰",""],["주소",""]].map(function(f){return '<div class="rvf'+(f[1]?"":" dim")+'"><b>'+f[0]+'</b><span>'+esc(f[1]||"직접 입력")+'</span></div>';}).join("")+'</div>'+
     (R.summary?'<div class="rvbody"><p class="core">'+esc(R.summary)+'</p></div>':'')+
     (rvL(R.skills).length?'<div class="rvchips">'+rvL(R.skills).map(function(s){return '<span>'+esc(s)+'</span>';}).join("")+'</div>':'')+'</div></div></div>';
@@ -2755,38 +2755,38 @@ function rvAll(R){
 }
 function resumeSec(){
   var R=rvR();if(!R)return "";
-  return '<section id="resume"><p class="eyebrow">06 · 이력서</p><h2>정리한 경험으로 만든 이력서</h2><p class="lead">채용 사이트 이력서 칸에 항목별로 붙여넣을 수 있게 정리했습니다. 경험마다 핵심 역량 → 한 일 → 성과 → 직무 적용 순서입니다. [가정]과 [확인] 표시는 실제 내용으로 고친 뒤 제출하세요.</p>'+
+  return '<section id="resume"><p class="eyebrow">06 · 이력서</p><h2>정리한 경험으로 만든 이력서</h2><p class="lead">채용 사이트 이력서 칸에 항목별로 붙여넣을 수 있게 정리했어요. 경험마다 핵심 역량 → 한 일 → 성과 → 직무 적용 순서예요. [가정]과 [확인] 표시는 실제 내용으로 고친 뒤 제출하세요.</p>'+
     (function(){var q=rvFill(R);return '<div class="rvfill"><span>이력서 칸 채움 <b>'+q.p+'%</b></span><span class="bar"><i style="width:'+q.p+'%"></i></span><span>채운 칸 '+q.f+' · 확인할 칸 '+q.c+' · 빈 칸 '+(q.t-q.f-q.c)+'</span></div>';})()+
-    '<div class="rv"><div class="rvtools"><button class="btn" type="button" data-rv="all">전체 텍스트 복사</button><button class="btn primary" type="button" data-rv="save">이력서만 HTML로 저장</button></div>'+rvInner(R,true)+'</div></section>';
+    '<div class="rv"><div class="rvtools"><button class="btn" type="button" data-rv="all">전체 텍스트 복사</button><button class="btn primary" type="button" data-rv="save">이력서만 파일로 저장</button></div>'+rvInner(R,true)+'</div></section>';
 }
 function rvSave(){
   var R=rvR();if(!R)return;var nmx=String((D.meta&&D.meta.name)||"이력서").replace(/[\\\/:*?"<>|]/g,"");
   var html='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(nmx)+' 이력서</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>body{margin:0;background:#f7f7f7}'+RVCSS+'</style></head><body><main class="rvdoc"><div class="rv">'+rvInner(R,false)+'</div></main></body></html>';
   var fn=nmx+"_이력서.html";
-  if(AI.dl){AI.dl.save({filename:fn,data:html}).then(function(){toast("이력서를 저장했습니다");}).catch(function(e){if(e&&e.code!=="declined")toast("저장하지 못했습니다");});return;}
+  if(AI.dl){AI.dl.save({filename:fn,data:html}).then(function(){toast("이력서를 저장했어요");}).catch(function(e){if(e&&e.code!=="declined")toast("저장하지 못했어요");});return;}
   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
 }
 document.addEventListener("click",function(ev){
   var b=ev.target.closest&&ev.target.closest("[data-rv]");if(!b)return;var R=rvR();if(!R)return;var a=b.getAttribute("data-rv");
-  if(a==="all")return copyText(rvAll(R),"이력서 전체를 복사했습니다");
+  if(a==="all")return copyText(rvAll(R),"이력서 전체를 복사했어요");
   if(a==="save")return rvSave();
   if(a==="edit"){var it=b.closest(".rvit"),eh=rvEditHtml(b.getAttribute("data-k"),+b.getAttribute("data-i"));if(it&&eh){it.outerHTML=eh;var nb=document.querySelector(".rv .rved input,.rv .rved textarea");if(nb)nb.focus();}return;}
   if(a==="ecancel")return rerender();
   if(a==="esave")return rvEditSave(b.closest(".rved"),b.getAttribute("data-k"),+b.getAttribute("data-i"));
-  if(a==="ereset"){var ro=rvSrcObj(b.getAttribute("data-k"),+b.getAttribute("data-i"));if(ro){delete ro._text;commit();toast("상세 내용을 처음 만든 글로 되돌렸습니다");}return;}
-  if(a==="copy"){var k=b.getAttribute("data-k"),o=arr(R[k])[+b.getAttribute("data-i")];if(o)copyText(rvText(k,o).join("\n"),"이 칸을 복사했습니다. 이력서 상세 내용 칸에 붙여넣으세요");}
+  if(a==="ereset"){var ro=rvSrcObj(b.getAttribute("data-k"),+b.getAttribute("data-i"));if(ro){delete ro._text;commit();toast("상세 내용을 처음 만든 글로 되돌렸어요");}return;}
+  if(a==="copy"){var k=b.getAttribute("data-k"),o=arr(R[k])[+b.getAttribute("data-i")];if(o)copyText(rvText(k,o).join("\n"),"이 칸을 복사했어요. 이력서 상세 내용 칸에 붙여넣으세요");}
 });
 function doResume(){
   var I=inp(),m=D0.meta||{},src=(typeof D!=="undefined"&&D&&arr(D.experiences).length?D:D0);
-  var ok=arr(src.experiences).filter(function(e){return e.spark;});if(!ok.length)return toast("정리된 경험이 없습니다");
+  var ok=arr(src.experiences).filter(function(e){return e.spark;});if(!ok.length)return toast("정리된 경험이 없어요");
   var t={industry:I.rs_industry||m.industry||"",company:I.rs_company||(m.company!=="미정"?m.company:"")||"",job:I.rs_job||m.job||""};
   runTask("resume",{target:t,info:String(I.rs_info||I.analysis||"").slice(0,12000),extra:String(I.rs_extra||"").slice(0,6000),factors:facLite(),experiences:ok.map(expFull)}).then(function(r){
-    var R=r.resume||r;if(!(arr(R.career).length||arr(R.projects).length||arr(R.activities).length))throw {msg:"이력서 항목이 비어 있습니다. 다시 눌러주세요"};
-    R.target=R.target||t;D0.resume=R;commit();toast("이력서를 만들었습니다");var x=document.getElementById("resume");if(x)x.scrollIntoView({behavior:"instant"});
+    var R=r.resume||r;if(!(arr(R.career).length||arr(R.projects).length||arr(R.activities).length))throw {msg:"이력서 항목이 비어 있어요. 다시 눌러주세요"};
+    R.target=R.target||t;D0.resume=R;commit();toast("이력서를 만들었어요");var x=document.getElementById("resume");if(x)x.scrollIntoView({behavior:"instant"});
   }).catch(fail);
 }
 function saveBar(){
-  return '<section id="save" style="padding-top:8px"><div class="panel savebar2"><p>이 결과를 파일로 남기거나, 데이터를 복사해 채팅에 붙여넣고 이어서 고칠 수 있습니다.</p><button class="btn" id="btnCopy">데이터 복사</button><button class="btn" id="btnSave">HTML로 저장</button><button class="btn primary" type="button" data-cover>자기소개서 작성하기 →</button></div></section>'+
+  return '<section id="save" style="padding-top:8px"><div class="panel savebar2"><p>이 결과를 파일로 남기거나, 데이터를 복사해 채팅에 붙여넣고 이어서 고칠 수 있어요.</p><button class="btn" id="btnCopy">데이터 복사</button><button class="btn" id="btnSave">HTML로 저장</button><button class="btn primary" type="button" data-cover>자기소개서 작성하기 →</button></div></section>'+
     '<button class="btn primary" type="button" data-cover id="coverFab">자기소개서 작성하기 →</button><style>#coverFab{position:fixed;right:18px;bottom:18px;z-index:40;box-shadow:0 8px 24px rgba(17,17,17,.28)}@media print{#coverFab{display:none}}</style>';
 }
 /* 자소서 작성 솔루션으로 넘기기: 수정 반영된 데이터(D)를 저장하고 새 창으로 엽니다. */
@@ -2795,9 +2795,9 @@ document.addEventListener("click",function(ev){
   var json=JSON.stringify(D),web=/^https?:$/.test(location.protocol)&&!window.claude;
   if(web){
     store("coverletter:handoff",json);
-    if(store("coverletter:handoff")===json){if(!window.open("tools/cover-letter.html","coverletter"))toast("새 창이 차단되었습니다. 팝업을 허용한 뒤 다시 눌러주세요");return;}
+    if(store("coverletter:handoff")===json){if(!window.open("tools/cover-letter.html","coverletter"))toast("새 창이 차단됐어요. 팝업을 허용한 뒤 다시 눌러주세요");return;}
   }
-  copyText(json,"자동으로 넘길 수 없어 데이터를 복사했습니다. 자기소개서 작성 솔루션의 [경험 데이터 불러오기]에 붙여넣어 주세요");
+  copyText(json,"자동으로 넘길 수 없어 데이터를 복사했어요. 자기소개서 작성 솔루션의 [경험 데이터 불러오기]에 붙여넣어 주세요");
 });
 /* ---------- W. AI 작업실 (Claude 자동 / 복붙 겸용) ---------- */
 var EXPORT_REQ=`지금까지 대화에서 정리한 내용을 'SPARK 경험 지도' 페이지에 붙여넣을 데이터로 만들어주세요.
@@ -2991,7 +2991,7 @@ function parseLoose(t){t=String(t||"").trim();var m=t.match(/```(?:json)?\s*([\s
 
 function busy(label,onStop){
   var el=document.createElement("div");el.className="busy";
-  el.innerHTML='<div class="busybox"><div class="spin"></div><b>'+esc(label)+'</b><p id="busyMsg">Claude가 생각하는 중입니다. 긴 작업은 1~2분 걸립니다.</p><button class="btn" type="button">멈추기</button></div>';
+  el.innerHTML='<div class="busybox"><div class="spin"></div><b>'+esc(label)+'</b><p id="busyMsg">Claude가 생각하는 중이에요. 긴 작업은 1~2분 걸려요.</p><button class="btn" type="button">멈추기</button></div>';
   document.body.appendChild(el);el.querySelector("button").onclick=onStop;
   return {progress:function(n){var p=el.querySelector("#busyMsg");if(p)p.textContent="답을 쓰는 중 · "+n.toLocaleString()+"자";},close:function(){el.remove();}};
 }
@@ -3000,25 +3000,25 @@ function viaClaude(task,prompt){
     var ctl=new AbortController(),b=busy(TASKS[task].label,function(){ctl.abort();});
     AI.sample(prompt,{modelTier:TASKS[task].tier,cache:false,signal:ctl.signal,onText:function(u){b.progress(u.text.length);}}).then(function(r){
       b.close();
-      try{res(parseLoose(r.text));}catch(err){rej({fallback:true,raw:r.text,msg:"Claude의 답을 읽지 못했습니다. 붙여넣기 창에서 확인해주세요"});}
+      try{res(parseLoose(r.text));}catch(err){rej({fallback:true,raw:r.text,msg:"Claude의 답을 읽지 못했어요. 붙여넣기 창에서 확인해주세요"});}
     }).catch(function(e){
       b.close();var c=e&&e.code;
       if(c==="cancelled")return rej({cancelled:true});
-      if(["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"].indexOf(c)>=0){AI.sample=null;updBadge();return rej({fallback:true,raw:"",msg:"이 화면에서는 Claude를 부를 수 없어 복붙 모드로 바꿉니다"});}
-      if(c==="rate_limited")return rej({msg:"Claude 사용량 한도에 걸렸습니다. 잠시 뒤 다시 눌러주세요"});
+      if(["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"].indexOf(c)>=0){AI.sample=null;updBadge();return rej({fallback:true,raw:"",msg:"이 화면에서는 Claude를 부를 수 없어 복붙 모드로 바꿔요"});}
+      if(c==="rate_limited")return rej({msg:"Claude 사용량 한도에 걸렸어요. 잠시 뒤 다시 눌러주세요"});
       if(c==="session_expired")return rej({msg:"Claude에 다시 로그인한 뒤 눌러주세요"});
-      if(c==="prompt_too_large")return rej({msg:"보낼 내용이 너무 깁니다. 경험 자료를 나눠서 넣어주세요"});
-      if(c==="refused")return rej({msg:"Claude가 이 요청을 처리하지 않았습니다. 자료를 확인해주세요"});
-      rej({fallback:true,raw:(e&&e.text)||"",msg:"Claude 응답이 중간에 끊겼습니다. 붙여넣기 창으로 이어갑니다"});
+      if(c==="prompt_too_large")return rej({msg:"보낼 내용이 너무 길어요. 경험 자료를 나눠서 넣어주세요"});
+      if(c==="refused")return rej({msg:"Claude가 이 요청을 처리하지 않았어요. 자료를 확인해주세요"});
+      rej({fallback:true,raw:(e&&e.text)||"",msg:"Claude 응답이 중간에 끊겼어요. 붙여넣기 창으로 이어가요"});
     });
   });
 }
 function runTask(task,payload){
-  if(AI.state!=="claude")return Promise.reject({msg:"이 화면에서는 Claude를 부를 수 없습니다"});
-  return viaClaude(task,buildPrompt(task,payload)).catch(function(e){if(e&&e.fallback)throw {msg:e.raw?"Claude의 답을 읽지 못했습니다. 다시 눌러주세요":(e.msg||"Claude 응답이 끊겼습니다. 다시 눌러주세요")};throw e;});
+  if(AI.state!=="claude")return Promise.reject({msg:"이 화면에서는 Claude를 부를 수 없어요"});
+  return viaClaude(task,buildPrompt(task,payload)).catch(function(e){if(e&&e.fallback)throw {msg:e.raw?"Claude의 답을 읽지 못했어요. 다시 눌러주세요":(e.msg||"Claude 응답이 끊겼어요. 다시 눌러주세요")};throw e;});
 }
 /* --- 이력 사항 파일 불러오기 --- */
-function loadLib(src){return new Promise(function(ok,no){var s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=function(){no({msg:"파일 도구를 불러오지 못했습니다. 내용을 복사해 붙여넣어 주세요"});};document.head.appendChild(s);});}
+function loadLib(src){return new Promise(function(ok,no){var s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=function(){no({msg:"파일 도구를 불러오지 못했어요. 내용을 복사해 붙여넣어 주세요"});};document.head.appendChild(s);});}
 function readSpecFile(file){
   var n=(file.name||"").toLowerCase();
   if(/\.(txt|md)$/.test(n))return file.text();
@@ -3035,18 +3035,18 @@ document.addEventListener("change",function(ev){
   var f=t.files[0],m=document.getElementById("specMsg");if(m)m.textContent="'"+f.name+"' 읽는 중…";
   readSpecFile(f).then(function(txt){
     txt=String(txt||"").replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
-    if(!txt)throw {msg:"파일에서 글자를 찾지 못했습니다. 스캔 이미지 PDF라면 내용을 직접 적어주세요"};
+    if(!txt)throw {msg:"파일에서 글자를 찾지 못했어요. 스캔 이미지 PDF라면 내용을 직접 적어주세요"};
     var I=inp(),cur=String(I.spec||"").trim();I.spec=(cur?cur+"\n\n":"")+"[첨부: "+f.name+"]\n"+txt.slice(0,12000);saveAll();rerender();
     var m2=document.getElementById("specMsg");if(m2)m2.textContent="'"+f.name+"'에서 내용을 불러왔어요. 틀린 곳은 바로 고쳐주세요";
   }).catch(function(e){var m3=document.getElementById("specMsg");if(m3)m3.textContent="";fail(e);});
   t.value="";
 });
-function fail(e){if(e&&e.cancelled)return;toast((e&&e.msg)||"처리하지 못했습니다. 다시 눌러주세요");if(e&&!e.msg&&window.console)console.error(e);}
+function fail(e){if(e&&e.cancelled)return;toast((e&&e.msg)||"처리하지 못했어요. 다시 눌러주세요");if(e&&!e.msg&&window.console)console.error(e);}
 
 /* --- 저장 --- */
 var EMB=null,SKEY="spark-ws:blank",cT=null;
 function saveAll(){D0._at=Date.now();store(SKEY,JSON.stringify(D0));cloudSave();}
-function cloudSave(){if(!AI.db||!AI.uid)return;clearTimeout(cT);cT=setTimeout(function(){AI.db.doc("data/users/"+AI.uid+"/ws").set({json:JSON.stringify(D0),at:D0._at||Date.now()}).catch(function(e){if(e&&/size|large/i.test(String(e.code||e.message)))toast("저장 공간이 부족합니다. '새 HTML 저장'으로 보관해주세요");});},900);}
+function cloudSave(){if(!AI.db||!AI.uid)return;clearTimeout(cT);cT=setTimeout(function(){AI.db.doc("data/users/"+AI.uid+"/ws").set({json:JSON.stringify(D0),at:D0._at||Date.now()}).catch(function(e){if(e&&/size|large/i.test(String(e.code||e.message)))toast("저장 공간이 부족해요. '새 HTML 저장'으로 보관해주세요");});},900);}
 function commit(){sanitize();saveAll();rerender();}
 function lst(x){return Array.isArray(x)?x:(x==null||x===""?[]:(typeof x==="string"?x.split(/\s*[,/·]\s*|\s+및\s+/):[x]));}
 function normRefs(){
@@ -3124,7 +3124,7 @@ function doStart(){
     D0.factors=arr(r.factors).map(function(f,i){f.id=f.id||("f"+(i+1));return f;});
     D0.experiences=arr(r.experiences).map(function(e,i){e.id=e.id||("e"+(i+1));e.no=e.no||String(i+1).padStart(2,"0");e.raw=arr(e.raw);e.links=arr(e.expected).map(function(id){return {factor:id,level:1,evidence:"예상 연결"};});e.status="대기";e.stage="대기";delete e.expected;return e;});
     D0.memos=r.memos||{};D0.profile=r.profile||null;ED={};saveEdits();
-    if(!D0.experiences.length){setStep("input");commit();throw {msg:"경험을 찾지 못했습니다. 조금 더 자세히 적어주세요"};}
+    if(!D0.experiences.length){setStep("input");commit();throw {msg:"경험을 찾지 못했어요. 조금 더 자세히 적어주세요"};}
     setStep("exp",D0.experiences[0].id);commit();
     return askQuestions(D0.experiences[0]);
   }).catch(fail);
@@ -3195,7 +3195,7 @@ function finish(){
     items.sort(function(a,b){return (+a.id.slice(1))-(+b.id.slice(1));});
     D0.items=items;D0._stale=false;D0.story=r.story||"";D0.headline=r.headline||D0.headline||"";D0.gaps=arr(r.gaps);D0.review=r.review||null;D0.chains=[];D0.skeleton=[];D0.boosts=[];D0.setups=[];
     D0.drafts=arr(D0.drafts).filter(function(d){return items.some(function(q){return q.id===d.item&&(q.asks||q.name)===(d.question||"");});});
-    setStep("done");commit();window.scrollTo({top:0,behavior:"instant"});toast("분석을 마쳤습니다. 이어서 항목별 예시 글을 만듭니다");setTimeout(draftAll,600);
+    setStep("done");commit();window.scrollTo({top:0,behavior:"instant"});toast("분석을 마쳤어요. 이어서 항목별 예시 글을 만들어요");setTimeout(draftAll,600);
   }).catch(fail);
 }
 function makeSetup(t,qs){
@@ -3209,20 +3209,20 @@ function makeSetup(t,qs){
 function doNarr(e){return runTask("narrative",{experience:expFull(e)}).then(function(r){e.narrative=r.narrative||"";e.point=r.point||"";commit();});}
 function doNarrAll(force){
   var list=arr(D0.experiences).filter(function(e){return e.spark&&(force||!e.narrative);});
-  if(!list.length)return toast("모든 경험에 원고가 있습니다");
-  var i=0;(function next(){if(i>=list.length)return toast("800자 원고 "+list.length+"개를 썼습니다. 경험 카드에서 '경험 원고 보기'를 누르세요");doNarr(list[i++]).then(next).catch(fail);})();
+  if(!list.length)return toast("모든 경험에 원고가 있어요");
+  var i=0;(function next(){if(i>=list.length)return toast("800자 원고 "+list.length+"개를 썼어요. 경험 카드에서 '경험 원고 보기'를 누르세요");doNarr(list[i++]).then(next).catch(fail);})();
 }
 function doDraft(){
   var I=inp(),dq=String(I.dq||"").trim();if(!dq)return toast("자소서 문항을 적어주세요");
   runTask("draft",{company:D0.meta.company,job:D0.meta.job,question:dq,limit:+I.dl||800,item:"",factors:facLite(),items:arr(D0.items).map(function(q){return {id:q.id,name:q.name,primary:q.primary,secondary:q.secondary,scene:q.scene,angle:q.angle,flow:q.flow,why:q.why||"",lesson:q.lesson||""};}),experiences:arr(D0.experiences).filter(function(e){return e.spark;}).map(expFull)}).then(function(r){
-    var d=r.draft||r;if(!arr(d.paras).length)throw {msg:"예시 사례가 비어 있습니다. 다시 눌러주세요"};
+    var d=r.draft||r;if(!arr(d.paras).length)throw {msg:"예시 사례가 비어 있어요. 다시 눌러주세요"};
     if(!Q[d.item])d.item="";d.company=d.company||D0.meta.company;d.job=d.job||D0.meta.job;d.question=d.question||dq;d.limit=d.limit||+I.dl||800;
-    D0.drafts.push(d);I.dq="";commit();var q0=Q[d.item],x=q0&&q0.primary[0]?document.getElementById("x-"+q0.primary[0]):null;toast(x?"예시 글을 "+nm(E[q0.primary[0]])+" 경험 카드에 넣었습니다":"예시 글을 만들었습니다");if(x)x.scrollIntoView({behavior:"instant"});
+    D0.drafts.push(d);I.dq="";commit();var q0=Q[d.item],x=q0&&q0.primary[0]?document.getElementById("x-"+q0.primary[0]):null;toast(x?"예시 글을 "+nm(E[q0.primary[0]])+" 경험 카드에 넣었어요":"예시 글을 만들었어요");if(x)x.scrollIntoView({behavior:"instant"});
   }).catch(fail);
 }
 function doSetupMore(){
   var I=inp();if(!String(I.sc||"").trim())return toast("기업 이름을 적어주세요");
-  makeSetup({industry:I.si||D0.meta.industry,company:I.sc,job:I.sj||D0.meta.job},qLines(I.sq)).then(function(){I.sc=I.si=I.sj=I.sq="";commit();toast("최종 세팅을 추가했습니다. 위 '최종 세팅'에서 탭으로 비교하세요");}).catch(fail);
+  makeSetup({industry:I.si||D0.meta.industry,company:I.sc,job:I.sj||D0.meta.job},qLines(I.sq)).then(function(){I.sc=I.si=I.sj=I.sq="";commit();toast("최종 세팅을 추가했어요. 위 '최종 세팅'에서 탭으로 비교하세요");}).catch(fail);
 }
 function addExp(raw){
   var n=arr(D0.experiences).length+1,id="e"+n;while(getE(id))id="e"+(++n);
@@ -3244,29 +3244,29 @@ function stepBar(cur){
 }
 function sInput(){
   var I=inp(),basic=I.mode==="basic",has=arr(D0.experiences).length;
-  var modes='<p class="wnote" style="margin:0 0 14px">기업별 자소서 문항은 경험 정리를 마친 뒤 <b>자기소개서 작성</b>에서 맞춰요. 여기서는 직무 기준으로 경험을 정리합니다.</p>';
+  var modes='<p class="wnote" style="margin:0 0 14px">기업별 자소서 문항은 경험 정리를 마친 뒤 <b>자기소개서 작성</b>에서 맞춰요. 여기서는 직무 기준으로 경험을 정리해요.</p>';
   var tg='<div class="wgrid">'+fld("job","지원 직무","예: 영업관리")+fld("industry","지원 산업 (선택)","예: 유통")+'</div>'+fld("analysis","사전에 분석한 산업·직무 자료 (있으면 붙여넣기)","NotebookLM 정리, 직무기술서, 채용공고, 산업 분석 메모 등. 넣으면 이 내용을 기준으로 경험을 연결해요.",4,1);
-  if(has)return '<div class="wstep"><h3>이미 나눠 둔 경험이 '+has+'개 있어요</h3><p class="wnote">이어서 하면 지금까지 답한 내용이 그대로 남습니다. 직무를 바꿨다면 경험 정리를 다 한 뒤 완성 화면에서 다시 분석할 수 있어요.</p>'+modes+tg+
-    '<div class="wact"><button class="btn primary big" data-act="resume">이어서 하기 →</button><button class="btn" data-act="restart">경험을 처음부터 다시 나누기</button><button class="btn ghost" data-act="reset">전체 초기화</button></div></div>';
+  if(has)return '<div class="wstep"><h3>이미 나눠 둔 경험이 '+has+'개 있어요</h3><p class="wnote">이어서 하면 지금까지 답한 내용이 그대로 남아요. 직무를 바꿨다면 경험 정리를 다 한 뒤 완성 화면에서 다시 분석할 수 있어요.</p>'+modes+tg+
+    '<div class="wact"><button class="btn primary big" data-act="resume">이어서 하기 →</button><button class="btn" data-act="restart">경험을 처음부터 다시 나누기</button><button class="btn ghost" data-act="reset">처음부터 다시 하기</button></div></div>';
   return '<div class="wstep"><h3>어떤 직무에 지원하나요?</h3>'+modes+tg+
-    '<h3 style="margin-top:10px;font-size:18px">내 경험 자료를 모두 넣어주세요</h3><p class="wnote">가지고 있는 자료는 전부 붙여넣을수록 정리가 깊어집니다. <b>① 이력서</b> (경력·활동·교육·수상 칸 그대로) <b>② 기존 자기소개서</b> (예전에 쓴 글 전부) <b>③ 경험 정리 로우데이터</b> (메모, 활동 일지, 떠오르는 장면을 적은 글)를 순서 상관없이 한 칸에 넣으면 됩니다. 자료가 없으면 아르바이트, 조별과제, 동아리, 혼자 꾸준히 한 일을 한 줄씩 적어도 됩니다.</p>'+
+    '<h3 style="margin-top:10px;font-size:18px">내 경험 자료를 모두 넣어주세요</h3><p class="wnote">가지고 있는 자료는 전부 붙여넣을수록 정리가 깊어져요. <b>① 이력서</b> (경력·활동·교육·수상 칸 그대로) <b>② 기존 자기소개서</b> (예전에 쓴 글 전부) <b>③ 경험 정리 로우데이터</b> (메모, 활동 일지, 떠오르는 장면을 적은 글)를 순서 상관없이 한 칸에 넣으면 돼요. 자료가 없으면 아르바이트, 조별과제, 동아리, 혼자 꾸준히 한 일을 한 줄씩 적어도 돼요.</p>'+
     fld("raw","내 경험 자료 (이력서 · 기존 자기소개서 · 경험 메모)","예) 편의점 야간 알바를 하며 폐기가 너무 많아서 2주 동안 메모해 점장님께 보여드렸다.\n예) 조별과제에서 연락이 안 되는 팀원이 있었는데 따로 연락해서 이유를 물어봤다.",8,1)+
-    '<h3 style="margin-top:18px;font-size:18px">내 이력 사항</h3><p class="wnote">학교·전공·학점, 자격증, 어학 점수, 대내외활동, 수상, 교육 이수를 적거나, 미리 정리한 이력서 파일을 올리면 내용을 뽑아 이 칸에 넣어요. 나중에 지원 기업·직무 요구사항과 비교하는 데 씁니다.</p>'+
+    '<h3 style="margin-top:18px;font-size:18px">내 이력 사항</h3><p class="wnote">학교·전공·학점, 자격증, 어학 점수, 대내외활동, 수상, 교육 이수를 적거나, 미리 정리한 이력서 파일을 올리면 내용을 뽑아 이 칸에 넣어요. 나중에 지원 기업·직무 요구사항과 비교하는 데 써요.</p>'+
     '<div class="spec-up"><label class="btn"><input type="file" id="specFile" accept=".pdf,.docx,.txt,.md" hidden>파일에서 불러오기 (PDF · Word · 텍스트)</label><span class="wnote" id="specMsg"></span></div>'+
     fld("spec","이력 사항","예) OO대학교 경영학과 4학년 · 학점 3.9/4.5\n예) ADsP (2025.05) · 컴퓨터활용능력 1급\n예) TOEIC 880 (2025.03)\n예) 교내 마케팅 동아리 SNS 팀장 (2024.03~2025.02)\n예) OO식품 대학생 마케팅 공모전 우수상 (2025.09)",6,1)+
     '<div class="wgrid" style="margin-top:4px">'+fld("name","이름","표지에 쓰여요")+'</div>'+
-    '<div class="wact"><button class="btn primary big" data-act="start">다음 →</button><span class="wnote">Claude가 경험을 나누고 경험마다 초안을 미리 채워 둡니다. 맞는 칸은 체크만 하면 돼요.</span></div></div>';
+    '<div class="wact"><button class="btn primary big" data-act="start">다음 →</button><span class="wnote">Claude가 경험을 나누고 경험마다 초안을 미리 채워 둬요. 맞는 칸은 체크만 하면 돼요.</span></div></div>';
 }
 function sExp(){
   var exps=arr(D0.experiences),f=F0(),e=getE(f.cur)||exps.filter(function(x){return x.stage!=="확정";})[0]||exps[0];if(!e)return sInput();
   f.cur=e.id;var i=exps.indexOf(e),left=exps.filter(function(x){return x.stage!=="확정";}).length;
   var h='<div class="wstep"><div class="wexphd"><span class="wnote">경험 '+(i+1)+' / '+exps.length+'</span><h3>'+esc(nm(e))+'</h3></div>';
   if(!e.spark){
-    h+='<p class="wnote">AI가 이 경험의 초안을 채우는 중입니다. 화면이 멈춰 있으면 아래 버튼을 눌러주세요.</p><div class="wact"><button class="btn" data-act="back">← 이전</button><button class="btn primary big" data-act="ask" data-id="'+e.id+'">초안 받기</button></div>';
+    h+='<p class="wnote">AI가 이 경험의 초안을 채우는 중이에요. 화면이 멈춰 있으면 아래 버튼을 눌러주세요.</p><div class="wact"><button class="btn" data-act="back">← 이전</button><button class="btn primary big" data-act="ask" data-id="'+e.id+'">초안 받기</button></div>';
   }else{
     var doneE=e.stage==="확정";
     h+=draftCheck(e,doneE);
-    h+='<div class="wact"><button class="btn" data-act="back">← 이전</button><button class="btn primary big" data-act="next" data-id="'+e.id+'">'+(i<exps.length-1?"이대로 적용하고 다음 경험 →":"이대로 적용하고 완성 →")+'</button><button class="btn ghost" data-act="drop" data-id="'+e.id+'">이 경험은 빼기</button><button class="btn ghost" data-act="reset">전체 초기화</button></div>'+
+    h+='<div class="wact"><button class="btn" data-act="back">← 이전</button><button class="btn primary big" data-act="next" data-id="'+e.id+'">'+(i<exps.length-1?"이대로 적용하고 다음 경험 →":"이대로 적용하고 완성 →")+'</button><button class="btn ghost" data-act="drop" data-id="'+e.id+'">이 경험은 빼기</button><button class="btn ghost" data-act="reset">처음부터 다시 하기</button></div>'+
       '<details class="wpeek"><summary>전체 정리 카드로 보기</summary>'+expCard(E[e.id]||e,true)+'</details>';
   }
   return h+'</div>';
@@ -3289,29 +3289,29 @@ function asmHtml(e){
     return '<div class="row"><div class="t"><small>'+esc(a.part||"")+(num?" · 세어볼 숫자":"")+'</small>'+esc(a.text)+'</div><div class="ctl"><input type="text" data-asm="'+esc(k)+'" value="'+esc(ed.on&&!same?ed.v:"")+'" placeholder="'+(num?"예: 하루 14개 → 5개":"내 경험과 다르면 고쳐 쓰기")+'">'+(num?'':'<label><input type="checkbox" data-asm="'+esc(k)+'"'+(same?" checked":"")+'> 이대로 맞아요</label>')+'</div></div>';}).join("")+'</div>';
 }
 function sTarget(){
-  return '<div class="wstep"><h3>지원 직무를 확인해 주세요</h3><p class="wnote">경험 '+arr(D0.experiences).length+'개 정리가 끝났습니다. 직무 기준으로 어떤 경험을 기본 항목 10개 중 어디에 쓸지 정리해 드려요. 기업 문항은 다음 단계인 자기소개서 작성에서 맞춥니다.</p>'+
+  return '<div class="wstep"><h3>지원 직무를 확인해 주세요</h3><p class="wnote">경험 '+arr(D0.experiences).length+'개 정리가 끝났어요. 직무 기준으로 어떤 경험을 기본 항목 10개 중 어디에 쓸지 정리해 드려요. 기업 문항은 다음 단계인 자기소개서 작성에서 맞춰요.</p>'+
     '<div class="wgrid">'+fld("job","직무","예: 영업관리")+fld("industry","산업 (선택)","예: 유통")+'</div>'+
-    '<div class="wact"><button class="btn" data-act="back">← 이전</button><button class="btn primary big" data-act="finish">'+(arr(D0.items).length?'다시 완성하기':'완성하기')+'</button>'+(arr(D0.items).length?'<button class="btn" data-act="todone">바꾸지 않고 완성 화면으로</button>':'<span class="wnote">매칭과 최종 세팅을 만듭니다. 2~3분쯤 걸려요.</span>')+'</div></div>';
+    '<div class="wact"><button class="btn" data-act="back">← 이전</button><button class="btn primary big" data-act="finish">'+(arr(D0.items).length?'다시 완성하기':'완성하기')+'</button>'+(arr(D0.items).length?'<button class="btn" data-act="todone">바꾸지 않고 완성 화면으로</button>':'<span class="wnote">매칭과 최종 세팅을 만들어요. 2~3분쯤 걸려요.</span>')+'</div></div>';
 }
 function sDone(){
   return '<div class="wstep"><h3>더 해보기</h3><p class="wnote">결과는 위에 정리되어 있어요. 필요한 것만 펼쳐서 쓰세요.</p>'+
     '<div class="wmore">'+
       '<details><summary>자소서 예시 글 만들기</summary>'+fld("dq","자소서 문항","예: 기존과 다른 방식으로 문제를 해결한 경험을 기술해 주십시오.",2,1)+'<div class="wgrid" style="margin-top:8px">'+fld("dl","글자수","800")+'</div><div class="wact"><button class="btn primary" data-act="draft">예시 글 만들기</button></div><p class="wnote">만든 글은 가장 많이 쓴 경험의 카드 아래 \'예시 글 보기\'에 들어가요.</p></details>'+
-      '<details><summary>경험마다 원고 만들기</summary><p class="wnote">경험 하나를 처음부터 끝까지 이어 쓴 글입니다. 경험 카드의 \'경험 원고 보기\'에 들어가요.</p><div class="wact"><button class="btn primary" data-act="narr">원고 만들기</button><button class="btn" data-act="narrall">이미 쓴 원고도 새 문체로 다시 쓰기</button></div></details>'+
-      '<details><summary>다른 직무로 다시 분석하기</summary><p class="wnote">정리한 경험은 그대로 두고 기본 항목 매칭만 새로 합니다. 기업별 문항은 [자기소개서 작성하기]에서 맞춰요.</p><div class="wgrid">'+fld("job","직무","")+fld("industry","산업","")+'</div>'+'<div class="wact"><button class="btn primary" data-act="refinish">다시 분석</button></div></details>'+
+      '<details><summary>경험마다 원고 만들기</summary><p class="wnote">경험 하나를 처음부터 끝까지 이어 쓴 글이에요. 경험 카드의 \'경험 원고 보기\'에 들어가요.</p><div class="wact"><button class="btn primary" data-act="narr">원고 만들기</button><button class="btn" data-act="narrall">이미 쓴 원고도 새 문체로 다시 쓰기</button></div></details>'+
+      '<details><summary>다른 직무로 다시 분석하기</summary><p class="wnote">정리한 경험은 그대로 두고 기본 항목 매칭만 새로 해요. 기업별 문항은 [자기소개서 작성하기]에서 맞춰요.</p><div class="wgrid">'+fld("job","직무","")+fld("industry","산업","")+'</div>'+'<div class="wact"><button class="btn primary" data-act="refinish">다시 분석</button></div></details>'+
       '<details><summary>이력서 만들기</summary><p class="wnote">정리한 경험을 채용 사이트 이력서 칸(경력·프로젝트·학내외활동·교육·수상)에 붙여넣을 수 있게 항목별로 써 드려요. 경험마다 핵심 역량 → 한 일 → 성과 → 직무 적용 순서예요. 회사명·날짜·학점 같은 사실은 지어내지 않고 [확인]으로 남겨요.</p>'+'<div class="wgrid">'+fld("rs_company","지원 기업",(D0.meta&&D0.meta.company&&D0.meta.company!=="미정")?D0.meta.company:"예: OO전자")+fld("rs_job","지원 직무",(D0.meta&&D0.meta.job)||"예: 공정 엔지니어")+fld("rs_industry","산업",(D0.meta&&D0.meta.industry)||"예: 반도체")+'</div>'+fld("rs_info","산업·기업·직무 정보와 자료","채용공고, 직무기술서, 인재상, 기업·산업 분석 메모 등. 비워두면 처음에 넣은 분석 자료를 써요.",4,1)+fld("rs_extra","경험 정리에 없는 이력 (학력, 자격증, 어학, 교육, 수상, 경력)","예) OO대학교 신소재공학부 2022.03~2027.02 졸업예정, 3.9/4.5\n예) SQLD 2025.09 한국데이터산업진흥원\n예) 데이터분석 입문 교육 16시간 2026.03~2026.08",4,1)+'<div class="wact"><button class="btn primary" data-act="mkres">'+(D0.resume?'이력서 다시 만들기':'이력서 만들기')+'</button>'+(D0.resume?'<a class="btn" href="#resume">만든 이력서 보기</a>':'<span class="wnote">1~2분쯤 걸려요.</span>')+'</div></details>'+
       '<details><summary>경험 더 추가하기</summary>'+fld("nraw","새 경험","떠오르는 대로 적어주세요",4,1)+'<div class="wact"><button class="btn primary" data-act="addexp">추가하고 질문 받기</button></div></details>'+
-    '</div><div class="wact"><button class="btn" data-act="back">← 경험 다시 보기</button><button class="btn ghost" data-act="reset">전체 초기화</button></div></div>';
+    '</div><div class="wact"><button class="btn" data-act="back">← 경험 다시 보기</button><button class="btn ghost" data-act="reset">처음부터 다시 하기</button></div></div>';
 }
 function modesMini(){var b=inp().mode==="basic";return '<div class="seg" style="align-self:flex-start"><button type="button" data-act="mode" data-m="company" class="'+(b?"":"on")+'">기업별 분석</button><button type="button" data-act="mode" data-m="basic" class="'+(b?"on":"")+'">기본 분석</button></div>';}
 function noAI(){
   var checking=AI.state==="checking";
-  return '<section id="work"><p class="eyebrow">시작하기</p><h2>'+(checking?"Claude 연결을 확인하는 중입니다":"ChatGPT·제미나이로 정리하기")+'</h2>'+
+  return '<section id="work"><p class="eyebrow">시작하기</p><h2>'+(checking?"Claude 연결을 확인하는 중이에요":"ChatGPT·제미나이로 정리하기")+'</h2>'+
    (checking?'<p class="lead">잠시만 기다려주세요.</p>':
-   '<p class="lead">이 화면에서는 AI가 바로 정리하지 못합니다. 아래 세 단계면 됩니다.</p><div class="howgo">'+
+   '<p class="lead">이 화면에서는 AI가 바로 정리하지 못해요. 아래 세 단계면 돼요.</p><div class="howgo">'+
      '<div><span class="hn">1</span><h4>프롬프트 복사</h4><p>버튼을 눌러 복사한 뒤 ChatGPT나 제미나이 새 채팅에 붙여넣으세요.</p><button class="btn primary" data-act="copyprompt">프롬프트 복사</button></div>'+
      '<div><span class="hn">2</span><h4>대화하며 정리</h4><p>AI가 묻는 대로 경험을 적고 질문에 답하세요. 끝나면 AI에게 <strong>내보내기</strong>라고 하고 <strong>②번 데이터</strong>를 고르세요.</p></div>'+
-     '<div><span class="hn">3</span><h4>데이터 붙여넣기</h4><p>대화가 끝나면 <strong>데이터 요청문</strong>을 복사해 같은 채팅에 보내세요. AI가 준 코드를 통째로 복사해 붙여넣으면 지도가 완성됩니다.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="copyreq">데이터 요청문 복사</button><button class="btn primary" data-act="paste">데이터 붙여넣기</button></div></div>'+
+     '<div><span class="hn">3</span><h4>데이터 붙여넣기</h4><p>대화가 끝나면 <strong>데이터 요청문</strong>을 복사해 같은 채팅에 보내세요. AI가 준 코드를 통째로 복사해 붙여넣으면 지도가 완성돼요.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="copyreq">데이터 요청문 복사</button><button class="btn primary" data-act="paste">데이터 붙여넣기</button></div></div>'+
    '</div>')+'</section>';
 }
 function work(){
@@ -3319,7 +3319,7 @@ function work(){
   var f=F0();
   if(f.step==="done")return '<section id="work"><p class="eyebrow">더 해보기</p><div class="panel wk">'+sDone()+'</div></section>';
   var body={input:sInput,exp:sExp}[f.step]||sInput;
-  return '<section id="work"><p class="eyebrow">Claude와 함께 정리하기</p><h2>[다음]만 누르면 됩니다</h2><div class="panel wk">'+stepBar(f.step)+body()+'</div></section>';
+  return '<section id="work"><p class="eyebrow">Claude와 함께 정리하기</p><h2>[다음]만 누르면 돼요</h2><div class="panel wk">'+stepBar(f.step)+body()+'</div></section>';
 }
 function intro(){return '<div class="hero"><p class="eyebrow">SPARK 경험 지도</p><h1>내 경험을 <span>자소서에 쓸 재료</span>로<br>정리해 드려요</h1></div>';}
 function onWorkInput(ev){
@@ -3346,15 +3346,15 @@ function onWorkClick(ev){
   if(a==="narrall")return doNarrAll(true);
   if(a==="addexp"){var r=String(inp().nraw||"").trim();if(!r)return toast("새 경험을 적어주세요");inp().nraw="";return addExp(r);}
   if(a==="reset")return wipeAll();
-  if(a==="copyprompt"){var pt=document.getElementById("spark-prompt");return copyText(pt?pt.textContent.trim():"","프롬프트를 복사했습니다. ChatGPT나 제미나이 새 채팅에 붙여넣으세요");}
+  if(a==="copyprompt"){var pt=document.getElementById("spark-prompt");return copyText(pt?pt.textContent.trim():"","프롬프트를 복사했어요. ChatGPT나 제미나이 새 채팅에 붙여넣으세요");}
   if(a==="paste")return openDlg();
-  if(a==="copyreq")return copyText(EXPORT_REQ,"요청문을 복사했습니다. 정리하던 채팅에 붙여넣어 보내세요");
+  if(a==="copyreq")return copyText(EXPORT_REQ,"요청문을 복사했어요. 정리하던 채팅에 붙여넣어 보내세요");
 }
 function wipeAll(){
-  confirmBox("정리한 경험, 답변, 분석 결과를 모두 지우고 처음부터 시작할까요? 되돌릴 수 없습니다.","전체 초기화").then(function(y){
+  confirmBox("정리한 경험, 답변, 분석 결과를 모두 지우고 처음부터 시작할까요? 되돌릴 수 없어요.","처음부터 다시 하기").then(function(y){
     if(!y)return;
     D0=blank();D0.flow={step:"input"};ED={};saveEdits();pinned=null;curSetup=0;saveAll();
-    applyEdits();render();window.scrollTo({top:0,behavior:"instant"});toast("모두 지웠습니다. 처음부터 시작하세요");
+    applyEdits();render();window.scrollTo({top:0,behavior:"instant"});toast("모두 지웠어요. 처음부터 시작하세요");
   });
 }
 function updBadge(){var el=document.getElementById("aiBadge");if(!el)return;var on=AI.state==="claude";el.className="aib "+(on?"on":"");el.textContent=on?"● Claude 연결":(AI.state==="checking"?"연결 확인 중":"ChatGPT·제미나이 모드");}
@@ -3370,7 +3370,7 @@ function initRuntime(){
       return db.doc("data/users/"+uid+"/ws").get().then(function(snap){
         if(!snap.exists)return;var v=snap.data()||{};if(!v.json)return;
         if(EMB&&arr(EMB.experiences).length)return;
-        if((+v.at||0)>(+(D0&&D0._at)||0)){try{D0=JSON.parse(v.json);sanitize();store(SKEY,JSON.stringify(D0));loadEdits();applyEdits();render();toast("이전에 하던 작업을 불러왔습니다");}catch(e){}}
+        if((+v.at||0)>(+(D0&&D0._at)||0)){try{D0=JSON.parse(v.json);sanitize();store(SKEY,JSON.stringify(D0));loadEdits();applyEdits();render();toast("이전에 하던 작업을 불러왔어요");}catch(e){}}
       });
     });
   }).catch(function(){});
@@ -3404,23 +3404,23 @@ function render(){
   if(claude&&step!=="done")hasE=false;
   var top=hasE?hero():intro();
   var w=(claude?(step==="done"&&hasE?"":work()):(hasE?"":work()));
-  app.innerHTML=top+w+(hasE?review()+readySec()+profileSec()+compBoard()+(hasI?flowMap():'')+experiences()+(hasI?board()+finalMap():'<section id="map"><p class="eyebrow">01 · 연결 지도</p><h2>지도를 그릴 항목 매칭이 없어요</h2><p class="lead">붙여넣은 데이터에 자소서 항목 매칭(items)이 비어 있습니다. 사용한 AI에게 <b>"STEP 4 항목 매칭까지 하고 내보내기 ②번 데이터를 다시 줘"</b>라고 요청한 뒤 다시 붙여넣어 주세요.</p></section>')+plan()+resumeSec()+(claude&&step==="done"?work():"")+saveBar():'')+'<footer>SPARK 경험 지도 · 정리 시점의 스냅샷입니다.</footer>';
+  app.innerHTML=top+w+(hasE?review()+readySec()+profileSec()+compBoard()+(hasI?flowMap():'')+experiences()+(hasI?board()+finalMap():'<section id="map"><p class="eyebrow">01 · 연결 지도</p><h2>지도를 그릴 항목 매칭이 없어요</h2><p class="lead">붙여넣은 데이터에 자소서 항목 매칭(items)이 비어 있어요. 사용한 AI에게 <b>"STEP 4 항목 매칭까지 하고 내보내기 ②번 데이터를 다시 줘"</b>라고 요청한 뒤 다시 붙여넣어 주세요.</p></section>')+plan()+resumeSec()+(claude&&step==="done"?work():"")+saveBar():'')+'<footer>SPARK 경험 지도 · 정리 시점의 스냅샷이에요.</footer>';
   if(document.getElementById("flow"))bindMap();if(document.getElementById("btnSave"))bindChecks();updBadge();
   document.querySelectorAll("#nav a").forEach(function(a){a.hidden=!document.getElementById(a.getAttribute("href").slice(1));});
   var wb=document.getElementById("btnWipe");if(wb){wb.hidden=(EMB&&AI.state!=="claude")||!(arr(D0.experiences).length||String(inp().raw||"").trim());wb.onclick=wipeAll;}
   document.title="경험 지도 · "+((D.meta&&D.meta.name)||"SPARK");
 }
 function empty(){
-  app.innerHTML='<div class="empty"><p class="eyebrow">SPARK 경험 지도</p><h1>아직 데이터가 없습니다</h1><p class="lead">코치가 내보내기에서 준 경험 지도 데이터(JSON)를 붙여넣으면 지도가 열립니다.</p><button class="btn primary" id="emptyBtn">데이터 붙여넣기</button> <a class="btn" href="/samples/spark-cj-marketing.html" target="_blank" rel="noopener">완성 사례 보기 (CJ제일제당 마케팅)</a></div>';
+  app.innerHTML='<div class="empty"><p class="eyebrow">SPARK 경험 지도</p><h1>아직 데이터가 없어요</h1><p class="lead">코치가 내보내기에서 준 경험 지도 데이터(결과 코드)를 붙여넣으면 지도가 열려요.</p><button class="btn primary" id="emptyBtn">데이터 붙여넣기</button> <a class="btn" href="/samples/spark-cj-marketing.html" target="_blank" rel="noopener">완성 사례 보기 (CJ제일제당 마케팅)</a></div>';
   document.getElementById("emptyBtn").onclick=openDlg;
 }
 function validate(d){
-  if(!d||typeof d!=="object")throw new Error("JSON 객체가 아닙니다.");
+  if(!d||typeof d!=="object")throw new Error("결과 코드가 아니에요.");
   if(Array.isArray(d))d={experiences:d};
   if(!d.experiences&&Array.isArray(d.data&&d.data.experiences))d=d.data;
   if(!d.experiences&&(d.experience_id||d.spark||d.experience_name))d={meta:d.target?{company:d.target.company,job:d.target.job,industry:d.target.industry}:{},experiences:[d]};
   if(!d.meta&&d.target)d.meta=d.target;
-  if(!Array.isArray(d.experiences))throw new Error('"experiences"(경험) 목록이 없습니다. AI에게 내보내기 ②번 데이터를 다시 달라고 해주세요.');
+  if(!Array.isArray(d.experiences))throw new Error('"experiences"(경험) 목록이 없어요. AI에게 내보내기 ②번 데이터를 다시 달라고 해주세요.');
   ["factors","items"].forEach(function(k){if(!Array.isArray(d[k]))d[k]=[];});
   return d;
 }
@@ -3431,7 +3431,7 @@ document.getElementById("dlgClose").onclick=function(){dlg.close();};
 document.getElementById("dlgOk").onclick=function(){
   var raw=document.getElementById("ta").value.trim().replace(/^```(?:json)?\s*/,"").replace(/```\s*$/,"");
   try{D0=validate(JSON.parse(raw));sanitize();saveAll();dlg.close();pinned=null;loadEdits();applyEdits();render();window.scrollTo(0,0);}
-  catch(e){document.getElementById("err").textContent="읽을 수 없습니다: "+e.message;}
+  catch(e){document.getElementById("err").textContent="읽을 수 없어요: "+e.message;}
 };
 
 function boot(){
@@ -3458,7 +3458,7 @@ if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go);setTimeou
 </script>
 <!-- seo-about:start -->
 <style>.seo-about{max-width:960px;margin:48px auto 32px;padding:28px 24px;border-top:1px solid #e6e6e6;font-family:inherit;color:#333333;font-size:15px;line-height:1.7}.seo-about h2{font-size:20px;color:#111111;margin:0 0 8px}.seo-about h3{font-size:16px;color:#111111;margin:20px 0 6px}.seo-about ol,.seo-about ul{margin:0;padding-left:20px}.seo-about nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}.seo-about nav a{display:inline-block;padding:6px 12px;border:1px solid #d6d6d6;border-radius:999px;color:#c41a1f;text-decoration:none;font-size:14px}.seo-about nav a[aria-current]{background:#c41a1f;color:#fff;border-color:#c41a1f}@media print{.seo-about{display:none}}</style>
-<section class="seo-about" aria-labelledby="seo-about-h"><h2 id="seo-about-h">SPARK 경험 지도로 자소서에 쓸 경험 정리하기</h2><p>아르바이트·동아리·과제 경험을 상황·문제·행동·결과·배운 점(SPARK)으로 깊게 정리하고, 어느 자기소개서 항목에 쓸지 화살표로 연결하는 무료 취업 준비 솔루션입니다.</p><h3>이렇게 씁니다</h3><ol><li>프롬프트를 복사해 ChatGPT·Claude·Gemini 새 채팅에 붙여넣습니다. AI가 지원 기업·직무와 경험을 묻습니다.</li><li>AI의 질문에 답하며 경험마다 장면·감정·숫자를 채웁니다.</li><li>AI가 준 데이터를 붙여넣으면 경험 지도가 완성됩니다.</li><li>자기소개서 작성하기를 누르면 정리한 경험이 자소서 솔루션으로 넘어갑니다.</li></ol><h3>알아 두세요</h3><ul><li>회원가입·로그인 없이 무료로 씁니다. 평소 쓰는 ChatGPT·Claude·Gemini 어디서든 됩니다.</li><li>입력한 내용은 서버가 아니라 지금 쓰는 브라우저에 저장됩니다. 다른 기기에서 이어 하려면 💾 내 기록 → 기록 파일로 저장을 쓰세요.</li></ul><h3>방코치 취업 솔루션</h3><nav aria-label="취업 솔루션 목록"><ul><li><a href="/spark-map.html" aria-current="page">SPARK 경험 지도</a></li><li><a href="/tools/cover-letter.html">자기소개서 작성</a></li><li><a href="/tools/self-intro.html">1분 자기소개</a></li><li><a href="/tools/personality-interview.html">인성면접</a></li><li><a href="/tools/experience-interview.html">경험면접</a></li><li><a href="/tools/situational-interview.html">상황면접</a></li><li><a href="/tools/pt-interview.html">PT면접</a></li><li><a href="/tools/discussion-interview.html">토론·토의면접</a></li><li><a href="/tools/guide.html">사용 가이드</a></li><li><a href="/">방코치 홈</a></li></ul></nav></section>
+<section class="seo-about" aria-labelledby="seo-about-h"><h2 id="seo-about-h">SPARK 경험 지도로 자소서에 쓸 경험 정리하기</h2><p>아르바이트·동아리·과제 경험을 상황·문제·행동·결과·배운 점(SPARK)으로 깊게 정리하고, 어느 자기소개서 항목에 쓸지 화살표로 연결하는 무료 취업 준비 솔루션이에요.</p><h3>이렇게 써요</h3><ol><li>프롬프트를 복사해 ChatGPT·Claude·Gemini 새 채팅에 붙여넣어요. AI가 지원 기업·직무와 경험을 물어요.</li><li>AI의 질문에 답하며 경험마다 장면·감정·숫자를 채워요.</li><li>AI가 준 데이터를 붙여넣으면 경험 지도가 완성돼요.</li><li>자기소개서 작성하기를 누르면 정리한 경험이 자소서 솔루션으로 넘어가요.</li></ol><h3>알아 두세요</h3><ul><li>회원가입·로그인 없이 무료로 써요. 평소 쓰는 ChatGPT·Claude·Gemini 어디서든 돼요.</li><li>입력한 내용은 서버가 아니라 지금 쓰는 브라우저에 저장돼요. 다른 기기에서 이어 하려면 💾 내 기록 → 기록 파일로 저장을 쓰세요.</li></ul><h3>방코치 취업 솔루션</h3><nav aria-label="취업 솔루션 목록"><ul><li><a href="/spark-map.html" aria-current="page">SPARK 경험 지도</a></li><li><a href="/tools/cover-letter.html">자기소개서 작성</a></li><li><a href="/tools/self-intro.html">1분 자기소개</a></li><li><a href="/tools/personality-interview.html">인성면접</a></li><li><a href="/tools/experience-interview.html">경험면접</a></li><li><a href="/tools/situational-interview.html">상황면접</a></li><li><a href="/tools/pt-interview.html">PT면접</a></li><li><a href="/tools/discussion-interview.html">토론·토의면접</a></li><li><a href="/tools/guide.html">사용 가이드</a></li><li><a href="/">방코치 홈</a></li></ul></nav></section>
 <!-- seo-about:end -->
 <script src="/js/howto-motion.js" defer></script>
 </body>

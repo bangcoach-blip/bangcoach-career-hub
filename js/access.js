@@ -32,7 +32,7 @@ const Access = (() => {
     dialog.innerHTML = `
       <div class="access-box" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
         <h2 id="accessTitle">코드를 입력해 주세요</h2>
-        <p class="access-sub">강의에서 안내받은 코드를 입력하면 이 프롬프트와 자료를 이용할 수 있어요. 회원가입은 필요 없습니다.</p>
+        <p class="access-sub">강의에서 안내받은 코드를 입력하면 이 프롬프트와 자료를 쓸 수 있어요. 회원가입은 필요 없어요.</p>
         <form class="access-form" autocomplete="off">
           <input class="access-input" type="text" inputmode="text" maxlength="40" placeholder="예) BANG-XXXX-XXXX" spellcheck="false" autocapitalize="characters" aria-label="접근 코드" />
           <button class="access-submit" type="submit">확인</button>
@@ -70,7 +70,7 @@ const Access = (() => {
         body: JSON.stringify({ code }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "확인하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+      if (!res.ok) throw new Error(data.error || "확인하지 못했어요. 잠시 후 다시 시도해 주세요.");
       apply(true, data.expires);
       close(true);
     } catch (err) {

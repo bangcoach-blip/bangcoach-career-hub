@@ -52,7 +52,7 @@
 
   function renderDetail(date) {
     const day = byDate.get(date);
-    const text = day.status === "weekend" ? "주말 강의는 문의해 주시면 협의합니다." : `비어 있는 시간: ${slotText(day)}`;
+    const text = day.status === "weekend" ? "주말 강의는 문의해 주시면 협의해요." : `비어 있는 시간: ${slotText(day)}`;
     detailEl.innerHTML = `
       <div><strong>${labelOf(date)}</strong><p>${text}</p></div>
       <button type="button" class="cta-primary" id="availAsk">이 날짜로 문의하기</button>`;

@@ -11,7 +11,7 @@
     ["상황면접 연습", "상황형 질문 판단 행동", "/tools/situational-interview.html"],
     ["PT면접 연습", "발표 과제 PREP 첨삭", "/tools/pt-interview.html"],
     ["토론·토의면접 연습", "토론 토의 가상 지원자", "/tools/discussion-interview.html"],
-    ["포트폴리오 면접 연습", "포트폴리오 질문 디자인", "/tools/portfolio-interview.html"],
+    ["포트폴리오면접 연습", "포트폴리오 질문 디자인", "/tools/portfolio-interview.html"],
     ["취업 솔루션 사용 가이드", "사용법 안내", "/tools/guide.html"],
   ];
   const PAGES = [

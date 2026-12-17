@@ -13,7 +13,8 @@ const TOOLS = [
   ["/tools/experience-interview.html", "경험면접 연습"],
   ["/tools/situational-interview.html", "상황면접 연습"],
   ["/tools/pt-interview.html", "PT면접 연습"],
-  ["/tools/portfolio-interview.html", "포트폴리오 면접 연습"],
+  ["/tools/discussion-interview.html", "토론·토의면접 연습"],
+  ["/tools/portfolio-interview.html", "포트폴리오면접 연습"],
 ];
 
 function layout({ title, description, path, image, body, jsonld }) {
@@ -31,20 +32,20 @@ function layout({ title, description, path, image, body, jsonld }) {
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>` : ""}
 <style>
-body{margin:0;background:#f8fafc;color:#1e293b;font-family:'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;line-height:1.8}
-.top{background:#fff;border-bottom:1px solid #e2e8f0}.top div{max-width:760px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;gap:12px}
-.top a{color:#0f172a;font-weight:800;text-decoration:none}.top a.b{color:#1c60ef}
+body{margin:0;background:#fff;color:#222;font-family:'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;line-height:1.8}
+.top{background:#fff;border-bottom:1px solid #e4e4e4}.top div{max-width:760px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#111;font-weight:800;text-decoration:none}.top a.b{color:#c41a1f}
 main{max-width:760px;margin:0 auto;padding:32px 20px 48px}
-h1{font-size:28px;line-height:1.35;margin:0 0 8px;color:#0f172a}.meta{color:#64748b;font-size:14px;margin:0 0 24px}
-article img{max-width:100%;height:auto;border-radius:10px}article a{color:#1c60ef}
-.list{list-style:none;padding:0;margin:0;display:grid;gap:14px}.list a{display:block;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px 20px;text-decoration:none;color:inherit}
-.list a:hover{border-color:#1c60ef}.list b{display:block;font-size:18px;color:#0f172a}.list span{color:#64748b;font-size:14px}
-footer{border-top:1px solid #e2e8f0;background:#fff}footer div{max-width:760px;margin:0 auto;padding:24px 20px;font-size:14px}
-footer ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px}footer a{color:#1c60ef;text-decoration:none}
+h1{font-size:28px;line-height:1.35;margin:0 0 8px;color:#111}.meta{color:#666;font-size:14px;margin:0 0 24px}
+article img{max-width:100%;height:auto;border-radius:10px}article a{color:#c41a1f}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:14px}.list a{display:block;background:#fff;border:1px solid #e4e4e4;border-radius:14px;padding:18px 20px;text-decoration:none;color:inherit}
+.list a:hover{border-color:#c41a1f}.list b{display:block;font-size:18px;color:#111}.list span{color:#666;font-size:14px}
+footer{border-top:1px solid #e4e4e4;background:#fff}footer div{max-width:760px;margin:0 auto;padding:24px 20px;font-size:14px}
+footer ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px}footer a{color:#c41a1f;text-decoration:none}
 </style></head><body>
 <header class="top"><div><a href="/">방코치 · 취업 AI 교육</a><a class="b" href="/blog">블로그 전체 글</a></div></header>
 <main>${body}</main>
-<footer><div><strong>무료 취업 도구</strong><ul>${TOOLS.map(([u, n]) => `<li><a href="${u}">${n}</a></li>`).join("")}<li><a href="/#contact">강의 문의</a></li></ul></div></footer>
+<footer><div><strong>무료 취업 솔루션</strong><ul>${TOOLS.map(([u, n]) => `<li><a href="${u}">${n}</a></li>`).join("")}<li><a href="/#contact">강의 문의</a></li></ul></div></footer>
 </body></html>`;
 }
 
@@ -56,8 +57,8 @@ module.exports = async function handler(req, res) {
     res.send(html);
   };
   const notFound = () =>
-    send(404, layout({ title: "글을 찾을 수 없습니다 · 방코치", description: "", path: "/blog",
-      body: '<h1>글을 찾을 수 없습니다</h1><p><a href="/blog">블로그 전체 글 보기 →</a></p>' }), "no-store");
+    send(404, layout({ title: "글을 찾을 수 없어요 · 방코치", description: "", path: "/blog",
+      body: '<h1>글을 찾을 수 없어요</h1><p><a href="/blog">블로그 전체 글 보기 →</a></p>' }), "no-store");
 
   try {
     const id = String(req.query.id || "").trim();
@@ -67,9 +68,9 @@ module.exports = async function handler(req, res) {
         `<li><a href="/blog/${esc(p.id)}"><b>${esc(p.title)}</b><span>${esc([p.date, p.category].filter(Boolean).join(" · "))}</span>${p.summary ? `<p>${esc(p.summary)}</p>` : ""}</a></li>`).join("");
       return send(200, layout({
         title: "취업 준비 블로그 | 자소서·면접·AI 활용 · 방코치",
-        description: "취업 강사 방코치가 현장에서 느낀 취업 트렌드와 자기소개서·면접·AI 활용 노하우를 기록합니다.",
+        description: "취업 강사 방코치가 현장에서 느낀 취업 트렌드와 자기소개서·면접·AI 활용 노하우를 기록해요.",
         path: "/blog",
-        body: `<h1>취업 준비 블로그</h1><p class="meta">현장에서 느낀 취업 트렌드와 AI 활용 노하우를 기록합니다.</p>${items ? `<ul class="list">${items}</ul>` : "<p>아직 등록된 글이 없어요.</p>"}`,
+        body: `<h1>취업 준비 블로그</h1><p class="meta">현장에서 느낀 취업 트렌드와 AI 활용 노하우를 기록해요.</p>${items ? `<ul class="list">${items}</ul>` : "<p>아직 등록된 글이 없어요.</p>"}`,
       }));
     }
     if (!/^[0-9a-fA-F-]{32,36}$/.test(id)) return notFound();
@@ -92,6 +93,6 @@ module.exports = async function handler(req, res) {
   } catch (e) {
     if (/Notion (400|404)/.test(String(e.message))) return notFound();
     send(500, layout({ title: "잠시 후 다시 시도해 주세요 · 방코치", description: "", path: "/blog",
-      body: '<h1>글을 불러오지 못했습니다</h1><p>잠시 후 다시 시도해 주세요. <a href="/">홈으로</a></p>' }), "no-store");
+      body: '<h1>글을 불러오지 못했어요</h1><p>잠시 후 다시 시도해 주세요. <a href="/">홈으로</a></p>' }), "no-store");
   }
 };

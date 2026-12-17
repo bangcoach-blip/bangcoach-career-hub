@@ -51,10 +51,10 @@ const BASE_TITLE = document.title.replace(/^(소개|블로그|강의 영상|자�
 const PATH_TABS = ["about", "videos", "materials", "prompts", "contact"];
 const SITE_URL = "https://bangcoach-ai-career-site.vercel.app";
 const TAB_DESC = {
-  about: "취업 교육 17년, 68개 대학과 기업·공공기관에서 강의한 방영황(방코치)의 이력·강의 프로그램·출강 기관을 소개합니다.",
-  videos: "자기소개서·면접·AI 활용 취업 강의 영상을 주제별로 모았습니다.",
-  materials: "강의에서 사용한 취업·AI 교육 자료(PPT·PDF)를 무료로 내려받을 수 있습니다.",
-  prompts: "회원가입 없이 쓰는 AI 취업 솔루션 9종과 자기소개서·면접·이력서 프롬프트 모음.",
+  about: "취업 교육 17년, 68개 대학과 기업·공공기관에서 강의한 방영황(방코치)의 이력·강의 프로그램·출강 기관을 소개해요.",
+  videos: "자기소개서·면접·AI 활용 취업 강의 영상을 주제별로 모았어요.",
+  materials: "강의에서 사용한 취업·AI 교육 자료(PPT·PDF)를 무료로 내려받을 수 있어요.",
+  prompts: "무료로 신청해 30일 동안 쓰는 AI 취업 솔루션 9종과 자기소개서·면접·이력서 프롬프트 모음.",
   contact: "대학·공공기관·기업 맞춤 자기소개서·면접·AI 취업 강의 문의와 출강 가능한 일정을 확인하세요.",
 };
 const DESC_EL = document.querySelector('meta[name="description"]');
@@ -290,7 +290,8 @@ async function loadVideos() {
   VIDEOS = videos;
   videoGridEl.innerHTML = "";
   if (videos.length === 0) {
-    videoGridEl.innerHTML = '<p class="empty-state">아직 등록된 영상이 없어요.</p>';
+    videoGridEl.innerHTML = '<p class="empty-state">아직 올린 영상이 없어요. 곧 채울게요.</p>';
+    document.querySelectorAll('[data-tab="videos"],[data-goto="videos"]').forEach((b) => (b.hidden = true));
     return;
   }
   videos.forEach((v, idx) => {
