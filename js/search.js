@@ -13,6 +13,7 @@
     ["토론·토의면접 연습", "토론 토의 가상 지원자", "/tools/discussion-interview.html"],
     ["포트폴리오면접 연습", "포트폴리오 질문 디자인", "/tools/portfolio-interview.html"],
     ["취업 솔루션 사용 가이드", "사용법 안내", "/tools/guide.html"],
+    ["2026 하반기 대기업 자소서 문항", "그룹사별 신입·인턴 문항 모음", "/tools/company-questions.html"],
   ];
   const PAGES = [
     ["강사 소개", "방영황 이력 출강 대학 기관 강의 프로그램", "about"],
