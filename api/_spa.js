@@ -48,7 +48,7 @@ module.exports = function spa(req, res) {
     .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${attr(title)}$2`)
     .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${attr(desc)}$2`)
     .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
-    .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
+    .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${SITE}/$2`); // 본문이 홈과 같으므로 대표 주소는 홈(중복 콘텐츠 판정 방지)
   res.statusCode = 200;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Cache-Control", "public, max-age=0, s-maxage=300, stale-while-revalidate=86400");

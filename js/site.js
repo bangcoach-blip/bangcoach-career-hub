@@ -70,7 +70,7 @@ const CANON_EL = document.querySelector('link[rel="canonical"]');
 const tabUrl = (t) => (t === "home" ? "/" : PATH_TABS.includes(t) ? `/${t}` : `/#${t}`);
 function setTabMeta(t) {
   if (DESC_EL) DESC_EL.content = TAB_DESC[t] || BASE_DESC;
-  if (CANON_EL) CANON_EL.href = SITE_URL + (PATH_TABS.includes(t) ? `/${t}` : "/");
+  if (CANON_EL) CANON_EL.href = SITE_URL + "/"; // 탭 주소는 본문이 홈과 같아 대표 주소를 홈으로 둡니다
 }
 
 // 모바일은 홈 대신 취업 솔루션을 바로 보여 준다(소개는 짧게 위에 붙임)

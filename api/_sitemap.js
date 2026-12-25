@@ -6,11 +6,7 @@ const SITE = "https://bangcoach-ai-career-site.vercel.app";
 const STATIC = [
   ["/", "weekly", "1.0"],
   ["/blog", "weekly", "0.8"],
-  ["/about", "monthly", "0.8"],
-  ["/prompts", "weekly", "0.8"],
-  ["/videos", "weekly", "0.6"],
-  ["/materials", "weekly", "0.6"],
-  ["/contact", "monthly", "0.7"],
+  // /about·/prompts·/videos·/materials·/contact는 홈과 본문이 같은 탭 주소라 넣지 않습니다(중복 페이지 방지, canonical은 홈).
   ["/privacy.html", "yearly", "0.2"],
   ["/terms.html", "yearly", "0.2"],
   ["/spark-map.html", "monthly", "0.8"],
