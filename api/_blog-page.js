@@ -17,7 +17,7 @@ const TOOLS = [
   ["/tools/portfolio-interview.html", "포트폴리오면접 연습"],
 ];
 
-function layout({ title, description, path, image, body, jsonld }) {
+function layout({ title, description, path, image, body, jsonld, noindex }) {
   const url = SITE + path;
   const img = image || `${SITE}/img/og-image.png`;
   return `<!doctype html>
@@ -28,6 +28,8 @@ function layout({ title, description, path, image, body, jsonld }) {
 <meta property="og:type" content="article"><meta property="og:site_name" content="방코치">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}"><meta property="og:image" content="${esc(img)}">
+<link rel="alternate" type="application/rss+xml" title="방코치 블로그" href="${SITE}/rss.xml">
+${noindex ? '<meta name="robots" content="noindex">' : ""}
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>` : ""}
@@ -58,7 +60,7 @@ module.exports = async function handler(req, res) {
   };
   const notFound = () =>
     send(404, layout({ title: "글을 찾을 수 없어요 · 방코치", description: "", path: "/blog",
-      body: '<h1>글을 찾을 수 없어요</h1><p><a href="/blog">블로그 전체 글 보기 →</a></p>' }), "no-store");
+      noindex: true, body: '<h1>글을 찾을 수 없어요</h1><p><a href="/blog">블로그 전체 글 보기 →</a></p>' }), "no-store");
 
   try {
     const raw = String(req.query.id || "").trim();
@@ -71,6 +73,9 @@ module.exports = async function handler(req, res) {
         title: "취업 준비 블로그 | 자소서·면접·AI 활용 · 방코치",
         description: "취업 강사 방코치가 현장에서 느낀 취업 트렌드와 자기소개서·면접·AI 활용 노하우를 기록해요.",
         path: "/blog",
+        jsonld: { "@context": "https://schema.org", "@type": "Blog", name: "방코치 취업 준비 블로그", url: SITE + "/blog",
+          author: { "@type": "Person", name: "방영황(방코치)", url: SITE + "/about" },
+          blogPost: posts.slice(0, 20).map((p) => ({ "@type": "BlogPosting", headline: p.title, url: SITE + postPath(p), datePublished: p.date || undefined })) },
         body: `<h1>취업 준비 블로그</h1><p class="meta">현장에서 느낀 취업 트렌드와 AI 활용 노하우를 기록해요.</p>${items ? `<ul class="list">${items}</ul>` : "<p>아직 등록된 글이 없어요.</p>"}`,
       }));
     }
