@@ -19,6 +19,7 @@ const STATIC = [
   ["/tools/discussion-interview.html", "monthly", "0.7"],
   ["/tools/portfolio-interview.html", "monthly", "0.7"],
   ["/tools/guide.html", "monthly", "0.6"],
+  ["/tools/company-questions.html", "weekly", "0.7"],
   ["/apply.html", "monthly", "0.6"],
 ];
 
