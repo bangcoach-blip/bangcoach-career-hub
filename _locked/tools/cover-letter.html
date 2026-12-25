@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/css/tool-side.css?v=20261216">
 <style>
 :root{color-scheme:light;--bg:#f7f7f7;--paper:#fff;--ink:#111111;--ink2:#333333;--muted:#5f5f5f;--rule:#e6e6e6;--blue:#c41a1f;--tint:#fcefef;--tint2:#f8dcdd;--ok:#16a34a;--bad:#dc2626;--font:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;
---ai:#ffd6dd;--ai2:#c2364f;--fl:#fff1b3;--fl2:#a07400;--ev:#d6e8ff;--ev2:#2463b8;--ln:#e2f3c9;--ln2:#4d7a12}
+--ai:#ffd6dd;--ai2:#c2364f;--fl:#fff1b3;--fl2:#a07400;--ev:#d6e8ff;--ev2:#2463b8;--ln:#e2f3c9;--ln2:#4d7a12;--nm:#ffe0c2;--nm2:#c25e00}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--font);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
 #app{max-width:1200px;margin:0 auto;padding:20px 16px 110px}
@@ -143,7 +143,7 @@ details.src{margin-top:12px;font-size:13.5px}details.src>summary{cursor:pointer;
 .essay p{margin:0 0 6px}
 .mk{cursor:pointer;border-radius:2px;padding:1px 0}
 .mk.ai{background:linear-gradient(transparent 55%,var(--ai) 55%)}.mk.fl{background:linear-gradient(transparent 55%,var(--fl) 55%)}
-.mk.ev{background:linear-gradient(transparent 55%,var(--ev) 55%)}.mk.ln{background:linear-gradient(transparent 55%,var(--ln) 55%)}
+.mk.ev{background:linear-gradient(transparent 55%,var(--ev) 55%)}.mk.nm{background:linear-gradient(transparent 55%,var(--nm) 55%)}.mk.open.nm{background:var(--nm)}.nm .n{background:var(--nm2)}.fx.nm{border-left-color:var(--nm2)}.fx.nm .tg{color:var(--nm2)}.essay.hide-nm .mk.nm{background:none;cursor:text}.essay.hide-nm .mk.nm .n{display:none}.numk{background:var(--nm);border-radius:4px;padding:0 3px}.mk.ln{background:linear-gradient(transparent 55%,var(--ln) 55%)}
 .mk.open.ai{background:var(--ai)}.mk.open.fl{background:var(--fl)}.mk.open.ev{background:var(--ev)}.mk.open.ln{background:var(--ln)}
 .n{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;font-size:11px;font-weight:800;color:#fff;vertical-align:3px;margin-left:2px;font-style:normal;line-height:1}
 .ai .n{background:var(--ai2)}.fl .n{background:var(--fl2)}.ev .n{background:var(--ev2)}.ln .n{background:var(--ln2)}
@@ -249,6 +249,7 @@ const COMMON = [
   '하위 질문별 경험 배치: 지원동기는 이유가 주인공(경험은 근거, 필요할 때만), 직무 역량·차별화된 강점은 그 강점이 드러난 경험 하나를 깊게, 준비 노력은 한 일들을 1) 2)나 순서대로, 입사 후 포부는 할 일과 만들 가치를. 하위 질문마다 같은 경험을 반복하지 않는다',
   '두괄식 첫 문장: 글(하위 질문이 여럿이면 각 덩어리)의 첫 문장은 문항이 묻는 것에 대한 답을 한 문장으로 요약한다. 문항이 묻는 역량을 어떻게 발휘해 무엇을 이뤘는지를 쓴다(예: 팀워크 문항 → "저는 복지국원 5명과 조사 역할을 나눠 학생 830명의 의견을 모으고, 업체와 시험 운영을 조율해 점심 잔반을 하루 21kg 줄였습니다."). 상황·배경·문제 제기로 시작하지 않는다. 장면은 두 번째 문장부터',
   '합쇼체 문어체',
+  '숫자로 보여주기: 경험 속 행동 문장에는 과정에서 생긴 숫자를, 결과 문장에는 결과 숫자를 넣는다. 예: "보고서를 작성했습니다"가 아니라 "국내외 자료 약 26건을 분석해 3페이지 요약본을 만들고, 이를 바탕으로 의견을 조율했습니다"처럼 과정 숫자(자료 건수·분량·횟수·인원·기간)와 결과 숫자(전후 값·비율·건수)를 함께 쓴다. 숫자는 [내 경험]에 있는 것만 쓰고, 없으면 지어내지 말고 그 자리에 [숫자 확인: 무엇을 세어볼지]를 남긴다(예: [숫자 확인: 분석한 자료 건수])',
   '경험 덩어리(경험·강점을 증명하는 부분)는 장면 하나: 상황 → 내가 한 행동 → 결과(숫자)를 끝까지 씀. 경험을 여러 개 늘어놓지 말고 1~2개를 깊게',
   '글자 수(공백 포함)의 90~100%. 글자 수를 채우려고 경험·연차를 나열하거나, 줄이느라 무엇을 왜 했는지 알 수 없게 축약하지 말 것',
   '연결어구로 맥락 잇기: 모든 문장은 앞 문장과 이어져 읽혀야 한다. 앞 문장의 결과·이유·시간이 다음 문장으로 넘어가는 곳에는 연결어구를 드러내 쓴다(그래서, 그러자, 이때, 그 결과, 이후, 이를 위해, 이를 통해, 이처럼, 이 경험으로 등). 사실만 툭툭 나열해 독자가 인과를 짐작하게 두지 않는다. 같은 연결어를 세 문장 안에 되풀이하지만 않으면 됨',
@@ -337,8 +338,8 @@ const AI_RULES = [
   '장식: 따옴표는 실제 대사·인용만, 대시(—) 쓰지 않음',
   '마지막 점검: 면접에서 소리 내어 그대로 말해도 어색하지 않은가, 모든 문장이 모범답안처럼 매끈하지 않은가, 실제 경험보다 거창하지 않은가'
 ];
-const KIND = { ai: 'AI 티', fl: '흐름·연결', ev: '근거 확인', ln: '축약·나열' };
-const kindOf = k => { k = String(k || '').toLowerCase(); return /ai|티/.test(k) ? 'ai' : /flow|흐름|연결|fl/.test(k) ? 'fl' : /evid|근거|사실|ev/.test(k) ? 'ev' : 'ln'; };
+const KIND = { ai: 'AI 티', fl: '흐름·연결', ev: '근거 확인', nm: '숫자 보강', ln: '축약·나열' };
+const kindOf = k => { k = String(k || '').toLowerCase(); return /num|숫자|nm/.test(k) ? 'nm' : /ai|티/.test(k) ? 'ai' : /flow|흐름|연결|fl/.test(k) ? 'fl' : /evid|근거|사실|ev/.test(k) ? 'ev' : 'ln'; };
 const FIT = { good: ['잘 맞음', 'fit1'], link: ['연결 필요', 'fit2'], none: ['쓸 경험 없음', 'fit3'], auto: ['자동 연결', 'fit0'], data: ['자료 기반 작성', 'fit0'], '': ['AI 확인 전', 'fit0'] };
 /* 미래의 목표·계획만 묻는 문항(입사 후 포부): 경험 없이 분석 자료·채용 공고로 씀 */
 const V_RE = /포부|입사 후|입사하여|이루고 싶은|달성하고 싶은|향후 계획|앞으로의 계획|입사 후 계획|성장 계획|할 계획|노력을 할|노력할/, PAST_RE = /지원\s?동기|지원한 동기|지원한 이유|지원하게 된|선택한 이유|지원하는 동기|경험|사례|했던|한 일|준비해 온|준비한|역량|강점|성장과정|극복|갈등|협업|팀/;
@@ -711,7 +712,7 @@ function buildRequest(items) {
     '   - 다 쓴 뒤 처음부터 한 문장씩 읽으며 앞 문장과 이어지는지 확인하고, 맥락이 끊기거나 단계를 건너뛴 곳에는 연결어구나 빠진 문장(제안 → 허락 → 실행처럼)을 넣어 고친 뒤 냅니다.',
     '3. 방코치 첨삭: 쓴 글을 다시 읽고 고치면 좋아질 곳을 촘촘히 3~8개 표시합니다(marks).',
     '   - quote: body에 실제로 있는 구절을 한 글자도 바꾸지 않고 그대로 복사(10~80자)',
-    '   - kind: ai(AI 티 제거 규칙 위반) / flow(맥락 끊김·연결어 없음, 인과가 어색한 연결어, 어색한 문단 전환, 반복) / evidence(경험·자료에 없는 사실·수치, 근거 없는 기업 사실) / length(연차·경험 나열, 너무 줄여 무엇을 했는지 안 보이는 곳, 글자 수 부족)',
+    '   - kind: ai(AI 티 제거 규칙 위반) / flow(맥락 끊김·연결어 없음, 인과가 어색한 연결어, 어색한 문단 전환, 반복) / evidence(경험·자료에 없는 사실·수치, 근거 없는 기업 사실) / number(행동·결과 문장에 숫자가 없어 규모가 안 보이는 곳. 과정 숫자(자료 건수·분량·횟수·인원·기간)와 결과 숫자(전후 값·비율) 중 빠진 것을 짚고, fix에는 숫자 자리를 [숫자 확인: 무엇을 세어볼지]로 넣은 문장을 씁니다) / length(연차·경험 나열, 너무 줄여 무엇을 했는지 안 보이는 곳, 글자 수 부족)',
     '   - rule: 어긴 규칙 이름(예: CL-1 대조 공식, 자기 규정 문장, 맥락 끊김, 연결어 인과, 포부 연차 나열, 근거 없는 수치)',
     '   - why: 왜 고쳐야 하는지 1~2문장(면접관이 어떻게 읽는지)',
     '   - fix: quote를 바꿀 문장. 모든 fix를 반영해도 글자 수 범위 안이어야 합니다',
@@ -787,6 +788,14 @@ function localMarks(body) {
     const dup = sents.slice(Math.max(0, k - 3), k).find(x => { const nx = x.replace(/\s/g, ''); for (let i = 0; i + 14 <= nt.length; i += 3) if (nx.includes(nt.slice(i, i + 14))) return true; return false; });
     if (dup) out.push({ quote: t.slice(0, 80), kind: 'ln', rule: '같은 내용 반복', why: '바로 앞 문장과 같은 내용이 되풀이돼요. 한 문장으로 합치세요.', fix: '', local: true });
   });
+  let nmc = 0;
+  sents.forEach(t => {
+    if (nmc >= 4 || /\d|\[숫자 확인|(?:[일이삼사오육칠팔구십백천]|한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s?(?:명|건|번|회|개|곳|장|쪽|페이지|주|개월|일간|시간|%)/.test(t)) return;
+    if (!/(?:작성|분석|조사|정리|기획|운영|개선|제작|수집|모았|설득|조율|진행|발표|줄였|줄어|늘렸|늘었|높였|올렸|달성|완성|만들|확보|해결|관리)[가-힣]*습니다/.test(t)) return;
+    nmc++;
+    out.push({ quote: t.slice(0, 80), kind: 'nm', rule: '숫자 없음', why: '무엇을 얼마나 했는지 숫자가 없어 규모가 보이지 않아요. 과정 숫자(자료 몇 건, 몇 페이지, 몇 번, 몇 명, 며칠)와 결과 숫자(전후 값, %)를 넣으세요. 예: "보고서를 작성했습니다" → "국내외 자료 약 26건을 분석해 3페이지 요약본을 만들고, 이를 바탕으로 의견을 조율했습니다"', fix: '', local: true });
+  });
+  { const re = /\[숫자 확인[^\]]*\]/g; let m; while ((m = re.exec(body))) out.push({ quote: m[0], kind: 'nm', rule: '숫자 채우기', why: 'AI가 숫자 자리만 비워 둔 곳이에요. 실제로 세어 본 숫자로 바꾸세요.', fix: '', local: true }); }
   LOCAL.forEach(([re, kind, rule, why]) => { re.lastIndex = 0; let m; while ((m = re.exec(body))) { const q = m[0].trim(); if (q.length >= 6) out.push({ quote: q, kind, rule, why, fix: '', local: true }); } });
   return out;
 }
@@ -873,7 +882,7 @@ function altBar(r) {
 function essaySection(it) {
   const r = it.result;
   if (!r) return '<div class="card"><div class="empty">아래 [이 문항 요청문 복사] → AI에 붙여넣기 → [AI 답변 붙여넣기]를 하면 여기에 글과 방코치 첨삭이 채워져요.<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-act="write">직접 쓰기</button></div></div></div>';
-  const rs = VIEW === 'edit' ? [] : allMarks(it), cnt = { ai: 0, fl: 0, ev: 0, ln: 0 };
+  const rs = VIEW === 'edit' ? [] : allMarks(it), cnt = { ai: 0, fl: 0, ev: 0, nm: 0, ln: 0 };
   rs.forEach(x => cnt[x.m.kind]++);
   const fixable = rs.filter(x => x.m.fix);
   let body = '', n = 0;
