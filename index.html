@@ -901,8 +901,8 @@
   <section class="page-hero" data-hero="materials">
     <div class="page-hero-text">
       <span class="page-hero-eyebrow">자료 공유</span>
-      <h2 class="page-hero-title">강의에서 쓴 자료를<br><em>누구나 내려받기</em></h2>
-      <p class="page-hero-sub">강의에서 사용한 PPT·PDF 자료예요. 자료를 누르면 설명을 보고 내려받을 수 있어요.</p>
+      <h2 class="page-hero-title">강의에서 쓴 자료를<br><em>누구나 바로 보기</em></h2>
+      <p class="page-hero-sub">강의에서 사용한 자료예요. 강의안은 화면에서 바로 넘겨 보고, PPT·PDF는 내려받을 수 있어요.</p>
     </div>
     <div class="page-hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path class="a" d="M9 12h6M9 16h4"/></svg></div>
   </section>
@@ -910,6 +910,10 @@
   <div id="materialDetailView" class="detail-view hidden">
     <button class="back-btn" id="materialBackBtn">← 목록으로</button>
     <h2 class="blog-detail-title" id="materialDetailTitle"></h2>
+    <div class="lecture-view hidden" id="materialLecture">
+      <div class="lecture-frame" id="materialLectureFrame"></div>
+      <div class="lecture-bar"><span>화면을 누르거나 방향키로 넘겨 보세요.</span><button type="button" id="materialLectureFull">전체 화면</button></div>
+    </div>
     <div class="blog-detail-body" id="materialDetailBody"></div>
     <a class="cta-primary material-download hidden" id="materialDownload" target="_blank" rel="noopener">자료 내려받기 <span aria-hidden="true">↓</span></a>
   </div>
@@ -1140,7 +1144,7 @@
 <script src="js/likes.js"></script>
 <script src="js/access.js"></script>
 <script src="js/main.js"></script>
-<script src="js/site.js?v=20261215"></script>
+<script src="js/site.js?v=20261229"></script>
 <script src="js/search.js"></script>
 <script src="js/home-extra.js"></script>
 <script src="js/home.js"></script>

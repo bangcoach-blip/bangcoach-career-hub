@@ -100,6 +100,7 @@ function switchTab(tabName, { push = true } = {}) {
   }
   closeVideoDetail();
   if (tabName === "materials") {
+    closeLecture();
     materialDetailViewEl?.classList.add("hidden");
     materialListEl?.classList.remove("hidden");
   }
@@ -483,7 +484,7 @@ async function loadMaterials() {
         <h3 class="material-card-title">${escHtml(m.title)}${Access.lockTag(m.locked)}</h3>
         <p class="material-card-desc">${escHtml(m.description || "")}</p>
       </div>
-      <span class="material-card-arrow">자세히 보기 →</span>
+      <span class="material-card-arrow">${lecturePath(m.link) ? "화면으로 보기" : "자세히 보기"} →</span>
     `;
     materialListEl.appendChild(card);
   });
@@ -495,6 +496,25 @@ const materialDetailTitleEl = document.getElementById("materialDetailTitle");
 const materialDetailBodyEl = document.getElementById("materialDetailBody");
 const materialDownloadEl = document.getElementById("materialDownload");
 
+// 링크가 /lectures/이름.html 이면 내려받기 대신 페이지 안에서 바로 보여줌
+const lectureEl = document.getElementById("materialLecture");
+const lectureFrameEl = document.getElementById("materialLectureFrame");
+const lecturePath = (link) => (String(link || "").match(/^(?:https?:\/\/[^/]+)?(\/lectures\/[\w-]+\.html)$/) || [])[1] || "";
+
+function closeLecture() {
+  lectureFrameEl.innerHTML = "";
+  lectureEl.classList.add("hidden");
+  document.getElementById("tab-materials").classList.remove("lecture-open");
+}
+
+document.getElementById("materialLectureFull").addEventListener("click", () => {
+  const frame = lectureFrameEl.querySelector("iframe");
+  if (!frame) return;
+  // 아이폰처럼 전체 화면을 지원하지 않으면 새 탭으로 엽니다
+  if (frame.requestFullscreen) frame.requestFullscreen().then(() => frame.focus()).catch(() => window.open(frame.src, "_blank", "noopener"));
+  else window.open(frame.src, "_blank", "noopener");
+});
+
 async function openMaterial(idx) {
   const m = MATERIALS[idx];
   if (!m) return;
@@ -504,6 +524,13 @@ async function openMaterial(idx) {
   materialDownloadEl.href = m.link;
   materialDownloadEl.classList.add("hidden");
   window.scrollTo({ top: 0 });
+  closeLecture();
+  const lecture = lecturePath(m.link);
+  if (lecture) {
+    lectureFrameEl.innerHTML = `<iframe src="${lecture}" title="${escHtml(m.title)}" allow="fullscreen" allowfullscreen></iframe>`;
+    lectureEl.classList.remove("hidden");
+    document.getElementById("tab-materials").classList.add("lecture-open");
+  }
 
   let html = "";
   if (m.notion) {
@@ -528,7 +555,7 @@ async function openMaterial(idx) {
   if (!html.trim() && m.description) html = `<p>${escHtml(m.description)}</p>`;
   materialDetailBodyEl.innerHTML = html;
   // 본문에 올린 파일이 있으면 그 버튼으로 내려받고, 없으면(구글드라이브 링크 등) 아래 버튼을 보여줌
-  if (!materialDetailBodyEl.querySelector(".file-download")) materialDownloadEl.classList.remove("hidden");
+  if (!lecture && !materialDetailBodyEl.querySelector(".file-download")) materialDownloadEl.classList.remove("hidden");
 }
 
 document.addEventListener("click", (e) => {
@@ -539,6 +566,7 @@ document.addEventListener("click", (e) => {
 });
 
 document.getElementById("materialBackBtn").addEventListener("click", () => {
+  closeLecture();
   materialDetailViewEl.classList.add("hidden");
   materialListEl.classList.remove("hidden");
 });
