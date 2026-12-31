@@ -665,7 +665,8 @@
       setStatus($("uploadStatus"), $("published").checked ? "올렸습니다. 1분 안에 사이트에 나타납니다." : "비공개로 저장했습니다.", "ok");
       $("uploadCard").reset();
       picked();
-      await Promise.all([renderList(), renderLocks()]);
+      // 목록 새로고침이 실패해도 올리기는 끝났으므로 성공 안내를 덮지 않습니다
+      await Promise.allSettled([renderList(), renderLocks()]);
     } catch (err) {
       setStatus($("uploadStatus"), err.message || "올리지 못했습니다. 다시 시도해 주세요.", "err");
     } finally {

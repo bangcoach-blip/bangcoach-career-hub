@@ -460,6 +460,7 @@ module.exports = async function handler(req, res) {
     res.status(result[0]).json(result[1]);
   } catch (e) {
     console.error("admin", e.message);
-    res.status(500).json({ error: "처리 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요." });
+    // 관리자에게만 보이는 화면이므로 원인을 함께 보여 줍니다
+    res.status(500).json({ error: `처리 중 오류가 발생했습니다. (${String(e.message || "").slice(0, 200)})` });
   }
 };
