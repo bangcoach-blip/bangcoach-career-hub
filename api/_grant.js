@@ -93,6 +93,12 @@ async function ensureSchema() {
   if (!props["발송일"]) add["발송일"] = { date: {} };
   if (!props["만료일"]) add["만료일"] = { date: {} };
   if (!props["접근코드"]) add["접근코드"] = { rich_text: {} };
+  // '유형'에 아직 없는 선택지로 찾으면 노션이 오류를 내므로, 관리자 화면에서 쓰는 선택지를 미리 만들어 둡니다(기존 선택지는 그대로)
+  const typeOpts = props["유형"]?.select?.options || [];
+  const missing = ["신청", "코드", "도구", "기업자소서", "기업면접"].filter((n) => !typeOpts.some((o) => o.name === n));
+  if (props["유형"]?.type === "select" && missing.length) {
+    add["유형"] = { select: { options: typeOpts.map((o) => ({ id: o.id, name: o.name, color: o.color })).concat(missing.map((name) => ({ name }))) } };
+  }
   if (Object.keys(add).length) await notion(`/databases/${dbId}`, { method: "PATCH", body: JSON.stringify({ properties: add }) });
   const title = Object.keys(props).find((k) => props[k].type === "title") || "이름";
   schemaReady = { title, hasDesc: props["설명"]?.type === "rich_text" };

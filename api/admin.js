@@ -188,6 +188,7 @@ async function codeDelete(b) {
 
 // 프롬프트·자료 목록과 '코드 필요' 여부
 async function lockList(dbId) {
+  await grant.ensureSchema();
   const pages = await queryAll(dbId, {
     or: ["프롬프트", "자료", "도구", "기업자소서", "기업면접"].map((t) => ({ property: "유형", select: { equals: t } })),
   });
