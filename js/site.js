@@ -499,7 +499,8 @@ const materialDownloadEl = document.getElementById("materialDownload");
 // 링크가 /lectures/이름.html 이면 내려받기 대신 페이지 안에서 바로 보여줌
 const lectureEl = document.getElementById("materialLecture");
 const lectureFrameEl = document.getElementById("materialLectureFrame");
-const lecturePath = (link) => (String(link || "").match(/^(?:https?:\/\/[^/]+)?(\/lectures\/[\w-]+\.html)$/) || [])[1] || "";
+// 어드민에서 올린 HTML 강의안은 /lecture/<노션 id> 주소로 옵니다
+const lecturePath = (link) => (String(link || "").match(/^(?:https?:\/\/[^/]+)?(\/lectures\/[\w-]+\.html|\/lecture\/[0-9a-f-]{32,36})$/i) || [])[1] || "";
 
 function closeLecture() {
   lectureFrameEl.innerHTML = "";
@@ -538,6 +539,7 @@ async function openMaterial(idx) {
     try {
       const res = await fetch(`/api/items?id=${encodeURIComponent(m.id)}&html=1`);
       if (res.status === 403) {
+        closeLecture();
         // 코드가 필요한 자료: 안내와 입력 버튼만 보여주고, 코드를 입력하면 다시 엽니다
         materialDetailBodyEl.innerHTML = `${m.description ? `<p>${escHtml(m.description)}</p>` : ""}
           <div class="lock-panel"><p>이 자료는 강의에서 안내받은 코드가 있어야 볼 수 있어요.</p>

@@ -29,6 +29,10 @@
       "destination": "/api/tool?id=:id&f=:f"
     },
     {
+      "source": "/lecture/:id",
+      "destination": "/api/tool?id=:id&f=lecture"
+    },
+    {
       "source": "/blog",
       "destination": "/api/posts?view=page"
     },

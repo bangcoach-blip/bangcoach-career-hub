@@ -117,7 +117,7 @@
     <label class="drop" id="drop">
       <strong>파일 첨부</strong>
       <small id="fileName">내 컴퓨터에서 파일을 고르거나 여기로 끌어다 놓으세요</small>
-      <input type="file" id="file" accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.hwp,.hwpx,.zip,.txt,.mp4,.webm,.mov,.m4v,.png,.jpg,.jpeg" />
+      <input type="file" id="file" accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.hwp,.hwpx,.zip,.txt,.html,.htm,.mp4,.webm,.mov,.m4v,.png,.jpg,.jpeg" />
     </label>
 
     <label class="field">또는 링크 <small>(유튜브, 구글 드라이브 등. 파일을 첨부하면 링크는 쓰지 않습니다)</small>
@@ -224,7 +224,7 @@
   const $ = (id) => document.getElementById(id);
   const show = (el, on = true) => el.classList.toggle("hidden", !on);
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const CONTENT_TYPES = { hwp: "application/x-hwp", hwpx: "application/hwp+zip", mov: "video/quicktime", m4v: "video/mp4" };
+  const CONTENT_TYPES = { html: "text/html", htm: "text/html", hwp: "application/x-hwp", hwpx: "application/hwp+zip", mov: "video/quicktime", m4v: "video/mp4" };
 
   async function api(action, data = {}) {
     const res = await fetch("/api/admin", {
@@ -649,8 +649,8 @@
           const json = await res.json().catch(() => ({}));
           throw new Error(json.error ? `업로드 허가 실패: ${json.error}` : err.message);
         });
-        // 자료는 누르면 바로 내려받기, 영상은 사이트에서 재생
-        link = type === "영상" ? blob.url : blob.downloadUrl;
+        // 자료는 누르면 바로 내려받기, 영상은 사이트에서 재생, HTML 강의안은 사이트 안에서 화면으로 보기
+        link = type === "영상" || /^html?$/.test(ext) ? blob.url : blob.downloadUrl;
       }
       setStatus($("uploadStatus"), "사이트에 등록하는 중입니다...");
       await api("publish", {

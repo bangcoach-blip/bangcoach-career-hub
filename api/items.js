@@ -1,6 +1,6 @@
 const { notion, listChildren, renderBlocks } = require("./_notion");
 const { getAccess } = require("./_access");
-const { parseFiles, hrefs } = require("./_tools");
+const { parseFiles, hrefs, isBlob } = require("./_tools");
 
 const text = (arr = []) => arr.map((t) => t.plain_text).join("");
 
@@ -99,6 +99,12 @@ module.exports = async function handler(req, res) {
         if (locked && itemType === "자료") {
           link = `/api/file?id=${page.id}`;
           uploaded = true;
+        }
+        // HTML 강의안(어드민에서 올린 .html 자료): 파일 주소는 숨기고 사이트 안에서 화면으로 보여 주는 /lecture/<id>로 연결
+        const raw = p["링크"]?.url || "";
+        if (itemType === "자료" && isBlob(raw) && /\.html?$/i.test(raw.split("?")[0])) {
+          link = `/lecture/${page.id}`;
+          uploaded = false;
         }
         items.push({
           id: page.id,
